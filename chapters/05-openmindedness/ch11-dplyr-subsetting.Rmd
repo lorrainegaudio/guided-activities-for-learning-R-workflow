@@ -854,7 +854,7 @@ nrow(Fast_n_Furious)
 
 From 🚗 `mtcars`, keep only the cars whose displacement is either **under 160** or **over 250**, and then show only the first three columns of those rows. Store the result as **`filtered_cars`**.
 
-*Hint: use `:` when selecting the first three columns.*
+*Hint: use [the `:` sequence operator](../01-tenacity/ch02-scripts.html#sequences) when selecting the first three columns.*
 
 🎯 Write the goal of this task in your own words.
 

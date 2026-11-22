@@ -6,19 +6,19 @@ toc: true
 
 ## Overview {#overview}
 
-Many datasets include text, such as movie titles, country names, and survey answers. In this chapter, you will use [`str_detect()`]{.glossary-term data-term="str_detect()"} to find text that matches a pattern and combine those results with `dplyr::filter()` to select rows. You will also search passages from a research-integrity article, count matching passages, and retrieve them to read in context.
+Many datasets include text, such as movie titles, country names, and survey answers. In this chapter, you will use [`str_detect()`]{.glossary-term data-term="str_detect()"} to find text that matches a [pattern]{.glossary-term data-term="Pattern"} and combine those results with `dplyr::filter()` to select rows. You will also search passages from a research-integrity article, count matching passages, and retrieve them to read in context.
 
 By the end of Chapter 17 you will be able to:
 
 - 🔍 Find matching text in row names and character columns with `str_detect()`.
 
-- 🎯 Use word boundaries, alternation, and capitalization options to define a search pattern.
+- 🎯 Use [word boundaries]{.glossary-term data-term="Word boundary"}, [alternation]{.glossary-term data-term="Alternation"}, and capitalization options to define a search pattern.
 
 - 🧺 Combine text-matching results with `filter()` to select rows.
 
 - 🔁 Use [`sapply()`]{.glossary-term data-term="sapply()"} and [`lapply()`]{.glossary-term data-term="lapply()"} to apply an operation to several objects or keywords.
 
-- 📖 Build a keyword index, retrieve matching passages, and distinguish passage counts from word-occurrence counts.
+- 📖 Build a [keyword index]{.glossary-term data-term="Keyword index"}, retrieve matching passages, and distinguish passage counts from word-occurrence counts.
 
 Keep these goals in mind as you move through each section.
 

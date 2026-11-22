@@ -395,6 +395,8 @@ print(cursed_seq)
 
 Vector Method B. Use `:` to create a simple sequence that changes by 1.
 
+> 🧐 **Notice:** The sequence `1:3` contains `1`, `2`, and `3`. Later, `select(1:3)` uses these positions to keep the first three columns of a data frame. The double colon `::` in `dplyr::select()` does a different job: it tells R to use `select()` from the `dplyr` package.
+
 🎯 Create a numeric vector named `combination` that contains the integer values from 1 to 5 using the `:` operator.
 
 ```{r , eval=FALSE}
