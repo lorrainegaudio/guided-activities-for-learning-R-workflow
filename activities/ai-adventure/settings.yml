@@ -1,0 +1,595 @@
+# Editable game settings. Story wording lives in the included QMD files.
+# All starting values, score changes, and dice odds below are prototype test values.
+# Scores use points from 0 to 20; one point is five percentage points.
+# Keep every choice id and vignette id matched to its QMD data attributes.
+# Every nonzero effect needs a matching effect-rationale in the QMD.
+# If you change the story or scoring incompatibly, update contentVersion.
+
+contentVersion: "prototype-1"
+storageKey: "oer-r-ai-adventure-prototype-v1"
+storageDays: 7
+minScore: 0
+maxScore: 20
+bookHref: "../../index.html"
+meters:
+  - id: "learner"
+    label: "Learner"
+    description: "R skills and independent understanding"
+  - id: "personalLife"
+    label: "Personal Life"
+    description: "Time, responsibilities, and connection"
+  - id: "colleagues"
+    label: "Colleagues"
+    description: "Collaboration, reliability, and trust"
+  - id: "instructor"
+    label: "Course Instructor"
+    description: "Guidance, support, and accountability"
+  - id: "university"
+    label: "University"
+    description: "Shared value of the degree"
+  - id: "society"
+    label: "Society"
+    description: "Data literacy and trustworthy communication"
+# EDIT CHARACTER STARTING SCORES HERE: 0 to 20 points; displayed as percentages.
+# Match each character's six explanations in characters/_<name>.qmd to these values.
+characters:
+  - id: "paladin"
+    label: "Paladin"
+    starts:
+      learner: 6
+      personalLife: 8
+      colleagues: 10
+      instructor: 8
+      university: 8
+      society: 6
+  - id: "tinkerer"
+    label: "Tinkerer"
+    starts:
+      learner: 8
+      personalLife: 7
+      colleagues: 9
+      instructor: 8
+      university: 8
+      society: 6
+  - id: "bard"
+    label: "Bard"
+    starts:
+      learner: 10
+      personalLife: 9
+      colleagues: 6
+      instructor: 8
+      university: 8
+      society: 6
+  - id: "rogue"
+    label: "Rogue"
+    starts:
+      learner: 7
+      personalLife: 10
+      colleagues: 8
+      instructor: 8
+      university: 8
+      society: 6
+vignettes:
+  - id: "tenacity-1"
+    title: "Placeholder 1: a decision in the course"
+    module: "Tenacity"
+    choices:
+      - id: "a"
+        effects:
+          learner: 1
+          personalLife: -1
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "b"
+        effects:
+          learner: 1
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "c"
+        effects:
+          learner: -1
+          personalLife: 1
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "noticed"
+              label: "A follow-up conversation"
+              faces:
+                - 1
+                - 2
+              effects:
+                instructor: -1
+            - id: "not-noticed"
+              label: "No follow-up conversation"
+              faces:
+                - 3
+                - 4
+                - 5
+                - 6
+              effects:
+                instructor: 0
+      - id: "d"
+        effects:
+          learner: 1
+          personalLife: -1
+          colleagues: 1
+          instructor: 0
+          university: 0
+          society: 0
+  - id: "tenacity-2"
+    title: "Placeholder 2: a decision in the course"
+    module: "Tenacity"
+    choices:
+      - id: "a"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "b"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "c"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "d"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+  - id: "transparency-1"
+    title: "Placeholder 3: a decision in the course"
+    module: "Transparency"
+    choices:
+      - id: "a"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "b"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "c"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "d"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+  - id: "transparency-2"
+    title: "Placeholder 4: a decision in the course"
+    module: "Transparency"
+    choices:
+      - id: "a"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "b"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "c"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "d"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+  - id: "courage-1"
+    title: "Placeholder 5: a decision in the course"
+    module: "Courage"
+    choices:
+      - id: "a"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "b"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "c"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "d"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+  - id: "courage-2"
+    title: "Placeholder 6: a decision in the course"
+    module: "Courage"
+    choices:
+      - id: "a"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "b"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "c"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "d"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+  - id: "autonomy-1"
+    title: "Placeholder 7: a decision in the course"
+    module: "Autonomy"
+    choices:
+      - id: "a"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "b"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "c"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "d"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+  - id: "autonomy-2"
+    title: "Placeholder 8: a decision in the course"
+    module: "Autonomy"
+    choices:
+      - id: "a"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "b"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "c"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "d"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+  - id: "open-mindedness-1"
+    title: "Placeholder 9: a decision in the course"
+    module: "Open-mindedness"
+    choices:
+      - id: "a"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "b"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "c"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "d"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+  - id: "open-mindedness-2"
+    title: "Placeholder 10: a decision in the course"
+    module: "Open-mindedness"
+    choices:
+      - id: "a"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "b"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "c"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "d"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+  - id: "curiosity-1"
+    title: "Placeholder 11: a decision in the course"
+    module: "Curiosity"
+    choices:
+      - id: "a"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "b"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "c"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "d"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+  - id: "curiosity-2"
+    title: "Placeholder 12: a decision in the course"
+    module: "Curiosity"
+    choices:
+      - id: "a"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "b"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "c"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "d"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+  - id: "thoroughness-1"
+    title: "Placeholder 13: a decision in the course"
+    module: "Thoroughness"
+    choices:
+      - id: "a"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "b"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "c"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "d"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+  - id: "thoroughness-2"
+    title: "Placeholder 14: a decision in the course"
+    module: "Thoroughness"
+    choices:
+      - id: "a"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "b"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "c"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
+      - id: "d"
+        effects:
+          learner: 0
+          personalLife: 0
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0

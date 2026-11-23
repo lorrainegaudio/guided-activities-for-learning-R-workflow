@@ -1,0 +1,259 @@
+:::::: {.vignette-source data-vignette="tenacity-1"}
+
+:::: {.vignette-story}
+
+**Placeholder scene 1: test the game mechanics**
+
+Your character encounters a difficulty while learning R. The finished vignette will describe the task, what happened, and the goal your character is trying to reach.
+
+For now, use the four example routes to test score changes, explanations, and the optional dice event. The numbers and dice odds are fictional demonstration settings.
+
+::::
+
+::::: {.choice-source data-choice="a"}
+
+::: {.choice-label}
+
+Placeholder A: ask AI for one hint, try your own edit, and check the result.
+
+:::
+
+::: {.choice-outcome}
+
+Mechanics demonstration: a small hint leaves the next step to you. This test route increases Learner by one point and uses time that could have gone to personal life.
+
+:::
+
+::: {.effect-rationale data-meter="learner"}
+
+You try the edit and check what happens yourself. This authored test assigns one point for that opportunity to build understanding.
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+Trying and checking the edit takes time. This authored test assigns a one-point cost to time available for personal life.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+::: {.effect-rationale data-meter="instructor"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+::: {.effect-rationale data-meter="university"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+:::::
+
+::::: {.choice-source data-choice="b"}
+
+::: {.choice-label}
+
+Placeholder B: ask AI for an explanation and test it with a small example of your own.
+
+:::
+
+::: {.choice-outcome}
+
+Mechanics demonstration: you use an explanation as a starting point and then try an example yourself. This test route increases Learner by one point. Other meters remain unchanged in this example.
+
+:::
+
+::: {.effect-rationale data-meter="learner"}
+
+You test an explanation with your own example. This authored test assigns one point for actively checking your understanding.
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+::: {.effect-rationale data-meter="instructor"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+::: {.effect-rationale data-meter="university"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+:::::
+
+::::: {.choice-source data-choice="c"}
+
+::: {.choice-label}
+
+Placeholder C: use an AI-generated solution and move on without checking your understanding.
+
+:::
+
+::: {.choice-outcome}
+
+Mechanics demonstration: the work is finished sooner, but this route includes no practice or check of understanding. Learner decreases by one point and Personal Life increases by one point in this test. A roll then determines whether the scripted follow-up conversation occurs.
+
+:::
+
+::: {.effect-rationale data-meter="learner"}
+
+You move on without practicing or checking whether you can explain the steps. This authored test represents that missed opportunity with a one-point decrease.
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+Completing the task sooner leaves time available for other responsibilities or connection. This authored test assigns a one-point increase.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+::: {.effect-rationale data-meter="instructor"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+::: {.effect-rationale data-meter="university"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+:::: {.dice-outcome-source data-result="noticed"}
+
+::: {.roll-narrative}
+
+In this scripted outcome, the instructor asks about the submitted steps and your character cannot yet explain them. A follow-up conversation is needed. The Course Instructor meter decreases by one test point.
+
+:::
+
+::: {.effect-rationale data-meter="instructor"}
+
+This scripted conversation reveals a gap between the submitted work and what the character can explain. This authored test assigns a one-point decrease because more evidence of understanding is needed. Asking a question or having a conversation is not itself a penalty.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="not-noticed"}
+
+::: {.roll-narrative}
+
+In this scripted outcome, no follow-up conversation occurs. The Course Instructor meter stays the same. The missed practice and extra personal time already shown still remain part of the story.
+
+:::
+
+::: {.effect-rationale data-meter="instructor"}
+
+No new event changes the instructor relationship in this scripted outcome. The character's practice and understanding do not depend on whether someone asks about the work.
+
+:::
+
+::::
+
+:::::
+
+::::: {.choice-source data-choice="d"}
+
+::: {.choice-label}
+
+Placeholder D: work through a course example with a classmate, without AI.
+
+:::
+
+::: {.choice-outcome}
+
+Mechanics demonstration: you work through an example with another learner. Learner and Colleagues each increase by one point in this test, while the time spent reduces Personal Life by one point.
+
+:::
+
+::: {.effect-rationale data-meter="learner"}
+
+Working through the example gives you practice explaining the steps. This authored test assigns a one-point increase.
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+The conversation and practice take time. This authored test assigns a one-point cost to time available for personal life.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+You and a classmate work through the example together. This authored test assigns a one-point increase for that collaborative exchange.
+
+:::
+
+::: {.effect-rationale data-meter="instructor"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+::: {.effect-rationale data-meter="university"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+:::::
+
+:::: {.virtue-reflection}
+
+**Module focus: Tenacity.** [After the player sees the consequences, connect this decision to the module's definition of tenacity. Explain how the choice created an opportunity to practice that virtue, overlooked it, or balanced it with another responsibility.]
+
+::::
+
+::::::

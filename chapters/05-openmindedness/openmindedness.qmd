@@ -42,30 +42,27 @@ Use your memos to make this thinking visible. A 🗣 Comment can explain how two
 
 ## Chapters in this section
 
-::: {.section-card-grid}
+::: {.section-card-grid .section-nav-grid}
 
-::: {.section-card}
-### Chapter 9: Git and GitHub
+::: {.section-card .section-nav-card}
+### [Chapter 9: Git and GitHub](ch09-github.html){.section-nav-link .no-external} {.no-anchor}
 
 Connect Git, GitHub, and RStudio to track changes in an R project. Practice making commits, pushing changes, pulling before you work, and reviewing which files belong in a repository. Examine how version control supports your existing workflow.
 
-[Open Chapter 9](ch09-github.html){.section-button}
 :::
 
-::: {.section-card}
-### Chapter 10: And, Or, and Membership
+::: {.section-card .section-nav-card}
+### [Chapter 10: And, Or, and Membership](ch10-and-or-in.html){.section-nav-link .no-external} {.no-anchor}
 
 Use `&`, `|`, and `%in%` to combine filtering conditions. Translate between a data question and its R expression, compare alternative filters, and reconsider your interpretation when the selected rows do not match your intended rule.
 
-[Open Chapter 10](ch10-and-or-in.html){.section-button}
 :::
 
-::: {.section-card}
-### Chapter 11: dplyr Subsetting
+::: {.section-card .section-nav-card}
+### [Chapter 11: dplyr Subsetting](ch11-dplyr-subsetting.html){.section-nav-link .no-external} {.no-anchor}
 
 Use pipes, `select()`, and `filter()` to build readable data workflows. Compare these methods with familiar base R approaches, and begin using Quarto to organize code, output, and memos.
 
-[Open Chapter 11](ch11-dplyr-subsetting.html){.section-button}
 :::
 
 :::

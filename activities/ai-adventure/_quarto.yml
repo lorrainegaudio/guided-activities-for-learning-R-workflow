@@ -1,0 +1,29 @@
+# Build this activity inside the OER repository without making it a book chapter.
+project:
+  type: website
+  output-dir: ../../.quarto/adventure-preview/activities/ai-adventure
+  render:
+    - index.qmd
+  resources:
+    - game.js
+    - game.css
+    - images/**/*.png
+
+website:
+  title: "Human-Centered AI Adventure"
+  navbar: false
+  sidebar: false
+  search: false
+  page-navigation: false
+  page-footer:
+    left: "Goal, Code, Verify, Reflect"
+    center: "Boise State University"
+    right: "[lorrainegaudio@boisestate.edu](mailto:lorrainegaudio@boisestate.edu)"
+
+format:
+  html:
+    theme:
+      - cosmo
+      - ../../assets/styles/guided-book.scss
+    toc: false
+    code-copy: true

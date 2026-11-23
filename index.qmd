@@ -61,48 +61,54 @@ Programming draws on skills such as persisting through confusion, asking questio
 
 Each part of the book highlights one theme. The guided activities show what the skill can look like while learning R and conducting research. You will also encounter prompts that invite you to practice and document the skill yourself.
 
-:::: {.section-card-grid}
+:::: {.section-card-grid .module-theme-grid}
 
-::: {.section-card}
-### 💪 Tenacity
+::: {.section-card .module-theme-card}
+### [💪 Tenacity](chapters/01-tenacity/tenacity.qmd){.module-theme-link} {.no-anchor}
 
 Stay with challenging work productively. Try a reasonable next step, adjust your approach when needed, and seek help when you reach the limit of what you can resolve alone.
 :::
 
-::: {.section-card}
-### ✍️ Transparency
+::: {.section-card .module-theme-card}
+### [✍️ Transparency](chapters/02-transparency/transparency.qmd){.module-theme-link} {.no-anchor}
 
 Make your goals, code, checks, reasoning, and decisions visible so that you and others can follow the development of your work.
 :::
 
-::: {.section-card}
-### 🦁 Courage
+::: {.section-card .module-theme-card}
+### [🦁 Courage](chapters/03-courage/courage.qmd){.module-theme-link} {.no-anchor}
 
 Try unfamiliar tasks, examine errors, ask questions, and share uncertainty while your understanding is still developing.
 :::
 
-::: {.section-card}
-### 🧭 Autonomy
+::: {.section-card .module-theme-card}
+### [🧭 Autonomy](chapters/04-autonomy/autonomy.qmd){.module-theme-link} {.no-anchor}
 
 Make informed choices, monitor your progress, and take responsibility for understanding and explaining the work you produce.
 :::
 
-::: {.section-card}
-### 🤔 Open-mindedness
+::: {.section-card .module-theme-card}
+### [🤔 Open-mindedness](chapters/05-openmindedness/openmindedness.qmd){.module-theme-link} {.no-anchor}
 
 Consider alternative explanations and approaches. Use evidence from your checks to decide whether your thinking or code needs to change.
 :::
 
-::: {.section-card}
-### 🐱 Curiosity
+::: {.section-card .module-theme-card}
+### [🐱 Curiosity](chapters/06-curiosity/curiosity.qmd){.module-theme-link} {.no-anchor}
 
 Ask questions, investigate patterns, explore possibilities, and use unexpected results as invitations to learn more.
 :::
 
-::: {.section-card}
-### ✔️ Thoroughness
+::: {.section-card .module-theme-card}
+### [✔️ Thoroughness](chapters/07-thoroughness/thoroughness.qmd){.module-theme-link} {.no-anchor}
 
 Attend to details, complete important checks, and examine the available evidence before drawing conclusions.
+:::
+
+::: {.content-visible when-profile="adventure-preview"}
+<div class="adventure-entry-slot">
+  <a class="home-button-primary adventure-entry-button no-external" href="activities/ai-adventure/index.html" target="_self">Enter the Human-Centered AI Adventure</a>
+</div>
 :::
 
 ::::

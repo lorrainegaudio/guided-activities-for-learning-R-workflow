@@ -1,0 +1,51 @@
+:::: {.character-source data-character="bard"}
+
+::: {.character-image}
+
+`r adventure_image("bard")`
+
+:::
+
+::: {.character-description}
+
+You were an early adopter of AI and have used a variety of tools on all kinds of projects. You have several paid AI accounts. They’re expensive, but you think they’re worth it. You enjoy sending agents off to tackle tedious tasks, and you’re often the person others turn to for AI tips. You’re happy to share what you’ve discovered and suggest tools for their projects.
+
+:::
+
+::: {.starting-rationale data-meter="learner"}
+
+You’ve done a little vibe-coding using R. While you can’t really read or write R, you know how to navigate RStudio. AI gave you the R code to create a few graphs for a course project last semester.
+
+:::
+
+::: {.starting-rationale data-meter="personalLife"}
+
+Your routines and AI-supported workflow leave room for friends, responsibilities, and interests outside class.
+
+:::
+
+::: {.starting-rationale data-meter="colleagues"}
+
+Your enthusiasm for AI sometimes comes across as advice others didn’t ask for. Some classmates are unsure what to make of your AI-assisted work.
+
+:::
+
+::: {.starting-rationale data-meter="instructor"}
+
+The course is just beginning. Your relationship with your instructor will develop through your work, questions, and communication.
+
+:::
+
+::: {.starting-rationale data-meter="university"}
+
+You share an investment in your education with other students, graduates, and the university. There is an established degree reputation associated with your university. What you and your cohort's AI use practices can strengthen or weaken that shared confidence.
+
+:::
+
+::: {.starting-rationale data-meter="society"}
+
+The story begins in a community struggling to navigate misinformation online and uncertainty about research integrity. When you and your peers develop data literacy skills, you strengthen society’s ability to combat problematic data science communication. Responsible data use and an ability to explain research help others make sense of the evidence.
+
+:::
+
+::::

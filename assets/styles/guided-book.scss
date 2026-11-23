@@ -300,6 +300,143 @@ a:focus {
   max-width: none;
 }
 
+/* Linked learning-skill tiles on the book home page only. */
+.book-home .module-theme-grid {
+  container-type: inline-size;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+}
+
+.book-home .adventure-entry-slot {
+  display: flex;
+  min-width: 0;
+}
+
+.book-home .adventure-entry-slot > p {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.book-home .adventure-entry-button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 8rem;
+  padding: 1.5rem;
+  border-radius: 0.65rem;
+  font-family: $headings-font-family;
+  font-size: clamp(1.2rem, 2vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.book-home .adventure-entry-button:hover,
+.book-home .adventure-entry-button:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0, 51, 160, 0.18);
+}
+
+.book-home .adventure-entry-button:focus-visible {
+  outline: 3px solid $boise-orange;
+  outline-offset: 3px;
+}
+
+/* Span the two available columns only when all three theme columns fit. */
+@container (min-width: calc(780px + 2rem)) {
+  .book-home .adventure-entry-slot {
+    grid-column: span 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-home .adventure-entry-button {
+    transition: none;
+  }
+
+  .book-home .adventure-entry-button:hover,
+  .book-home .adventure-entry-button:focus-visible {
+    transform: none;
+  }
+
+}
+
+/* Navigation tiles share the adventure option-card treatment.
+   Default information cards keep their blue styling. */
+.section-card-grid.section-nav-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+}
+
+.book-home .module-theme-card,
+.section-card.section-nav-card {
+  position: relative;
+  min-width: 0;
+  border-left-color: #D64309;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.book-home .module-theme-link,
+.book-home .module-theme-link:hover,
+.book-home .module-theme-link:focus,
+.section-nav-card .section-nav-link,
+.section-nav-card .section-nav-link:hover,
+.section-nav-card .section-nav-link:focus {
+  color: #AA3507;
+  font-weight: inherit;
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+.book-home .module-theme-link::after,
+.section-nav-card .section-nav-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 0.65rem;
+  cursor: pointer;
+}
+
+.book-home .module-theme-card:hover,
+.book-home .module-theme-card:focus-within,
+.section-card.section-nav-card:hover,
+.section-card.section-nav-card:focus-within {
+  transform: translateY(-4px);
+  border-color: #D64309;
+  background: #fff7f2;
+  box-shadow: 0 14px 34px rgb(170 53 7 / 15%);
+}
+
+.book-home .module-theme-link:focus-visible,
+.section-nav-card .section-nav-link:focus-visible {
+  outline: none;
+}
+
+.book-home .module-theme-link:focus-visible::after,
+.section-nav-card .section-nav-link:focus-visible::after {
+  outline: 3px solid #0033A0;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-home .module-theme-card,
+  .section-card.section-nav-card {
+    transition: none;
+  }
+
+  .book-home .module-theme-card:hover,
+  .book-home .module-theme-card:focus-within,
+  .section-card.section-nav-card:hover,
+  .section-card.section-nav-card:focus-within {
+    transform: none;
+  }
+}
+
 .section-button {
   display: inline-block;
   margin-top: 0.5rem;

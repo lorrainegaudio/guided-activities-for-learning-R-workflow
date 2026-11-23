@@ -1,0 +1,5 @@
+# Local preview only. This profile is never needed to publish the regular book.
+project:
+  output-dir: .quarto/adventure-preview
+execute:
+  freeze: false

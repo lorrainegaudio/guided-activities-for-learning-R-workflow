@@ -1,0 +1,50 @@
+:::: {.character-source data-character="paladin"}
+
+::: {.character-image}
+
+`r adventure_image("paladin")`
+
+:::
+
+::: {.character-description}
+
+You like to look before you leap. You’ve used AI a few times to help with your education. You’re curious, but cautious. You might have tried it for something small, but you haven’t found it useful. AI hasn’t become part of your learning routine, and feel somewhat resistant to it.
+
+:::
+
+::: {.starting-rationale data-meter="learner"}
+
+You bring strong study habits, but R and RStudio are unfamiliar territory. Technology is not your strong point.  
+:::
+
+::: {.starting-rationale data-meter="personalLife"}
+
+You make time for the people who matter to you. You are studious, but you do well to balance your life.
+
+:::
+
+::: {.starting-rationale data-meter="colleagues"}
+
+Your classmates know you as an honest, dependable, considerate person who takes shared commitments seriously.
+
+:::
+
+::: {.starting-rationale data-meter="instructor"}
+
+The course is just beginning. Your relationship with your instructor will develop through your work, questions, and communication.
+
+:::
+
+::: {.starting-rationale data-meter="university"}
+
+You share an investment in your education with other students, graduates, and the university. There is an established degree reputation associated with your university. What you and your cohort's AI use practices can strengthen or weaken that shared confidence.
+
+:::
+
+::: {.starting-rationale data-meter="society"}
+
+The story begins in a community struggling to navigate misinformation online and uncertainty about research integrity. When you and your peers develop data literacy skills, you strengthen society’s ability to combat problematic data science communication. Responsible data use and an ability to explain research help others make sense of the evidence.
+
+:::
+
+::::

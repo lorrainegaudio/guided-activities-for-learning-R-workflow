@@ -40,22 +40,20 @@ The compass does not mean that you must solve every problem alone. It reminds yo
 
 ## Chapters in this section
 
-::: {.section-card-grid}
+::: {.section-card-grid .section-nav-grid}
 
-::: {.section-card}
-### Chapter 7: Importing Data
+::: {.section-card .section-nav-card}
+### [Chapter 7: Importing Data](ch07-importing-data.html){.section-nav-link .no-external} {.no-anchor}
 
 Organize notebooks and data files, examine working directories, install and load packages, and import CSV and Excel files. Practice using targeted checks to determine whether R can find and load the data you need.
 
-[Open Chapter 7](ch07-importing-data.html){.section-button}
 :::
 
-::: {.section-card}
-### Chapter 8: Indexing
+::: {.section-card .section-nav-card}
+### [Chapter 8: Indexing](ch08-indexing.html){.section-nav-link .no-external} {.no-anchor}
 
 Use positions, names, and logical conditions to select data. Practice choosing between subsetting, extraction, and replacement methods according to the result you need, then check that the code returned what you intended.
 
-[Open Chapter 8](ch08-indexing.html){.section-button}
 :::
 
 :::

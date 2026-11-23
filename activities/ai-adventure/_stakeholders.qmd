@@ -1,0 +1,139 @@
+::::: {.section-card-grid .adventure-stakeholder-grid}
+
+:::: {.section-card .adventure-stakeholder-tile data-meter="learner"}
+
+::: {.adventure-stakeholder-image}
+
+`r adventure_image("learner")`
+
+:::
+
+### <button type="button" class="adventure-stakeholder-trigger" aria-expanded="false"><span class="adventure-help-name">Learner</span><span class="adventure-info-mark" aria-hidden="true">ⓘ</span></button>
+
+You: developing data literacy through learning R
+
+::: {.stakeholder-detail}
+
+You’re learning to use R and RStudio so you can better understand research data. In future courses, you’ll use data to create figures, calculate statistics, and write reports. You want to feel comfortable reading and writing R code, and you’re considering a career that calls for data analysis skills.
+
+In a programming study, participants who used AI to seek explanations or clarify concepts showed stronger understanding than those who relied heavily on it to complete the work ([Shen & Tamkin, 2026](https://doi.org/10.48550/arXiv.2601.20245){target="_blank" rel="noopener noreferrer" aria-label="Shen and Tamkin, 2026 (opens in a new tab)"}). Your AI-use choices can support or hinder that development.
+
+:::
+
+::::
+
+:::: {.section-card .adventure-stakeholder-tile data-meter="personalLife"}
+
+::: {.adventure-stakeholder-image}
+
+`r adventure_image("personal-life")`
+
+:::
+
+### <button type="button" class="adventure-stakeholder-trigger" aria-expanded="false"><span class="adventure-help-name">Personal Life</span><span class="adventure-info-mark" aria-hidden="true">ⓘ</span></button>
+
+Responsibilities and connection
+
+::: {.stakeholder-detail}
+
+You care about the people in your personal life and want to give them your time, attention, and presence. AI may save coursework time, though checking its answers and learning to use it can also take time ([Bearman et al., 2026](https://doi.org/10.1080/07294360.2025.2580616){target="_blank" rel="noopener noreferrer" aria-label="Bearman and colleagues, 2026 (opens in a new tab)"}). Family and friends can offer support and a safe place to share what’s happening in your life. You may also have responsibilities to an employer, children, or roommates. Alongside those commitments, you want time for hobbies, rest, and staying active. How you manage coursework can make more or less room for these parts of your life.
+
+:::
+
+::::
+
+:::: {.section-card .adventure-stakeholder-tile data-meter="colleagues"}
+
+::: {.adventure-stakeholder-image}
+
+`r adventure_image("colleagues")`
+
+:::
+
+### <button type="button" class="adventure-stakeholder-trigger" aria-expanded="false"><span class="adventure-help-name">Colleagues</span><span class="adventure-info-mark" aria-hidden="true">ⓘ</span></button>
+
+Collaboration and trust
+
+::: {.stakeholder-detail}
+
+Your peers in the cohort may become your project partners. Together, you can build an intellectual community where you share ideas, exchange feedback, and rely on one another’s contributions. Classmates can also offer emotional support as you face learning challenges together.
+
+Concerns about a teammate’s AI use can leave classmates worried about the integrity of their shared work and possible consequences for the group ([Holland & Ciachir, 2025](https://doi.org/10.1080/10494820.2024.2350655){target="_blank" rel="noopener noreferrer" aria-label="Holland and Ciachir, 2025 (opens in a new tab)"}). How you and your peers use AI can strengthen or strain the trust that supports these relationships.
+
+:::
+
+::::
+
+:::: {.section-card .adventure-stakeholder-tile data-meter="instructor"}
+
+::: {.adventure-stakeholder-image}
+
+`r adventure_image("instructor")`
+
+:::
+
+### <button type="button" class="adventure-stakeholder-trigger" aria-expanded="false"><span class="adventure-help-name">Course Instructor</span><span class="adventure-info-mark" aria-hidden="true">ⓘ</span></button>
+
+Guidance and support
+
+::: {.stakeholder-detail}
+
+Your instructor helps you learn and needs to understand your progress. Her goal is to guide the cohort toward its learning goals, adjusting instruction when students need something different.
+
+A trusting relationship makes it easier to ask for help and work through uncertainty together. Clear expectations about AI use and open communication on both sides can support that trust ([Luo, 2025](https://doi.org/10.1080/13562517.2024.2341005){target="_blank" rel="noopener noreferrer" aria-label="Luo, 2025 (opens in a new tab)"}).
+
+Asking questions, submitting work on time, and explaining relevant AI use help her understand how you’re working and where you need support.
+
+:::
+
+::::
+
+:::: {.section-card .adventure-stakeholder-tile data-meter="university"}
+
+::: {.adventure-stakeholder-image}
+
+`r adventure_image("university")`
+
+:::
+
+### <button type="button" class="adventure-stakeholder-trigger" aria-expanded="false"><span class="adventure-help-name">University</span><span class="adventure-info-mark" aria-hidden="true">ⓘ</span></button>
+
+Shared value of the degree
+
+::: {.stakeholder-detail}
+
+You belong to an educational community. Current students, alumni, and future students share an interest in the university’s reputation and the value of its degrees. When a degree represents developed knowledge and problem-solving skills, employers and others have reasons to trust what that qualification means.
+
+Using AI to pass without demonstrating the expected learning can raise questions about what a degree represents ([Gupta, 2026](https://doi.org/10.1007/s00146-026-03072-z){target="_blank" rel="noopener noreferrer" aria-label="Gupta, 2026 (opens in a new tab)"}).
+
+What you and your peers learn, demonstrate, and contribute helps sustain that shared confidence.
+
+:::
+
+::::
+
+:::: {.section-card .adventure-stakeholder-tile data-meter="society"}
+
+::: {.adventure-stakeholder-image}
+
+`r adventure_image("society")`
+
+:::
+
+### <button type="button" class="adventure-stakeholder-trigger" aria-expanded="false"><span class="adventure-help-name">Society</span><span class="adventure-info-mark" aria-hidden="true">ⓘ</span></button>
+
+Data literacy and trustworthy communication
+
+::: {.stakeholder-detail}
+
+People depend on others to use and communicate data responsibly. Communities need more members with skills to question misleading claims and have  integrity when communicating about data.
+
+Education can improve people’s ability to recognize misleading graphs and interpret data accurately ([Rho et al., 2025](https://doi.org/10.1016/j.compedu.2025.105413){target="_blank" rel="noopener noreferrer" aria-label="Rho et al., 2025 (opens in a new tab)"}). As students carry these skills into everyday life, research, and future work, they contribute to a society better equipped to challenge AI-generated misinformation and avoid spreading it.
+
+Honesty, transparency, and carefulness support the integrity of science and its responsibility to the public ([Resnik & Elliott, 2023](https://doi.org/10.1007/s10838-022-09633-2){target="_blank" rel="noopener noreferrer" aria-label="Resnik and Elliott, 2023 (opens in a new tab)"}). How people use AI and communicate data can strengthen or undermine public understanding and trust in research.
+
+:::
+
+::::
+
+:::::

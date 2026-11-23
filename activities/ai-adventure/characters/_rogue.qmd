@@ -1,0 +1,51 @@
+:::: {.character-source data-character="rogue"}
+
+::: {.character-image}
+
+`r adventure_image("rogue")`
+
+:::
+
+::: {.character-description}
+
+AI has a place in your toolkit, but you’d rather keep that part of your process private. You’re happy to show people what you’ve made, though you’re less comfortable discussing how you used AI. You worry that classmates might judge your choices or think less of your work if they knew.
+
+:::
+
+::: {.starting-rationale data-meter="learner"}
+
+You’re comfortable using technology, but AI has completely generated all coding tasks. When looking at code, you can’t tell the difference between R and Python.
+
+:::
+
+::: {.starting-rationale data-meter="personalLife"}
+
+AI has helped you reclaim time, and you’ve invested that time in the people and activities you care about.
+
+:::
+
+::: {.starting-rationale data-meter="colleagues"}
+
+You get along with classmates, though some are uncertain about how you produce your work.
+
+:::
+
+::: {.starting-rationale data-meter="instructor"}
+
+The course is just beginning. Your relationship with your instructor will develop through your work, questions, and communication.
+
+:::
+
+::: {.starting-rationale data-meter="university"}
+
+You share an investment in your education with other students, graduates, and the university. There is an established degree reputation associated with your university. What you and your cohort's AI use practices can strengthen or weaken that shared confidence.
+
+:::
+
+::: {.starting-rationale data-meter="society"}
+
+The story begins in a community struggling to navigate misinformation online and uncertainty about research integrity. When you and your peers develop data literacy skills, you strengthen society’s ability to combat problematic data science communication. Responsible data use and an ability to explain research help others make sense of the evidence.
+
+:::
+
+::::

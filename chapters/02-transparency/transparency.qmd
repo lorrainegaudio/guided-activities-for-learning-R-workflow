@@ -34,22 +34,20 @@ You do not need every prompt before or after every line of code. Write a memo wh
 
 ## Chapters in this section
 
-::: {.section-card-grid}
+::: {.section-card-grid .section-nav-grid}
 
-::: {.section-card}
-### Chapter 3: Vectors
+::: {.section-card .section-nav-card}
+### [Chapter 3: Vectors](ch03-vectors.html){.section-nav-link .no-external} {.no-anchor}
 
 Begin working in an R Notebook. Keep code, output, and short memos together while learning vector operations and documenting what you tried, checked, and learned.
 
-[Open Chapter 3](ch03-vectors.html){.section-button}
 :::
 
-::: {.section-card}
-### Chapter 4: Structures
+::: {.section-card .section-nav-card}
+### [Chapter 4: Structures](ch04-structures.html){.section-nav-link .no-external} {.no-anchor}
 
 Use names, positions, comparisons, and logical masks to select vector values. Document what you intended to select, how you checked the result, and what the evidence showed.
 
-[Open Chapter 4](ch04-structures.html){.section-button}
 :::
 
 :::

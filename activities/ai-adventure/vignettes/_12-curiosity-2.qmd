@@ -1,0 +1,229 @@
+:::::: {.vignette-source data-vignette="curiosity-2"}
+
+:::: {.vignette-story}
+
+**Placeholder scene 12**
+
+[Describe one difficulty a beginning R student encounters during this part of the course. Include the task, the obstacle, and what the character needs to accomplish.]
+
+[Add the competing responsibilities or relationships needed to understand the decision. Keep the character's background consistent with the selected character.]
+
+The four routes below are placeholders. Their score changes are currently zero while this situation is being developed.
+
+::::
+
+::::: {.choice-source data-choice="a"}
+
+::: {.choice-label}
+
+Placeholder A: ask AI for a hint, then take the next step yourself.
+
+:::
+
+::: {.choice-outcome}
+
+[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]
+
+:::
+
+::: {.effect-rationale data-meter="learner"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+::: {.effect-rationale data-meter="instructor"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+::: {.effect-rationale data-meter="university"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+:::::
+
+::::: {.choice-source data-choice="b"}
+
+::: {.choice-label}
+
+Placeholder B: ask AI to explain or compare approaches, then test your understanding.
+
+:::
+
+::: {.choice-outcome}
+
+[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]
+
+:::
+
+::: {.effect-rationale data-meter="learner"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+::: {.effect-rationale data-meter="instructor"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+::: {.effect-rationale data-meter="university"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+:::::
+
+::::: {.choice-source data-choice="c"}
+
+::: {.choice-label}
+
+Placeholder C: delegate part of the task to AI and decide how to use its output.
+
+:::
+
+::: {.choice-outcome}
+
+[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]
+
+:::
+
+::: {.effect-rationale data-meter="learner"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+::: {.effect-rationale data-meter="instructor"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+::: {.effect-rationale data-meter="university"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+:::::
+
+::::: {.choice-source data-choice="d"}
+
+::: {.choice-label}
+
+Placeholder D: use a course resource or ask a person for help, without AI.
+
+:::
+
+::: {.choice-outcome}
+
+[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]
+
+:::
+
+::: {.effect-rationale data-meter="learner"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+::: {.effect-rationale data-meter="instructor"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+::: {.effect-rationale data-meter="university"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+
+:::
+
+:::::
+
+:::: {.virtue-reflection}
+
+**Module focus: Curiosity.** [After the player sees the consequences, connect this decision to the module's definition of curiosity. Explain how the choice created an opportunity to practice that virtue, overlooked it, or balanced it with another responsibility.]
+
+::::
+
+::::::

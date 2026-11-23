@@ -1,0 +1,167 @@
+# Image paths are relative to the activity's index.qmd.
+# Copy only approved artwork to these filenames. Missing files stay placeholders.
+# Empty alt text is appropriate when the adjacent title and story convey the meaning.
+# If artwork adds information, write a concise description in alt.
+# Record only known provenance; leave unknown details blank.
+style:
+  reference_image: "images/stakeholders/learner.png"
+  notes: |-
+    Softly painted, slightly stylized RPG adventure-book illustration. Natural human proportions, visible brush texture, soft edges and clear focal details. Shared palette: warm parchment and cream, muted teal, soft sage green, slate blue, warm wood browns, and gentle amber highlights. Contemporary university people and settings; welcoming adult tone, simple compositions readable at about 12rem high, and no embedded labels. The approved Learner image is the visual reference for subsequent artwork. Its over-the-shoulder view, short relaxed hairstyle, and softly shaded intermediate complexion were approved for this learner; they do not prescribe the demographics of later characters.
+slots:
+  learner:
+    file: "images/stakeholders/learner.png"
+    alt: ""
+    credit: "AI-generated artwork created in ChatGPT with art direction and approval by Lorraine Gaudio."
+    generation_prompt: |-
+      Original generation prompt:
+      Create ONE square 1024 x 1024 PNG draft illustration for the "Learner" stakeholder card in Human-Centered AI Adventure, an educational RPG about decisions concerning AI use while learning introductory R programming. This is an original illustration, with no text, title, watermark, lettering, labels, logos, or border.
+      
+      SHARED ART DIRECTION FOR THE SERIES: Softly painted, slightly stylized RPG illustration, as in a beautifully illustrated adventure book or a welcoming tabletop role-playing game manual. Human proportions, expressive natural body language, visible fine brush texture, soft edges with a few crisp focal details, convincing depth without photographic realism. Mature and inviting, neither childish cartoon nor gritty fantasy. Cohesive restrained palette: warm parchment and cream, muted teal, soft sage green, slate blue, warm wood browns, and gentle amber highlights. Clear light-dark separation and generous visual breathing room so the image reads at approximately 192 pixels high. Full-bleed opaque painted background.
+      
+      SUBJECT AND COMPOSITION: One adult human college learner viewed from behind and slightly over one shoulder at a contemporary university library study desk. Frame an intimate upper-body scene: back of head, shoulders, and part of torso occupy the left-to-middle foreground, with an open laptop and a simple notebook clearly visible toward the center/right. The learner is the player, so leave personal identity open through the viewing angle and restrained detail. Keep their face out of view or almost entirely turned away. Do not draw a detailed face or choose strongly gender-coded styling. Ordinary understated contemporary student clothing in muted teal/slate, such as a simple unadorned long-sleeved top, and casually kept hair with a simple silhouette. Do not make them look specifically like a teenager; allow an adult learner at many life stages. Avoid assigning a specific ethnicity or implying that a blended face or skin tone is universal. Any small exposed skin area should be naturally painted and secondary to the scene.
+      
+      ACTION AND MEANING: Relaxed but attentive posture, slightly leaning toward the laptop as they actively make sense of their work. Suggest curiosity, agency, and the beginning of a learning adventure, without portraying mastery, distress, or dependence on AI. On the screen, only a few unobtrusive abstract lines and a small simple plot-like mark can suggest data work; no readable code, interface text, precise chart, or branded software. An open notebook nearby reinforces active learning. This is about developing understanding and data literacy.
+      
+      SETTING: A quiet, welcoming contemporary university study area. A softly suggested bookshelf and warm natural window light provide just enough context. The university background stays simple and blurred, without additional people or distracting props. Create the RPG atmosphere through rich painted color, a purposeful composition, tactile materials, and warm gently atmospheric light. No elves, pointy ears, robes, cloaks, armor, weapons, wizard hats, magical runes, floating holograms, robots, or supernatural effects. No hidden face in a sinister hood. Keep the learner approachable, ordinary, and fully human.
+      
+      Prioritize a single clear focal grouping of learner, laptop, and notebook. Do not make a collage, mood board, multiple panels, or character lineup.
+      
+      Revision 1:
+      Edit this learner illustration with ONE localized change: replace the tied-back bun hairstyle with a short, softly tousled, gender-neutral haircut. Keep the same dark brown hair color and painted texture, with a simple relaxed silhouette, hair ending around the ears and a natural softly tapered nape. No bun, ponytail, long trailing strands, hair accessories, pronounced undercut, or exaggerated masculine styling. The goal is a more androgynous appearance with the person's face still turned away.
+      
+      Preserve everything else as closely as possible: the same person viewed from behind and over the shoulder, the head angle, body proportions, relaxed attentive pose, hand holding the pen near the face, teal sweater, laptop and its simple display, open notebook, wooden desk and chair, bookshelves, trailing plant, sunlit window, distant campus building, warm amber light, muted teal and parchment palette, painterly brush texture, square composition, and all object placements. Do not change clothing, add facial hair, change skin color, reveal more of the face, or add text. This is a hairstyle-only revision of an existing draft.
+      
+      Revision 2:
+      Revise this existing painted learner illustration. Preserve the short softly tousled haircut in this reference. Change only the visible complexion and its rendering: the neck, ear, tiny visible cheek area, and hand should have a warm medium-brown complexion, visibly deeper than the current fair peach-colored skin. Use soft, broad painterly color and subdued amber highlights, with a little muted teal reflected shadow, consistent with the illustration's existing palette. Avoid pale pink or peach highlights that make the complexion look fair again. Keep the skin natural and human, with simplified detail.
+      
+      The learner's face should remain turned away, with almost no facial features visible. Leave gender identity and ancestry unspecified, without attempting a stereotyped or supposedly universal blended face. The desired effect is a less specifically defined player representation.
+      
+      Keep everything else as close to identical as possible: the same over-the-shoulder composition, short hair silhouette and dark brown hair color, pose, pen near the face, teal sweater, body proportions, laptop and its simple abstract screen, open notebook, wooden desk/chair, library shelves, plant, warm window light, campus building, rich soft brush texture, and square format. Do not add facial hair, accessories, extra objects, text, logos, labels, or fantasy elements. This remains a draft for user review.
+      
+      Revision 3:
+      Make ONE subtle complexion-and-lighting revision of the learner illustration.
+      
+      REFERENCE ORDER: Image 1 is the current darker-complexion version and is the base image to preserve. Image 2 is the earlier fair-complexion version with the SAME short haircut, supplied only as the light endpoint for comparison. Produce one revised illustration, not a comparison or multiple panels.
+      
+      REQUESTED CHANGE: Find a natural skin tone visually midway between these references: light-medium warm brown/tan, distinctly lighter than Image 1 and deeper than Image 2. Apply it consistently to the neck, ear, tiny visible cheek area, and hand. Keep the color gently warm and somewhat muted rather than orange. Use believable soft directional lighting: the neck and most of the visible face are in gentle, slightly cool shade because the person is turned away from the window; small window-facing edges and parts of the hand catch lighter golden highlights. Highlights may be noticeably light, while soft shadows make the underlying complexion less definite. The skin must retain natural volume and detail, without becoming a silhouette or having stark patches. Avoid either the very fair peach skin of Image 2 or the deep warm skin shadows of Image 1. Do not add or reveal facial features. The user wants personal identity left open, and has not assigned a specific ethnicity or gender.
+      
+      PRESERVE: the exact short relaxed dark-brown hairstyle, its silhouette and texture, the back-of-head/over-the-shoulder view, pose, body proportions, pen near the face, teal sweater, laptop with abstract lines and small scatter plot, notebook, desk and chair, bookshelves, trailing plant, sunlit window and campus building outside. Preserve the existing softly painted RPG illustration style, warm amber and muted teal/cream palette, brushwork, square composition, and all object placements. Keep the beautiful room lighting as it is; the gentle shading adjustment is local to the visible skin. No new objects, labels, readable text, logos, accessories, facial hair, or fantasy elements.
+    approved_on: "2026-11-22"
+  personal-life:
+    file: "images/stakeholders/personal-life.png"
+    alt: ""
+    credit: "AI-generated artwork created in ChatGPT with art direction and approval by Lorraine Gaudio."
+    generation_prompt: |-
+      Original generation prompt:
+      Create ONE new square companion illustration for the PERSONAL LIFE stakeholder card in Human-Centered AI Adventure. Use the supplied approved LEARNER illustration strictly as the visual reference for the series: preserve its softly painted RPG adventure-book quality, brush texture, welcoming mature tone, warm light, palette, and the familiar learner's appearance. Create a new home scene, not a library or study scene. Do not alter or replace the approved learner artwork itself.
+      
+      SHARED STYLE: Softly painted, slightly stylized, natural human proportions and body language, textured brushwork, soft edges and selective focal detail, convincing depth without photographic realism. Warm parchment and cream, muted teal, soft sage, slate blue, wood browns, and amber highlights. Rich, intimate and inviting, reminiscent of the warmth of an RPG adventuring party resting together, translated into contemporary human life. Modern ordinary clothes and furnishings. No armor, weapons, fantasy species, pointy ears, wizard hats, cloaks, magic, robots, holograms, or game emblems. No titles, lettering, labels, watermark, logos, or text.
+      
+      MAIN SCENE: A warm shared-home dining area. Three adult humans gather at a small round wooden table, sharing a simple meal and an easy conversation. The familiar learner from the reference sits in the left foreground seen from behind and slightly over the shoulder, with the SAME short relaxed dark-brown hairstyle, muted teal long-sleeved top, and intermediate warm tan complexion with gentle shadows and lighter window-facing highlights. Keep the learner's face almost entirely out of view, without assigning gender identity or ethnicity.
+      
+      Across the table sit two warmly rendered adult companions, one somewhat older and another adult, with natural variation in their appearances. Use relaxed contemporary clothing. Their expressions and gestures convey comfortable mutual attention. Do not define anyone as a spouse, parent, employer, or child of the learner; the gathering can be read as friends, relatives, or roommates. No romantic couple posing or stock family portrait. Let one person pass a serving bowl to another so shared care and everyday participation are visible. Ensure believable hands and clear, anatomically plausible arms with no intersecting bodies.
+      
+      SECONDARY CONTEXT: A modest modern living/dining room, softly suggested rather than packed with details. One simple work bag or everyday shoulder bag rests by a doorway, with no badge or writing. One acoustic guitar rests quietly in the background to suggest interests outside study. These are small secondary cues, not separate mini-scenes. A softly glowing amber lamp and gentle late-day window light create belonging and rest. Keep the meal simple: one serving bowl and a few unbranded plates or mugs. No schoolbooks, laptops, papers, code, or classroom cues, so this reads as time together outside coursework.
+      
+      COMPOSITION: A single coherent scene, NOT a collage, split panel, vignette collection, symbolic diagram, or checklist of life roles. The three people and table dominate in a simple triangular grouping, with sufficient breathing room to remain readable at approximately 192 pixels high. Emphasize the interpersonal gesture and warm atmosphere. The work bag and guitar must not clutter the focal group. Square full-bleed opaque painted background, target about 1024 x 1024 pixels. Keep the overall artistic finish and palette closely matched to the supplied learner reference. This is one draft for Lorraine's review.
+      
+      Revision 1:
+      Make ONE small, localized correction to this existing Personal Life illustration: fix the mug held by the learner in the left foreground.
+      
+      The learner's visible hand is on the RIGHT side of their mug in the picture, but the mug's current handle is on its LEFT side. Remove that old left-side handle completely. Put ONE handle on the RIGHT side of the SAME mug, directly next to the learner's visible hand. Adjust only that hand's fingers as needed so they naturally grip the new handle: thumb resting near the top of the handle, fingers comfortably curled through or around the loop, with believable finger joints and a relaxed wrist. Keep the handle visibly connected to the mug at two points, with no extra loops or duplicate handles. Preserve the mug's upright orientation, exact position, size, cream ceramic body, teal rim/interior, and warm painted highlights. Do not move the mug to a different hand. Do not change the other person's mug.
+      
+      Everything else is already approved in appearance and must remain as close to identical as possible: all three people, faces, expressions, short hairstyle of the foreground learner, clothing and skin tones, the serving-bowl exchange, salad and plates, flowers, round wooden table and chairs, guitar, shoulder bag, plant, lamp, window, outside light, background furnishings, brush texture, muted teal/cream and amber palette, square composition, and all placements. Do not redesign the scene, add objects, add text, or change the lighting. Only correct the learner's mug handle and the immediately adjoining hand grip.
+    approved_on: "2026-11-22"
+  colleagues:
+    file: "images/stakeholders/colleagues.png"
+    alt: ""
+    credit: "AI-generated artwork created in ChatGPT with art direction and approval by Lorraine Gaudio."
+    generation_prompt: |-
+      Original generation prompt:
+      Create ONE square draft illustration for the COLLEAGUES stakeholder card in Human-Centered AI Adventure. The subject is fellow adult college students exchanging ideas, feedback, contributions, and encouragement while working on a shared project.
+      
+      REFERENCE USE: Reference 1 is the approved Learner illustration. Preserve the familiar learner's appearance and the series' painterly style and palette. Reference 2 is the approved Personal Life illustration, supplied only for consistent artistic finish and the shared visual world. Make a NEW academic collaboration scene, with NEW student peers. Do not reproduce the household companions, shared meal, food, or home furnishings from Reference 2.
+      
+      SHARED ART DIRECTION: Softly painted, slightly stylized RPG adventure-book illustration. Natural human proportions, expressive natural gestures, visible fine brush texture, soft edges with crisp focal details, rich believable depth without photographic realism. Welcoming, mature and thoughtful. Shared restrained colors: warm parchment/cream, muted teal, sage green, slate blue, warm wood brown, and amber highlights. Ordinary contemporary university life, made engaging through painterly color, staging and atmosphere. No fantasy species, pointy ears, robes, cloaks, armor, weapons, magic, floating effects, robots, holograms, logos, embedded titles, labels, readable lettering, watermark, or border.
+      
+      FOUR ADULT STUDENTS: Show the familiar learner and THREE fellow students gathered closely around a shared wooden project table in a contemporary university library or student collaboration area. Every figure is unmistakably an adult, between approximately 18 and 50; most are in their twenties or thirties, with one somewhat more mature adult peer. Include natural variation in light, medium and deep skin tones, hair textures, and gender presentation. Render all respectfully and naturally, with no exaggerated demographic features. Do not associate any demographic appearance with higher authority or expertise.
+      
+      The familiar learner sits at the left foreground, seen from behind and slightly over the shoulder, with the SAME short relaxed dark-brown hairstyle, muted teal long-sleeved top, and intermediate warm tan complexion softly shaded with golden highlights from the approved learner reference. Keep this learner's face almost entirely out of view and their gender identity unspecified. Their posture should be engaged and included, not isolated. The learner must not hide or overshadow the rest of the group.
+      
+      PEER DYNAMICS: All four sit at comparable height with balanced visual presence and mutual attention. No teacher, instructor, boss, standing presenter, or single commanding leader. Arrange the group around the work as equal participants. An open notebook lies in their shared center; one student gently indicates an idea on the page while another holds a pencil ready to contribute an annotation. Others listen attentively, one with a small encouraging smile. Suggest reciprocal project feedback and emotional ease through relaxed shoulders and comfortable eye contact. Avoid posed team portraits, exaggerated laughter, a formal business meeting, or one person lecturing others. Hands and arms should be simple, separated, anatomically believable, and resting naturally at the table, without intersecting bodies or extra fingers.
+      
+      WORK MATERIALS AND SETTING: One modest open laptop and the shared notebook make academic project work clear. The notebook may contain a few loose abstract marks and a small simple sketch; the screen may show subtle abstract lines or a plot-like suggestion. No readable text, exact chart, code screenshot, or branded interface is needed. Keep table props sparse: no mugs, meal, dishes, flower centerpiece, extra devices, or clutter. A softly suggested bookshelf, a plant, and warm late-day window light establish the same university world as the Learner image. The background stays unobtrusive.
+      
+      COMPOSITION AND DISPLAY: One coherent full-bleed opaque painted scene, square, target about 1024 x 1024 pixels. The group and their shared notebook dominate, with the laptop supporting the story. Keep faces, body silhouettes, and the central exchange readable when reduced to approximately 192 pixels high. Use a compact welcoming grouping, clear value contrast, and breathing room. No collage, multiple panels, icon collection, or symbolic diagram. Match the softness, texture and palette of the approved references closely. Generate one draft only for Lorraine's review.
+      
+      Revision 1:
+      Revise this Colleagues illustration to show all FOUR adult students working with their OWN laptop computers while discussing their RStudio work.
+      
+      REQUIRED CHANGES:
+      - Remove the open book/notebook from the center of the table completely.
+      - Remove the pencil from the right-hand student's hand and all writing tools or paper.
+      - There must be FOUR distinct open laptops, one naturally positioned and oriented for EACH of the four students: the familiar learner in the left foreground and the three peers facing or beside them.
+      - Keep laptops low enough that all faces and the conversational connection remain visible. Arrange them believably around the shared tabletop with correct perspective, clear separation, no fused devices, and no extra keyboards, screens, or floating computer parts.
+      - On screens visible to the viewer, suggest RStudio with a tidy code editor, console and small plot/output panes. Use subtle painted pane divisions and abstract line marks, not readable text or an exact technical diagram. Screens turned away may show plain unbranded laptop lids. No added lettering, software names, logos, or labels.
+      - Adjust hands and forearms only as needed. Students may have hands at their own keyboard/trackpad or gesture conversationally toward each other or a screen. Nobody holds a pen or pencil or looks at a book. Each person is visibly participating in computer-based project work. Use simple, relaxed, anatomically plausible hands and wrists.
+      - Preserve reciprocal peer interaction: comfortable eye contact, engaged listening and supportive expressions. They can talk while using their computers; do not make four disconnected people silently staring downward. All four remain seated at similar height and equally legitimate collaborators.
+      
+      PRESERVE THE EXISTING IMAGE: The same four adult people, their faces and expressions as closely as possible, hairstyles, skin tones, clothing, body proportions, familiar learner's back/over-the-shoulder view, library shelves, trailing plant, window, warm late-day light, campus building outside, wooden table/chairs, muted teal/sage/slate/cream and amber palette, softly painted RPG adventure-book brush texture, square framing and general group arrangement. Expand or clear tabletop space only minimally if needed for the four laptops. Do not add people, replace the cast, move to a new room, introduce a teacher, add mugs/food, or change the artistic style. One revised image only, no collage or panels.
+      
+      Revision 2:
+      Correct the anatomy, gaze, and laptop orientation of TWO students in this existing Colleagues illustration. Make one revised illustration, preserving the same scene and painterly style.
+      
+      1. WOMAN IN GREEN SHIRT, left-middle of the group:
+      Remove her raised gesturing hand AND the disconnected-looking raised forearm entirely. Replace that pose with a simple physically credible seated position. Both upper arms descend naturally from her own shoulders, elbows stay close to her torso, and forearms lead comfortably toward HER laptop keyboard. Her hands can be partly hidden behind her own laptop lid; they do not need to be fully shown. No gesturing hand or extra hand should remain floating above the laptop. She is still talking warmly, but turns her head and eyes toward the curly-haired man in the slate-blue sweater beside her. A small speaking smile and eye contact communicate the conversation without a hand gesture. Keep her same face, hair, green shirt and complexion.
+      
+      2. BLACK WOMAN IN CREAM SWEATER at the right:
+      Have her look down at HER OWN laptop screen with engaged focus, not toward the camera or into undefined space. Correct the computer's perspective as needed: rotate her laptop modestly so its screen genuinely faces her seated position on the right. It is fine and preferable for the viewer to see mainly the outside/back or side of her laptop lid rather than forcing its display toward the viewer. The laptop keyboard must extend toward HER body, and the lid must be on the farther side from her. Give her a simple anatomically coherent typing pose: upper arms attached naturally at her shoulders, elbows close to her torso, forearms running gently forward from those elbows to her own keyboard, wrists aligned with the forearms, and hands resting at plausible typing positions. Fingers should be understated, gently curved, with no backward-bent wrists, detached hands, duplicated forearms, crossed arm fragments, or hands emerging from the laptop. Keep her same face, braids, earrings, cream sweater and complexion.
+      
+      ANATOMY AND PERSPECTIVE PRIORITY:
+      Each person has exactly TWO arms and TWO hands belonging to their own body. Respect natural shoulder-elbow-wrist connections. Use ordinary relaxed poses, and allow believable occlusion behind the laptop rather than showing extra limbs. Preserve four distinct laptop computers, one for each student. Two screens can remain turned away from the camera. Do not turn the right woman's screen toward the viewer if doing so would make its keyboard or her typing pose impossible. Do not add books, notebooks, paper, pens, pencils, food, or mugs.
+      
+      PRESERVE EVERYTHING ELSE:
+      The familiar learner in the left foreground, the man in slate blue, the four-person grouping, existing clothing, faces except the requested gaze adjustments, skin tones, short hair of the familiar learner, book-filled background shelves, trailing plant, sunlit window, campus building outside, wooden table and chairs, warm amber light, muted teal/sage/slate/cream colors, natural painted brush texture, softly painted RPG adventure-book finish, square composition, and warm peer collaboration. Keep all people adult and equally legitimate classmates. Make only the requested arm/hand corrections, the two gaze changes, and the right laptop's orientation adjustment necessary for a coherent pose. No labels, readable text, logos, watermark, new people, panels, or collage.
+    approved_on: "2026-11-22"
+  instructor:
+    file: "images/stakeholders/instructor.png"
+    alt: ""
+    credit: ""
+    generation_prompt: ""
+    approved_on: ""
+  university:
+    file: "images/stakeholders/university.png"
+    alt: ""
+    credit: ""
+    generation_prompt: ""
+    approved_on: ""
+  society:
+    file: "images/stakeholders/society.png"
+    alt: ""
+    credit: ""
+    generation_prompt: ""
+    approved_on: ""
+  paladin:
+    file: "images/characters/paladin.png"
+    alt: ""
+    credit: ""
+    generation_prompt: ""
+    approved_on: ""
+  tinkerer:
+    file: "images/characters/tinkerer.png"
+    alt: ""
+    credit: ""
+    generation_prompt: ""
+    approved_on: ""
+  bard:
+    file: "images/characters/bard.png"
+    alt: ""
+    credit: ""
+    generation_prompt: ""
+    approved_on: ""
+  rogue:
+    file: "images/characters/rogue.png"
+    alt: ""
+    credit: ""
+    generation_prompt: ""
+    approved_on: ""

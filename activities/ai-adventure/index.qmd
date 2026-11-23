@@ -1,0 +1,123 @@
+---
+title: "Human-Centered AI Adventure"
+subtitle: "A journey through learning R, AI choices, and the people affected"
+lang: en
+page-layout: full
+sidebar: false
+page-navigation: false
+search: false
+toc: false
+anchor-sections: false
+link-external-newwindow: false
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| results: asis
+# Story text is in the included QMD files. Numeric settings are kept separately.
+# Image slots use approved local artwork, or keep their existing placeholders.
+source("_image-helpers.R", local = TRUE)
+adventure_config <- yaml::read_yaml("settings.yml")
+for (v in seq_along(adventure_config$vignettes)) {
+  for (ch in seq_along(adventure_config$vignettes[[v]]$choices)) {
+    dice <- adventure_config$vignettes[[v]]$choices[[ch]]$dice
+    if (!is.null(dice)) {
+      for (o in seq_along(dice$outcomes)) {
+        dice$outcomes[[o]]$faces <- I(as.integer(dice$outcomes[[o]]$faces))
+      }
+      adventure_config$vignettes[[v]]$choices[[ch]]$dice <- dice
+    }
+  }
+}
+adventure_json <- jsonlite::toJSON(adventure_config, auto_unbox = TRUE, pretty = TRUE)
+# Prevent a future authored setting from closing this JSON script element.
+adventure_json <- gsub("<", "\\u003c", adventure_json, fixed = TRUE)
+cat('<script id="adventure-config" type="application/json">\n',
+    adventure_json, '\n</script>\n', sep = "")
+# Use content hashes so a fresh render also loads freshly edited mechanics/styles.
+adventure_js_version <- unname(tools::md5sum("game.js"))
+adventure_css_version <- unname(tools::md5sum("game.css"))
+cat('<link rel="stylesheet" href="game.css?v=', adventure_css_version, '">\n',
+    '<script src="game.js?v=', adventure_js_version, '" defer></script>\n', sep = "")
+```
+
+::: {#ai-adventure}
+
+<div id="adventure-controls" class="adventure-controls" aria-label="Game controls">
+  <a class="adventure-book-link no-external" href="../../index.html" target="_self">Return to book</a>
+  <span class="adventure-save-controls">
+  <label class="adventure-save-label"><input id="save-progress" type="checkbox" aria-describedby="storage-status"> Save progress</label>
+  <button id="save-progress-help" class="adventure-saving-help" type="button" aria-label="About saving progress" aria-expanded="false"><span aria-hidden="true">?</span></button>
+  </span>
+  <!-- EDIT SAVING HELP HERE. Keep this paragraph's id and the button above. -->
+  <p id="save-progress-help-text" hidden>Save your character, choices, meters, dice results, and position in this browser for seven days after your last game action. Nothing is sent to your instructor. Uncheck Save progress to remove the saved copy.</p>
+  <p id="storage-status" class="adventure-sr-only" role="status" aria-live="polite">Saving is off. Your choices stay together while this page is open.</p>
+</div>
+
+<p id="adventure-status" class="adventure-sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+<div id="adventure-meters" aria-label="Stakeholder meters" hidden></div>
+<section id="adventure-stage" tabindex="-1" aria-label="Current game screen"></section>
+
+::: {.adventure-references}
+
+<details id="adventure-references">
+<summary>Sources and references</summary>
+
+{{< include _references.qmd >}}
+
+</details>
+
+:::
+
+<noscript><p class="section-card adventure-panel">Interactive play needs JavaScript. The editable story material is available below as a reading version. You can also return to the book using the link above.</p></noscript>
+
+::: {#adventure-source}
+
+{{< include _welcome.qmd >}}
+
+{{< include _starting-point.qmd >}}
+
+{{< include characters/_paladin.qmd >}}
+
+{{< include characters/_tinkerer.qmd >}}
+
+{{< include characters/_bard.qmd >}}
+
+{{< include characters/_rogue.qmd >}}
+
+{{< include vignettes/_01-tenacity-1.qmd >}}
+
+{{< include vignettes/_02-tenacity-2.qmd >}}
+
+{{< include vignettes/_03-transparency-1.qmd >}}
+
+{{< include vignettes/_04-transparency-2.qmd >}}
+
+{{< include vignettes/_05-courage-1.qmd >}}
+
+{{< include vignettes/_06-courage-2.qmd >}}
+
+{{< include vignettes/_07-autonomy-1.qmd >}}
+
+{{< include vignettes/_08-autonomy-2.qmd >}}
+
+{{< include vignettes/_09-open-mindedness-1.qmd >}}
+
+{{< include vignettes/_10-open-mindedness-2.qmd >}}
+
+{{< include vignettes/_11-curiosity-1.qmd >}}
+
+{{< include vignettes/_12-curiosity-2.qmd >}}
+
+{{< include vignettes/_13-thoroughness-1.qmd >}}
+
+{{< include vignettes/_14-thoroughness-2.qmd >}}
+
+{{< include _conclusion.qmd >}}
+
+:::
+
+:::

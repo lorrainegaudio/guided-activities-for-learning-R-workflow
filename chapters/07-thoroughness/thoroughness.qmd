@@ -32,17 +32,27 @@ Use your existing memos to preserve this thinking where prompted. A 🗣 Comment
 
 ## Chapters in this section
 
-### Chapter 15: Probability Functions
+::: {.section-card-grid .section-nav-grid}
+
+::: {.section-card .section-nav-card}
+### [Chapter 15: Probability Functions](ch15-probability-functions.html){.section-nav-link .no-external} {.no-anchor}
 
 Apply familiar ideas about functions, arguments, vectors, logical conditions, and nesting to simulations. Explain how the parts of an expression produce and summarize simulated results.
+:::
 
-### Chapter 16: ggplot2
+::: {.section-card .section-nav-card}
+### [Chapter 16: ggplot2](ch16-ggplot2.html){.section-nav-link .no-external} {.no-anchor}
 
 Use your knowledge of function calls, arguments, objects, and pipes to learn how plots are constructed. Distinguish familiar R structures from the conventions used to map variables and add plot components.
+:::
 
-### Chapter 17: String Detection
+::: {.section-card .section-nav-card}
+### [Chapter 17: String Detection](ch17-string-detect.html){.section-nav-link .no-external} {.no-anchor}
 
 Connect text searches with logical vectors, filtering, and indexing. Distinguish the R code that calls a function from the text pattern supplied to it.
+:::
+
+:::
 
 ## What to focus on
 

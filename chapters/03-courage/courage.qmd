@@ -38,22 +38,20 @@ Naming what you do not understand and recording how you worked through it are Tr
 
 ## Chapters in this section
 
-::: {.section-card-grid}
+::: {.section-card-grid .section-nav-grid}
 
-::: {.section-card}
-### Chapter 5: Help
+::: {.section-card .section-nav-card}
+### [Chapter 5: Help](ch05-help.html){.section-nav-link .no-external} {.no-anchor}
 
 Knit an R Notebook into an HTML report, examine common knit errors, and use R help pages to decide what to inspect next. Practice documenting where you became stuck, which resource you used, and what helped you move forward.
 
-[Open Chapter 5](ch05-help.html){.section-button}
 :::
 
-::: {.section-card}
-### Chapter 6: Missing Values
+::: {.section-card .section-nav-card}
+### [Chapter 6: Missing Values](ch06-missing-values.html){.section-nav-link .no-external} {.no-anchor}
 
 Recognize and locate missing values, examine how they affect calculations, and make deliberate choices about handling them. Practice checking results that can appear complete even when missing information has changed the analysis.
 
-[Open Chapter 6](ch06-missing-values.html){.section-button}
 :::
 
 :::

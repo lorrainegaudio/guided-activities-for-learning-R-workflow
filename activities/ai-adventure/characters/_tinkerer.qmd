@@ -1,0 +1,51 @@
+:::: {.character-source data-character="tinkerer"}
+
+::: {.character-image}
+
+`r adventure_image("tinkerer")`
+
+:::
+
+::: {.character-description}
+
+You’ve experimented with AI to support your learning in several classes. You’ve found a few uses that seem helpful, and you’re interested in discovering more. You’re still figuring out what works for you. Along the way, you swap ideas with others and share your latest discoveries.
+
+:::
+
+::: {.starting-rationale data-meter="learner"}
+
+You’re relatively comfortable with technology in general and know how to navigate and use your computer system. You used RStudio Cloud in one of your math classes.
+
+:::
+
+::: {.starting-rationale data-meter="personalLife"}
+
+Studying sometimes spills into time you hoped to spend on other parts of your life.
+
+:::
+
+::: {.starting-rationale data-meter="colleagues"}
+
+You enjoy swapping ideas and working through learning challenges with others.
+
+:::
+
+::: {.starting-rationale data-meter="instructor"}
+
+The course is just beginning. Your relationship with your instructor will develop through your work, questions, and communication.
+
+:::
+
+::: {.starting-rationale data-meter="university"}
+
+You share an investment in your education with other students, graduates, and the university. There is an established degree reputation associated with your university. What you and your cohort's AI use practices can strengthen or weaken that shared confidence.
+
+:::
+
+::: {.starting-rationale data-meter="society"}
+
+The story begins in a community struggling to navigate misinformation online and uncertainty about research integrity. When you and your peers develop data literacy skills, you strengthen society’s ability to combat problematic data science communication. Responsible data use and an ability to explain research help others make sense of the evidence.
+
+:::
+
+::::

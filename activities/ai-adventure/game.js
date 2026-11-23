@@ -1,0 +1,862 @@
+/* Human-Centered AI Adventure. Story text is authored in the QMD fragments. */
+(function (global) {
+  "use strict";
+
+  const SCHEMA_VERSION = 1;
+  const DAY = 86400000;
+  const copy = value => JSON.parse(JSON.stringify(value));
+  const timestamp = now => Number.isFinite(now) ? now : Date.now();
+  const fail = message => { throw new Error(message); };
+  const sameStats = (config, a, b) => Boolean(a && b) &&
+    Object.keys(a).length === config.meters.length &&
+    Object.keys(b).length === config.meters.length &&
+    config.meters.every(meter => a[meter.id] === b[meter.id]);
+
+  function validateConfig(config) {
+    if (!config || !Array.isArray(config.meters) || !config.meters.length) fail("The meter settings are missing.");
+    if (!(Number.isInteger(config.minScore) && Number.isInteger(config.maxScore) && config.maxScore > config.minScore)) fail("The score range is invalid.");
+    if (!config.contentVersion || !config.storageKey) fail("The game version or storage key is missing.");
+    const ids = new Set();
+    config.meters.forEach(meter => {
+      if (!meter.id || !meter.label || ids.has(meter.id)) fail("Meter identifiers must be unique.");
+      ids.add(meter.id);
+    });
+    function checkEffects(effects) {
+      if (!effects || typeof effects !== "object" || Array.isArray(effects)) fail("A choice's score changes are missing.");
+      Object.entries(effects).forEach(([id, value]) => {
+        if (!ids.has(id) || !Number.isInteger(value)) fail("A score change has an unknown meter or a noninteger value.");
+      });
+    }
+    const characterIds = new Set();
+    if (!Array.isArray(config.characters) || !config.characters.length) fail("The character settings are missing.");
+    config.characters.forEach(character => {
+      if (!character.id || characterIds.has(character.id)) fail("Character identifiers must be unique.");
+      characterIds.add(character.id);
+      if (!character.starts || Object.keys(character.starts).length !== ids.size) fail("Each character needs all starting values.");
+      config.meters.forEach(meter => {
+        const value = character.starts[meter.id];
+        if (!Number.isInteger(value) || value < config.minScore || value > config.maxScore) fail("A character starting value is out of range.");
+      });
+    });
+    const vignetteIds = new Set();
+    if (!Array.isArray(config.vignettes) || !config.vignettes.length) fail("The vignette order is missing.");
+    config.vignettes.forEach(vignette => {
+      if (!vignette.id || vignetteIds.has(vignette.id)) fail("Vignette identifiers must be unique.");
+      vignetteIds.add(vignette.id);
+      if (!Array.isArray(vignette.choices) || vignette.choices.length !== 4) fail("Every vignette needs four choices.");
+      const choiceIds = new Set();
+      vignette.choices.forEach(choice => {
+        if (!choice.id || choiceIds.has(choice.id)) fail("Choice identifiers must be unique within a vignette.");
+        choiceIds.add(choice.id);
+        checkEffects(choice.effects);
+        if (choice.dice) {
+          const dice = choice.dice;
+          if (!Number.isInteger(dice.sides) || dice.sides < 2 || dice.sides > 100) fail("A die needs between two and one hundred sides.");
+          if (!Array.isArray(dice.outcomes) || !dice.outcomes.length) fail("A dice event needs outcomes.");
+          const faces = new Set();
+          const results = new Set();
+          dice.outcomes.forEach(outcome => {
+            if (!outcome.id || results.has(outcome.id)) fail("Dice result identifiers must be unique.");
+            results.add(outcome.id);
+            checkEffects(outcome.effects);
+            if (!Array.isArray(outcome.faces) || !outcome.faces.length) fail("A dice result needs at least one face.");
+            outcome.faces.forEach(face => {
+              if (!Number.isInteger(face) || face < 1 || face > dice.sides || faces.has(face)) fail("A die has an invalid or repeated face.");
+              faces.add(face);
+            });
+          });
+          if (faces.size !== dice.sides) fail("Every die face must lead to exactly one outcome.");
+        }
+      });
+    });
+    return true;
+  }
+
+  function percentage(config, points) {
+    return Math.round(((points - config.minScore) / (config.maxScore - config.minScore)) * 100);
+  }
+
+  function applyEffects(config, stats, effects) {
+    return Object.fromEntries(config.meters.map(meter => [meter.id,
+      Math.max(config.minScore, Math.min(config.maxScore, stats[meter.id] + (effects[meter.id] || 0)))
+    ]));
+  }
+
+  function createInitialState(config, now) {
+    return {schemaVersion: SCHEMA_VERSION, contentVersion: config.contentVersion,
+      character: null, phase: "welcome", index: 0, stats: {}, history: [], updatedAt: timestamp(now)};
+  }
+
+  function selectCharacter(config, state, characterId, now) {
+    if (state.phase !== "welcome") fail("A character has already been chosen.");
+    const character = config.characters.find(item => item.id === characterId);
+    if (!character) fail("This character does not exist.");
+    return {...copy(state), character: characterId, phase: "starting", stats: copy(character.starts), updatedAt: timestamp(now)};
+  }
+
+  function beginAdventure(config, state, now) {
+    if (state.phase !== "starting") fail("The starting-point summary must come first.");
+    return {...copy(state), phase: "choice", updatedAt: timestamp(now)};
+  }
+
+  function choose(config, state, choiceId, now) {
+    if (state.phase !== "choice") fail("This decision has already been committed.");
+    const vignette = config.vignettes[state.index];
+    const choice = vignette && vignette.choices.find(item => item.id === choiceId);
+    if (!choice) fail("This choice does not exist.");
+    const next = copy(state);
+    next.history.push({vignetteId: vignette.id, choiceId: choice.id, roll: null});
+    next.stats = applyEffects(config, state.stats, choice.effects);
+    next.phase = choice.dice ? "roll" : "feedback";
+    next.updatedAt = timestamp(now);
+    return next;
+  }
+
+  function resolveDice(config, state, face, now) {
+    if (state.phase !== "roll") fail("There is no unresolved dice event.");
+    const vignette = config.vignettes[state.index];
+    const entry = state.history[state.history.length - 1];
+    const choice = vignette.choices.find(item => item.id === entry.choiceId);
+    if (entry.roll || !choice.dice || !Number.isInteger(face)) fail("This dice event cannot be rolled again.");
+    const outcome = choice.dice.outcomes.find(item => item.faces.includes(face));
+    if (!outcome) fail("The rolled face is out of range.");
+    const next = copy(state);
+    next.history[next.history.length - 1].roll = {face, outcomeId: outcome.id};
+    next.stats = applyEffects(config, state.stats, outcome.effects);
+    next.phase = "feedback";
+    next.updatedAt = timestamp(now);
+    return next;
+  }
+
+  function continueAdventure(config, state, now) {
+    if (state.phase !== "feedback") fail("Resolve this choice before continuing.");
+    const next = copy(state);
+    next.index += 1;
+    next.phase = next.index === config.vignettes.length ? "conclusion" : "choice";
+    next.updatedAt = timestamp(now);
+    return next;
+  }
+
+  function validateState(config, candidate, now) {
+    try {
+      validateConfig(config);
+      if (!candidate || candidate.schemaVersion !== SCHEMA_VERSION || candidate.contentVersion !== config.contentVersion) fail("This saved run belongs to a different template version.");
+      if (!Number.isFinite(candidate.updatedAt) || candidate.updatedAt > timestamp(now) + 60000) fail("The saved time is invalid.");
+      if (timestamp(now) - candidate.updatedAt > (config.storageDays || 7) * DAY) fail("This saved run has expired.");
+      if (!Array.isArray(candidate.history) || candidate.history.length > config.vignettes.length) fail("The saved history is invalid.");
+      if (!Number.isInteger(candidate.index) || candidate.index < 0 || candidate.index > config.vignettes.length) fail("The saved position is invalid.");
+      let reconstructed = createInitialState(config, candidate.updatedAt);
+      if (!candidate.character) {
+        if (candidate.phase !== "welcome" || candidate.index !== 0 || candidate.history.length || !candidate.stats || Object.keys(candidate.stats).length) fail("The saved opening state is invalid.");
+      } else {
+        reconstructed = selectCharacter(config, reconstructed, candidate.character, candidate.updatedAt);
+        if (candidate.phase !== "starting" || candidate.history.length) {
+          reconstructed = beginAdventure(config, reconstructed, candidate.updatedAt);
+        }
+        candidate.history.forEach((entry, index) => {
+          if (!entry || entry.vignetteId !== config.vignettes[index].id) fail("The saved vignette order is invalid.");
+          reconstructed = choose(config, reconstructed, entry.choiceId, candidate.updatedAt);
+          const currentChoice = config.vignettes[index].choices.find(item => item.id === entry.choiceId);
+          if (entry.roll !== null) {
+            if (!entry.roll || !currentChoice.dice) fail("The saved dice result is invalid.");
+            reconstructed = resolveDice(config, reconstructed, entry.roll.face, candidate.updatedAt);
+            const restored = reconstructed.history[index].roll;
+            if (restored.outcomeId !== entry.roll.outcomeId) fail("The saved die face and outcome disagree.");
+          }
+          if (index < candidate.history.length - 1 || candidate.index === index + 1) {
+            reconstructed = continueAdventure(config, reconstructed, candidate.updatedAt);
+          }
+        });
+      }
+      if (reconstructed.phase !== candidate.phase || reconstructed.index !== candidate.index) fail("The saved screen and history disagree.");
+      if (candidate.character && !sameStats(config, reconstructed.stats, candidate.stats)) fail("The saved scores do not match the committed decisions.");
+      return {valid: true, state: reconstructed, error: null};
+    } catch (error) {
+      return {valid: false, state: null, error: error.message};
+    }
+  }
+
+  function getDecisionBreakdown(config, state, index) {
+    const target = Number.isInteger(index) ? index : state.history.length - 1;
+    if (target < 0 || target >= state.history.length) fail("This decision has not been made.");
+    const character = config.characters.find(item => item.id === state.character);
+    let stats = copy(character.starts);
+    for (let position = 0; position <= target; position += 1) {
+      const entry = state.history[position];
+      const vignette = config.vignettes[position];
+      const choice = vignette.choices.find(item => item.id === entry.choiceId);
+      const before = copy(stats);
+      const fixedAfter = applyEffects(config, before, choice.effects);
+      const outcome = entry.roll ? choice.dice.outcomes.find(item => item.id === entry.roll.outcomeId) : null;
+      const rollAfter = outcome ? applyEffects(config, fixedAfter, outcome.effects) : fixedAfter;
+      if (position === target) return {entry, vignette, choice, outcome, before, fixedAfter, rollAfter};
+      stats = rollAfter;
+    }
+  }
+
+  const api = {SCHEMA_VERSION, validateConfig, percentage, applyEffects, createInitialState,
+    selectCharacter, beginAdventure, choose, resolveDice, continueAdventure, validateState, getDecisionBreakdown};
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  global.AdventureEngine = api;
+
+  function initialize() {
+    const root = document.getElementById("ai-adventure");
+    if (!root) return;
+    const source = document.getElementById("adventure-source");
+    const stage = document.getElementById("adventure-stage");
+    const meterRegion = document.getElementById("adventure-meters");
+    const live = document.getElementById("adventure-status");
+    const saveControl = document.getElementById("save-progress");
+    const storageStatus = document.getElementById("storage-status");
+    let config;
+    let state;
+    let persistence = false;
+    let storage;
+    let fragmentNumber = 0;
+    let helpPopovers = [];
+    let pointerPosition;
+    let storageWarning = false;
+    let pageHeader, pageTitle, pageSubtitle, originalTitle;
+    let storageMessage = "Saving is off. Your choices stay together while this page is open; refreshing or leaving starts a new run.";
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+    function cloneContent(container, selector) {
+      const original = selector ? container.querySelector(selector) : container;
+      const node = el("div");
+      if (original) node.innerHTML = original.innerHTML;
+      // Included Quarto headings can have IDs. Give visible copies their own IDs.
+      const renamed = new Map();
+      fragmentNumber += 1;
+      node.querySelectorAll("[id]").forEach(item => {
+        const oldId = item.id;
+        item.id = "adventure-copy-" + fragmentNumber + "-" + oldId;
+        renamed.set(oldId, item.id);
+      });
+      node.querySelectorAll("[aria-labelledby], [aria-describedby], [aria-controls], [for], a[href^='#']").forEach(item => {
+        ["aria-labelledby", "aria-describedby", "aria-controls", "for"].forEach(attribute => {
+          if (item.hasAttribute(attribute)) item.setAttribute(attribute, item.getAttribute(attribute).split(/\s+/).map(id => renamed.get(id) || id).join(" "));
+        });
+        if (item.tagName === "A" && item.getAttribute("href").startsWith("#")) {
+          const id = item.getAttribute("href").slice(1);
+          if (renamed.has(id)) item.setAttribute("href", "#" + renamed.get(id));
+        }
+      });
+      return node;
+    }
+    function characterSource(id) {
+      return Array.from(source.querySelectorAll(".character-source")).find(node => node.dataset.character === id);
+    }
+    function vignetteSource(id) {
+      return Array.from(source.querySelectorAll(".vignette-source")).find(node => node.dataset.vignette === id);
+    }
+    function choiceSource(vignetteId, choiceId) {
+      return Array.from(vignetteSource(vignetteId).querySelectorAll(".choice-source")).find(node => node.dataset.choice === choiceId);
+    }
+    function rollSource(choiceNode, outcomeId) {
+      return Array.from(choiceNode.querySelectorAll(".dice-outcome-source")).find(node => node.dataset.result === outcomeId);
+    }
+    function rationale(container, meterId, excludeRolls) {
+      return Array.from(container.querySelectorAll(".effect-rationale")).find(node =>
+        node.dataset.meter === meterId && (!excludeRolls || !node.closest(".dice-outcome-source")));
+    }
+    function assertContent() {
+      ["welcome-source", "starting-point-source", "conclusion-source"].forEach(id => {
+        if (!source.querySelector("#" + id)) fail("Missing authored content: " + id);
+      });
+      config.characters.forEach(character => {
+        const node = characterSource(character.id);
+        if (!node || !node.querySelector(".character-description")) fail("A character description is missing.");
+        config.meters.forEach(meter => {
+          if (!Array.from(node.querySelectorAll(".starting-rationale")).some(item => item.dataset.meter === meter.id)) fail("A starting-score explanation is missing.");
+        });
+      });
+      config.vignettes.forEach(vignette => {
+        const node = vignetteSource(vignette.id);
+        if (!node || !node.querySelector(".vignette-story")) fail("A vignette story is missing.");
+        vignette.choices.forEach(choice => {
+          const choiceNode = choiceSource(vignette.id, choice.id);
+          if (!choiceNode || !choiceNode.querySelector(".choice-label") || !choiceNode.querySelector(".choice-outcome")) fail("A choice or outcome is missing.");
+          config.meters.forEach(meter => {
+            if (choice.effects[meter.id] && !rationale(choiceNode, meter.id, true)) fail("A changed score needs an authored explanation.");
+          });
+          if (choice.dice) choice.dice.outcomes.forEach(outcome => {
+            const resultNode = rollSource(choiceNode, outcome.id);
+            if (!resultNode || !resultNode.querySelector(".roll-narrative")) fail("A dice result explanation is missing.");
+            config.meters.forEach(meter => {
+              if (outcome.effects[meter.id] && !rationale(resultNode, meter.id, false)) fail("A dice score change needs an authored explanation.");
+            });
+          });
+        });
+      });
+    }
+    function characterPortrait(characterNode) {
+      const portrait = el("span", "adventure-character-image");
+      const authored = characterNode.querySelector(".character-image");
+      const image = authored && authored.querySelector("img");
+      if (image) portrait.append(image.cloneNode(true));
+      else {
+        const placeholder = el("span", "adventure-image-slot", authored ? authored.textContent.trim() : "Portrait to come");
+        placeholder.setAttribute("aria-hidden", "true");
+        portrait.append(placeholder);
+      }
+      return portrait;
+    }
+    function initializeHeader() {
+      pageHeader = document.getElementById("title-block-header");
+      pageTitle = pageHeader && pageHeader.querySelector("h1.title");
+      const controls = document.getElementById("adventure-controls");
+      if (!pageTitle || !controls) return;
+      originalTitle = pageTitle.textContent;
+      pageSubtitle = pageHeader.querySelector(".quarto-title");
+      const row = el("div", "adventure-header-row");
+      row.append(pageTitle, controls);
+      pageHeader.prepend(row);
+      pageHeader.classList.add("adventure-header");
+    }
+    function renderHeader() {
+      if (!pageTitle) return;
+      const playing = Boolean(state.character);
+      pageTitle.textContent = playing ? "Your relationships" : originalTitle;
+      pageHeader.classList.toggle("is-playing", playing);
+      if (pageSubtitle) pageSubtitle.hidden = playing;
+    }
+    function disposeHelpPopovers() {
+      helpPopovers.forEach(entry => entry.dispose());
+      helpPopovers = [];
+    }
+    function initializeHelpPopovers() {
+      const definitions = Array.from(stage.querySelectorAll(".adventure-stakeholder-tile")).map(tile => ({
+        trigger: tile.querySelector(".adventure-stakeholder-trigger"),
+        detail: tile.querySelector(".stakeholder-detail")
+      }));
+      definitions.push({
+        trigger: document.getElementById("save-progress-help"),
+        detail: document.getElementById("save-progress-help-text"),
+        title: "Saving progress"
+      });
+      definitions.forEach(({trigger, detail, title}) => {
+        if (!trigger || !detail) return;
+        const helpName = trigger.querySelector(".adventure-help-name");
+        const helpTitle = title || (helpName || trigger).textContent.trim();
+        if (!trigger.hasAttribute("aria-label")) trigger.setAttribute("aria-label", "About " + helpTitle);
+        if (!global.bootstrap || !global.bootstrap.Popover) {
+          // The long definition remains readable if the popover library is unavailable.
+          detail.hidden = false;
+          trigger.replaceWith(el("span", "", helpTitle));
+          return;
+        }
+        const interactive = Boolean(detail.querySelector("a[href]"));
+        if (interactive) trigger.setAttribute("aria-haspopup", "dialog");
+        const popover = new global.bootstrap.Popover(trigger, {
+          container: "body", trigger: "manual", placement: "auto", html: true,
+          // Bootstrap sanitizes this authored HTML, retaining paragraphs, emphasis,
+          // links, target/rel, and accessible names while removing unsafe markup.
+          sanitize: true, animation: false, title: helpTitle, content: detail.innerHTML.trim(),
+          customClass: "glossary-popover adventure-help-popover",
+          popperConfig: defaults => {
+            const modifiers = defaults.modifiers || [];
+            const overflow = modifiers.find(item => item.name === "preventOverflow") || {};
+            return {...defaults, modifiers: [
+              ...modifiers.filter(item => item.name !== "preventOverflow"),
+              {...overflow, name: "preventOverflow", options: {...overflow.options,
+                rootBoundary: "viewport", padding: 8, altAxis: true, tether: false}}
+            ]};
+          }
+        });
+        detail.hidden = true;
+        const listeners = new global.AbortController();
+        let overTrigger = false, overPopup = false;
+        let pinned = false, open = false, dismissed = false, disposed = false, hideTimer;
+        let popup;
+        let dismissedPointer;
+        const hasFocus = () => document.activeElement === trigger || Boolean(popup && popup.contains(document.activeElement));
+        const popupLinks = () => popup ? Array.from(popup.querySelectorAll("a[href]")).filter(link => link.getClientRects().length) : [];
+        function nextPageControl() {
+          const controls = Array.from(document.querySelectorAll("a[href], button, input, select, textarea, summary, [tabindex]"))
+            .filter(node => node.tabIndex >= 0 && !node.disabled && node.getClientRects().length &&
+              !node.closest(".popover, #adventure-source"));
+          return controls[controls.indexOf(trigger) + 1];
+        }
+        const entry = {
+          trigger,
+          isOpen: () => open,
+          isFocused: hasFocus,
+          contains: target => trigger.contains(target) || (popup && popup.contains(target)),
+          close: (dismiss = false, restoreFocus = false) => {
+            if (disposed) return;
+            global.clearTimeout(hideTimer);
+            // Focus before closing so the trigger's focus event cannot reopen a
+            // popup that Escape has just dismissed.
+            if (restoreFocus && popup && popup.contains(document.activeElement)) trigger.focus({preventScroll: true});
+            pinned = false;
+            if (dismiss) { dismissed = true; dismissedPointer = pointerPosition; }
+            open = false;
+            popover.hide();
+            overPopup = false;
+            popup = undefined;
+            trigger.setAttribute("aria-expanded", "false");
+            trigger.removeAttribute("aria-controls");
+          },
+          dispose: () => {
+            disposed = true;
+            global.clearTimeout(hideTimer);
+            listeners.abort();
+            popover.dispose();
+            trigger.setAttribute("aria-expanded", "false");
+            trigger.removeAttribute("aria-controls");
+            trigger.removeAttribute("aria-describedby");
+            trigger.removeAttribute("aria-haspopup");
+            overPopup = false;
+            popup = undefined;
+          }
+        };
+        function scheduleHide() {
+          if (disposed || !open) return;
+          global.clearTimeout(hideTimer);
+          hideTimer = global.setTimeout(() => {
+            if (open && !overTrigger && !overPopup && !hasFocus() && !pinned) entry.close();
+          }, 250);
+        }
+        function show(origin) {
+          global.clearTimeout(hideTimer);
+          if (disposed || dismissed || open) return;
+          if (origin === "hover" && helpPopovers.some(other => other !== entry && other.isFocused())) return;
+          helpPopovers.forEach(other => { if (other !== entry) other.close(); });
+          popover.show();
+          popup = document.getElementById(trigger.getAttribute("aria-describedby"));
+          if (popup) {
+            open = true;
+            trigger.setAttribute("aria-expanded", "true");
+            trigger.setAttribute("aria-controls", popup.id);
+            if (interactive) {
+              popup.setAttribute("role", "dialog");
+              popup.setAttribute("aria-modal", "false");
+              popup.setAttribute("aria-label", "About " + helpTitle);
+              popup.querySelectorAll("a[href]").forEach(link => {
+                const destination = new URL(link.getAttribute("href"), document.baseURI);
+                if (/^https?:$/.test(destination.protocol) && destination.origin !== global.location.origin) {
+                  link.target = "_blank";
+                  link.rel = "noopener noreferrer";
+                  if (!link.hasAttribute("aria-label")) link.setAttribute("aria-label", link.textContent.trim() + " (opens in a new tab)");
+                }
+              });
+              // The popup lives under body for positioning. Keep keyboard order
+              // beside its trigger rather than sending the reader to the footer.
+              popup.addEventListener("keydown", event => {
+                if (event.key !== "Tab") return;
+                const links = popupLinks();
+                if (event.shiftKey && document.activeElement === links[0]) {
+                  event.preventDefault();
+                  trigger.focus({preventScroll: true});
+                } else if (!event.shiftKey && document.activeElement === links[links.length - 1]) {
+                  const next = nextPageControl();
+                  entry.close();
+                  if (next) { event.preventDefault(); next.focus(); }
+                  else trigger.focus({preventScroll: true});
+                }
+              }, {signal: listeners.signal});
+            }
+            popup.addEventListener("mouseenter", () => { overPopup = true; global.clearTimeout(hideTimer); }, {signal: listeners.signal});
+            popup.addEventListener("mouseleave", () => { overPopup = false; scheduleHide(); }, {signal: listeners.signal});
+            popup.addEventListener("focusin", () => { global.clearTimeout(hideTimer); }, {signal: listeners.signal});
+            popup.addEventListener("focusout", () => { scheduleHide(); }, {signal: listeners.signal});
+          }
+        }
+        trigger.addEventListener("mouseenter", event => {
+          overTrigger = true;
+          // Removing a popup can expose its trigger under the same stationary pointer.
+          // Keep Escape effective until a genuine re-entry or an explicit action.
+          if (!dismissedPointer || event.clientX !== dismissedPointer.x || event.clientY !== dismissedPointer.y) dismissed = false;
+          show("hover");
+        }, {signal: listeners.signal});
+        trigger.addEventListener("mouseleave", () => { overTrigger = false; dismissed = false; scheduleHide(); }, {signal: listeners.signal});
+        trigger.addEventListener("focus", () => { dismissed = false; show("focus"); }, {signal: listeners.signal});
+        trigger.addEventListener("blur", () => { dismissed = false; scheduleHide(); }, {signal: listeners.signal});
+        trigger.addEventListener("keydown", event => {
+          if (!interactive || !((event.key === "Tab" && !event.shiftKey && open) || event.key === "ArrowDown")) return;
+          if (!open) { dismissed = false; show("keyboard"); }
+          const firstLink = popupLinks()[0];
+          if (firstLink) {
+            event.preventDefault();
+            // Keep focus entry from scrolling the page and moving Popper's anchor.
+            firstLink.focus({preventScroll: true});
+            const body = popup.querySelector(".popover-body");
+            if (body) {
+              const linkBounds = firstLink.getBoundingClientRect();
+              const bodyBounds = body.getBoundingClientRect();
+              if (linkBounds.top < bodyBounds.top + 6) body.scrollTop += linkBounds.top - bodyBounds.top - 6;
+              else if (linkBounds.bottom > bodyBounds.bottom - 6) body.scrollTop += linkBounds.bottom - bodyBounds.bottom + 6;
+            }
+          }
+        }, {signal: listeners.signal});
+        trigger.addEventListener("click", () => {
+          if (pinned) entry.close(true);
+          else { pinned = true; dismissed = false; show("click"); }
+        }, {signal: listeners.signal});
+        helpPopovers.push(entry);
+      });
+    }
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && helpPopovers.some(entry => entry.isOpen())) {
+        helpPopovers.forEach(entry => entry.close(true, true));
+        event.preventDefault();
+      }
+    });
+    document.addEventListener("pointerdown", event => {
+      pointerPosition = {x: event.clientX, y: event.clientY};
+      helpPopovers.forEach(entry => { if (!entry.contains(event.target)) entry.close(); });
+    });
+    document.addEventListener("pointermove", event => { pointerPosition = {x: event.clientX, y: event.clientY}; });
+    function updateStorageControls() {
+      saveControl.checked = persistence;
+      storageStatus.textContent = storageMessage;
+      storageStatus.classList.toggle("adventure-sr-only", !storageWarning);
+      storageStatus.classList.toggle("adventure-storage-warning", storageWarning);
+    }
+    function storageFailure() {
+      storageWarning = persistence || saveControl.checked;
+      persistence = false;
+      storageMessage = "Browser saving is unavailable. You can continue playing, but refreshing, closing, or leaving this page will lose this run.";
+      updateStorageControls();
+    }
+    function persist() {
+      if (!persistence) return;
+      try {
+        storage = global.localStorage;
+        storage.setItem(config.storageKey, JSON.stringify(state));
+        storageWarning = false;
+        storageMessage = "Progress is saved only on this browser for " + (config.storageDays || 7) + " days after your last action. Choices and dice results are not sent to the instructor.";
+        updateStorageControls();
+      } catch (_) { storageFailure(); }
+    }
+    function removeSave() {
+      persistence = false;
+      try {
+        storage = global.localStorage;
+        storage.removeItem(config.storageKey);
+        storageWarning = false;
+        storageMessage = "Saved progress has been removed. This open run continues, but refreshing or leaving starts a new run.";
+      } catch (_) {
+        storageWarning = true;
+        storageMessage = "This run continues without saving. Your browser prevented access to the saved run, so its removal could not be confirmed.";
+      }
+      updateStorageControls();
+    }
+    function restore() {
+      try {
+        storage = global.localStorage;
+        const raw = storage.getItem(config.storageKey);
+        if (!raw) return;
+        let candidate;
+        try { candidate = JSON.parse(raw); }
+        catch (_) { candidate = null; }
+        const restored = validateState(config, candidate);
+        if (restored.valid) {
+          state = restored.state;
+          persistence = true;
+          storageWarning = false;
+          storageMessage = "Your saved run is restored on this browser, including committed choices and dice results. It expires " + (config.storageDays || 7) + " days after the last saved action.";
+        } else {
+          storage.removeItem(config.storageKey);
+          storageWarning = true;
+          storageMessage = "Your previous saved journey could not be restored. A new journey is ready; saving is off.";
+        }
+      } catch (_) { storageFailure(); }
+    }
+    function announce(message) {
+      live.textContent = "";
+      global.setTimeout(() => { live.textContent = message; }, 30);
+    }
+    function heading(text) {
+      const node = el("h2", "adventure-stage-heading", text);
+      node.tabIndex = -1;
+      stage.append(node);
+      return node;
+    }
+    function button(text, handler, className) {
+      const node = el("button", className || "adventure-button", text);
+      node.type = "button";
+      node.addEventListener("click", () => {
+        if (node.disabled) return;
+        node.disabled = true;
+        try { handler(); }
+        catch (error) {
+          node.disabled = false;
+          announce("This action could not be completed. Your previous choice is still recorded.");
+          console.error("Adventure action failed:", error);
+        }
+      });
+      return node;
+    }
+    function commit(next, message) {
+      state = next;
+      persist();
+      render(true);
+      if (message) announce(message);
+    }
+    function renderMeters() {
+      meterRegion.replaceChildren();
+      meterRegion.hidden = !state.character;
+      if (!state.character) return;
+      if (!pageTitle) meterRegion.append(el("h2", "adventure-meters-title", "Your relationships"));
+      config.meters.forEach(meter => {
+        const card = el("section", "section-card adventure-meter");
+        const label = el("h3", "adventure-meter-label", meter.label);
+        label.id = "adventure-meter-label-" + meter.id;
+        const description = el("p", "adventure-meter-description", meter.description);
+        description.id = "adventure-meter-description-" + meter.id;
+        const value = percentage(config, state.stats[meter.id]);
+        const number = el("p", "adventure-meter-value", value + "%");
+        const track = el("div", "adventure-meter-track");
+        track.setAttribute("role", "meter");
+        track.setAttribute("aria-labelledby", label.id);
+        track.setAttribute("aria-describedby", description.id);
+        track.setAttribute("aria-valuemin", "0");
+        track.setAttribute("aria-valuemax", "100");
+        track.setAttribute("aria-valuenow", String(value));
+        track.setAttribute("aria-valuetext", value + " percent");
+        const fill = el("span", "adventure-meter-fill");
+        fill.style.width = value + "%";
+        track.append(fill);
+        card.append(label, description, number, track);
+        meterRegion.append(card);
+      });
+    }
+    function renderWelcome() {
+      const title = heading("Your journey begins");
+      stage.append(cloneContent(source.querySelector("#welcome-source")));
+      const grid = el("div", "adventure-grid adventure-character-grid");
+      config.characters.forEach(character => {
+        const node = characterSource(character.id);
+        const card = button("", () => commit(selectCharacter(config, state, character.id), character.label + " selected. Review the starting relationships."), "section-card adventure-card adventure-character-card");
+        card.append(characterPortrait(node));
+        card.append(el("span", "adventure-card-title", "Choose " + character.label));
+        card.append(el("span", "adventure-card-description", node.querySelector(".character-description").textContent.trim()));
+        grid.append(card);
+      });
+      stage.append(grid);
+      return title;
+    }
+    function renderStarting() {
+      const character = config.characters.find(item => item.id === state.character);
+      const node = characterSource(character.id);
+      const title = heading(character.label + ": your starting point");
+      stage.append(cloneContent(source.querySelector("#starting-point-source")));
+      const grid = el("div", "adventure-grid adventure-starting-grid");
+      config.meters.forEach(meter => {
+        const card = el("section", "section-card adventure-panel");
+        card.append(el("h3", "", meter.label + ": " + percentage(config, state.stats[meter.id]) + "%"));
+        const explanation = Array.from(node.querySelectorAll(".starting-rationale")).find(item => item.dataset.meter === meter.id);
+        card.append(cloneContent(explanation));
+        grid.append(card);
+      });
+      stage.append(grid, button("Begin adventure", () => commit(beginAdventure(config, state), "Your adventure has begun.")));
+      return title;
+    }
+    function progress(vignette) {
+      const character = config.characters.find(item => item.id === state.character);
+      stage.append(el("p", "adventure-progress", character.label + " · Vignette " + (state.index + 1) + " of " + config.vignettes.length + " · " + vignette.module));
+    }
+    function renderChoice() {
+      const vignette = config.vignettes[state.index];
+      const node = vignetteSource(vignette.id);
+      progress(vignette);
+      const title = heading(vignette.title);
+      stage.append(cloneContent(node, ".vignette-story"));
+      const grid = el("div", "adventure-grid adventure-choice-grid");
+      vignette.choices.forEach((choice, index) => {
+        const authored = choiceSource(vignette.id, choice.id).querySelector(".choice-label");
+        const card = button("", () => {
+          const next = choose(config, state, choice.id);
+          const breakdown = getDecisionBreakdown(config, next);
+          commit(next, "Choice " + (index + 1) + " is recorded. " + describeChanges(breakdown.before, breakdown.fixedAfter) + (choice.dice ? " A dice event is ready." : " Continue when you have reviewed the reasons."));
+        }, "section-card adventure-card adventure-choice-card");
+        card.append(el("span", "adventure-choice-number", "Choose option " + (index + 1)));
+        card.append(el("span", "adventure-card-description", authored.textContent.trim()));
+        grid.append(card);
+      });
+      stage.append(grid);
+      return title;
+    }
+    function signed(value) { return value > 0 ? "+" + value : String(value); }
+    function describeChanges(before, after) {
+      const changes = config.meters.filter(meter => before[meter.id] !== after[meter.id]).map(meter =>
+        meter.label + " " + signed(percentage(config, after[meter.id]) - percentage(config, before[meter.id])) + " percentage points");
+      return changes.length ? changes.join("; ") + "." : "The six meters are unchanged.";
+    }
+    function effectTable(before, after, effects, content, isRoll, caption) {
+      const wrapper = el("div", "adventure-table-scroll");
+      wrapper.tabIndex = 0;
+      wrapper.setAttribute("role", "region");
+      wrapper.setAttribute("aria-label", caption + ". Scroll horizontally if needed.");
+      const table = el("table", "adventure-change-table");
+      table.append(el("caption", "", caption));
+      const head = el("thead");
+      const row = el("tr");
+      ["Relationship", "Before", "After", "Change", "Why"].forEach(text => {
+        const th = el("th", "", text); th.scope = "col"; row.append(th);
+      });
+      head.append(row); table.append(head);
+      const body = el("tbody");
+      config.meters.forEach(meter => {
+        const tr = el("tr");
+        const th = el("th", "", meter.label); th.scope = "row"; tr.append(th);
+        const previous = percentage(config, before[meter.id]);
+        const current = percentage(config, after[meter.id]);
+        const difference = current - previous;
+        tr.append(el("td", "", previous + "%"), el("td", "", current + "%"),
+          el("td", "", difference ? signed(difference) + " percentage points" : "No change"));
+        const explanation = el("td");
+        const authored = rationale(content, meter.id, !isRoll);
+        if (authored) explanation.append(cloneContent(authored));
+        else explanation.textContent = "This choice leaves this meter unchanged in the template.";
+        const planned = (effects[meter.id] || 0) * 100 / (config.maxScore - config.minScore);
+        if (Math.abs(planned - difference) > 0.01) explanation.append(el("p", "adventure-limit-note", "The planned change was " + signed(planned) + " percentage points. The meter stopped at its " + (planned > 0 ? "upper" : "lower") + " limit."));
+        tr.append(explanation); body.append(tr);
+      });
+      table.append(body); wrapper.append(table);
+      return wrapper;
+    }
+    function randomFace(sides) {
+      if (global.crypto && typeof global.crypto.getRandomValues === "function") {
+        const range = 4294967296;
+        const limit = range - (range % sides);
+        const values = new Uint32Array(1);
+        do { global.crypto.getRandomValues(values); } while (values[0] >= limit);
+        return values[0] % sides + 1;
+      }
+      return Math.floor(Math.random() * sides) + 1;
+    }
+    function renderFeedback() {
+      const details = getDecisionBreakdown(config, state);
+      const {entry, vignette, choice, outcome, before, fixedAfter, rollAfter} = details;
+      const node = vignetteSource(vignette.id);
+      const choiceNode = choiceSource(vignette.id, choice.id);
+      progress(vignette);
+      const title = heading("Your choice: " + vignette.title);
+      const feedback = el("section", "section-card adventure-feedback");
+      feedback.append(el("h3", "", "Decision recorded"));
+      feedback.append(el("p", "adventure-selected-choice", choiceNode.querySelector(".choice-label").textContent.trim()));
+      feedback.append(cloneContent(choiceNode, ".choice-outcome"));
+      feedback.append(effectTable(before, fixedAfter, choice.effects, choiceNode, false, "Changes from your decision"));
+      if (choice.dice) {
+        const dicePanel = el("section", "section-card adventure-panel adventure-dice-panel");
+        dicePanel.append(el("h3", "", "A chance event"));
+        if (!entry.roll) {
+          dicePanel.append(el("p", "", "Your decision is recorded. Roll the " + choice.dice.sides + "-sided die once to find out what happens next."));
+          dicePanel.append(button("Roll the " + choice.dice.sides + "-sided die", () => {
+            const next = resolveDice(config, state, randomFace(choice.dice.sides));
+            const resolved = getDecisionBreakdown(config, next);
+            commit(next, "You rolled " + resolved.entry.roll.face + ". " + resolved.outcome.label + ". " + describeChanges(resolved.fixedAfter, resolved.rollAfter));
+          }));
+        } else {
+          const resultNode = rollSource(choiceNode, outcome.id);
+          dicePanel.append(el("p", "adventure-die", "Rolled " + entry.roll.face + " of " + choice.dice.sides));
+          dicePanel.append(el("h4", "", outcome.label));
+          dicePanel.append(cloneContent(resultNode, ".roll-narrative"));
+          dicePanel.append(effectTable(fixedAfter, rollAfter, outcome.effects, resultNode, true, "Additional changes from the dice event"));
+          dicePanel.append(el("p", "adventure-roll-record", "This result is recorded for this run."));
+        }
+        feedback.append(dicePanel);
+      }
+      if (state.phase === "feedback") {
+        feedback.append(cloneContent(node, ".virtue-reflection"));
+        const last = state.index === config.vignettes.length - 1;
+        feedback.append(button(last ? "See your conclusion" : "Continue", () => commit(continueAdventure(config, state), last ? "Your adventure is complete." : "Your next vignette is ready.")));
+      }
+      stage.append(feedback);
+      return title;
+    }
+    function renderConclusion() {
+      const character = config.characters.find(item => item.id === state.character);
+      const title = heading("Your adventure: the conclusion");
+      stage.append(el("p", "adventure-progress", character.label + " · " + state.history.length + " decisions completed"));
+      stage.append(cloneContent(source.querySelector("#conclusion-source")));
+      const grid = el("div", "adventure-grid adventure-ending-grid");
+      config.meters.forEach(meter => {
+        const card = el("section", "section-card adventure-panel");
+        const start = percentage(config, character.starts[meter.id]);
+        const end = percentage(config, state.stats[meter.id]);
+        card.append(el("h3", "", meter.label + ": " + end + "%"));
+        card.append(el("p", "", "Started at " + start + "%. Finished at " + end + "%. " + (end === start ? "No net change." : "Net change: " + signed(end - start) + " percentage points.")));
+        card.append(el("p", "", meter.description));
+        grid.append(card);
+      });
+      stage.append(grid);
+      const history = el("details", "adventure-history");
+      history.append(el("summary", "", "Review your recorded decisions"));
+      const list = el("ol");
+      state.history.forEach((entry, index) => {
+        const breakdown = getDecisionBreakdown(config, state, index);
+        const item = el("li");
+        const authored = choiceSource(entry.vignetteId, entry.choiceId);
+        item.append(el("p", "", breakdown.vignette.title + ": " + authored.querySelector(".choice-label").textContent.trim()));
+        if (entry.roll) item.append(el("p", "", "Rolled " + entry.roll.face + ": " + breakdown.outcome.label + "."));
+        const explanation = el("details");
+        explanation.append(el("summary", "", "Score changes and reasons"));
+        explanation.append(effectTable(breakdown.before, breakdown.fixedAfter, breakdown.choice.effects, authored, false, "Changes from this decision"));
+        if (breakdown.outcome) explanation.append(effectTable(breakdown.fixedAfter, breakdown.rollAfter, breakdown.outcome.effects, rollSource(authored, breakdown.outcome.id), true, "Changes from its dice event"));
+        item.append(explanation); list.append(item);
+      });
+      history.append(list); stage.append(history);
+      const returnLink = el("a", "adventure-button", "Return to book");
+      returnLink.href = config.bookHref;
+      stage.append(returnLink);
+      return title;
+    }
+    function render(shouldFocus) {
+      disposeHelpPopovers();
+      renderHeader();
+      renderMeters();
+      stage.replaceChildren();
+      let title;
+      if (state.phase === "welcome") title = renderWelcome();
+      else if (state.phase === "starting") title = renderStarting();
+      else if (state.phase === "choice") title = renderChoice();
+      else if (state.phase === "roll" || state.phase === "feedback") title = renderFeedback();
+      else title = renderConclusion();
+      root.dataset.phase = state.phase;
+      initializeHelpPopovers();
+      if (shouldFocus) {
+        title.focus({preventScroll: true});
+        const scrollTarget = state.phase === "starting" && pageHeader ? pageHeader : title;
+        scrollTarget.scrollIntoView({block: "start", behavior: "instant"});
+      }
+    }
+
+    try {
+      if (!source || !stage || !meterRegion || !live || !saveControl || !storageStatus) fail("The game interface is incomplete.");
+      config = JSON.parse(document.getElementById("adventure-config").textContent);
+      validateConfig(config);
+      assertContent();
+      initializeHeader();
+      state = createInitialState(config);
+      restore();
+      updateStorageControls();
+      saveControl.addEventListener("change", () => {
+        if (saveControl.checked) { persistence = true; persist(); }
+        else removeSave();
+      });
+      render(false);
+      source.hidden = true;
+      root.classList.add("adventure-ready");
+      if (persistence) announce("Your saved run has been restored.");
+    } catch (error) {
+      console.error("Adventure initialization failed:", error);
+      if (stage) stage.append(el("p", "adventure-error", "The interactive game could not start. The story text is available below. Please let your instructor know."));
+      if (source) source.hidden = false;
+      if (meterRegion) meterRegion.hidden = true;
+      if (saveControl) saveControl.disabled = true;
+    }
+  }
+
+  if (typeof document !== "undefined") {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initialize, {once: true});
+    else initialize();
+  }
+})(typeof window !== "undefined" ? window : globalThis);
