@@ -1,8 +1,8 @@
-# Human-Centered AI Adventure: local prototype
+# Human-Centered AI Adventure
 
-This folder contains an editable Quarto game template. It is a local development activity inside the OER book. It has fourteen placeholder scenes, two for each of the seven virtue modules. It has not been published or assigned to students.
+This folder contains the editable Quarto game inside the OER book. The activity has fourteen scenes, two for each of the seven virtue modules. Authored scenes and unfinished placeholders share the same gameplay structure. The public feedback version is available at https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/activities/ai-adventure/.
 
-The first scene demonstrates four routes, fixed score changes, rationales, and one optional six-sided dice event. The other scenes intentionally use zero score changes until their stories and consequences are written. All four characters currently begin at 6/20 on all six meters so we can test the same mechanics. These are fictional test settings, not measurements of characters or real stakeholders.
+Each scene offers four routes with fixed score changes, rationales, and a six-sided dice event. Starting scores and effects are authored in `settings.yml`. These are fictional game-design settings, not measurements of real people or institutions.
 
 ## Open and preview in RStudio
 
@@ -12,7 +12,7 @@ The first scene demonstrates four routes, fixed score changes, rationales, and o
 4. Start the book preview in one RStudio Terminal tab: `quarto preview --profile adventure-preview --port 4157 --host 127.0.0.1 --no-browser --no-navigate --render none`. Run this from the OER project folder and leave this Terminal tab running.
 5. Open `http://127.0.0.1:4157/activities/ai-adventure/`. You can also open `http://127.0.0.1:4157/` and use the large blue adventure button beside Thoroughness.
 
-The adventure is an activity reached from the homepage, rather than a chapter in the book's sidebar. Its small `_quarto.yml` supplies activity-specific build settings and references the book's existing stylesheet. It is still inside the same OER repository. Render it after a full book build so its page and assets are available. When editing the game in RStudio, rendering its `index.qmd` uses these local settings automatically.
+The adventure is reached from the homepage and remains outside the book sidebar. Its small `_quarto.yml` supplies activity-specific settings and references the book stylesheet. The root post-render script builds the complete activity into the book output after a full book or homepage HTML render. Rendering the game alone still uses its local preview output.
 
 To update the game after saving edits, open a **second Terminal tab** and run `quarto render activities/ai-adventure/index.qmd --to html` from the OER project folder. Wait for **Output created**, then refresh the browser with Command–R. This rebuilds included character, stakeholder, reference, settings, and image content.
 
@@ -20,13 +20,13 @@ RStudio keeps multiple Terminal sessions in one pane. Click the dropdown beside 
 
 The two sessions are named **Game preview** and **Update game**. Leave **Game preview** running the `quarto preview` command. Select **Update game** when you need to run `quarto render`. Wait for **Output created**, then refresh the game in your browser. A running preview occupies its Terminal; a new render command needs a Terminal showing its shell prompt.
 
-Closing the preview session stops localhost; your saved project files remain on disk. Starting plain `quarto preview` uses the regular book configuration and hides the unfinished game button. Start the game preview with `--profile adventure-preview` to keep the homepage button available.
+Closing the preview session stops localhost; your saved project files remain on disk. The game button is now available in the regular book homepage as well as the adventure preview profile.
 
 Use the project-level preview command above. The previous activity-file preview command can fail with the nested activity project and should no longer be used.
 
 The parent project supplies the preview configuration. Check its instructions if the command changes. Included files with an underscore are pieces of the game, not independent pages to render. Preview `index.qmd` or the configured book profile to see the complete activity.
 
-The preview output is inside `.quarto/adventure-preview/`, which the book already ignores. The regular book chapter list and publishing configuration are unchanged and do not include this activity. Neither the regular book nor the adventure preview adds a sidebar entry for the adventure. The homepage button appears only with the `adventure-preview` profile while the game is unfinished. The regular book output remains `_book/`.
+The preview output is inside `.quarto/adventure-preview/`, which the book already ignores. The regular chapter list and sidebar do not include the adventure. The homepage button is visible in ordinary book builds. `scripts/render-ai-adventure.R` builds the activity and its assets into the selected book output, so a normal full render includes the game. The regular book output remains `_book/`.
 
 For the already-rendered local copy, open `.quarto/adventure-preview/activities/ai-adventure/index.html` from the project folder. Re-render after changing source files. Browser storage can behave differently for files opened directly, so the preview server is the preferred way to test saving.
 
@@ -187,9 +187,23 @@ The copyable vignette template includes an example image call. When creating a n
 
 ## Optional selection and dice sounds
 
-The compact controls include a **Sound effects** checkbox, off on each page load. Enabling it plays a sample click. Character selections, choices, and the **Begin adventure**, **Continue**, and **See your conclusion** buttons play `audio/selection.ogg`; dice rolls play `audio/dice-roll.ogg`. Muting stops the current clip. Audio is optional and does not change scores, odds, saved progress, or the timing of a decision.
+The compact controls include a **Sound** checkbox, off on each page load. Enabling it plays a sample click. Character selections, choices, and the **Begin adventure**, **Continue**, and **See your conclusion** buttons play `audio/selection.ogg`; dice rolls play `audio/dice-roll.ogg`. Turning Sound off stops effects and narration. Audio is optional and does not change scores, odds, saved progress, or the timing of a decision.
 
 See `audio/README.md` for source packs, exact original filenames, licenses, and replacement instructions. All files are hosted with the game, so players need no external sound-service account. The game's `index.qmd` writes the audio elements and content-hashed paths; `game.js` handles playback after successful actions. Sound is kept separate from the saved-run record.
 
 
-The question-mark button beside **Sound effects** uses the same hover, keyboard-focus, tap, and Escape behavior as saving help. To edit its wording, open `index.qmd` and find `EDIT SOUND HELP HERE` above `sound-effects-help-text`. Keep the button outside the checkbox label so reading the help does not turn sound on or off. This control currently covers the short effects; narration has not been added.
+The question-mark button beside **Sound** uses the same hover, keyboard-focus, tap, and Escape behavior as saving help. To edit its wording, open `index.qmd` and find `EDIT SOUND HELP HERE` above `sound-effects-help-text`. Keep the button outside the checkbox label so reading the help does not turn sound on or off. This single control covers short effects and recorded narration.
+
+
+## Optional Scene 1 narration
+
+The same **Sound** checkbox controls effects and recorded storytelling, including native Play/Pause and **Replay narration** controls. It starts off on each page load and does not start narration automatically. Scene 1 has five approved recordings: its story and four choice outcomes. Later scenes have no narration player yet. Turning Sound off, moving screens, hiding the tab, or leaving stops playback; missing audio does not prevent gameplay.
+
+Approved recordings and their public provenance record are under `audio/narration/`. See `audio/README.md` for file names, the source-text checks, and the separation between final website assets and private production material. Story QMDs remain authoritative. Render the game's `index.qmd` and refresh after approved audio or playback changes. Narration does not alter saved decisions, score changes, or dice odds.
+
+
+## Publishing updates
+
+A full `quarto render --to html` from the OER project builds the book and then the game. The root post-render script also runs when rendering the homepage alone. It uses the current book output directory, so the adventure preview profile remains separate from `_book/`. The activity is a static website: character choices, dice, optional browser saving, and local MP3/OGG playback need no running R server or paid audio service.
+
+To prepare the homepage and game without rebuilding chapters, run `quarto render index.qmd --to html` from the OER project. This is a local build, not publication. Publish through the existing `gh-pages` branch only after reviewing the built output. Preserve already-published chapter files when making a game-only update; do not replace the whole publishing branch with a partial build. Include the complete `activities/ai-adventure/` output directory and the homepage's required local assets. Test the public URL after GitHub's deployment completes.

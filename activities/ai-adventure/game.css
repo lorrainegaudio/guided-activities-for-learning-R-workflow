@@ -223,3 +223,18 @@
   #ai-adventure :is(.adventure-card, .adventure-meter, .adventure-panel, .adventure-button) { border: 2px solid ButtonText; }
   #ai-adventure .adventure-meter-fill { background: Highlight; forced-color-adjust: none; }
 }
+
+/* Narration uses native keyboard-accessible media controls. */
+#ai-adventure .adventure-narration {
+  margin: .8rem 0 1rem; padding: .75rem; border: 1px solid var(--adventure-line);
+  border-radius: .45rem; background: var(--adventure-soft);
+}
+#ai-adventure .adventure-narration-label { margin: 0 0 .35rem; font-weight: 700; }
+#ai-adventure .adventure-narration audio { display: block; width: 100%; max-width: 36rem; }
+#ai-adventure .adventure-narration-replay {
+  margin-top: .4rem; padding: .35rem .6rem; min-height: 44px;
+  background: #fff; border: 1px solid var(--adventure-blue); border-radius: .3rem;
+  color: var(--adventure-blue); font: inherit; cursor: pointer;
+}
+#ai-adventure .adventure-narration-replay:disabled { opacity: .65; cursor: default; }
+#ai-adventure .adventure-narration-status { margin: .35rem 0 0; font-size: .9rem; }

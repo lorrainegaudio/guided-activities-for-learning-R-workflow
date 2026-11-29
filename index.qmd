@@ -105,11 +105,9 @@ Ask questions, investigate patterns, explore possibilities, and use unexpected r
 Attend to details, complete important checks, and examine the available evidence before drawing conclusions.
 :::
 
-::: {.content-visible when-profile="adventure-preview"}
 <div class="adventure-entry-slot">
   <a class="home-button-primary adventure-entry-button no-external" href="activities/ai-adventure/index.html" target="_self">Enter the Human-Centered AI Adventure</a>
 </div>
-:::
 
 ::::
 

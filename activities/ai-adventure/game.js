@@ -208,6 +208,8 @@
     const live = document.getElementById("adventure-status");
     const saveControl = document.getElementById("save-progress");
     const storageStatus = document.getElementById("storage-status");
+    let narrationUrls = {};
+    let currentNarration = null;
     const soundControl = document.getElementById("sound-effects");
     const soundClips = {
       selection: document.getElementById("adventure-sound-selection"),
@@ -347,7 +349,7 @@
       definitions.push({
         trigger: document.getElementById("sound-effects-help"),
         detail: document.getElementById("sound-effects-help-text"),
-        title: "Sound effects"
+        title: "Sound"
       });
       definitions.forEach(({trigger, detail, title}) => {
         if (!trigger || !detail) return;
@@ -610,6 +612,54 @@
         catch (_) { /* An unavailable optional clip must not interrupt play. */ }
       });
     }
+    function stopNarration() {
+      if (!currentNarration) return;
+      try { currentNarration.pause(); currentNarration.currentTime = 0; }
+      catch (_) { /* Optional media must never interrupt the game. */ }
+      currentNarration = null;
+    }
+    function addNarration(container, vignetteId, clipId, label) {
+      const path = narrationUrls[vignetteId] && narrationUrls[vignetteId][clipId];
+      if (!path || !soundControl) return;
+      const wrapper = el("div", "adventure-narration");
+      wrapper.hidden = !soundControl.checked;
+      wrapper.append(el("p", "adventure-narration-label", label));
+      const clip = el("audio");
+      clip.controls = true;
+      clip.preload = "none";
+      clip.src = path;
+      clip.setAttribute("aria-label", label);
+      const status = el("p", "adventure-narration-status");
+      status.setAttribute("role", "status");
+      const replay = el("button", "adventure-narration-replay", "Replay narration");
+      replay.type = "button";
+      function unavailable() {
+        if (currentNarration === clip) stopNarration();
+        clip.hidden = true;
+        replay.disabled = true;
+        status.textContent = "Narration is unavailable. You can read the passage above and continue playing.";
+      }
+      clip.addEventListener("play", () => {
+        if (!soundControl.checked || document.hidden) { clip.pause(); return; }
+        if (currentNarration && currentNarration !== clip) stopNarration();
+        stopSounds();
+        currentNarration = clip;
+        status.textContent = "";
+      });
+      clip.addEventListener("error", unavailable);
+      replay.addEventListener("click", () => {
+        if (!soundControl.checked || document.hidden || replay.disabled) return;
+        try {
+          clip.currentTime = 0;
+          const playback = clip.play();
+          if (playback && typeof playback.catch === "function") playback.catch(() => {
+            status.textContent = "Use the audio player's Play button to listen.";
+          });
+        } catch (_) { unavailable(); }
+      });
+      wrapper.append(clip, replay, status);
+      container.append(wrapper);
+    }
     function playSound(name) {
       if (!soundControl || !soundControl.checked || document.hidden) return;
       try {
@@ -705,6 +755,7 @@
       const story = cloneContent(node, ".vignette-story");
       story.className = "adventure-scene-text";
       scene.append(story);
+      addNarration(story, vignette.id, "scene", "Listen to the scene");
       if (node.querySelector(".vignette-image")) {
         const illustration = cloneContent(node, ".vignette-image");
         illustration.className = "adventure-scene-image";
@@ -830,6 +881,7 @@
       feedback.append(el("h3", "", "Decision recorded"));
       feedback.append(el("p", "adventure-selected-choice", choiceNode.querySelector(".choice-label").textContent.trim()));
       feedback.append(cloneContent(choiceNode, ".choice-outcome"));
+      addNarration(feedback, vignette.id, "outcome-" + choice.id, "Listen to this outcome");
       stage.append(feedback);
       let finalPanel = feedback;
       if (choice.dice) {
@@ -903,6 +955,7 @@
       return title;
     }
     function render(shouldFocus) {
+      stopNarration();
       disposeHelpPopovers();
       renderHeader();
       renderMeters();
@@ -928,6 +981,10 @@
       validateConfig(config);
       assertContent();
       initializeHeader();
+      try {
+        const narrationConfig = document.getElementById("adventure-narration-config");
+        narrationUrls = narrationConfig ? JSON.parse(narrationConfig.textContent) : {};
+      } catch (_) { narrationUrls = {}; }
       state = createInitialState(config);
       restore();
       updateStorageControls();
@@ -939,13 +996,16 @@
         soundControl.checked = false;
         soundControl.addEventListener("change", () => {
           if (soundControl.checked) playSound("selection");
-          else stopSounds();
+          else { stopSounds(); stopNarration(); }
+          stage.querySelectorAll(".adventure-narration").forEach(player => {
+            player.hidden = !soundControl.checked;
+          });
         });
       }
       document.addEventListener("visibilitychange", () => {
-        if (document.hidden) stopSounds();
+        if (document.hidden) { stopSounds(); stopNarration(); }
       });
-      global.addEventListener("pagehide", stopSounds);
+      global.addEventListener("pagehide", () => { stopSounds(); stopNarration(); });
       render(false);
       source.hidden = true;
       root.classList.add("adventure-ready");

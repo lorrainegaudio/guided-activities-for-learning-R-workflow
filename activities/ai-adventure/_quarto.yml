@@ -9,6 +9,7 @@ project:
     - game.css
     - images/**/*.png
     - audio/**/*.ogg
+    - audio/narration/01-tenacity-1/*.mp3
     - audio/*-LICENSE.txt
 
 website:

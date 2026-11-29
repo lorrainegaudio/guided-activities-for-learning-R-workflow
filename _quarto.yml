@@ -1,6 +1,8 @@
 project:
   type: book
   output-dir: _book
+  post-render:
+    - scripts/render-ai-adventure.R
   resources:
     - "chapters/**/downloads/*"
     - "chapters/**/downloads/**/*"
