@@ -10,6 +10,9 @@ project:
     - images/**/*.png
     - audio/**/*.ogg
     - audio/narration/[0-9][0-9]-*/*.mp3
+    - audio/characters/*.mp3
+    - audio/characters/KENNEY-LICENSE.txt
+    - audio/characters/sources.json
     - audio/*-LICENSE.txt
 
 website:

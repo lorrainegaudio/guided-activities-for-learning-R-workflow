@@ -45,11 +45,11 @@
 }
 #adventure-controls .adventure-book-link {
   display: inline-flex; align-items: center; min-height: 44px; padding: .45rem .75rem;
-  border: 1px solid var(--adventure-blue); border-radius: .4rem;
-  background: var(--adventure-blue); color: #fff; text-decoration: none;
+  border: 1px solid var(--adventure-orange); border-radius: .4rem;
+  background: var(--adventure-orange); color: #fff; text-decoration: none;
   font-family: Arial, Helvetica, sans-serif; font-weight: 700;
 }
-#adventure-controls .adventure-book-link:hover { background: #002577; }
+#adventure-controls .adventure-book-link:is(:hover, :focus-visible) { background: #842904; border-color: #842904; }
 #adventure-controls :is(.adventure-save-controls, .adventure-sound-controls) { display: inline-flex; align-items: center; gap: .1rem; }
 #adventure-controls :is(.adventure-save-label, .adventure-sound-label) {
   display: inline-flex; align-items: center; min-height: 44px; gap: .4rem;
@@ -106,12 +106,17 @@
 }
 #ai-adventure .adventure-button {
   min-height: 46px; padding: .6rem 1rem; margin: .25rem .5rem .25rem 0;
-  background: var(--adventure-blue); color: #fff; border: 2px solid var(--adventure-blue);
+  background: var(--adventure-orange); color: #fff; border: 2px solid var(--adventure-orange);
   border-radius: .4rem; font: inherit; font-weight: 700; cursor: pointer;
 }
-#ai-adventure .adventure-button:hover { background: #002577; border-color: #002577; }
-#ai-adventure .adventure-button-secondary { background: #fff; color: var(--adventure-blue); }
-#ai-adventure .adventure-button-secondary:hover { background: var(--adventure-soft); color: var(--adventure-blue); }
+#ai-adventure .adventure-button:is(:hover, :focus-visible) { background: #842904; border-color: #842904; }
+#ai-adventure a.adventure-button { display: inline-flex; align-items: center; text-decoration: none; }
+#ai-adventure .adventure-button-secondary { background: #fff; color: var(--adventure-orange); }
+#ai-adventure .adventure-button-secondary:is(:hover, :focus-visible) { background: #fff7f2; color: var(--adventure-orange); }
+#ai-adventure .adventure-dice-action {
+  display: block; margin-top: .75rem; color: var(--adventure-orange); font-weight: 700;
+  text-decoration: underline; text-underline-offset: .18em;
+}
 #ai-adventure .adventure-button:disabled { opacity: .65; cursor: default; }
 #ai-adventure #adventure-meters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; margin-block: 1rem 1.5rem; }
 #ai-adventure #adventure-meters .adventure-meters-title { grid-column: 1 / -1; font-size: 1.15rem; margin: .3rem 0; }
@@ -122,6 +127,9 @@
 #ai-adventure .adventure-meter p { font-size: .83rem; line-height: 1.4; }
 #ai-adventure .adventure-meter-track { height: .65rem; background: #d5dfef; border-radius: .4rem; margin-top: .45rem; overflow: hidden; }
 #ai-adventure .adventure-meter-fill { display: block; height: 100%; background: var(--adventure-blue); }
+#ai-adventure .adventure-meter-fill[data-band="red"] { background: #b42318; }
+#ai-adventure .adventure-meter-fill[data-band="amber"] { background: #9a6700; }
+#ai-adventure .adventure-meter-fill[data-band="green"] { background: #167647; }
 #ai-adventure .adventure-change-table { width: 100%; border-collapse: collapse; margin-block: 1rem; font-size: .9rem; }
 #ai-adventure .adventure-change-table caption { color: var(--adventure-ink); font-weight: 700; text-align: left; caption-side: top; }
 #ai-adventure .adventure-change-table :is(th, td) { padding: .6rem; text-align: left; border-bottom: 1px solid var(--adventure-line); vertical-align: top; }
@@ -233,8 +241,9 @@
 #ai-adventure .adventure-narration audio { display: block; width: 100%; max-width: 36rem; }
 #ai-adventure .adventure-narration-replay {
   margin-top: .4rem; padding: .35rem .6rem; min-height: 44px;
-  background: #fff; border: 1px solid var(--adventure-blue); border-radius: .3rem;
-  color: var(--adventure-blue); font: inherit; cursor: pointer;
+  background: #fff; border: 1px solid var(--adventure-orange); border-radius: .3rem;
+  color: var(--adventure-orange); font: inherit; cursor: pointer;
 }
+#ai-adventure .adventure-narration-replay:is(:hover, :focus-visible):not(:disabled) { background: #fff7f2; border-color: #842904; }
 #ai-adventure .adventure-narration-replay:disabled { opacity: .65; cursor: default; }
 #ai-adventure .adventure-narration-status { margin: .35rem 0 0; font-size: .9rem; }

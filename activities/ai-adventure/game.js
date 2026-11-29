@@ -214,8 +214,24 @@
     const soundControl = document.getElementById("sound-effects");
     const soundClips = {
       selection: document.getElementById("adventure-sound-selection"),
-      dice: document.getElementById("adventure-sound-dice")
+      dice: document.getElementById("adventure-sound-dice"),
+      paladin: document.getElementById("adventure-sound-paladin"),
+      tinkerer: document.getElementById("adventure-sound-tinkerer"),
+      bard: document.getElementById("adventure-sound-bard"),
+      rogue: document.getElementById("adventure-sound-rogue")
     };
+    let currentSound = null;
+    Object.values(soundClips).forEach(clip => {
+      if (!clip) return;
+      // A delayed media load must not restart a cancelled or muted cue.
+      clip.addEventListener("play", () => {
+        if (currentSound !== clip || !soundControl || !soundControl.checked || document.hidden ||
+            (currentNarration && !currentNarration.paused)) {
+          try { clip.pause(); clip.currentTime = 0; } catch (_) {}
+          if (currentSound === clip) currentSound = null;
+        }
+      });
+    });
     let config;
     let state;
     let persistence = false;
@@ -338,7 +354,10 @@
       helpPopovers = [];
     }
     function initializeHelpPopovers() {
-      const definitions = Array.from(stage.querySelectorAll(".adventure-stakeholder-tile")).map(tile => ({
+      const definitions = [
+        ...stage.querySelectorAll(".adventure-stakeholder-tile"),
+        ...meterRegion.querySelectorAll(".adventure-meter")
+      ].map(tile => ({
         trigger: tile.querySelector(".adventure-stakeholder-trigger"),
         detail: tile.querySelector(".stakeholder-detail")
       }));
@@ -628,6 +647,7 @@
       return node;
     }
     function stopSounds() {
+      currentSound = null;
       Object.values(soundClips).forEach(clip => {
         if (!clip) return;
         try { clip.pause(); clip.currentTime = 0; }
@@ -674,6 +694,8 @@
       function playNarration(rewind = false) {
         if (!soundControl.checked || document.hidden || !clip.isConnected || replay.disabled) return;
         if (currentNarration && currentNarration !== clip) stopNarration();
+        // Narration takes priority, including while its media is loading.
+        stopSounds();
         // Own pending playback immediately, so muting or leaving can cancel it.
         currentNarration = clip;
         try {
@@ -699,7 +721,9 @@
         stopSounds();
         const clip = soundClips[name];
         if (!clip) return;
+        currentSound = clip;
         clip.volume = 0.35;
+        clip.loop = false;
         const playback = clip.play();
         if (playback && typeof playback.catch === "function") playback.catch(() => {});
       } catch (_) { /* The decision remains committed if audio is unavailable. */ }
@@ -714,27 +738,49 @@
       meterRegion.replaceChildren();
       meterRegion.hidden = !state.character;
       if (!state.character) return;
+      const colors = config.meterColors || {amberFrom: 35, greenFrom: 70};
       if (!pageTitle) meterRegion.append(el("h2", "adventure-meters-title", "Your relationships"));
       config.meters.forEach(meter => {
         const card = el("section", "section-card adventure-meter");
         const label = el("h3", "adventure-meter-label", meter.label);
         label.id = "adventure-meter-label-" + meter.id;
+        let detail;
+        // Reuse the landing-page definition, including its citations.
+        const sourceTile = Array.from(source.querySelectorAll(".adventure-stakeholder-tile"))
+          .find(tile => tile.dataset.meter === meter.id);
+        const sourceDetail = sourceTile && sourceTile.querySelector(".stakeholder-detail");
+        if (sourceDetail) {
+          const trigger = el("button", "adventure-stakeholder-trigger");
+          trigger.type = "button";
+          trigger.setAttribute("aria-expanded", "false");
+          const name = el("span", "adventure-help-name", meter.label);
+          const info = el("span", "adventure-info-mark", "ⓘ");
+          info.setAttribute("aria-hidden", "true");
+          trigger.append(name, info);
+          label.replaceChildren(trigger);
+          detail = cloneContent(sourceDetail);
+          detail.classList.add("stakeholder-detail");
+          detail.hidden = true;
+        }
         const description = el("p", "adventure-meter-description", meter.description);
         description.id = "adventure-meter-description-" + meter.id;
         const value = percentage(config, state.stats[meter.id]);
         const number = el("p", "adventure-meter-value", value + "%");
         const track = el("div", "adventure-meter-track");
         track.setAttribute("role", "meter");
-        track.setAttribute("aria-labelledby", label.id);
+        // Keep the meter's name independent of its "About" help button.
+        track.setAttribute("aria-label", meter.label);
         track.setAttribute("aria-describedby", description.id);
         track.setAttribute("aria-valuemin", "0");
         track.setAttribute("aria-valuemax", "100");
         track.setAttribute("aria-valuenow", String(value));
         track.setAttribute("aria-valuetext", value + " percent");
         const fill = el("span", "adventure-meter-fill");
+        fill.dataset.band = value >= colors.greenFrom ? "green" : value >= colors.amberFrom ? "amber" : "red";
         fill.style.width = value + "%";
         track.append(fill);
         card.append(label, description, number, track);
+        if (detail) card.append(detail);
         meterRegion.append(card);
       });
     }
@@ -746,7 +792,7 @@
         const node = characterSource(character.id);
         const card = button("", () => {
           commit(selectCharacter(config, state, character.id), character.label + " selected. Review the starting relationships.");
-          playSound("selection");
+          playSound(character.id);
         }, "section-card adventure-card adventure-character-card");
         card.append(characterPortrait(node));
         card.append(el("span", "adventure-card-title", "Choose " + character.label));
@@ -924,18 +970,26 @@
       }
       if (choice.dice) {
         // A chance event is a sibling card, never a card inside the decision.
-        const dicePanel = el("section", "section-card adventure-panel adventure-dice-panel");
-        dicePanel.append(el("h3", "", "A chance event"));
+        let dicePanel;
         if (!entry.roll) {
-          dicePanel.append(el("p", "", "Your decision is recorded. Roll the " + choice.dice.sides + "-sided die once to find out what happens next."));
-          dicePanel.append(button("Roll the " + choice.dice.sides + "-sided die", () => {
+          const rollLabel = "Roll the " + choice.dice.sides + "-sided die";
+          // One action card: its whole surface is the native roll button.
+          dicePanel = button("", () => {
             const next = resolveDice(config, state, randomFace(choice.dice.sides));
             const resolved = getDecisionBreakdown(config, next);
             commit(next, "You rolled " + resolved.entry.roll.face + ". " + resolved.outcome.label +
               ". Final changes: " + describeChanges(resolved.before, resolved.rollAfter));
             playSound("dice");
-          }));
+          }, "section-card adventure-card adventure-panel adventure-dice-panel adventure-dice-choice");
+          dicePanel.setAttribute("aria-label", rollLabel);
+          const prompt = el("span", "adventure-card-description", "Your decision is recorded. Roll the " + choice.dice.sides + "-sided die once to find out what happens next.");
+          prompt.id = "adventure-roll-prompt";
+          dicePanel.setAttribute("aria-describedby", prompt.id);
+          dicePanel.append(el("span", "adventure-card-title", "A chance event"), prompt,
+            el("span", "adventure-dice-action", rollLabel));
         } else {
+          dicePanel = el("section", "section-card adventure-panel adventure-dice-panel");
+          dicePanel.append(el("h3", "", "A chance event"));
           const resultNode = rollSource(choiceNode, outcome.id);
           dicePanel.append(el("p", "adventure-die", "Rolled " + entry.roll.face + " of " + choice.dice.sides));
           dicePanel.append(el("h4", "", outcome.label));

@@ -4,14 +4,19 @@
 # Keep every choice id and vignette id matched to its QMD data attributes.
 # Every nonzero effect needs a matching effect-rationale in the QMD.
 # Every choice has a D6 event. New events use provisional 1-3 / 4-6 odds.
-# Existing authored odds are preserved. Vignettes 10-14 use temporary Society -1/+1 rolls.
+# Existing authored odds are preserved. Vignettes 12-14 use temporary Society -1/+1 rolls.
 # If you change the story or scoring incompatibly, update contentVersion.
 
-contentVersion: "prototype-8-open-mindedness-1"
+contentVersion: "prototype-10-curiosity-1"
 storageKey: "oer-r-ai-adventure-prototype-v1"
 storageDays: 7
 minScore: 0
 maxScore: 20
+# Meter colors use displayed percentages. These affect appearance, not scores.
+# Below amberFrom is red; amberFrom up to greenFrom is amber; greenFrom and above is green.
+meterColors:
+  amberFrom: 35
+  greenFrom: 70
 bookHref: "../../index.html"
 meters:
   - id: "learner"
@@ -897,181 +902,187 @@ vignettes:
               effects:
                 learner: 1
   - id: "open-mindedness-2"
-    title: "Placeholder 10: a decision in the course"
+    title: "Looks the same"
     module: "Open-mindedness"
     choices:
       - id: "a"
         effects:
           learner: 0
-          personalLife: 0
+          personalLife: 1
           colleagues: 0
           instructor: 0
-          university: 0
-          society: 0
+          university: -1
+          society: -1
         dice:
           sides: 6
           outcomes:
-            - id: "needs-attention"
-              label: "Placeholder: a gap reaches another person"
+            - id: "repeated-sharing-problem"
+              label: "The sharing problem occurs in another report"
               faces: [1, 2, 3]
               effects:
+                personalLife: -1
+                university: -1
                 society: -1
-            - id: "helps-others"
-              label: "Placeholder: a useful explanation reaches another person"
+            - id: "no-additional-sharing-incident"
+              label: "No additional sharing incident occurs"
               faces: [4, 5, 6]
               effects:
-                society: 1
+                university: 0
       - id: "b"
         effects:
-          learner: 0
-          personalLife: 0
+          learner: 1
+          personalLife: -1
           colleagues: 0
           instructor: 0
-          university: 0
-          society: 0
+          university: 1
+          society: 1
         dice:
           sides: 6
           outcomes:
-            - id: "needs-attention"
-              label: "Placeholder: a gap reaches another person"
-              faces: [1, 2, 3]
+            - id: "investigation-delays-departure"
+              label: "The investigation extends past your ride"
+              faces: [1, 2]
               effects:
-                society: -1
-            - id: "helps-others"
-              label: "Placeholder: a useful explanation reaches another person"
-              faces: [4, 5, 6]
+                personalLife: -2
+            - id: "leave-after-wait"
+              label: "You finish and leave with your friend"
+              faces: [3, 4, 5, 6]
               effects:
-                society: 1
+                personalLife: 0
       - id: "c"
         effects:
-          learner: 0
-          personalLife: 0
+          learner: -1
+          personalLife: 1
           colleagues: 0
           instructor: 0
-          university: 0
-          society: 0
+          university: -1
+          society: -1
         dice:
           sides: 6
           outcomes:
-            - id: "needs-attention"
-              label: "Placeholder: a gap reaches another person"
-              faces: [1, 2, 3]
+            - id: "unsupported-advice-spreads"
+              label: "A classmate follows your unsupported advice"
+              faces: [1, 2, 3, 4]
               effects:
-                society: -1
-            - id: "helps-others"
-              label: "Placeholder: a useful explanation reaches another person"
-              faces: [4, 5, 6]
+                learner: -1
+                university: -1
+                society: -2
+            - id: "no-further-consequence"
+              label: "No further consequence occurs"
+              faces: [5, 6]
               effects:
-                society: 1
+                society: 0
       - id: "d"
         effects:
-          learner: 0
-          personalLife: 0
-          colleagues: 0
+          learner: 1
+          personalLife: -1
+          colleagues: 1
           instructor: 0
-          university: 0
-          society: 0
+          university: 1
+          society: 1
         dice:
           sides: 6
           outcomes:
-            - id: "needs-attention"
-              label: "Placeholder: a gap reaches another person"
+            - id: "coordination-misses-ride"
+              label: "Coordination takes longer than expected"
               faces: [1, 2, 3]
               effects:
-                society: -1
-            - id: "helps-others"
-              label: "Placeholder: a useful explanation reaches another person"
+                personalLife: -2
+            - id: "comparison-before-departure"
+              label: "You complete the comparison and leave"
               faces: [4, 5, 6]
               effects:
-                society: 1
+                personalLife: 0
   - id: "curiosity-1"
-    title: "Placeholder 11: a decision in the course"
+    title: "The report rendered"
     module: "Curiosity"
     choices:
       - id: "a"
         effects:
           learner: 0
-          personalLife: 0
+          personalLife: -1
           colleagues: 0
-          instructor: 0
-          university: 0
-          society: 0
+          instructor: -1
+          university: -1
+          society: -1
         dice:
           sides: 6
           outcomes:
-            - id: "needs-attention"
-              label: "Placeholder: a gap reaches another person"
+            - id: "rabbit-hole-continues"
+              label: "The side investigation displaces more required work"
               faces: [1, 2, 3]
               effects:
-                society: -1
-            - id: "helps-others"
-              label: "Placeholder: a useful explanation reaches another person"
+                learner: -1
+                personalLife: -2
+            - id: "side-investigation-stops"
+              label: "You stop before the exploration takes more time"
               faces: [4, 5, 6]
               effects:
-                society: 1
+                learner: 0
       - id: "b"
         effects:
-          learner: 0
-          personalLife: 0
+          learner: -1
+          personalLife: 1
           colleagues: 0
-          instructor: 0
-          university: 0
-          society: 0
+          instructor: -1
+          university: -1
+          society: -1
         dice:
           sides: 6
           outcomes:
-            - id: "needs-attention"
-              label: "Placeholder: a gap reaches another person"
-              faces: [1, 2, 3]
+            - id: "more-unchecked-memos"
+              label: "Revision reveals more unchecked inline sentences"
+              faces: [1, 2, 3, 4]
               effects:
+                personalLife: -1
                 society: -1
-            - id: "helps-others"
-              label: "Placeholder: a useful explanation reaches another person"
-              faces: [4, 5, 6]
+            - id: "no-additional-revision-consequence"
+              label: "No further consequence adds to the initial revision"
+              faces: [5, 6]
               effects:
-                society: 1
+                society: 0
       - id: "c"
         effects:
           learner: 0
-          personalLife: 0
+          personalLife: 1
           colleagues: 0
           instructor: 0
-          university: 0
-          society: 0
+          university: 1
+          society: 1
         dice:
           sides: 6
           outcomes:
-            - id: "needs-attention"
-              label: "Placeholder: a gap reaches another person"
-              faces: [1, 2, 3]
+            - id: "different-inline-problem"
+              label: "A later report presents a different inline problem"
+              faces: [1, 2]
               effects:
-                society: -1
-            - id: "helps-others"
-              label: "Placeholder: a useful explanation reaches another person"
-              faces: [4, 5, 6]
+                personalLife: -1
+            - id: "no-additional-follow-up-cost"
+              label: "No later problem adds a new time cost"
+              faces: [3, 4, 5, 6]
               effects:
-                society: 1
+                personalLife: 0
       - id: "d"
         effects:
-          learner: 0
+          learner: 2
           personalLife: 0
           colleagues: 0
-          instructor: 0
-          university: 0
-          society: 0
+          instructor: 1
+          university: 1
+          society: 1
         dice:
           sides: 6
           outcomes:
-            - id: "needs-attention"
-              label: "Placeholder: a gap reaches another person"
-              faces: [1, 2, 3]
+            - id: "version-mismatch-caught"
+              label: "Later guidance needs a version check"
+              faces: [1, 2]
               effects:
-                society: -1
-            - id: "helps-others"
-              label: "Placeholder: a useful explanation reaches another person"
-              faces: [4, 5, 6]
+                personalLife: -1
+            - id: "no-additional-checking-cost"
+              label: "No later mismatch adds a new time cost"
+              faces: [3, 4, 5, 6]
               effects:
-                society: 1
+                personalLife: 0
   - id: "curiosity-2"
     title: "Placeholder 12: a decision in the course"
     module: "Curiosity"

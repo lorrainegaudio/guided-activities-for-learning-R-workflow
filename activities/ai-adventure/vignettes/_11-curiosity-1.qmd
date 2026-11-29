@@ -2,13 +2,15 @@
 
 :::: {.vignette-story}
 
-**Placeholder scene 11**
+**Scene 11: The report rendered**
 
-[Describe one difficulty a beginning R student encounters during this part of the course. Include the task, the obstacle, and what the character needs to accomplish.]
+You’re at home finishing your Recoding Practice Space. Your report contains new category labels and sentences intended to display computed results.
 
-[Add the competing responsibilities or relationships needed to understand the decision. Keep the character's background consistent with the selected character.]
+Rendering finishes without an error. The HTML is ready to open.
 
-The four routes below are placeholders. Fixed choice effects are currently zero. Each route includes a temporary D6 event: 1-3 decreases Society by one point; 4-6 increases Society by one point. Replace these example effects and explanations as the situation is developed.
+The assignment isn’t due for another two days. You’ve been working ahead so you can enjoy your best friend’s birthday party this weekend.
+
+What do you do next?
 
 ::::
 
@@ -23,79 +25,93 @@ The four routes below are placeholders. Fixed choice effects are currently zero.
 
 ::: {.choice-label}
 
-Placeholder A: ask AI for a hint, then take the next step yourself.
+Explore what else AI can help you do with dynamic memos.
 
 :::
 
 ::: {.choice-outcome}
 
-[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]
+You ask the tutor:
+
+> “What else could I do with inline R? Show me some interesting ways to automate my reports.”
+
+One possibility leads to another. You experiment with increasingly elaborate sentences and report features. The exploration is interesting, but its focus moves away from the recoding results you are supposed to explain. You never return to checking whether the required memos communicate those results.
+
+You eventually submit the report without reviewing the HTML. Your instructor marks it Not Ready because several memos display code where computed values should appear.
+
+The time you hoped to free up by working ahead becomes revision time. By the weekend, you are reconstructing the memos during the free afternoon you had planned before the birthday party.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The exploration concerns extensions beyond the current task. It does not develop or demonstrate the recoding and result-interpretation skills required here. No fixed change to the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The unchecked report creates revision work during the weekend time you had planned to keep free before the party. A one-point decrease in the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+No classmate participates in this outcome. No change to the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The missing computed results prevent your instructor from fully assessing your understanding and require another round of feedback. A one-point decrease in the instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The submitted report does not yet demonstrate the required ability to explain the recoding results. A one-point decrease in the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The unchecked memos leave readers without the computed results needed to follow your explanation. A one-point decrease in the society meter.
 
 :::
 
-:::: {.dice-outcome-source data-result="needs-attention"}
+:::: {.dice-outcome-source data-result="rabbit-hole-continues"}
 
 ::: {.roll-narrative}
 
-[Describe an unexpected circumstance in which a gap in the work or its explanation reaches another person. Connect the event to this choice and explain what becomes harder to understand or check.]
+While preparing to revise, you return to the tutor’s feature discussion and follow more side questions. The required recoding explanation remains unresolved. The extra exploration carries into the birthday celebration, and you arrive after your best friend’s toast.
 
 :::
 
-::: {.effect-rationale data-meter="society"}
+::: {.effect-rationale data-meter="learner"}
 
-Temporary dice effect: a one-point decrease in the society meter. Replace this with a situation-specific explanation of how the event affects data literacy or trustworthy communication.
+Further exploration of report features unrelated to the current task displaces needed practice with recoding and interpreting the required results. An additional one-point decrease in the learner meter.
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+The additional delay makes you miss a shared birthday moment, beyond the free afternoon already lost to revision. An additional two-point decrease in the personal life meter.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="helps-others"}
+:::: {.dice-outcome-source data-result="side-investigation-stops"}
 
 ::: {.roll-narrative}
 
-[Describe an unexpected opportunity for another person to use a checked result or clear explanation from this choice. Explain how they can follow the reasoning or check the work.]
+You stop the side investigation before it takes more time from the required revision. You can still attend the birthday toast. The initial revision costs and the learning gap already described remain.
 
 :::
 
-::: {.effect-rationale data-meter="society"}
+::: {.effect-rationale data-meter="learner"}
 
-Temporary dice effect: a one-point increase in the society meter. Replace this with a situation-specific explanation of how the event supports data literacy or trustworthy communication.
+Stopping the detour avoids a further learning setback, but the side investigation has not supplied the required understanding. No additional change to the learner meter.
 
 :::
 
@@ -107,79 +123,89 @@ Temporary dice effect: a one-point increase in the society meter. Replace this w
 
 ::: {.choice-label}
 
-Placeholder B: ask AI to explain or compare approaches, then test your understanding.
+Submit the report. It rendered successfully.
 
 :::
 
 ::: {.choice-outcome}
 
-[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]
+You upload the files and close your laptop. Having submitted ahead of time, you leave room in your weekend for your best friend’s birthday party. You attend and enjoy the celebration.
+
+When your instructor reviews the report, she finds inline expressions displayed as text. The report was produced successfully, but some sentences never communicated their computed results.
+
+She marks it Not Ready and asks you to review the HTML, investigate what happened, and revise the explanations.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Submitting without reviewing the results leaves an important gap in interpreting and communicating the recoding work unaddressed. A one-point decrease in the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Working ahead leaves room in your weekend to attend and enjoy the birthday party. A one-point increase in the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+No classmate participates in this outcome. No change to the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The missing results prevent your instructor from fully assessing your understanding and require further feedback and revision. A one-point decrease in the instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The submitted work does not yet demonstrate the reporting competence the assignment is intended to develop. A one-point decrease in the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The unreviewed sentences do not communicate the computed results readers need. A one-point decrease in the society meter.
 
 :::
 
-:::: {.dice-outcome-source data-result="needs-attention"}
+:::: {.dice-outcome-source data-result="more-unchecked-memos"}
 
 ::: {.roll-narrative}
 
-[Describe an unexpected circumstance in which a gap in the work or its explanation reaches another person. Connect the event to this choice and explain what becomes harder to understand or check.]
+During revision, you discover additional inline sentences that were also left as code. Reconstructing their intended results consumes another personal break, separate from the birthday celebration. The additional gaps show that more of the report’s explanation was unusable than the first missing result revealed.
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+Reconstructing the additional memos uses a separate planned personal break during revision. An additional one-point decrease in the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-Temporary dice effect: a one-point decrease in the society meter. Replace this with a situation-specific explanation of how the event affects data literacy or trustworthy communication.
+Additional unchecked sentences leave further results unexplained, extending the report’s communication failure. An additional one-point decrease in the society meter.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="helps-others"}
+:::: {.dice-outcome-source data-result="no-additional-revision-consequence"}
 
 ::: {.roll-narrative}
 
-[Describe an unexpected opportunity for another person to use a checked result or clear explanation from this choice. Explain how they can follow the reasoning or check the work.]
+No further consequence adds to the initial revision in this event. The missing results already identified still need to be investigated and explained.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-Temporary dice effect: a one-point increase in the society meter. Replace this with a situation-specific explanation of how the event supports data literacy or trustworthy communication.
+No additional gap extends the communication consequence already described. No additional change to the society meter.
 
 :::
 
@@ -191,79 +217,83 @@ Temporary dice effect: a one-point increase in the society meter. Replace this w
 
 ::: {.choice-label}
 
-Placeholder C: delegate part of the task to AI and decide how to use its output.
+Save a question for later and review the required results.
 
 :::
 
 ::: {.choice-outcome}
 
-[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]
+You wonder whether dynamic memos could make future reports easier to maintain. You record that question in your notes, then return to the current assignment.
+
+Opening the HTML reveals an R expression where a computed value should appear. You follow the textbook’s existing inline-code example to correct the memo, render again, and check that the displayed value matches the category count.
+
+You apply the required checks without pursuing the broader question today. You submit the checked report ahead of the deadline and preserve the weekend for the birthday party. The question in your notes is available to investigate another day.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Recording a question preserves a future opportunity to learn. In this route you apply the existing worked example and required checks while postponing the broader inquiry. No change to the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Completing the required review ahead of time preserves the weekend for your best friend’s birthday celebration. A one-point increase in the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+No classmate participates in this outcome. No change to the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+No additional exchange changes your relationship with your instructor in this outcome. No change to the instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The checked report demonstrates the required reporting skills, even though you postpone a broader investigation. A one-point increase in the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You verify that the memo displays the computed result and communicates it accurately. A one-point increase in the society meter.
 
 :::
 
-:::: {.dice-outcome-source data-result="needs-attention"}
+:::: {.dice-outcome-source data-result="different-inline-problem"}
 
 ::: {.roll-narrative}
 
-[Describe an unexpected circumstance in which a gap in the work or its explanation reaches another person. Connect the event to this choice and explain what becomes harder to understand or check.]
+A later report presents a different inline problem that your saved example does not resolve. Investigating beyond that example takes time from a separate personal break you had planned.
 
 :::
 
-::: {.effect-rationale data-meter="society"}
+::: {.effect-rationale data-meter="personalLife"}
 
-Temporary dice effect: a one-point decrease in the society meter. Replace this with a situation-specific explanation of how the event affects data literacy or trustworthy communication.
+Investigating a new problem consumes a separate planned break, beyond the weekend time already protected. An additional one-point decrease in the personal life meter.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="helps-others"}
+:::: {.dice-outcome-source data-result="no-additional-follow-up-cost"}
 
 ::: {.roll-narrative}
 
-[Describe an unexpected opportunity for another person to use a checked result or clear explanation from this choice. Explain how they can follow the reasoning or check the work.]
+No later problem adds a new time cost in this event. Your checked report and recorded follow-up question remain as described.
 
 :::
 
-::: {.effect-rationale data-meter="society"}
+::: {.effect-rationale data-meter="personalLife"}
 
-Temporary dice effect: a one-point increase in the society meter. Replace this with a situation-specific explanation of how the event supports data literacy or trustworthy communication.
+No additional event takes time from your personal plans. No additional change to the personal life meter.
 
 :::
 
@@ -275,79 +305,89 @@ Temporary dice effect: a one-point increase in the society meter. Replace this w
 
 ::: {.choice-label}
 
-Placeholder D: use a course resource or ask a person for help, without AI.
+Review the HTML and investigate anything unexpected.
 
 :::
 
 ::: {.choice-outcome}
 
-[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]
+You open the HTML and read the memos. Where you expected a computed count, you see an R expression.
+
+You ask the tutor:
+
+> “My report rendered, but this sentence shows code instead of the computed result. Help me understand why. What should I inspect before changing it?”
+
+You compare the guidance with your source file and the textbook. You discover that the expression was being treated as ordinary code text rather than executable inline R.
+
+After correcting it, you render again and compare the displayed result with the category counts. Your notes explain what surprised you, what you checked, and how the tutor helped. You record a broader question about dynamic memoing for later.
+
+The investigation uses time you had set aside for coursework. You still attend your best friend’s birthday party this weekend as planned. When your instructor reviews the assignment, she comments that your troubleshooting record makes your reasoning easy to follow.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You investigate the unexpected output, explain why it occurred, and develop a focused workflow for seeking and checking AI guidance. A two-point increase in the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The investigation uses planned coursework time, and you still attend the weekend party as planned. No change to the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+No classmate participates in this outcome. No change to the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Your troubleshooting record helps your instructor follow your reasoning and understand your progress. A one-point increase in the instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You demonstrate the required reporting competence and explain how you investigated the problem. A one-point increase in the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You check an AI-assisted correction against the source file, textbook, and computed results, then communicate what the evidence supports. A one-point increase in the society meter.
 
 :::
 
-:::: {.dice-outcome-source data-result="needs-attention"}
+:::: {.dice-outcome-source data-result="version-mismatch-caught"}
 
 ::: {.roll-narrative}
 
-[Describe an unexpected circumstance in which a gap in the work or its explanation reaches another person. Connect the event to this choice and explain what becomes harder to understand or check.]
+In a later report, the tutor gives directions for a different version of the reporting software. You catch the mismatch while comparing the guidance with the textbook, but checking the difference takes another personal break. The inaccurate guidance does not enter your finished report.
 
 :::
 
-::: {.effect-rationale data-meter="society"}
+::: {.effect-rationale data-meter="personalLife"}
 
-Temporary dice effect: a one-point decrease in the society meter. Replace this with a situation-specific explanation of how the event affects data literacy or trustworthy communication.
+Checking the later mismatch uses a separate planned personal break. An additional one-point decrease in the personal life meter.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="helps-others"}
+:::: {.dice-outcome-source data-result="no-additional-checking-cost"}
 
 ::: {.roll-narrative}
 
-[Describe an unexpected opportunity for another person to use a checked result or clear explanation from this choice. Explain how they can follow the reasoning or check the work.]
+No later mismatch adds a new time cost in this event. The understanding and checked report already described remain.
 
 :::
 
-::: {.effect-rationale data-meter="society"}
+::: {.effect-rationale data-meter="personalLife"}
 
-Temporary dice effect: a one-point increase in the society meter. Replace this with a situation-specific explanation of how the event supports data literacy or trustworthy communication.
+No additional investigation takes time from your personal plans. No additional change to the personal life meter.
 
 :::
 
@@ -357,7 +397,11 @@ Temporary dice effect: a one-point increase in the society meter. Replace this w
 
 :::: {.virtue-reflection}
 
-**Module focus: Curiosity.** [After the player sees the consequences, connect this decision to the module's definition of curiosity. Explain how the choice created an opportunity to practice that virtue, overlooked it, or balanced it with another responsibility.]
+**Module focus: Curiosity.**
+
+Curiosity includes choosing what to investigate and when. An unexpected result can deserve attention now, while an interesting extension can wait. Exploring a different topic does not necessarily develop the understanding your current task requires.
+
+What question helped you understand the current work? What question was worth saving for later?
 
 ::::
 

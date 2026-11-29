@@ -186,7 +186,7 @@ The copyable vignette template includes an example image call. When creating a n
 
 ## Optional selection and dice sounds
 
-The compact controls include a **Sound** checkbox, checked by default. Enabling it plays a sample click. Character selections, choices, and the **Begin adventure**, **Continue**, and **See your conclusion** buttons play `audio/selection.ogg`; dice rolls play `audio/dice-roll.ogg`. Turning Sound off stops effects and narration. Audio is optional and does not change scores, odds, saved progress, or the timing of a decision.
+The compact controls include a **Sound** checkbox, checked by default. Enabling it plays a sample click. Character selections play their matching cue from `audio/characters/`. Choices and the **Begin adventure**, **Continue**, and **See your conclusion** buttons play `audio/selection.ogg`; dice rolls play `audio/dice-roll.ogg`. Turning Sound off stops effects and narration. Audio is optional and does not change scores, odds, saved progress, or the timing of a decision.
 
 See `audio/README.md` for source packs, exact original filenames, licenses, and replacement instructions. All files are hosted with the game, so players need no external sound-service account. The game's `index.qmd` writes the audio elements and content-hashed paths; `game.js` handles playback after successful actions. Sound is kept separate from the saved-run record.
 
@@ -213,3 +213,7 @@ To prepare the homepage and game without rebuilding chapters, run `quarto render
 The `checked` attributes on the two inputs in `index.qmd` set the default for **Save progress** and **Sound**. A fresh tab starts with both checked. Explicit opt-outs are remembered in game-scoped `sessionStorage` for that tab, including after a refresh or returning from the book. This small preference record contains only the two checkbox values and disappears when the tab closes. It is separate from the saved journey, which keeps its existing seven-day expiry.
 
 With saving enabled, a valid journey is restored. A fresh journey is saved automatically when no valid saved journey exists. Only an actual restored journey receives the restoration announcement. An incompatible or expired saved journey is replaced with an accurate notice. If browser storage is unavailable, the existing warning appears and gameplay continues without saving. Preference storage failures also leave both controls usable.
+
+## Action colors
+
+Clickable game cards use an orange stripe, orange action text, and the existing hover lift and keyboard focus. Primary buttons, Return to book, and Replay narration use orange action styling. The entire pending chance-event card is one native roll button, with no nested button. After rolling, it becomes a blue informational card containing the result and an orange Continue button. Native media controls retain the browser's appearance.

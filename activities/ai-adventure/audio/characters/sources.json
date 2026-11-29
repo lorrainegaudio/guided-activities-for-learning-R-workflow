@@ -1,0 +1,71 @@
+{
+  "title": "Human-Centered AI Adventure character-selection cues",
+  "retrieved_on": "2026-11-29",
+  "creator": "Kenney Vleugels (Kenney.nl)",
+  "collection": "Music Jingles",
+  "collection_url": "https://kenney.nl/assets/music-jingles",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "license_evidence": "KENNEY-LICENSE.txt",
+  "original_download_sha256": "b729ba57959bd58793d2c5cafa348aaf2655d354f3da35ec4729e03ec77197b8",
+  "generated_with_ai": false,
+  "approval_date": null,
+  "clips": [
+    {
+      "character": "paladin",
+      "label": "Steel jingle",
+      "status": "local_gameplay_testing",
+      "audio_path": "paladin.mp3",
+      "source_file": "Audio/Steel jingles/jingles_STEEL03.ogg",
+      "source_sha256": "21233e95b5e2c167293484c9906264c632a5f1fe45744d1d5b52ba1dfb0a18fb",
+      "audio_sha256": "05b38c1813c215d50df4f68095adce6b98431f3e158f15bdd6dab2b9ea1ef2e7",
+      "duration_seconds": 1.44,
+      "conversion": "FFmpeg libmp3lame 128 kbps; full original cue, no cut, time stretch, mixing or synthesis",
+      "suggested_volume": 0.35,
+      "playback_volume": 0.35
+    },
+    {
+      "character": "tinkerer",
+      "label": "8-bit jingle",
+      "status": "local_gameplay_testing",
+      "audio_path": "tinkerer.mp3",
+      "source_file": "Audio/8-Bit jingles/jingles_NES00.ogg",
+      "source_sha256": "1010c9b566d6c090ff03a4aaaf7439e26eb4cc4f20373800d0b7e6a9057b795d",
+      "audio_sha256": "887ffc1ece9d32401dcf698828d4b36ece58d4b763ede4ed17151440ea55bc74",
+      "duration_seconds": 1.8,
+      "conversion": "FFmpeg libmp3lame 128 kbps; full original cue, no cut, time stretch, mixing or synthesis",
+      "suggested_volume": 0.35,
+      "playback_volume": 0.35
+    },
+    {
+      "character": "bard",
+      "label": "Plucked-string jingle",
+      "status": "local_gameplay_testing",
+      "audio_path": "bard.mp3",
+      "source_file": "Audio/Pizzicato jingles/jingles_PIZZI03.ogg",
+      "source_sha256": "88da900ec74a79fb845f2dcf2068383998833a9ee1b87a23f074924781af5700",
+      "audio_sha256": "2bb1a4bebc4033024d1237d791be50e666506aa4df089b40684b8f61755044f7",
+      "duration_seconds": 1.18,
+      "conversion": "FFmpeg libmp3lame 128 kbps; full original cue, no cut, time stretch, mixing or synthesis",
+      "suggested_volume": 0.35,
+      "playback_volume": 0.35
+    },
+    {
+      "character": "rogue",
+      "label": "Plucked-string variation",
+      "status": "local_gameplay_testing",
+      "audio_path": "rogue.mp3",
+      "source_file": "Audio/Pizzicato jingles/jingles_PIZZI07.ogg",
+      "source_sha256": "91870588924e0e498c6eb8d4f4ccf8595c9e7dc51fb553797b551062e642ce7c",
+      "audio_sha256": "e7250b71f9703802935225cfb5bbbf2b260d7c181c2b179a1bb095e9e9539684",
+      "duration_seconds": 1.36,
+      "conversion": "FFmpeg libmp3lame 128 kbps; full original cue, no cut, time stretch, mixing or synthesis",
+      "suggested_volume": 0.35,
+      "playback_volume": 0.35
+    }
+  ],
+  "paths_relative_to": "activities/ai-adventure/audio/characters",
+  "original_download_filename": "kenney_music-jingles.zip",
+  "original_recordings_retained_in": "character-sound-audition/_sources in the project workspace; not included in the game",
+  "local_gameplay_testing_date": "2026-11-29"
+}

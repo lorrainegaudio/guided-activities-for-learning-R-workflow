@@ -61,7 +61,11 @@ cat('<script id="adventure-narration-config" type="application/json">',
     jsonlite::toJSON(adventure_narration, auto_unbox = TRUE), '</script>\n', sep = "")
 
 # Optional short effects are local assets; changing a file refreshes its URL on render.
-adventure_sounds <- c(selection = "audio/selection.ogg", dice = "audio/dice-roll.ogg")
+adventure_sounds <- c(
+  selection = "audio/selection.ogg", dice = "audio/dice-roll.ogg",
+  paladin = "audio/characters/paladin.mp3", tinkerer = "audio/characters/tinkerer.mp3",
+  bard = "audio/characters/bard.mp3", rogue = "audio/characters/rogue.mp3"
+)
 for (sound_name in names(adventure_sounds)) {
   sound_path <- adventure_sounds[[sound_name]]
   if (file.exists(sound_path)) {
