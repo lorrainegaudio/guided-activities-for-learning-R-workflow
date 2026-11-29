@@ -3,9 +3,11 @@
 # Scores use points from 0 to 20; one point is five percentage points.
 # Keep every choice id and vignette id matched to its QMD data attributes.
 # Every nonzero effect needs a matching effect-rationale in the QMD.
+# Every choice has a D6 event. New events use provisional 1-3 / 4-6 odds.
+# Existing authored odds are preserved. Vignettes 7-14 use temporary Society -1/+1 rolls.
 # If you change the story or scoring incompatibly, update contentVersion.
 
-contentVersion: "prototype-1"
+contentVersion: "prototype-5-courage-2"
 storageKey: "oer-r-ai-adventure-prototype-v1"
 storageDays: 7
 minScore: 0
@@ -71,33 +73,59 @@ characters:
       society: 6
 vignettes:
   - id: "tenacity-1"
-    title: "Placeholder 1: a decision in the course"
+    title: "It worked yesterday"
     module: "Tenacity"
     choices:
       - id: "a"
         effects:
-          learner: 1
+          learner: 2
           personalLife: -1
-          colleagues: 0
-          instructor: 0
-          university: 0
-          society: 0
+          colleagues: -1
+          instructor: 1
+          university: 1
+          society: 1
+        dice:
+          sides: 6
+          outcomes:
+            - id: "recovered-commands"
+              label: "Your recovered script is ready to use"
+              faces: [1, 2, 3]
+              effects:
+                learner: 0
+            - id: "another-session"
+              label: "A second session adds a useful test"
+              faces: [4, 5, 6]
+              effects:
+                learner: 1
       - id: "b"
         effects:
-          learner: 1
-          personalLife: 0
-          colleagues: 0
-          instructor: 0
-          university: 0
-          society: 0
+          learner: 0
+          personalLife: 1
+          colleagues: -1
+          instructor: -1
+          university: -1
+          society: -1
+        dice:
+          sides: 6
+          outcomes:
+            - id: "copied-again"
+              label: "The copied explanation travels further"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "no-further-use"
+              label: "Your submitted memos are not shared again"
+              faces: [4, 5, 6]
+              effects:
+                society: 0
       - id: "c"
         effects:
-          learner: -1
+          learner: 0
           personalLife: 1
           colleagues: 0
           instructor: 0
-          university: 0
-          society: 0
+          university: -1
+          society: -1
         dice:
           sides: 6
           outcomes:
@@ -122,137 +150,354 @@ vignettes:
           learner: 1
           personalLife: -1
           colleagues: 1
-          instructor: 0
-          university: 0
-          society: 0
+          instructor: 1
+          university: 1
+          society: 1
+        dice:
+          sides: 6
+          outcomes:
+            - id: "usual-session"
+              label: "Your next study session proceeds as planned"
+              faces: [1, 2, 3]
+              effects:
+                colleagues: 0
+            - id: "shared-check"
+              label: "You catch a missing step together"
+              faces: [4, 5, 6]
+              effects:
+                colleagues: 1
   - id: "tenacity-2"
-    title: "Placeholder 2: a decision in the course"
+    title: "One error after another"
     module: "Tenacity"
     choices:
       - id: "a"
         effects:
-          learner: 0
-          personalLife: 0
+          learner: 2
+          personalLife: -1
           colleagues: 0
-          instructor: 0
-          university: 0
-          society: 0
+          instructor: 1
+          university: 1
+          society: 1
+        dice:
+          sides: 6
+          outcomes:
+            - id: "personal-record"
+              label: "The memo remains your own reference"
+              faces: [1, 2, 3]
+              effects:
+                society: 0
+            - id: "useful-example"
+              label: "Your error becomes a useful example"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
       - id: "b"
         effects:
           learner: 0
-          personalLife: 0
+          personalLife: -2
           colleagues: 0
-          instructor: 0
+          instructor: -1
           university: 0
-          society: 0
+          society: -1
+        dice:
+          sides: 6
+          outcomes:
+            - id: "tired-morning"
+              label: "The tired morning disrupts another commitment"
+              faces: [1, 2, 3]
+              effects:
+                personalLife: -1
+            - id: "quieter-morning"
+              label: "The next morning is comparatively quiet"
+              faces: [4, 5, 6]
+              effects:
+                personalLife: 0
       - id: "c"
         effects:
-          learner: 0
-          personalLife: 0
+          learner: -1
+          personalLife: 1
           colleagues: 0
           instructor: 0
-          university: 0
-          society: 0
+          university: -1
+          society: -1
+        dice:
+          sides: 6
+          outcomes:
+            - id: "noticed"
+              label: "The invented account is discovered"
+              faces:
+                - 1
+                - 2
+                - 3
+              effects:
+                instructor: -2
+            - id: "not-noticed"
+              label: "The invented account is not discovered"
+              faces:
+                - 4
+                - 5
+                - 6
+              effects:
+                instructor: 1
       - id: "d"
         effects:
-          learner: 0
+          learner: 1
           personalLife: 0
           colleagues: 0
-          instructor: 0
-          university: 0
-          society: 0
+          instructor: 1
+          university: 1
+          society: 1
+        dice:
+          sides: 6
+          outcomes:
+            - id: "own-reference"
+              label: "The record helps only your own return"
+              faces: [1, 2, 3]
+              effects:
+                society: 0
+            - id: "shared-explanation"
+              label: "Your return plan helps another learner"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
   - id: "transparency-1"
-    title: "Placeholder 3: a decision in the course"
+    title: "Vectors, notes, and a Mad Lib"
     module: "Transparency"
     choices:
       - id: "a"
         effects:
-          learner: 0
-          personalLife: 0
-          colleagues: 0
+          learner: 1
+          personalLife: -2
+          colleagues: -1
           instructor: 0
           university: 0
-          society: 0
+          society: -1
+        dice:
+          sides: 6
+          outcomes:
+            - id: "unclear-example"
+              label: "An unclear memo becomes someone else's example"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "no-example"
+              label: "The unclear memos are not reused"
+              faces: [4, 5, 6]
+              effects:
+                society: 0
       - id: "b"
         effects:
-          learner: 0
-          personalLife: 0
-          colleagues: 0
-          instructor: 0
-          university: 0
-          society: 0
+          learner: 2
+          personalLife: 1
+          colleagues: 1
+          instructor: 1
+          university: 1
+          society: 1
+        dice:
+          sides: 6
+          outcomes:
+            - id: "pair-reference"
+              label: "The notebook stays with your pair"
+              faces: [1, 2, 3]
+              effects:
+                society: 0
+            - id: "readable-example"
+              label: "Another pair can follow your notebook"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
       - id: "c"
         effects:
-          learner: 0
+          learner: 2
           personalLife: 0
-          colleagues: 0
-          instructor: 0
-          university: 0
-          society: 0
+          colleagues: 1
+          instructor: 1
+          university: 1
+          society: 1
+        dice:
+          sides: 6
+          outcomes:
+            - id: "private-revision"
+              label: "Your revision stays in your own notebook"
+              faces: [1, 2, 3]
+              effects:
+                society: 0
+            - id: "limits-visible"
+              label: "Your revision makes the limits of a tool visible"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
       - id: "d"
         effects:
-          learner: 0
-          personalLife: 0
-          colleagues: 0
+          learner: -1
+          personalLife: 2
+          colleagues: -1
           instructor: 0
-          university: 0
-          society: 0
+          university: -1
+          society: -1
+        dice:
+          sides: 6
+          outcomes:
+            - id: "not-noticed"
+              label: "The AI submission is not discovered"
+              faces:
+                - 1
+                - 2
+                - 3
+                - 4
+              effects:
+                instructor: 0
+            - id: "noticed"
+              label: "The AI submission is discovered"
+              faces:
+                - 5
+                - 6
+              effects:
+                personalLife: -1
+                colleagues: -1
+                instructor: -1
   - id: "transparency-2"
-    title: "Placeholder 4: a decision in the course"
+    title: "Putting it into words"
     module: "Transparency"
     choices:
       - id: "a"
         effects:
-          learner: 0
-          personalLife: 0
-          colleagues: 0
-          instructor: 0
-          university: 0
-          society: 0
+          learner: 2
+          personalLife: 1
+          colleagues: 1
+          instructor: 1
+          university: 1
+          society: 1
+        dice:
+          sides: 6
+          outcomes:
+            - id: "study-friend"
+              label: "A friendly connection and study partner"
+              faces:
+                - 1
+                - 2
+                - 3
+                - 4
+              effects:
+                personalLife: 0
+                colleagues: 0
+            - id: "lifelong-friend"
+              label: "The beginning of a lifelong friendship"
+              faces:
+                - 5
+                - 6
+              effects:
+                personalLife: 1
+                colleagues: 1
       - id: "b"
         effects:
-          learner: 0
-          personalLife: 0
-          colleagues: 0
+          learner: -1
+          personalLife: 2
+          colleagues: -1
           instructor: 0
-          university: 0
-          society: 0
+          university: -1
+          society: -1
+        dice:
+          sides: 6
+          outcomes:
+            - id: "unchecked-record-reused"
+              label: "The unchecked record becomes someone else's example"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "unchecked-record-stays-local"
+              label: "The unchecked record stays in this assignment"
+              faces: [4, 5, 6]
+              effects:
+                society: 0
       - id: "c"
         effects:
-          learner: 0
-          personalLife: 0
-          colleagues: 0
-          instructor: 0
+          learner: -1
+          personalLife: -1
+          colleagues: -1
+          instructor: -1
           university: 0
-          society: 0
+          society: -1
+        dice:
+          sides: 6
+          outcomes:
+            - id: "brief-notes-become-model"
+              label: "The vague notes become a model"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "revision-stays-with-you"
+              label: "The recordkeeping problem stays with this notebook"
+              faces: [4, 5, 6]
+              effects:
+                society: 0
       - id: "d"
         effects:
-          learner: 0
-          personalLife: 0
+          learner: 2
+          personalLife: 2
           colleagues: 0
           instructor: 0
-          university: 0
-          society: 0
+          university: 1
+          society: 1
+        dice:
+          sides: 6
+          outcomes:
+            - id: "checked-record-stays-local"
+              label: "A useful record for your own work"
+              faces: [1, 2, 3]
+              effects:
+                society: 0
+            - id: "checked-record-helps-reader"
+              label: "Your record helps another reader follow the work"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
   - id: "courage-1"
-    title: "Placeholder 5: a decision in the course"
+    title: "Is it just me?"
     module: "Courage"
     choices:
       - id: "a"
         effects:
-          learner: 0
+          learner: 1
           personalLife: 0
           colleagues: 0
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "explanation-stays-familiar"
+              label: "The explanation stays with this example"
+              faces: [1, 2, 3]
+              effects:
+                learner: 0
+            - id: "recognize-yaml-pattern"
+              label: "A familiar error appears again"
+              faces: [4, 5, 6]
+              effects:
+                learner: 1
       - id: "b"
         effects:
-          learner: 0
+          learner: 2
           personalLife: 0
-          colleagues: 0
-          instructor: 0
-          university: 0
+          colleagues: 1
+          instructor: 1
+          university: 1
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "discussion-moves-on"
+              label: "The class continues with the lesson"
+              faces: [1, 2, 3]
+              effects:
+                colleagues: 0
+            - id: "question-starts-study-connection"
+              label: "Your question opens a study connection"
+              faces: [4, 5, 6]
+              effects:
+                colleagues: 1
       - id: "c"
         effects:
           learner: 0
@@ -261,50 +506,132 @@ vignettes:
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "confusion-carries-forward"
+              label: "The confusion carries into the next example"
+              faces: [1, 2, 3]
+              effects:
+                learner: -1
+            - id: "question-does-not-block-next-step"
+              label: "The question does not block the next step"
+              faces: [4, 5, 6]
+              effects:
+                learner: 0
       - id: "d"
         effects:
           learner: 0
-          personalLife: 0
+          personalLife: 1
           colleagues: 0
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "unexpected-interruption"
+              label: "A household task uses your break"
+              faces: [1, 2, 3]
+              effects:
+                personalLife: -1
+            - id: "uninterrupted-morning"
+              label: "No unexpected demands"
+              faces: [4, 5, 6]
+              effects:
+                personalLife: 0
   - id: "courage-2"
-    title: "Placeholder 6: a decision in the course"
+    title: "Everyone's doing it"
     module: "Courage"
     choices:
       - id: "a"
         effects:
           learner: 0
-          personalLife: 0
-          colleagues: 0
-          instructor: 0
+          personalLife: -1
+          colleagues: -1
+          instructor: 1
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "guided-reset"
+              label: "The group is willing to study together again"
+              faces: [1, 2, 3]
+              effects:
+                colleagues: 1
+            - id: "left-out"
+              label: "The next study session happens without you"
+              faces: [4, 5, 6]
+              effects:
+                colleagues: -1
       - id: "b"
         effects:
-          learner: 0
-          personalLife: 0
+          learner: -1
+          personalLife: 2
           colleagues: 0
           instructor: 0
-          university: 0
-          society: 0
+          university: -1
+          society: -1
+        dice:
+          sides: 6
+          outcomes:
+            - id: "no-follow-up"
+              label: "The submissions appear to show good progress"
+              faces: [1, 2, 3]
+              effects:
+                instructor: 1
+            - id: "group-follow-up"
+              label: "The instructor asks the whole group to explain"
+              faces: [4, 5, 6]
+              effects:
+                instructor: -2
+                personalLife: -1
+                colleagues: -1
       - id: "c"
         effects:
           learner: 0
-          personalLife: 0
-          colleagues: 0
+          personalLife: -1
+          colleagues: -1
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "concern-dismissed"
+              label: "The group submits the unchecked notebooks"
+              faces: [1, 2, 3]
+              effects:
+                colleagues: -1
+                university: -1
+                society: -1
+            - id: "submissions-paused"
+              label: "The group pauses before submitting"
+              faces: [4, 5, 6]
+              effects:
+                colleagues: 1
       - id: "d"
         effects:
-          learner: 0
-          personalLife: 0
-          colleagues: 0
+          learner: 2
+          personalLife: 1
+          colleagues: 1
           instructor: 0
-          university: 0
-          society: 0
+          university: 1
+          society: 1
+        dice:
+          sides: 6
+          outcomes:
+            - id: "useful-discussion"
+              label: "The conversation leads to useful shared work"
+              faces: [1, 2, 3]
+              effects:
+                colleagues: 0
+            - id: "shared-check-routine"
+              label: "Another member brings an uncertainty to the group"
+              faces: [4, 5, 6]
+              effects:
+                colleagues: 1
   - id: "autonomy-1"
     title: "Placeholder 7: a decision in the course"
     module: "Autonomy"
@@ -317,6 +644,19 @@ vignettes:
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "needs-attention"
+              label: "Placeholder: a gap reaches another person"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "helps-others"
+              label: "Placeholder: a useful explanation reaches another person"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
       - id: "b"
         effects:
           learner: 0
@@ -325,6 +665,19 @@ vignettes:
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "needs-attention"
+              label: "Placeholder: a gap reaches another person"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "helps-others"
+              label: "Placeholder: a useful explanation reaches another person"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
       - id: "c"
         effects:
           learner: 0
@@ -333,6 +686,19 @@ vignettes:
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "needs-attention"
+              label: "Placeholder: a gap reaches another person"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "helps-others"
+              label: "Placeholder: a useful explanation reaches another person"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
       - id: "d"
         effects:
           learner: 0
@@ -341,6 +707,19 @@ vignettes:
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "needs-attention"
+              label: "Placeholder: a gap reaches another person"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "helps-others"
+              label: "Placeholder: a useful explanation reaches another person"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
   - id: "autonomy-2"
     title: "Placeholder 8: a decision in the course"
     module: "Autonomy"
@@ -353,6 +732,19 @@ vignettes:
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "needs-attention"
+              label: "Placeholder: a gap reaches another person"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "helps-others"
+              label: "Placeholder: a useful explanation reaches another person"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
       - id: "b"
         effects:
           learner: 0
@@ -361,6 +753,19 @@ vignettes:
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "needs-attention"
+              label: "Placeholder: a gap reaches another person"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "helps-others"
+              label: "Placeholder: a useful explanation reaches another person"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
       - id: "c"
         effects:
           learner: 0
@@ -369,6 +774,19 @@ vignettes:
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "needs-attention"
+              label: "Placeholder: a gap reaches another person"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "helps-others"
+              label: "Placeholder: a useful explanation reaches another person"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
       - id: "d"
         effects:
           learner: 0
@@ -377,6 +795,19 @@ vignettes:
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "needs-attention"
+              label: "Placeholder: a gap reaches another person"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "helps-others"
+              label: "Placeholder: a useful explanation reaches another person"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
   - id: "open-mindedness-1"
     title: "Placeholder 9: a decision in the course"
     module: "Open-mindedness"
@@ -389,6 +820,19 @@ vignettes:
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "needs-attention"
+              label: "Placeholder: a gap reaches another person"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "helps-others"
+              label: "Placeholder: a useful explanation reaches another person"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
       - id: "b"
         effects:
           learner: 0
@@ -397,6 +841,19 @@ vignettes:
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "needs-attention"
+              label: "Placeholder: a gap reaches another person"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "helps-others"
+              label: "Placeholder: a useful explanation reaches another person"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
       - id: "c"
         effects:
           learner: 0
@@ -405,6 +862,19 @@ vignettes:
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "needs-attention"
+              label: "Placeholder: a gap reaches another person"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "helps-others"
+              label: "Placeholder: a useful explanation reaches another person"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
       - id: "d"
         effects:
           learner: 0
@@ -413,6 +883,19 @@ vignettes:
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "needs-attention"
+              label: "Placeholder: a gap reaches another person"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "helps-others"
+              label: "Placeholder: a useful explanation reaches another person"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
   - id: "open-mindedness-2"
     title: "Placeholder 10: a decision in the course"
     module: "Open-mindedness"
@@ -425,6 +908,19 @@ vignettes:
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "needs-attention"
+              label: "Placeholder: a gap reaches another person"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "helps-others"
+              label: "Placeholder: a useful explanation reaches another person"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
       - id: "b"
         effects:
           learner: 0
@@ -433,6 +929,19 @@ vignettes:
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "needs-attention"
+              label: "Placeholder: a gap reaches another person"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "helps-others"
+              label: "Placeholder: a useful explanation reaches another person"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
       - id: "c"
         effects:
           learner: 0
@@ -441,6 +950,19 @@ vignettes:
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "needs-attention"
+              label: "Placeholder: a gap reaches another person"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "helps-others"
+              label: "Placeholder: a useful explanation reaches another person"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
       - id: "d"
         effects:
           learner: 0
@@ -449,6 +971,19 @@ vignettes:
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "needs-attention"
+              label: "Placeholder: a gap reaches another person"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "helps-others"
+              label: "Placeholder: a useful explanation reaches another person"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
   - id: "curiosity-1"
     title: "Placeholder 11: a decision in the course"
     module: "Curiosity"
@@ -461,6 +996,19 @@ vignettes:
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "needs-attention"
+              label: "Placeholder: a gap reaches another person"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "helps-others"
+              label: "Placeholder: a useful explanation reaches another person"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
       - id: "b"
         effects:
           learner: 0
@@ -469,6 +1017,19 @@ vignettes:
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "needs-attention"
+              label: "Placeholder: a gap reaches another person"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "helps-others"
+              label: "Placeholder: a useful explanation reaches another person"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
       - id: "c"
         effects:
           learner: 0
@@ -477,6 +1038,19 @@ vignettes:
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "needs-attention"
+              label: "Placeholder: a gap reaches another person"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "helps-others"
+              label: "Placeholder: a useful explanation reaches another person"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
       - id: "d"
         effects:
           learner: 0
@@ -485,6 +1059,19 @@ vignettes:
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "needs-attention"
+              label: "Placeholder: a gap reaches another person"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "helps-others"
+              label: "Placeholder: a useful explanation reaches another person"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
   - id: "curiosity-2"
     title: "Placeholder 12: a decision in the course"
     module: "Curiosity"
@@ -497,6 +1084,19 @@ vignettes:
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "needs-attention"
+              label: "Placeholder: a gap reaches another person"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "helps-others"
+              label: "Placeholder: a useful explanation reaches another person"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
       - id: "b"
         effects:
           learner: 0
@@ -505,6 +1105,19 @@ vignettes:
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "needs-attention"
+              label: "Placeholder: a gap reaches another person"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "helps-others"
+              label: "Placeholder: a useful explanation reaches another person"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
       - id: "c"
         effects:
           learner: 0
@@ -513,6 +1126,19 @@ vignettes:
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "needs-attention"
+              label: "Placeholder: a gap reaches another person"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "helps-others"
+              label: "Placeholder: a useful explanation reaches another person"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
       - id: "d"
         effects:
           learner: 0
@@ -521,6 +1147,19 @@ vignettes:
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "needs-attention"
+              label: "Placeholder: a gap reaches another person"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "helps-others"
+              label: "Placeholder: a useful explanation reaches another person"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
   - id: "thoroughness-1"
     title: "Placeholder 13: a decision in the course"
     module: "Thoroughness"
@@ -533,6 +1172,19 @@ vignettes:
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "needs-attention"
+              label: "Placeholder: a gap reaches another person"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "helps-others"
+              label: "Placeholder: a useful explanation reaches another person"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
       - id: "b"
         effects:
           learner: 0
@@ -541,6 +1193,19 @@ vignettes:
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "needs-attention"
+              label: "Placeholder: a gap reaches another person"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "helps-others"
+              label: "Placeholder: a useful explanation reaches another person"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
       - id: "c"
         effects:
           learner: 0
@@ -549,6 +1214,19 @@ vignettes:
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "needs-attention"
+              label: "Placeholder: a gap reaches another person"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "helps-others"
+              label: "Placeholder: a useful explanation reaches another person"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
       - id: "d"
         effects:
           learner: 0
@@ -557,6 +1235,19 @@ vignettes:
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "needs-attention"
+              label: "Placeholder: a gap reaches another person"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "helps-others"
+              label: "Placeholder: a useful explanation reaches another person"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
   - id: "thoroughness-2"
     title: "Placeholder 14: a decision in the course"
     module: "Thoroughness"
@@ -569,6 +1260,19 @@ vignettes:
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "needs-attention"
+              label: "Placeholder: a gap reaches another person"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "helps-others"
+              label: "Placeholder: a useful explanation reaches another person"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
       - id: "b"
         effects:
           learner: 0
@@ -577,6 +1281,19 @@ vignettes:
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "needs-attention"
+              label: "Placeholder: a gap reaches another person"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "helps-others"
+              label: "Placeholder: a useful explanation reaches another person"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
       - id: "c"
         effects:
           learner: 0
@@ -585,6 +1302,19 @@ vignettes:
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "needs-attention"
+              label: "Placeholder: a gap reaches another person"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "helps-others"
+              label: "Placeholder: a useful explanation reaches another person"
+              faces: [4, 5, 6]
+              effects:
+                society: 1
       - id: "d"
         effects:
           learner: 0
@@ -593,3 +1323,16 @@ vignettes:
           instructor: 0
           university: 0
           society: 0
+        dice:
+          sides: 6
+          outcomes:
+            - id: "needs-attention"
+              label: "Placeholder: a gap reaches another person"
+              faces: [1, 2, 3]
+              effects:
+                society: -1
+            - id: "helps-others"
+              label: "Placeholder: a useful explanation reaches another person"
+              faces: [4, 5, 6]
+              effects:
+                society: 1

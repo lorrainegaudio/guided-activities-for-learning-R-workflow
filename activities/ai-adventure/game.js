@@ -208,6 +208,11 @@
     const live = document.getElementById("adventure-status");
     const saveControl = document.getElementById("save-progress");
     const storageStatus = document.getElementById("storage-status");
+    const soundControl = document.getElementById("sound-effects");
+    const soundClips = {
+      selection: document.getElementById("adventure-sound-selection"),
+      dice: document.getElementById("adventure-sound-dice")
+    };
     let config;
     let state;
     let persistence = false;
@@ -338,6 +343,11 @@
         trigger: document.getElementById("save-progress-help"),
         detail: document.getElementById("save-progress-help-text"),
         title: "Saving progress"
+      });
+      definitions.push({
+        trigger: document.getElementById("sound-effects-help"),
+        detail: document.getElementById("sound-effects-help-text"),
+        title: "Sound effects"
       });
       definitions.forEach(({trigger, detail, title}) => {
         if (!trigger || !detail) return;
@@ -593,6 +603,24 @@
       });
       return node;
     }
+    function stopSounds() {
+      Object.values(soundClips).forEach(clip => {
+        if (!clip) return;
+        try { clip.pause(); clip.currentTime = 0; }
+        catch (_) { /* An unavailable optional clip must not interrupt play. */ }
+      });
+    }
+    function playSound(name) {
+      if (!soundControl || !soundControl.checked || document.hidden) return;
+      try {
+        stopSounds();
+        const clip = soundClips[name];
+        if (!clip) return;
+        clip.volume = 0.35;
+        const playback = clip.play();
+        if (playback && typeof playback.catch === "function") playback.catch(() => {});
+      } catch (_) { /* The decision remains committed if audio is unavailable. */ }
+    }
     function commit(next, message) {
       state = next;
       persist();
@@ -633,7 +661,10 @@
       const grid = el("div", "adventure-grid adventure-character-grid");
       config.characters.forEach(character => {
         const node = characterSource(character.id);
-        const card = button("", () => commit(selectCharacter(config, state, character.id), character.label + " selected. Review the starting relationships."), "section-card adventure-card adventure-character-card");
+        const card = button("", () => {
+          commit(selectCharacter(config, state, character.id), character.label + " selected. Review the starting relationships.");
+          playSound("selection");
+        }, "section-card adventure-card adventure-character-card");
         card.append(characterPortrait(node));
         card.append(el("span", "adventure-card-title", "Choose " + character.label));
         card.append(el("span", "adventure-card-description", node.querySelector(".character-description").textContent.trim()));
@@ -655,7 +686,10 @@
         card.append(cloneContent(explanation));
         grid.append(card);
       });
-      stage.append(grid, button("Begin adventure", () => commit(beginAdventure(config, state), "Your adventure has begun.")));
+      stage.append(grid, button("Begin adventure", () => {
+        commit(beginAdventure(config, state), "Your adventure has begun.");
+        playSound("selection");
+      }));
       return title;
     }
     function progress(vignette) {
@@ -667,14 +701,27 @@
       const node = vignetteSource(vignette.id);
       progress(vignette);
       const title = heading(vignette.title);
-      stage.append(cloneContent(node, ".vignette-story"));
+      const scene = el("div", "adventure-scene");
+      const story = cloneContent(node, ".vignette-story");
+      story.className = "adventure-scene-text";
+      scene.append(story);
+      if (node.querySelector(".vignette-image")) {
+        const illustration = cloneContent(node, ".vignette-image");
+        illustration.className = "adventure-scene-image";
+        scene.append(illustration);
+      }
+      stage.append(scene);
       const grid = el("div", "adventure-grid adventure-choice-grid");
       vignette.choices.forEach((choice, index) => {
         const authored = choiceSource(vignette.id, choice.id).querySelector(".choice-label");
         const card = button("", () => {
           const next = choose(config, state, choice.id);
           const breakdown = getDecisionBreakdown(config, next);
-          commit(next, "Choice " + (index + 1) + " is recorded. " + describeChanges(breakdown.before, breakdown.fixedAfter) + (choice.dice ? " A dice event is ready." : " Continue when you have reviewed the reasons."));
+          const message = choice.dice
+            ? "Choice " + (index + 1) + " is recorded. Roll the die to see the complete result."
+            : "Choice " + (index + 1) + " is recorded. " + describeChanges(breakdown.before, breakdown.fixedAfter) + " Continue when you have reviewed the reasons.";
+          commit(next, message);
+          playSound("selection");
         }, "section-card adventure-card adventure-choice-card");
         card.append(el("span", "adventure-choice-number", "Choose option " + (index + 1)));
         card.append(el("span", "adventure-card-description", authored.textContent.trim()));
@@ -689,7 +736,7 @@
         meter.label + " " + signed(percentage(config, after[meter.id]) - percentage(config, before[meter.id])) + " percentage points");
       return changes.length ? changes.join("; ") + "." : "The six meters are unchanged.";
     }
-    function effectTable(before, after, effects, content, isRoll, caption) {
+    function effectTable(before, after, effects, content, isRoll, caption, combinedExplanation) {
       const wrapper = el("div", "adventure-table-scroll");
       wrapper.tabIndex = 0;
       wrapper.setAttribute("role", "region");
@@ -698,7 +745,7 @@
       table.append(el("caption", "", caption));
       const head = el("thead");
       const row = el("tr");
-      ["Relationship", "Before", "After", "Change", "Why"].forEach(text => {
+      ["Relationship", "Before", "After", combinedExplanation ? "Net change" : "Change", "Why"].forEach(text => {
         const th = el("th", "", text); th.scope = "col"; row.append(th);
       });
       head.append(row); table.append(head);
@@ -710,17 +757,57 @@
         const current = percentage(config, after[meter.id]);
         const difference = current - previous;
         tr.append(el("td", "", previous + "%"), el("td", "", current + "%"),
-          el("td", "", difference ? signed(difference) + " percentage points" : "No change"));
+          el("td", "", difference ? signed(difference) + " percentage points" : (combinedExplanation ? "No net change" : "No change")));
         const explanation = el("td");
-        const authored = rationale(content, meter.id, !isRoll);
-        if (authored) explanation.append(cloneContent(authored));
-        else explanation.textContent = "This choice leaves this meter unchanged in the template.";
-        const planned = (effects[meter.id] || 0) * 100 / (config.maxScore - config.minScore);
-        if (Math.abs(planned - difference) > 0.01) explanation.append(el("p", "adventure-limit-note", "The planned change was " + signed(planned) + " percentage points. The meter stopped at its " + (planned > 0 ? "upper" : "lower") + " limit."));
+        if (combinedExplanation) explanation.append(combinedExplanation(meter));
+        else {
+          const authored = rationale(content, meter.id, !isRoll);
+          if (authored) explanation.append(cloneContent(authored));
+          else explanation.textContent = "This choice leaves this meter unchanged in the template.";
+          const planned = (effects[meter.id] || 0) * 100 / (config.maxScore - config.minScore);
+          if (Math.abs(planned - difference) > 0.01) explanation.append(el("p", "adventure-limit-note", "The planned change was " + signed(planned) + " percentage points. The meter stopped at its " + (planned > 0 ? "upper" : "lower") + " limit."));
+        }
         tr.append(explanation); body.append(tr);
       });
       table.append(body); wrapper.append(table);
       return wrapper;
+    }
+    function decisionResultTable(details, choiceNode) {
+      const {choice, outcome, before, fixedAfter, rollAfter} = details;
+      if (!outcome) return effectTable(before, fixedAfter, choice.effects, choiceNode, false, "Changes from your decision");
+      const resultNode = rollSource(choiceNode, outcome.id);
+      function explanationFor(meter) {
+        const explanation = el("div");
+        const fixedReason = rationale(choiceNode, meter.id, true);
+        const rollReason = rationale(resultNode, meter.id, false);
+        // An outcome-specific explanation replaces a zero-effect base reason,
+        // which may still ask the player to roll. Nonzero base effects keep
+        // their own reason even if a later dice effect cancels their movement.
+        const includeFixed = fixedReason && ((choice.effects[meter.id] || 0) !== 0 || !rollReason);
+        if (includeFixed) {
+          if (rollReason) explanation.append(el("p", "adventure-reason-label", "Your choice:"));
+          explanation.append(cloneContent(fixedReason));
+        }
+        if (rollReason) {
+          if (includeFixed) explanation.append(el("p", "adventure-reason-label", "Dice result:"));
+          explanation.append(cloneContent(rollReason));
+        }
+        if (!explanation.hasChildNodes()) explanation.append(el("p", "", "No change to this relationship."));
+        // Limits apply in sequence, once for the choice and once for the roll.
+        // A summed requested effect cannot explain clipping at either step.
+        [["Your choice", before, fixedAfter, choice.effects],
+          ["The dice result", fixedAfter, rollAfter, outcome.effects]].forEach(([label, start, end, effects]) => {
+          const planned = (effects[meter.id] || 0) * 100 / (config.maxScore - config.minScore);
+          const actual = percentage(config, end[meter.id]) - percentage(config, start[meter.id]);
+          if (Math.abs(planned - actual) > 0.01) {
+            explanation.append(el("p", "adventure-limit-note", label + " requested " + signed(planned) +
+              " percentage points. The meter reached its " + (planned > 0 ? "upper" : "lower") + " limit during that step."));
+          }
+        });
+        return explanation;
+      }
+      return effectTable(before, rollAfter, {}, choiceNode, false,
+        "Final changes from your choice and dice roll", explanationFor);
     }
     function randomFace(sides) {
       if (global.crypto && typeof global.crypto.getRandomValues === "function") {
@@ -734,7 +821,7 @@
     }
     function renderFeedback() {
       const details = getDecisionBreakdown(config, state);
-      const {entry, vignette, choice, outcome, before, fixedAfter, rollAfter} = details;
+      const {entry, vignette, choice, outcome} = details;
       const node = vignetteSource(vignette.id);
       const choiceNode = choiceSource(vignette.id, choice.id);
       progress(vignette);
@@ -743,8 +830,10 @@
       feedback.append(el("h3", "", "Decision recorded"));
       feedback.append(el("p", "adventure-selected-choice", choiceNode.querySelector(".choice-label").textContent.trim()));
       feedback.append(cloneContent(choiceNode, ".choice-outcome"));
-      feedback.append(effectTable(before, fixedAfter, choice.effects, choiceNode, false, "Changes from your decision"));
+      stage.append(feedback);
+      let finalPanel = feedback;
       if (choice.dice) {
+        // A chance event is a sibling card, never a card inside the decision.
         const dicePanel = el("section", "section-card adventure-panel adventure-dice-panel");
         dicePanel.append(el("h3", "", "A chance event"));
         if (!entry.roll) {
@@ -752,24 +841,29 @@
           dicePanel.append(button("Roll the " + choice.dice.sides + "-sided die", () => {
             const next = resolveDice(config, state, randomFace(choice.dice.sides));
             const resolved = getDecisionBreakdown(config, next);
-            commit(next, "You rolled " + resolved.entry.roll.face + ". " + resolved.outcome.label + ". " + describeChanges(resolved.fixedAfter, resolved.rollAfter));
+            commit(next, "You rolled " + resolved.entry.roll.face + ". " + resolved.outcome.label +
+              ". Final changes: " + describeChanges(resolved.before, resolved.rollAfter));
+            playSound("dice");
           }));
         } else {
           const resultNode = rollSource(choiceNode, outcome.id);
           dicePanel.append(el("p", "adventure-die", "Rolled " + entry.roll.face + " of " + choice.dice.sides));
           dicePanel.append(el("h4", "", outcome.label));
           dicePanel.append(cloneContent(resultNode, ".roll-narrative"));
-          dicePanel.append(effectTable(fixedAfter, rollAfter, outcome.effects, resultNode, true, "Additional changes from the dice event"));
+          dicePanel.append(decisionResultTable(details, choiceNode));
           dicePanel.append(el("p", "adventure-roll-record", "This result is recorded for this run."));
         }
-        feedback.append(dicePanel);
-      }
+        stage.append(dicePanel);
+        finalPanel = dicePanel;
+      } else feedback.append(decisionResultTable(details, choiceNode));
       if (state.phase === "feedback") {
-        feedback.append(cloneContent(node, ".virtue-reflection"));
+        finalPanel.append(cloneContent(node, ".virtue-reflection"));
         const last = state.index === config.vignettes.length - 1;
-        feedback.append(button(last ? "See your conclusion" : "Continue", () => commit(continueAdventure(config, state), last ? "Your adventure is complete." : "Your next vignette is ready.")));
+        finalPanel.append(button(last ? "See your conclusion" : "Continue", () => {
+          commit(continueAdventure(config, state), last ? "Your adventure is complete." : "Your next vignette is ready.");
+          playSound("selection");
+        }));
       }
-      stage.append(feedback);
       return title;
     }
     function renderConclusion() {
@@ -799,8 +893,7 @@
         if (entry.roll) item.append(el("p", "", "Rolled " + entry.roll.face + ": " + breakdown.outcome.label + "."));
         const explanation = el("details");
         explanation.append(el("summary", "", "Score changes and reasons"));
-        explanation.append(effectTable(breakdown.before, breakdown.fixedAfter, breakdown.choice.effects, authored, false, "Changes from this decision"));
-        if (breakdown.outcome) explanation.append(effectTable(breakdown.fixedAfter, breakdown.rollAfter, breakdown.outcome.effects, rollSource(authored, breakdown.outcome.id), true, "Changes from its dice event"));
+        explanation.append(decisionResultTable(breakdown, authored));
         item.append(explanation); list.append(item);
       });
       history.append(list); stage.append(history);
@@ -842,6 +935,17 @@
         if (saveControl.checked) { persistence = true; persist(); }
         else removeSave();
       });
+      if (soundControl) {
+        soundControl.checked = false;
+        soundControl.addEventListener("change", () => {
+          if (soundControl.checked) playSound("selection");
+          else stopSounds();
+        });
+      }
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stopSounds();
+      });
+      global.addEventListener("pagehide", stopSounds);
       render(false);
       source.hidden = true;
       root.classList.add("adventure-ready");

@@ -2,11 +2,18 @@
 
 :::: {.vignette-story}
 
-**Placeholder scene 1: test the game mechanics**
+**Scene 1: It worked yesterday**
 
-Your character encounters a difficulty while learning R. The finished vignette will describe the task, what happened, and the goal your character is trying to reach.
+Yesterday, your calculations worked in RStudio. Today, the .R file contains only a few lines. Several objects appear in the Environment, but you cannot find the commands that created them. You have reopened the same file twice and searched the course folder without finding anything new.
 
-For now, use the four example routes to test score changes, explanations, and the optional dice event. The numbers and dice odds are fictional demonstration settings.
+A classmate is waiting to compare scripts. You also promised to leave in fifteen minutes to spend time with someone outside class. Your goal is to produce a saved script that you can reopen, run, and explain.
+
+::::
+
+<!-- Scene illustration: add the approved PNG at the path in images/image-slots.yml. -->
+:::: {.vignette-image}
+
+`r adventure_image("scene-01-tenacity-1")`
 
 ::::
 
@@ -14,51 +21,87 @@ For now, use the four example routes to test score changes, explanations, and th
 
 ::: {.choice-label}
 
-Placeholder A: ask AI for one hint, try your own edit, and check the result.
+Ask the AI course tutor for help.
 
 :::
 
 ::: {.choice-outcome}
 
-Mechanics demonstration: a small hint leaves the next step to you. This test route increases Learner by one point and uses time that could have gone to personal life.
+You retrace the steps you took yesterday in your prompt. You discover that several calculations were entered directly in the Console, learning the difference between code typed in the Source pane and code typed in the Console pane. The bot helps you locate a saved `.Rhistory` file containing yesterday's Console commands. You learn that this file can preserve a record of commands entered during an R session.
+
+You copy the recovered commands into your `.R` script, run them, and save the file. You write a memo explaining what happened and how the tutor helped.
+
+Troubleshooting takes longer than fifteen minutes. Your classmate leaves before you can compare scripts, and you keep the person waiting for you.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You try the edit and check what happens yourself. This authored test assigns one point for that opportunity to build understanding.
+You gain a deeper understanding of the difference between code typed in the Source pane and code typed in the Console pane. You also learn how the saved `.Rhistory` file can help recover commands. A two-point increase in the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-Trying and checking the edit takes time. This authored test assigns a one-point cost to time available for personal life.
+Troubleshooting with AI takes longer than expected. You keep the person waiting for you and have less time together. A one-point decrease in the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Your classmate waits to compare scripts, but the troubleshooting takes up the time you had planned to work together. A one-point decrease in the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You troubleshoot using the university's AI tool and write a clear memo about the situation and how you handled it. This gives your instructor a useful account of your progress. A one-point increase in the instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Your understanding of RStudio and your developing ability to use the university's AI tool for troubleshooting support the skills your degree is meant to represent. A one-point increase in the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You keep an honest record of the problem, the help you used, and the checks you performed. This practices the transparent documentation that research communities depend on. A one-point increase in the society meter.
 
 :::
+
+:::: {.dice-outcome-source data-result="recovered-commands"}
+
+::: {.roll-narrative}
+
+At your next work session, the commands you recovered are ready in your saved script. You continue your coursework without needing another workflow check.
+
+:::
+
+::: {.effect-rationale data-meter="learner"}
+
+Your saved script preserves the work you recovered. The learning from that recovery is included in the original choice. No additional change to the learner meter.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="another-session"}
+
+::: {.roll-narrative}
+
+When you next open RStudio, the Environment is empty. For a moment, you wonder whether your work has disappeared again. You run your recovered script, recreate the objects, and check the calculations. This extra test helps you connect a saved script with rebuilding your work in a new session.
+
+:::
+
+::: {.effect-rationale data-meter="learner"}
+
+Recreating the objects from your saved script helps you understand how to rebuild your work in a new session. An additional one-point increase in the learner meter.
+
+:::
+
+::::
 
 :::::
 
@@ -66,51 +109,85 @@ No change is assigned to this meter in this placeholder. Replace this explanatio
 
 ::: {.choice-label}
 
-Placeholder B: ask AI for an explanation and test it with a small example of your own.
+Get the missing code and memos from your classmate.
 
 :::
 
 ::: {.choice-outcome}
 
-Mechanics demonstration: you use an explanation as a starting point and then try an example yourself. This test route increases Learner by one point. Other meters remain unchanged in this example.
+You explain to your classmate that you already completed the assignment but somehow R didn't save your code. You note that you need to leave very soon to meet someone else. Your peer is sympathetic and lets you copy their work. From your point of view, this is totally acceptable because you *did* the work. You copy your peer's work into your `.R` file, save it, and submit on time.
+
+Other classmates see the exchange. When your instructor reviews the submissions, she notices that your memos are identical to your classmate's and questions whose work they represent.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You test an explanation with your own example. This authored test assigns one point for actively checking your understanding.
+You do not learn anything new from copying the script. No change to the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You make it to your personal commitment on time. A one-point increase in the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+While your classmate is sympathetic, you do not have a collaborative exchange. They begin to question your reliability as a study partner. Other peers in the room see you copy. A one-point decrease in the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Your instructor notices that your notes are identical to your classmate's. She begins to question your integrity and your classmate's. A one-point decrease in the instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Peers see copied work submitted as if it were your own. This normalizes bypassing the learning that coursework is meant to demonstrate. A one-point decrease in the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You submit someone else's learning memos as if they were a record of your own work. This practices misleading documentation and copying without acknowledgment. A one-point decrease in the society meter.
 
 :::
+
+:::: {.dice-outcome-source data-result="copied-again"}
+
+::: {.roll-narrative}
+
+Later, someone who saw the exchange copies one of the personal learning memos into their own submission. They present it as a description of checks they performed, even though they did not perform them.
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+The copying practice spreads into another student's account of their work. A second submission now presents checks that were not performed as if they were an honest learning record. An additional one-point decrease in the society meter.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="no-further-use"}
+
+::: {.roll-narrative}
+
+No one passes on the memos from your submission. The earlier consequences of copying remain, with no additional circulation of those learning records.
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+No further circulation of the copied memos occurs in this event. No additional change to the society meter.
+
+:::
+
+::::
 
 :::::
 
@@ -118,49 +195,51 @@ No change is assigned to this meter in this placeholder. Replace this explanatio
 
 ::: {.choice-label}
 
-Placeholder C: use an AI-generated solution and move on without checking your understanding.
+Use an AI-generated solution.
 
 :::
 
 ::: {.choice-outcome}
 
-Mechanics demonstration: the work is finished sooner, but this route includes no practice or check of understanding. Learner decreases by one point and Personal Life increases by one point in this test. A roll then determines whether the scripted follow-up conversation occurs.
+You give AI the assignment instructions and save the returned script. It includes prepared memos explaining the calculations. You leave those explanations in place without working through them, changing them to reflect your own understanding, or acknowledging that AI wrote them.
+
+You compare the script to your classmate's. They are impressed. You submit the assignment on time and leave for your personal commitment with minutes to spare. The file is complete, although you still do not know what happened to yesterday's commands.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You move on without practicing or checking whether you can explain the steps. This authored test represents that missed opportunity with a one-point decrease.
+You already practiced the calculations yesterday, but replacing the script does not help you understand where those commands went or how to preserve your work. No change to the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-Completing the task sooner leaves time available for other responsibilities or connection. This authored test assigns a one-point increase.
+Finishing quickly leaves more time and attention for the person you promised to meet. You even have time to stop to pick up a coffee. A one-point increase in the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Your `.R` script runs without errors during your peer study session. Your classmate is impressed but also curious about how you developed the detailed formatting. No change to the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+No fixed change is assigned to the instructor meter. The dice event determines whether a follow-up conversation reveals that the submitted explanations do not reflect your understanding.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The submitted memos do not reflect your understanding. This weakens the connection between completed coursework and the skills the degree is meant to represent. A one-point decrease in the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You present AI-written explanations as a record of your own understanding without acknowledging their source. This practices misleading documentation. A one-point decrease in the society meter.
 
 :::
 
@@ -168,13 +247,17 @@ No change is assigned to this meter in this placeholder. Replace this explanatio
 
 ::: {.roll-narrative}
 
-In this scripted outcome, the instructor asks about the submitted steps and your character cannot yet explain them. A follow-up conversation is needed. The Course Instructor meter decreases by one test point.
+Before the next class, your instructor asks you to meet with her and explain a command and a memo from your script.
+
+You are unable to explain the reasoning in the prepared memo. You tell her that AI supplied it and that you left it in place without checking your understanding.
+
+The submitted notes gave her an inaccurate picture of your progress. She needs a clearer account before she can rely on those memos to guide your learning.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-This scripted conversation reveals a gap between the submitted work and what the character can explain. This authored test assigns a one-point decrease because more evidence of understanding is needed. Asking a question or having a conversation is not itself a penalty.
+The submitted memos gave your instructor an inaccurate picture of your progress. She now needs a clearer account of what you understand and how you used AI. An additional one-point decrease in the instructor meter.
 
 :::
 
@@ -184,13 +267,15 @@ This scripted conversation reveals a gap between the submitted work and what the
 
 ::: {.roll-narrative}
 
-In this scripted outcome, no follow-up conversation occurs. The Course Instructor meter stays the same. The missed practice and extra personal time already shown still remain part of the story.
+Your instructor does not ask you to explain the script, so the gap between the submitted memos and your understanding remains undiscovered.
+
+There is no additional change to the instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No new event changes the instructor relationship in this scripted outcome. The character's practice and understanding do not depend on whether someone asks about the work.
+No new interaction changes the relationship in this outcome. No additional change to the instructor meter.
 
 :::
 
@@ -202,57 +287,99 @@ No new event changes the instructor relationship in this scripted outcome. The c
 
 ::: {.choice-label}
 
-Placeholder D: work through a course example with a classmate, without AI.
+Rebuild your script with your classmate.
 
 :::
 
 ::: {.choice-outcome}
 
-Mechanics demonstration: you work through an example with another learner. Learner and Colleagues each increase by one point in this test, while the time spent reduces Personal Life by one point.
+You explain the problem and ask your classmate to help reconstruct yesterday's work. Another peer overhears and suggests checking the saved `.Rhistory` file.
+
+You use the recovered commands to rebuild your calculations and write fresh memos explaining them. You add a memo about what happened and acknowledge the help you received.
+
+You save the script, reopen it, and run the commands from top to bottom. Before leaving, you also help check one of your classmate's calculations.
+
+The exchange takes longer than fifteen minutes. You message the person waiting for you, but you still arrive late and have less time together.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-Working through the example gives you practice explaining the steps. This authored test assigns a one-point increase.
+Reconstructing, running, saving, and reopening your script helps you understand how to preserve your work. Explaining the steps gives you a chance to check your understanding. A one-point increase in the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The conversation and practice take time. This authored test assigns a one-point cost to time available for personal life.
+You communicate the delay, but the person waiting for you still loses some of the time you planned to spend together. A one-point decrease in the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-You and a classmate work through the example together. This authored test assigns a one-point increase for that collaborative exchange.
+You work through the problem together and contribute to checking your classmate's script. This reciprocal exchange strengthens your relationship as study partners. A one-point increase in the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Your memo explains the difficulty, the help you received, and what you learned. This gives your instructor a clearer picture of your progress and where further guidance might help. A one-point increase in the instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Your submitted script and explanations represent skills you have practiced and can demonstrate. This contributes to the shared confidence that coursework develops the knowledge a degree represents. A one-point increase in the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Your memos accurately describe your work, the help you received, and how you checked the result. This practices transparent recordkeeping. A one-point increase in the society meter.
 
 :::
+
+:::: {.dice-outcome-source data-result="usual-session"}
+
+::: {.roll-narrative}
+
+At your next study session, you and your classmate compare work as usual. The reciprocal help described above remains part of the relationship; no additional exchange changes it this time.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+Working together already strengthened the relationship in your choice. This event adds no further change to the colleagues meter.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="shared-check"}
+
+::: {.roll-narrative}
+
+At your next study session, your classmate remembers how you checked the recovered script and asks to try that check on their own work. You each run the other's script and catch a missing step together.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+The earlier exchange leads to another reciprocal check of your work. An additional one-point increase in the colleagues meter.
+
+:::
+
+::::
 
 :::::
 
 :::: {.virtue-reflection}
 
-**Module focus: Tenacity.** [After the player sees the consequences, connect this decision to the module's definition of tenacity. Explain how the choice created an opportunity to practice that virtue, overlooked it, or balanced it with another responsibility.]
+**Module focus: Tenacity.**
+
+Tenacity is purposeful persistence in the pursuit of understanding. Here, your goal was a script you could reopen, run, and explain. Once searching the same places stopped helping, another approach moved you forward.
+
+An AI tutor, a classmate, or a course example can help you investigate. A complete file can still leave the original confusion unresolved. Your next step also affected people around you.
 
 ::::
 

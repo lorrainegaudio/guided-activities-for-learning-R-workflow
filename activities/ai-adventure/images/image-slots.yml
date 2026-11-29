@@ -165,3 +165,95 @@ slots:
     credit: ""
     generation_prompt: ""
     approved_on: ""
+  scene-01-tenacity-1:
+    file: "images/scenes/01-tenacity-1.png"
+    alt: ""
+    credit: ""
+    generation_prompt: ""
+    approved_on: ""
+  scene-02-tenacity-2:
+    file: "images/scenes/02-tenacity-2.png"
+    alt: ""
+    credit: ""
+    generation_prompt: ""
+    approved_on: ""
+  scene-03-transparency-1:
+    file: "images/scenes/03-transparency-1.png"
+    alt: ""
+    credit: ""
+    generation_prompt: ""
+    approved_on: ""
+  scene-04-transparency-2:
+    file: "images/scenes/04-transparency-2.png"
+    alt: ""
+    credit: ""
+    generation_prompt: ""
+    approved_on: ""
+  scene-05-courage-1:
+    file: "images/scenes/05-courage-1.png"
+    alt: ""
+    credit: ""
+    generation_prompt: ""
+    approved_on: ""
+  scene-06-courage-2:
+    file: "images/scenes/06-courage-2.png"
+    alt: ""
+    credit: ""
+    generation_prompt: ""
+    approved_on: ""
+  scene-07-autonomy-1:
+    file: "images/scenes/07-autonomy-1.png"
+    alt: ""
+    credit: ""
+    generation_prompt: ""
+    approved_on: ""
+  scene-08-autonomy-2:
+    file: "images/scenes/08-autonomy-2.png"
+    alt: ""
+    credit: ""
+    generation_prompt: ""
+    approved_on: ""
+  scene-09-open-mindedness-1:
+    file: "images/scenes/09-open-mindedness-1.png"
+    alt: ""
+    credit: ""
+    generation_prompt: ""
+    approved_on: ""
+  scene-10-open-mindedness-2:
+    file: "images/scenes/10-open-mindedness-2.png"
+    alt: ""
+    credit: ""
+    generation_prompt: ""
+    approved_on: ""
+  scene-11-curiosity-1:
+    file: "images/scenes/11-curiosity-1.png"
+    alt: ""
+    credit: ""
+    generation_prompt: ""
+    approved_on: ""
+  scene-12-curiosity-2:
+    file: "images/scenes/12-curiosity-2.png"
+    alt: ""
+    credit: ""
+    generation_prompt: ""
+    approved_on: ""
+  scene-13-thoroughness-1:
+    file: "images/scenes/13-thoroughness-1.png"
+    alt: ""
+    credit: ""
+    generation_prompt: ""
+    approved_on: ""
+  scene-14-thoroughness-2:
+    file: "images/scenes/14-thoroughness-2.png"
+    alt: ""
+    credit: ""
+    generation_prompt: ""
+    approved_on: ""
+
+# Shared staging for all fourteen scene illustrations. Lorraine supplies each scene brief.
+scene_series:
+  reference_image: "images/stakeholders/learner.png"
+  reference_notes: |-
+    Use the familiar learner from the approved Learner artwork as the player in every scene. Preserve the short relaxed dark-brown hair, muted teal top, and softly shaded warm tan complexion. Keep the learner in the left foreground, viewed from behind and slightly over the shoulder, facing into the scene toward the right. Keep the face mostly out of view. Preserve this orientation; do not mirror alternate scenes. Other people, places, and actions follow Lorraine's individual scene descriptions. The same scene images serve all four selected RPG characters.
+  framing: "Suggested landscape 3:2, approximately 1536 by 1024 pixels; displayed without cropping."
+  workflow: "One scene at a time. Wait for Lorraine's description and approval before installing its final PNG."

@@ -50,8 +50,8 @@
   font-family: Arial, Helvetica, sans-serif; font-weight: 700;
 }
 #adventure-controls .adventure-book-link:hover { background: #002577; }
-#adventure-controls .adventure-save-controls { display: inline-flex; align-items: center; gap: .1rem; }
-#adventure-controls .adventure-save-label {
+#adventure-controls :is(.adventure-save-controls, .adventure-sound-controls) { display: inline-flex; align-items: center; gap: .1rem; }
+#adventure-controls :is(.adventure-save-label, .adventure-sound-label) {
   display: inline-flex; align-items: center; min-height: 44px; gap: .4rem;
   margin: 0; font: inherit; white-space: nowrap; cursor: pointer;
 }
@@ -178,7 +178,32 @@
 #ai-adventure .adventure-reference { margin-block: .75rem 1rem; overflow-wrap: anywhere; }
 
 
+/* Scene illustrations support the story and are informational, rather than actions. */
+#ai-adventure .adventure-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+  margin-block: 1rem 1.25rem;
+}
+#ai-adventure :is(.adventure-scene-text, .adventure-scene-image) { min-width: 0; }
+#ai-adventure .adventure-scene-text > :last-child { margin-bottom: 0; }
+#ai-adventure .adventure-scene-image > p { margin: 0; }
+#ai-adventure .adventure-scene-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .5rem;
+}
+#ai-adventure .adventure-scene-image .adventure-image-slot {
+  aspect-ratio: 3 / 2;
+  min-height: 10rem;
+  margin-bottom: 0;
+}
+
 @media (max-width: 760px) {
+  #ai-adventure .adventure-scene { grid-template-columns: 1fr; gap: 1rem; }
+  #ai-adventure .adventure-scene-image { width: min(100%, 30rem); justify-self: center; }
   #ai-adventure .adventure-grid { grid-template-columns: 1fr; }
   #ai-adventure .adventure-stakeholder-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #ai-adventure #adventure-meters { grid-template-columns: repeat(2, minmax(0, 1fr)); }

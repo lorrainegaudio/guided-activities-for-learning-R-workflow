@@ -2,13 +2,20 @@
 
 :::: {.vignette-story}
 
-**Placeholder scene 5**
+**Scene 5: Is it just me?**
 
-[Describe one difficulty a beginning R student encounters during this part of the course. Include the task, the obstacle, and what the character needs to accomplish.]
+Your instructor is demonstrating this week's lesson: turning an R Notebook into an HTML report. The notebook contains a YAML header, headings, and code chunks. This time, it will not knit.
 
-[Add the competing responsibilities or relationships needed to understand the decision. Keep the character's background consistent with the selected character.]
+"What do you think might be causing this?" she asks. "Based on what we've learned, what would you check?"
 
-The four routes below are placeholders. Their score changes are currently zero while this situation is being developed.
+You think you might have an explanation, but you are not certain. No one has answered yet. You wonder whether your guess will sound silly.
+
+::::
+
+<!-- Scene illustration: add the approved PNG at the path in images/image-slots.yml. -->
+:::: {.vignette-image}
+
+`r adventure_image("scene-05-courage-1")`
 
 ::::
 
@@ -16,51 +23,85 @@ The four routes below are placeholders. Their score changes are currently zero w
 
 ::: {.choice-label}
 
-Placeholder A: ask AI for a hint, then take the next step yourself.
+Check with the chatbot before offering an answer.
 
 :::
 
 ::: {.choice-outcome}
 
-[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]
+Sitting in class, you show the course tutor the example and ask why it will not knit. It points out a missing closing quotation mark in the YAML title and explains why that prevents the report from being created.
+
+By the time you finish reading the response, your instructor has corrected the YAML and moved on. The explanation helps you understand the problem, but you do not share your idea or ask about the pound signs you noticed outside the code chunks.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You gain some understanding from the demonstration and the chatbot's explanation. A one-point increase in the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+This exchange takes place during class and does not change your time or relationships outside the course. No change to the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You do not exchange ideas with classmates during this part of the lesson. No change to the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Your instructor does not hear your question or explanation in this outcome. No change to the instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+No additional change to the university meter is assigned in this outcome.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+No change is assigned to the society meter in this outcome.
 
 :::
+
+:::: {.dice-outcome-source data-result="explanation-stays-familiar"}
+
+::: {.roll-narrative}
+
+The remaining examples focus on other parts of the notebook, so you do not encounter another quotation-mark problem during this lesson. You keep the understanding gained from the chatbot's explanation, with no additional opportunity to apply it here.
+
+:::
+
+::: {.effect-rationale data-meter="learner"}
+
+The original learner increase accounts for understanding the explanation. This encounter supplies no further practice with that error. No additional change to the learner meter.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="recognize-yaml-pattern"}
+
+::: {.roll-narrative}
+
+Later in the lesson, another example has an unmatched quotation mark in its YAML header. This time you recognize the pattern and can follow why the correction allows the report to knit. Seeing the explanation applied to a second example makes the connection clearer.
+
+:::
+
+::: {.effect-rationale data-meter="learner"}
+
+A second example lets you connect the explanation to a recognizable YAML pattern. That reinforces your understanding beyond the first explanation. An additional one-point increase in the learner meter.
+
+:::
+
+::::
 
 :::::
 
@@ -68,51 +109,91 @@ No change is assigned to this meter in this placeholder. Replace this explanatio
 
 ::: {.choice-label}
 
-Placeholder B: ask AI to explain or compare approaches, then test your understanding.
+Share your guess, even though you are unsure.
 
 :::
 
 ::: {.choice-outcome}
 
-[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]
+You raise your hand. "Is it because those pound signs aren't inside a code chunk?"
+
+Last chapter, you learned to move your memos outside code chunks and remove their comment prefixes. Now the instructor has added pound signs outside the chunks. You thought those signs belonged only inside R code.
+
+"That's a useful question," your instructor says. She points to `# Notebook set up` and `## Markdown structure`. Outside a code chunk, these are Markdown headings. The number of pound signs sets the heading level. Inside an R code chunk, a pound sign starts a comment that R ignores. Ordinary memo paragraphs outside chunks do not need a pound sign.
+
+The headings are not causing this knit failure. Your instructor finds the missing closing quotation mark in the YAML title, corrects it, and knits the report. She shows how the heading levels organize the rendered HTML report.
+
+A classmate says they had also wondered why the pound signs were back. Your guess did not identify the original problem, but it prompted a clarification that helped both of you.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Your question leads to an explanation of the YAML error, heading levels, and R comments. You learn from investigating an uncertain guess. A two-point increase in the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+This exchange takes place during class and does not change your time or relationships outside the course. No change to the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Your question helps a classmate work through the same confusion and contributes to the shared discussion. A one-point increase in the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Your instructor appreciates your engagement and gains a clearer picture of what students find confusing. A one-point increase in the instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Your contribution helps the class learn together and strengthens its educational community. A one-point increase in the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+No change is assigned to the society meter in this outcome.
 
 :::
+
+:::: {.dice-outcome-source data-result="discussion-moves-on"}
+
+::: {.roll-narrative}
+
+The classmate who shared your confusion thanks you, and the demonstration continues. The benefit of helping one another understand the distinction is already included in your choice. No further exchange develops in this encounter.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+The original increase includes your contribution to the shared clarification. This outcome adds no further collaboration. No additional change to the colleagues meter.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="question-starts-study-connection"}
+
+::: {.roll-narrative}
+
+After class, the student who shared your confusion approaches you. They say your question made it easier to admit what they did not understand and invite you to compare notebook examples together. The brief classroom exchange becomes an opening for future collaboration.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+A classmate responds to your openness by inviting a further exchange of ideas. This creates an additional connection beyond the clarification during class. An additional one-point increase in the colleagues meter.
+
+:::
+
+::::
 
 :::::
 
@@ -120,51 +201,85 @@ No change is assigned to this meter in this placeholder. Replace this explanatio
 
 ::: {.choice-label}
 
-Placeholder C: delegate part of the task to AI and decide how to use its output.
+Keep your guess to yourself and follow the demonstration.
 
 :::
 
 ::: {.choice-outcome}
 
-[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]
+You stay silent and let the demonstration continue. Your instructor identifies the missing quotation mark in the YAML and corrects it. The report knits successfully.
+
+You watch the fix, but you do not ask why the notebook has pound signs outside its code chunks. Your own question remains unspoken as the class moves to the next example.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You watch the demonstration without investigating or testing the idea that concerned you. No additional learner gain is assigned in this scene. No change to the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+This exchange takes place during class and does not change your time or relationships outside the course. No change to the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You do not exchange ideas with classmates during this part of the lesson. No change to the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Your instructor does not hear your uncertainty in this outcome. No change to the instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+No change is assigned to the university meter in this outcome.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+No change is assigned to the society meter in this outcome.
 
 :::
+
+:::: {.dice-outcome-source data-result="confusion-carries-forward"}
+
+::: {.roll-narrative}
+
+The next example introduces another heading outside a code chunk. Still unsure how headings differ from R comments, you misread the notebook's structure and have trouble following which explanation belongs with which code. The unresolved question now interferes with the next part of the lesson.
+
+:::
+
+::: {.effect-rationale data-meter="learner"}
+
+A later example depends on the distinction you left unresolved. The growing confusion makes it harder to interpret the notebook's structure. A one-point decrease in the learner meter from this chance event.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="question-does-not-block-next-step"}
+
+::: {.roll-narrative}
+
+The next example focuses on a familiar calculation. Your uncertainty about the pound signs remains, but it does not obstruct that calculation in this encounter. You follow along without resolving the earlier question.
+
+:::
+
+::: {.effect-rationale data-meter="learner"}
+
+The question remains unresolved, but the next example does not depend on that distinction. No additional change to the learner meter.
+
+:::
+
+::::
 
 :::::
 
@@ -172,57 +287,99 @@ No change is assigned to this meter in this placeholder. Replace this explanatio
 
 ::: {.choice-label}
 
-Placeholder D: use a course resource or ask a person for help, without AI.
+Watch the recording from home. You slept in today.
 
 :::
 
 ::: {.choice-outcome}
 
-[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]
+You did not attend class today. You slept in, thinking, "This class is pretty easy. I'm sure I can figure it out on my own."
+
+Later, you watch the instructor's recording from home. You see the failed knit and hear her invite the class to suggest a cause. You let the video continue through the YAML correction without pausing to test your own idea.
+
+You have had some extra rest and can work through the course material on your own schedule.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You watch the recorded demonstration without testing or discussing your own explanation in this scene. No additional learner gain is assigned. No change to the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Sleeping in gives you extra rest and time at home. A one-point increase in the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You do not interact with classmates during this lesson. No change to the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Attendance is optional. You do not have an interaction with your instructor during this lesson. No change to the instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+No change is assigned to the university meter in this outcome.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+No change is assigned to the society meter in this outcome.
 
 :::
+
+:::: {.dice-outcome-source data-result="unexpected-interruption"}
+
+::: {.roll-narrative}
+
+After you watch the recording, an unexpected household task takes up a break you had planned for yourself. You keep the extra rest from sleeping in, but another personal activity has to wait.
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+The unexpected task reduces the time available for another personal activity. An additional one-point decrease in the personal life meter offsets the earlier rest benefit.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="uninterrupted-morning"}
+
+::: {.roll-narrative}
+
+No unexpected demand takes up the personal time you had planned. You keep the extra rest and flexibility already included in your choice. There is no additional score change.
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+The original increase includes the extra rest and flexible schedule. No further event changes that benefit. No additional change to the personal life meter.
+
+:::
+
+::::
 
 :::::
 
 :::: {.virtue-reflection}
 
-**Module focus: Courage.** [After the player sees the consequences, connect this decision to the module's definition of courage. Explain how the choice created an opportunity to practice that virtue, overlooked it, or balanced it with another responsibility.]
+**Module focus: Courage.**
+
+Sharing an unfinished idea can feel vulnerable. You may worry about asking a silly question or giving an incorrect answer.
+
+In this scene, a tentative guess gives the instructor a chance to explain a distinction that more than one student finds confusing. Being willing to speak before you are certain creates an opportunity to learn together.
+
+Courage can mean offering a reasonable possibility, acknowledging uncertainty, and being willing to learn from the response.
 
 ::::
 

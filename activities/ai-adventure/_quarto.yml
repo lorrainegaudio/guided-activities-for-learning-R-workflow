@@ -8,6 +8,8 @@ project:
     - game.js
     - game.css
     - images/**/*.png
+    - audio/**/*.ogg
+    - audio/*-LICENSE.txt
 
 website:
   title: "Human-Centered AI Adventure"

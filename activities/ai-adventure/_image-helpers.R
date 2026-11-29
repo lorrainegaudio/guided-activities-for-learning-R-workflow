@@ -24,6 +24,8 @@ adventure_image <- function(id) {
   } else {
     label <- if (id %in% c("paladin", "tinkerer", "bard", "rogue")) {
       "Portrait to come"
+    } else if (startsWith(id, "scene-")) {
+      "Scene illustration to come"
     } else {
       "Image to come"
     }

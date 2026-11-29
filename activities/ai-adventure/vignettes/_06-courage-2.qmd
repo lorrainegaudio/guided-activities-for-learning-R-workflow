@@ -2,13 +2,22 @@
 
 :::: {.vignette-story}
 
-**Placeholder scene 6**
+**Scene 6: Everyone's doing it**
 
-[Describe one difficulty a beginning R student encounters during this part of the course. Include the task, the obstacle, and what the character needs to accomplish.]
+Your study group has gathered around a library table to work on the Missing Values Practice Space.
 
-[Add the competing responsibilities or relationships needed to understand the decision. Keep the character's background consistent with the selected character.]
+A classmate turns their laptop toward the group. "The chatbot finished the whole notebook. It even wrote the reflections." Another student asks for the prompt. The group is getting ready to submit the generated files without working through the tasks.
 
-The four routes below are placeholders. Their score changes are currently zero while this situation is being developed.
+The assignment asks each of you to check the results and explain your own reasoning. These are people you like studying with. Saying something could change the mood at the table.
+
+What do you do?
+
+::::
+
+<!-- Scene illustration: add the approved PNG at the path in images/image-slots.yml. -->
+:::: {.vignette-image}
+
+`r adventure_image("scene-06-courage-2")`
 
 ::::
 
@@ -16,51 +25,87 @@ The four routes below are placeholders. Their score changes are currently zero w
 
 ::: {.choice-label}
 
-Placeholder A: ask AI for a hint, then take the next step yourself.
+Bring your concern to the instructor.
 
 :::
 
 ::: {.choice-outcome}
 
-[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]
+You tell the group that you are going to ask the instructor how to handle the situation. They feel you have gone around them, and the conversation becomes uncomfortable.
+
+You describe what you saw and what your classmates said. Your instructor appreciates the factual account and arranges a follow-up before accepting the work.
+
+You spend part of the evening worrying about your next encounter with the group. You have addressed the integrity concern, but you have not worked through the missing-values exercise during this exchange.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You raise an integrity concern without investigating the R calculations during this exchange. No change to the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The tension follows you into your evening and makes it harder to relax. A one-point decrease in the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Your classmates feel that you took the concern outside the group before discussing it with them. The initial strain weakens the study relationship. A one-point decrease in the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Your factual account helps your instructor identify a concern and decide how to respond. A one-point increase in the instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Your instructor requests a follow-up before accepting the work. This addresses a risk without demonstrating new shared understanding in this encounter. No change to the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The concern is brought forward for review. No new checked data explanation or wider recordkeeping practice is developed in this exchange. No change to the society meter.
 
 :::
+
+:::: {.dice-outcome-source data-result="guided-reset"}
+
+::: {.roll-narrative}
+
+An instructor-guided conversation helps the group understand why you raised the concern. Your classmates are still uncomfortable with what happened, but they are willing to study with you again.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+The conversation repairs the initial strain enough for collaboration to resume. An additional one-point increase in the colleagues meter.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="left-out"}
+
+::: {.roll-narrative}
+
+The group remains resentful. When the next study meeting is arranged, you are left out. The instructor's follow-up still goes ahead, but your place in the group has become less secure.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+Being excluded from the next meeting adds a new loss of collaboration beyond the initial disagreement. An additional one-point decrease in the colleagues meter.
+
+:::
+
+::::
 
 :::::
 
@@ -68,51 +113,101 @@ No change is assigned to this meter in this placeholder. Replace this explanatio
 
 ::: {.choice-label}
 
-Placeholder B: ask AI to explain or compare approaches, then test your understanding.
+Try the same approach and finish with the group.
 
 :::
 
 ::: {.choice-outcome}
 
-[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]
+You use the shared prompt. The chatbot supplies your code and first-person reflections. You submit the notebook without working through the calculations or performing the checks described.
+
+Everyone finishes quickly. You have time for personal plans, and you avoid an uncomfortable conversation. However, the group has replaced practice with files that give an inaccurate picture of its understanding.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You bypass practice interpreting the code and evaluating its results. The submitted notebook leaves the learning gap unresolved. A one-point decrease in the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Finishing quickly leaves time and energy for your personal plans. A two-point increase in the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Going along with the group avoids immediate conflict, but this exchange does not develop more dependable collaboration. No fixed change to the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+No fixed change is assigned to the instructor meter. The dice event determines whether the group's submissions receive a follow-up.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The submitted work claims skills and understanding that the group has not demonstrated. This weakens the connection between completed coursework and what the degree represents. A one-point decrease in the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You submit unchecked analysis and reflections that misrepresent how the work was produced. This reinforces habits that undermine trustworthy data communication. A one-point decrease in the society meter.
 
 :::
+
+:::: {.dice-outcome-source data-result="no-follow-up"}
+
+::: {.roll-narrative}
+
+No follow-up occurs during this review. Your instructor accepts the group's detailed reflections as an accurate account of its work and takes the submissions to show good progress.
+
+Her increased confidence rests on an inaccurate picture of how the work was produced.
+
+:::
+
+::: {.effect-rationale data-meter="instructor"}
+
+Your instructor takes the complete-looking submission as evidence of your progress. An additional one-point increase in the instructor meter, representing misplaced confidence.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="group-follow-up"}
+
+::: {.roll-narrative}
+
+Your instructor asks everyone in the study group to explain parts of their submitted work. The follow-up reveals that the reflections do not describe work the group actually performed. You and your classmates acknowledge how the notebooks were produced.
+
+Her confidence in the group's submitted learning records decreases. Everyone is required to redo the practice. Redoing your work takes up another personal break you had planned, and some group members blame one another for the situation.
+
+:::
+
+::: {.effect-rationale data-meter="instructor"}
+
+The follow-up reveals that your submission, along with your classmates' submissions, misrepresented the work behind it. An additional two-point decrease in the instructor meter.
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+Redoing the practice takes time from another planned personal activity. An additional one-point decrease in the personal life meter.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+Blaming one another after the follow-up strains the group's trust and willingness to collaborate. An additional one-point decrease in the colleagues meter.
+
+:::
+
+::::
 
 :::::
 
@@ -120,51 +215,99 @@ No change is assigned to this meter in this placeholder. Replace this explanatio
 
 ::: {.choice-label}
 
-Placeholder C: delegate part of the task to AI and decide how to use its output.
+Tell the group those records should not be submitted.
 
 :::
 
 ::: {.choice-outcome}
 
-[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]
+You point to the generated notebooks. "We shouldn't submit work we haven't done ourselves. We need to stop and work through the assignment."
+
+Your classmates feel criticized. The discussion turns toward whether you are judging them, and no one works through the calculations. You decline to use the generated reflections and keep your work separate. The group has not yet decided what to do with its files.
+
+You have stated your concern, but the exchange leaves tension in the group and follows you into your personal time.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The exchange focuses on the disagreement rather than investigating the R calculations. No change to the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The disagreement occupies your attention after the study session and makes it harder to relax. A one-point decrease in the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Your classmates feel criticized, and the initial exchange leaves the study relationship strained. A one-point decrease in the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Your instructor is not involved in this exchange. No change to the instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You do not submit the generated notebook. The dice event determines whether the group continues with those submissions. No fixed change to the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You decline to adopt the unchecked explanations. The dice event determines whether the group submits the misleading records. No fixed change to the society meter.
 
 :::
+
+:::: {.dice-outcome-source data-result="concern-dismissed"}
+
+::: {.roll-narrative}
+
+The group dismisses your concern and submits the unchecked notebooks anyway. You are excluded from the next study meeting.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+Exclusion from the next meeting adds a further loss of collaboration beyond the initial disagreement. An additional one-point decrease in the colleagues meter.
+
+:::
+
+::: {.effect-rationale data-meter="university"}
+
+The group submits completed-looking work without demonstrating the learning it claims to represent. An additional one-point decrease in the university meter.
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+The group's submitted accounts present unchecked work as if it had been carried out and understood. This extends the practice of misleading data communication. An additional one-point decrease in the society meter.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="submissions-paused"}
+
+::: {.roll-narrative}
+
+A classmate acknowledges your point. The group withdraws the invented reflections and pauses submission. They decide to work through the exercise before turning it in. Some of the initial tension eases, although the calculations have not yet been revisited in this encounter.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+Acknowledging your concern repairs the initial strain enough for the group to continue working together. An additional one-point increase in the colleagues meter.
+
+:::
+
+::::
 
 :::::
 
@@ -172,57 +315,99 @@ No change is assigned to this meter in this placeholder. Replace this explanatio
 
 ::: {.choice-label}
 
-Placeholder D: use a course resource or ask a person for help, without AI.
+Ask the group to compare how everyone is using AI.
 
 :::
 
 ::: {.choice-outcome}
 
-[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]
+You say, "Could we compare what we're asking AI to do? Which parts are helping us understand the code?"
+
+Someone describes asking for explanations. Another admits accepting complete answers because they are overwhelmed. You suggest trying one of the calculations together.
+
+The group checks the missing values and compares what happens with `mean(scores)` and `mean(scores, na.rm = TRUE)`. Each person runs the checks, explains the results in their own words, and identifies the assistance they used. The invented reflections are replaced with accounts of work actually performed.
+
+You leave with a better understanding of the lesson and more confidence that you can talk openly with this group. The supportive exchange leaves you more at ease when you return to your personal plans.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The conversation leads you back to checking the missing values, testing the calculations, and explaining the results yourself. A two-point increase in the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The supportive conversation eases your concern about the group and leaves you more at ease during your personal time. A one-point increase in the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You compare approaches openly and contribute to one another's understanding. A one-point increase in the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Your instructor is not directly involved in this exchange. No change to the instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The group replaces unearned submissions with learning it can explain and demonstrate. This strengthens the educational community and confidence in what its coursework represents. A one-point increase in the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You check AI-assisted work and communicate how the results were produced honestly. This puts data literacy and transparent communication into practice. A one-point increase in the society meter.
 
 :::
+
+:::: {.dice-outcome-source data-result="useful-discussion"}
+
+::: {.roll-narrative}
+
+The group finishes the session with the learning and relationship benefits already described. No further exchange changes the relationship in this event.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+The benefits of this discussion are included in the fixed choice effects. No additional change to the colleagues meter.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="shared-check-routine"}
+
+::: {.roll-narrative}
+
+At the next meeting, another member openly brings an AI-generated explanation they cannot verify. The group works through it together. Your earlier conversation has made it easier to admit uncertainty and ask for a shared check.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+A later exchange builds a more dependable study relationship through openness and mutual help. An additional one-point increase in the colleagues meter.
+
+:::
+
+::::
 
 :::::
 
 :::: {.virtue-reflection}
 
-**Module focus: Courage.** [After the player sees the consequences, connect this decision to the module's definition of courage. Explain how the choice created an opportunity to practice that virtue, overlooked it, or balanced it with another responsibility.]
+**Module focus: Courage.**
+
+Courage can involve risking disagreement with people whose company matters to you. Naming a concern, seeking guidance, and inviting an honest conversation can each require courage.
+
+In this scene, an open conversation becomes a learning opportunity because the group returns to the code, checks its claims, and describes what actually happened. The question is how your response serves understanding, honest work, and the people affected.
 
 ::::
 

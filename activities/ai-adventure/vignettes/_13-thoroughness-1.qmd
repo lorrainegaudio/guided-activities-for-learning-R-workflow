@@ -8,7 +8,14 @@
 
 [Add the competing responsibilities or relationships needed to understand the decision. Keep the character's background consistent with the selected character.]
 
-The four routes below are placeholders. Their score changes are currently zero while this situation is being developed.
+The four routes below are placeholders. Fixed choice effects are currently zero. Each route includes a temporary D6 event: 1-3 decreases Society by one point; 4-6 increases Society by one point. Replace these example effects and explanations as the situation is developed.
+
+::::
+
+<!-- Scene illustration: add the approved PNG at the path in images/image-slots.yml. -->
+:::: {.vignette-image}
+
+`r adventure_image("scene-13-thoroughness-1")`
 
 ::::
 
@@ -62,6 +69,38 @@ No change is assigned to this meter in this placeholder. Replace this explanatio
 
 :::
 
+:::: {.dice-outcome-source data-result="needs-attention"}
+
+::: {.roll-narrative}
+
+[Describe an unexpected circumstance in which a gap in the work or its explanation reaches another person. Connect the event to this choice and explain what becomes harder to understand or check.]
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+Temporary dice effect: a one-point decrease in the society meter. Replace this with a situation-specific explanation of how the event affects data literacy or trustworthy communication.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="helps-others"}
+
+::: {.roll-narrative}
+
+[Describe an unexpected opportunity for another person to use a checked result or clear explanation from this choice. Explain how they can follow the reasoning or check the work.]
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+Temporary dice effect: a one-point increase in the society meter. Replace this with a situation-specific explanation of how the event supports data literacy or trustworthy communication.
+
+:::
+
+::::
+
 :::::
 
 ::::: {.choice-source data-choice="b"}
@@ -113,6 +152,38 @@ No change is assigned to this meter in this placeholder. Replace this explanatio
 No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
 
 :::
+
+:::: {.dice-outcome-source data-result="needs-attention"}
+
+::: {.roll-narrative}
+
+[Describe an unexpected circumstance in which a gap in the work or its explanation reaches another person. Connect the event to this choice and explain what becomes harder to understand or check.]
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+Temporary dice effect: a one-point decrease in the society meter. Replace this with a situation-specific explanation of how the event affects data literacy or trustworthy communication.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="helps-others"}
+
+::: {.roll-narrative}
+
+[Describe an unexpected opportunity for another person to use a checked result or clear explanation from this choice. Explain how they can follow the reasoning or check the work.]
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+Temporary dice effect: a one-point increase in the society meter. Replace this with a situation-specific explanation of how the event supports data literacy or trustworthy communication.
+
+:::
+
+::::
 
 :::::
 
@@ -166,6 +237,38 @@ No change is assigned to this meter in this placeholder. Replace this explanatio
 
 :::
 
+:::: {.dice-outcome-source data-result="needs-attention"}
+
+::: {.roll-narrative}
+
+[Describe an unexpected circumstance in which a gap in the work or its explanation reaches another person. Connect the event to this choice and explain what becomes harder to understand or check.]
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+Temporary dice effect: a one-point decrease in the society meter. Replace this with a situation-specific explanation of how the event affects data literacy or trustworthy communication.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="helps-others"}
+
+::: {.roll-narrative}
+
+[Describe an unexpected opportunity for another person to use a checked result or clear explanation from this choice. Explain how they can follow the reasoning or check the work.]
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+Temporary dice effect: a one-point increase in the society meter. Replace this with a situation-specific explanation of how the event supports data literacy or trustworthy communication.
+
+:::
+
+::::
+
 :::::
 
 ::::: {.choice-source data-choice="d"}
@@ -217,6 +320,38 @@ No change is assigned to this meter in this placeholder. Replace this explanatio
 No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
 
 :::
+
+:::: {.dice-outcome-source data-result="needs-attention"}
+
+::: {.roll-narrative}
+
+[Describe an unexpected circumstance in which a gap in the work or its explanation reaches another person. Connect the event to this choice and explain what becomes harder to understand or check.]
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+Temporary dice effect: a one-point decrease in the society meter. Replace this with a situation-specific explanation of how the event affects data literacy or trustworthy communication.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="helps-others"}
+
+::: {.roll-narrative}
+
+[Describe an unexpected opportunity for another person to use a checked result or clear explanation from this choice. Explain how they can follow the reasoning or check the work.]
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+Temporary dice effect: a one-point increase in the society meter. Replace this with a situation-specific explanation of how the event supports data literacy or trustworthy communication.
+
+:::
+
+::::
 
 :::::
 

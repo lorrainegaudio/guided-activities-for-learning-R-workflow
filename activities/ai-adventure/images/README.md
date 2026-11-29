@@ -1,6 +1,6 @@
 # Adventure artwork
 
-This is the home for the game's ten approved illustrations. Work on one image at a time with Lorraine. The artwork's style and subjects are still to be discussed. The game keeps its existing placeholders until the corresponding image file is present at render time.
+This is the home for the game's stakeholder, character, and scene illustrations. Work on one image at a time with Lorraine. The approved Learner illustration establishes the shared visual style; Lorraine will describe the subjects and actions for each new scene. The game keeps its existing placeholders until the corresponding image file is present at render time.
 
 ## Final destinations
 
@@ -38,7 +38,7 @@ A square composition is a practical starting point for these cards; 1024 by 1024
 
 Keep all four characters welcoming and equally legitimate choices. Do not use moralized lighting, villain imagery, or demographic stereotypes to rank their relationship with AI. Discuss the people and scenes with Lorraine rather than assigning age, race, gender, disability, or body type based on a role name. Stakeholder pictures may be scenes or symbolic illustrations rather than individual portraits.
 
-The first approved image can become a reference for visual consistency across later images. Record the chosen style and reference in the top `style` section of `image-slots.yml`. Do not infer that a suggested style has already been approved.
+Use the approved Learner illustration as the reference for visual consistency across later images. Its style and reference are recorded in the top `style` section of `image-slots.yml`; the shared player orientation for scenes is recorded under `scene_series`. Discuss each new scene with Lorraine before generating it.
 
 ## Local render
 
@@ -51,3 +51,12 @@ quarto render activities/ai-adventure/index.qmd --to html
 Then refresh the local game. An image copied after the last render will still show its placeholder until the next render. The renderer adds an image content hash to its URL to help the browser pick up an approved replacement.
 
 Do not edit generated HTML, deploy, commit, or push unless separately requested.
+
+
+## Scene illustrations
+
+The fourteen scene destinations are listed in [scenes/README.md](scenes/README.md). Their filenames match the vignette order, from `scenes/01-tenacity-1.png` to `scenes/14-thoroughness-2.png`. Each is registered in `image-slots.yml` and connected to its vignette's `.vignette-image` block.
+
+On wider screens, scene text sits on the left and its illustration on the right; choices occupy the space below both. On smaller screens the order is text, illustration, then choices. Scene images are informational and do not lift or act as links.
+
+All fourteen illustrations use the familiar learner from `stakeholders/learner.png`, viewed from behind and over the shoulder in the left foreground, facing right into the scene. Match the approved learner and orientation throughout. Lorraine will describe each scene; work on one image at a time and install it only after approval. See `scene_series` in `image-slots.yml` for the shared reference and composition notes.

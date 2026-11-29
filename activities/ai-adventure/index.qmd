@@ -42,6 +42,16 @@ adventure_js_version <- unname(tools::md5sum("game.js"))
 adventure_css_version <- unname(tools::md5sum("game.css"))
 cat('<link rel="stylesheet" href="game.css?v=', adventure_css_version, '">\n',
     '<script src="game.js?v=', adventure_js_version, '" defer></script>\n', sep = "")
+# Optional short effects are local assets; changing a file refreshes its URL on render.
+adventure_sounds <- c(selection = "audio/selection.ogg", dice = "audio/dice-roll.ogg")
+for (sound_name in names(adventure_sounds)) {
+  sound_path <- adventure_sounds[[sound_name]]
+  if (file.exists(sound_path)) {
+    sound_version <- unname(tools::md5sum(sound_path))
+    cat('<audio id="adventure-sound-', sound_name, '" preload="none" aria-hidden="true" src="',
+        sound_path, '?v=', sound_version, '"></audio>\n', sep = "")
+  }
+}
 ```
 
 ::: {#ai-adventure}
@@ -52,6 +62,13 @@ cat('<link rel="stylesheet" href="game.css?v=', adventure_css_version, '">\n',
   <label class="adventure-save-label"><input id="save-progress" type="checkbox" aria-describedby="storage-status"> Save progress</label>
   <button id="save-progress-help" class="adventure-saving-help" type="button" aria-label="About saving progress" aria-expanded="false"><span aria-hidden="true">?</span></button>
   </span>
+  <span class="adventure-sound-controls">
+  <label class="adventure-sound-label"><input id="sound-effects" type="checkbox" aria-describedby="sound-effects-summary"> Sound effects</label>
+  <button id="sound-effects-help" class="adventure-saving-help" type="button" aria-label="About sound effects" aria-expanded="false"><span aria-hidden="true">?</span></button>
+  </span>
+  <span id="sound-effects-summary" class="adventure-sr-only">Optional short selection and dice sounds. Sound starts off each time the page opens.</span>
+  <!-- EDIT SOUND HELP HERE. Keep this paragraph's id and the button above. -->
+  <p id="sound-effects-help-text" hidden>Turn on sounds for extra feedback. Turn them off if you prefer quiet, share a space, or want to hear a screen reader more clearly. Every choice and result is also shown in text, so you can play fully with sound off.</p>
   <!-- EDIT SAVING HELP HERE. Keep this paragraph's id and the button above. -->
   <p id="save-progress-help-text" hidden>Save your character, choices, meters, dice results, and position in this browser for seven days after your last game action. Nothing is sent to your instructor. Uncheck Save progress to remove the saved copy.</p>
   <p id="storage-status" class="adventure-sr-only" role="status" aria-live="polite">Saving is off. Your choices stay together while this page is open.</p>

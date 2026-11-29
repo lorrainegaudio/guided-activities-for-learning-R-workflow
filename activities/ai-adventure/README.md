@@ -42,11 +42,11 @@ For the already-rendered local copy, open `.quarto/adventure-preview/activities/
 | `_conclusion.qmd` | Closing explanation and reflection prompts |
 | `_references.qmd` | Full references in the shared collapsible Sources and references section |
 | `templates/_vignette.qmd` | A copyable outline for a future vignette |
-| `settings.yml` | Meter definitions, character starting points, sequence, score changes, and optional dice |
+| `settings.yml` | Meter definitions, character starting points, sequence, fixed score changes, and dice for every choice |
 | `index.qmd` | Assembles the game; contains the compact controls and saving-help wording |
 | `game.js` | Shared interaction, scoring, browser saving, and progression |
 | `game.css` | Styling confined to the activity |
-| `images/image-slots.yml` | Ten final image paths, alt text, credits, prompts, and approval dates |
+| `images/image-slots.yml` | Stakeholder, character, and fourteen scene-image paths, alt text, credits, prompts, and approval dates |
 | `images/README.md` | Image destinations and the one-at-a-time illustration workflow |
 | `_image-helpers.R` | Loads approved image files during rendering; keeps placeholders for missing files |
 
@@ -103,7 +103,7 @@ Scores are stored from 0 to 20 and displayed as percentages. For example, 6/20 d
 
 The six meters are Learner, Personal Life, Colleagues, Course Instructor, University, and Society. Do not infer R competence from AI experience or reduce trust solely because a character prefers privacy.
 
-Ordinary choice effects occur once when the choice is committed. Optional dice effects occur once after the roll. A roll affects only the scripted event it represents. In the first scene, the missed practice occurs regardless of whether the follow-up conversation occurs.
+Fixed choice effects occur once when the choice is committed. Every choice now includes one dice event, whose effects occur once after the roll. A roll affects only the scripted event it represents. In the first scene, the missed practice occurs regardless of whether the follow-up conversation occurs.
 
 A choice with `dice` defines the number of sides and an outcome for every possible face. Each outcome has an id, label, faces, and effects. Its prose lives inside that choice's matching `.dice-outcome-source`. Every nonzero dice effect needs its own rationale there. The prototype odds are fictional design choices, not estimates of real detection.
 
@@ -130,7 +130,7 @@ Before assigning the completed game, test keyboard-only play, screen-reader read
 - Confirm character wording and any differences in their starting points.
 - Write fourteen course-specific situations and their four choices.
 - Agree on the stakeholder effects and explain every change.
-- Define which choices have chance events and justify their fictional odds.
+- Tailor each choice's chance event and justify its fictional odds.
 - Develop ending descriptions from actual accumulated story events.
 - Check possible paths before treating score thresholds as meaningful.
 - Review accessibility and the final publishing configuration before making the activity live.
@@ -148,3 +148,48 @@ Use an author–year link beside the supported claim in the stakeholder detail, 
 The popup preserves paragraphs and links. Open a stakeholder name with the keyboard, then press Tab or Arrow Down to enter its first citation link. Shift+Tab returns to the name. Escape closes the popup and returns focus when appropriate. Source links open in a separate tab so the current game stays open. The saving help uses the same shared help system.
 
 After editing any included QMD or settings file, render `activities/ai-adventure/index.qmd` and refresh the local game to see the latest version. Saving an included file does not reliably trigger the book preview to rebuild this activity.
+
+
+## Dice feedback flow
+
+A choice with a chance event first shows **Decision recorded** and a separate **A chance event** card. No score table appears until the die has been rolled. After the roll, one table shows all six relationships from before the decision to their final values, including both the choice and the dice event. Outcome-specific explanations replace pending-roll instructions; when both stages affect a relationship, both reasons appear together. The same combined table appears in the ending's decision history.
+
+Choice effects still commit once when the choice is made. Dice effects commit once when rolled. Saving and refreshing preserve pending or completed rolls; this display change does not change the scoring, odds, or forward-only progression. Score limits are applied separately at each step, and the combined table explains any limits reached.
+
+
+## Editing the all-choice dice template
+
+Every choice in all fourteen vignettes now has one six-sided die and two possible outcomes. The four previously authored dice events keep their original odds, effects, identifiers, and explanations. Newly added events provisionally use faces 1-3 and 4-6, which give each outcome an equal chance. These are game-design settings rather than research estimates.
+
+For vignettes 1-5, new event narratives extend the existing story. Society is preferred where the fixed choice already affects that meter; other events vary Learner, Personal Life, or Colleagues where the story gives them a role. New events leave the other fixed-zero relationships unchanged. The one exception is vignette 5, choice C: all six fixed changes were zero, so Learner varies by 0 or -1 after the next example. Fixed choice effects and existing authored dice remain unchanged.
+
+Vignettes 6-14 and `templates/_vignette.qmd` repeat the same editable example: the fixed effects stay zero, and the die adds either Society -1 or Society +1. Their bracketed narratives and temporary scoring are placeholders to replace with the actual situations. They demonstrate the mechanic; they are not completed stakeholder evaluations.
+
+To edit a roll:
+
+1. In `settings.yml`, find the vignette, choice, and its `dice:` block. Change `label`, `faces`, and `effects` as needed. Together, the two face lists must cover 1-6 exactly once.
+2. In the matching vignette QMD, find the two `.dice-outcome-source` sections inside that choice. Keep each `data-result` matched to its outcome `id` in settings.
+3. Edit `.roll-narrative` to explain what happened. Edit the `.effect-rationale` for every relationship affected by that outcome, including a zero outcome when it explains why no additional movement occurs.
+4. A dice effect is additional to the fixed choice effect. A fixed Society +1 followed by a dice Society +1 gives a total of +2, subject to the meter limit. A dice value of 0 keeps the fixed change.
+5. Render the game's `index.qmd`, refresh the preview, and test both outcomes. The player sees one combined table after the roll.
+
+This expansion changes `contentVersion` to `prototype-2-all-choice-dice`. Older saved runs are incompatible because choices that previously continued directly now require a roll. Begin a new run after refreshing the rebuilt game. Future wording-only edits do not require a version change; incompatible mechanics or scoring edits do.
+
+
+## Scene image placeholders
+
+Each of the fourteen vignette QMDs has a `.vignette-image` section after `.vignette-story`, containing an inline `adventure_image("scene-<number>-<module-id>")` call. Keep that small section when editing the scene wording. The shared game layout places the story on the left, its illustration on the right, and all four choices underneath. Small screens stack the text and illustration in reading order.
+
+Approved images go in `images/scenes/`; exact filenames and the consistent player viewpoint are documented in `images/scenes/README.md`. The scene uses the same familiar learner for all four chosen characters. Image paths and alt text are edited in `images/image-slots.yml`. Missing artwork shows a still placeholder. Adding an approved image requires a render and refresh, without changes to the story, scores, or JavaScript.
+
+The copyable vignette template includes an example image call. When creating a new vignette, register its new slot in `images/image-slots.yml` and update that call to match.
+
+
+## Optional selection and dice sounds
+
+The compact controls include a **Sound effects** checkbox, off on each page load. Enabling it plays a sample click. Character selections, choices, and the **Begin adventure**, **Continue**, and **See your conclusion** buttons play `audio/selection.ogg`; dice rolls play `audio/dice-roll.ogg`. Muting stops the current clip. Audio is optional and does not change scores, odds, saved progress, or the timing of a decision.
+
+See `audio/README.md` for source packs, exact original filenames, licenses, and replacement instructions. All files are hosted with the game, so players need no external sound-service account. The game's `index.qmd` writes the audio elements and content-hashed paths; `game.js` handles playback after successful actions. Sound is kept separate from the saved-run record.
+
+
+The question-mark button beside **Sound effects** uses the same hover, keyboard-focus, tap, and Escape behavior as saving help. To edit its wording, open `index.qmd` and find `EDIT SOUND HELP HERE` above `sound-effects-help-text`. Keep the button outside the checkbox label so reading the help does not turn sound on or off. This control currently covers the short effects; narration has not been added.
