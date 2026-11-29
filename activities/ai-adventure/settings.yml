@@ -4,10 +4,10 @@
 # Keep every choice id and vignette id matched to its QMD data attributes.
 # Every nonzero effect needs a matching effect-rationale in the QMD.
 # Every choice has a D6 event. New events use provisional 1-3 / 4-6 odds.
-# Existing authored odds are preserved. Vignettes 9-14 use temporary Society -1/+1 rolls.
+# Existing authored odds are preserved. Vignettes 10-14 use temporary Society -1/+1 rolls.
 # If you change the story or scoring incompatibly, update contentVersion.
 
-contentVersion: "prototype-7-autonomy-2"
+contentVersion: "prototype-8-open-mindedness-1"
 storageKey: "oer-r-ai-adventure-prototype-v1"
 storageDays: 7
 minScore: 0
@@ -809,93 +809,93 @@ vignettes:
               effects:
                 instructor: 1
   - id: "open-mindedness-1"
-    title: "Placeholder 9: a decision in the course"
+    title: "One condition at a time"
     module: "Open-mindedness"
     choices:
       - id: "a"
         effects:
-          learner: 0
-          personalLife: 0
-          colleagues: 0
+          learner: 2
+          personalLife: 1
+          colleagues: 1
           instructor: 0
-          university: 0
-          society: 0
+          university: 1
+          society: 1
         dice:
           sides: 6
           outcomes:
-            - id: "needs-attention"
-              label: "Placeholder: a gap reaches another person"
+            - id: "shared-understanding"
+              label: "The benefits remain as described"
               faces: [1, 2, 3]
               effects:
-                society: -1
-            - id: "helps-others"
-              label: "Placeholder: a useful explanation reaches another person"
+                colleagues: 0
+            - id: "classmate-applies-explanation"
+              label: "Your classmate later uses the explanation"
               faces: [4, 5, 6]
               effects:
-                society: 1
+                colleagues: 1
       - id: "b"
         effects:
-          learner: 0
-          personalLife: 0
-          colleagues: 0
+          learner: 1
+          personalLife: -1
+          colleagues: 1
           instructor: 0
-          university: 0
-          society: 0
+          university: -1
+          society: 1
         dice:
           sides: 6
           outcomes:
-            - id: "needs-attention"
-              label: "Placeholder: a gap reaches another person"
+            - id: "no-later-run"
+              label: "Your running friends are unavailable afterward"
               faces: [1, 2, 3]
               effects:
-                society: -1
-            - id: "helps-others"
-              label: "Placeholder: a useful explanation reaches another person"
+                personalLife: 0
+            - id: "shorter-run-later"
+              label: "A friend offers to meet for a shorter run"
               faces: [4, 5, 6]
               effects:
-                society: 1
+                personalLife: 1
       - id: "c"
         effects:
           learner: 0
-          personalLife: 0
+          personalLife: 1
           colleagues: 0
           instructor: 0
-          university: 0
-          society: 0
+          university: -1
+          society: -1
         dice:
           sides: 6
           outcomes:
-            - id: "needs-attention"
-              label: "Placeholder: a gap reaches another person"
+            - id: "classmate-loses-time"
+              label: "Your classmate relies on the interpretation"
               faces: [1, 2, 3]
               effects:
-                society: -1
-            - id: "helps-others"
-              label: "Placeholder: a useful explanation reaches another person"
+                colleagues: -1
+            - id: "no-further-peer-effect"
+              label: "No further peer consequence occurs"
               faces: [4, 5, 6]
               effects:
-                society: 1
+                colleagues: 0
       - id: "d"
         effects:
-          learner: 0
-          personalLife: 0
-          colleagues: 0
+          learner: 2
+          personalLife: -1
+          colleagues: 1
           instructor: 0
-          university: 0
-          society: 0
+          university: 1
+          society: 1
         dice:
           sides: 6
           outcomes:
-            - id: "needs-attention"
-              label: "Placeholder: a gap reaches another person"
+            - id: "checked-explanation"
+              label: "The learning benefits remain as described"
               faces: [1, 2, 3]
               effects:
-                society: -1
-            - id: "helps-others"
-              label: "Placeholder: a useful explanation reaches another person"
+                learner: 0
+            - id: "independent-transfer"
+              label: "You independently investigate a later filter"
               faces: [4, 5, 6]
               effects:
-                society: 1
+                learner: 1
   - id: "open-mindedness-2"
     title: "Placeholder 10: a decision in the course"
     module: "Open-mindedness"

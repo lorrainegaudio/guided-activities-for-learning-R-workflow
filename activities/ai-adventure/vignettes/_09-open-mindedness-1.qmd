@@ -2,13 +2,17 @@
 
 :::: {.vignette-story}
 
-**Placeholder scene 9**
+**Scene 9: One condition at a time**
 
-[Describe one difficulty a beginning R student encounters during this part of the course. Include the task, the obstacle, and what the character needs to accomplish.]
+You’re studying with a classmate. A multi-condition filter combines weight, horsepower, and cylinder requirements. You understand the conditions separately, but lose track when they are combined. What do the parentheses make apply together?
 
-[Add the competing responsibilities or relationships needed to understand the decision. Keep the character's background consistent with the selected character.]
+The activity asks you to compare your reasoning with an AI explanation.
 
-The four routes below are placeholders. Fixed choice effects are currently zero. Each route includes a temporary D6 event: 1-3 decreases Society by one point; 4-6 increases Society by one point. Replace these example effects and explanations as the situation is developed.
+Your classmate suggests the course AI tutor. “Let’s ask it to explain one condition at a time.”
+
+Your running group meets at the park in forty minutes. You need to leave in twenty to get there before everyone heads out.
+
+What do you do?
 
 ::::
 
@@ -23,79 +27,85 @@ The four routes below are placeholders. Fixed choice effects are currently zero.
 
 ::: {.choice-label}
 
-Placeholder A: ask AI for a hint, then take the next step yourself.
+Explain exactly where you get confused.
 
 :::
 
 ::: {.choice-outcome}
 
-[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]
+You include the actual expression and tell the tutor:
+
+> “I understand what each condition does separately. I’m confused about how combining them and adding parentheses changes the meaning. Walk me through the grouping without completing my assignment.”
+
+The tutor’s explanation gives you something specific to investigate. You and your classmate translate it into your own words, try a small comparison in R, and check the textbook. You discover which conditions apply together and record what helped you understand, including the assistance you used.
+
+You finish in time to join your running group.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You ask a focused question, investigate the explanation, and demonstrate how the combined conditions work. A two-point increase in the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The focused exchange helps you finish in time to join your running group. A one-point increase in the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You and your classmate work through the explanation and compare your understanding. A one-point increase in the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Your instructor is not directly involved in this exchange. No change to the instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You develop and demonstrate both R understanding and the ability to evaluate AI assistance. A one-point increase in the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You check an AI-assisted explanation against R output and the textbook, then document what the evidence supports. A one-point increase in the society meter.
 
 :::
 
-:::: {.dice-outcome-source data-result="needs-attention"}
+:::: {.dice-outcome-source data-result="shared-understanding"}
 
 ::: {.roll-narrative}
 
-[Describe an unexpected circumstance in which a gap in the work or its explanation reaches another person. Connect the event to this choice and explain what becomes harder to understand or check.]
+You and your classmate leave with the shared understanding already described. No later exchange adds a new change to the relationship in this event.
 
 :::
 
-::: {.effect-rationale data-meter="society"}
+::: {.effect-rationale data-meter="colleagues"}
 
-Temporary dice effect: a one-point decrease in the society meter. Replace this with a situation-specific explanation of how the event affects data literacy or trustworthy communication.
+The collaboration benefit is included in the fixed choice effects. No additional change to the colleagues meter.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="helps-others"}
+:::: {.dice-outcome-source data-result="classmate-applies-explanation"}
 
 ::: {.roll-narrative}
 
-[Describe an unexpected opportunity for another person to use a checked result or clear explanation from this choice. Explain how they can follow the reasoning or check the work.]
+At a later study session, your classmate shows you another combined filter they worked through using your shared explanation. They explain the grouping and show how they checked it. Your earlier exchange has become a useful foundation for studying together.
 
 :::
 
-::: {.effect-rationale data-meter="society"}
+::: {.effect-rationale data-meter="colleagues"}
 
-Temporary dice effect: a one-point increase in the society meter. Replace this with a situation-specific explanation of how the event supports data literacy or trustworthy communication.
+A later successful exchange strengthens your confidence in one another as study partners. An additional one-point increase in the colleagues meter.
 
 :::
 
@@ -107,79 +117,83 @@ Temporary dice effect: a one-point increase in the society meter. Replace this w
 
 ::: {.choice-label}
 
-Placeholder B: ask AI to explain or compare approaches, then test your understanding.
+“Let’s figure it out without AI.”
 
 :::
 
 ::: {.choice-outcome}
 
-[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]
+You suggest returning to the textbook together. You and your classmate work through the examples, test the conditions in R, and eventually explain the grouping correctly. Your notes clearly describe the filter and the resources you used.
+
+It takes longer than you expected. You text your running group to head out without you.
+
+You have developed your R understanding, but you leave the activity’s AI-comparison portion unfinished.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You work through the textbook examples and test the conditions until you can explain the grouping. A one-point increase in the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The longer study session prevents you from joining your running group at the planned time. A one-point decrease in the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You and your classmate investigate the problem together and contribute to one another’s understanding. A one-point increase in the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Your instructor is not directly involved in this exchange. No change to the instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The activity includes learning to evaluate an AI explanation. You develop R understanding but leave that part of the intended learning unfinished. A one-point decrease in the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You check the filter and keep clear notes about the logic and the resources you used. A one-point increase in the society meter.
 
 :::
 
-:::: {.dice-outcome-source data-result="needs-attention"}
+:::: {.dice-outcome-source data-result="no-later-run"}
 
 ::: {.roll-narrative}
 
-[Describe an unexpected circumstance in which a gap in the work or its explanation reaches another person. Connect the event to this choice and explain what becomes harder to understand or check.]
+By the time you finish studying, your running friends have moved on to other commitments. The missed group run remains the time cost already described.
 
 :::
 
-::: {.effect-rationale data-meter="society"}
+::: {.effect-rationale data-meter="personalLife"}
 
-Temporary dice effect: a one-point decrease in the society meter. Replace this with a situation-specific explanation of how the event affects data literacy or trustworthy communication.
+No later opportunity changes the earlier loss of running-group time. No additional change to the personal life meter.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="helps-others"}
+:::: {.dice-outcome-source data-result="shorter-run-later"}
 
 ::: {.roll-narrative}
 
-[Describe an unexpected opportunity for another person to use a checked result or clear explanation from this choice. Explain how they can follow the reasoning or check the work.]
+A running friend texts after the group finishes. They have time to meet you for a shorter run later. You missed the original outing, but still get some exercise and time together.
 
 :::
 
-::: {.effect-rationale data-meter="society"}
+::: {.effect-rationale data-meter="personalLife"}
 
-Temporary dice effect: a one-point increase in the society meter. Replace this with a situation-specific explanation of how the event supports data literacy or trustworthy communication.
+The later run restores an opportunity for exercise and connection, offsetting the initial decrease. An additional one-point increase in the personal life meter.
 
 :::
 
@@ -191,79 +205,87 @@ Temporary dice effect: a one-point increase in the society meter. Replace this w
 
 ::: {.choice-label}
 
-Placeholder C: delegate part of the task to AI and decide how to use its output.
+Ask AI and trust its first explanation.
 
 :::
 
 ::: {.choice-outcome}
 
-[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]
+You ask the tutor:
+
+> “What do `&`, `|`, and `%in%` mean in a filter?”
+
+You do not include the complete expression. The tutor explains the individual operators without addressing the grouping that confused you.
+
+The answer sounds clear. You treat it as an explanation of the whole filter and share that interpretation with your classmate. Your interpretation incorrectly describes which requirements apply together. You record it and identify AI as its source, but do not test whether it describes the actual expression correctly.
+
+Your original grouping confusion remains. You close your notebook and leave for the run.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The explanation addresses the individual conditions, while your question about their grouping remains unresolved. No change to the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Finishing quickly allows you to join your running group on time. A one-point increase in the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You share the interpretation, but no further consequence for the study relationship has yet occurred. No fixed change to the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Your instructor is not directly involved in this exchange. No change to the instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The recorded explanation does not demonstrate the understanding or evaluation of AI assistance that the activity is intended to develop. A one-point decrease in the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You communicate an unchecked interpretation that misrepresents how the combined filter works. Naming AI as the source does not establish that the interpretation is accurate. A one-point decrease in the society meter.
 
 :::
 
-:::: {.dice-outcome-source data-result="needs-attention"}
+:::: {.dice-outcome-source data-result="classmate-loses-time"}
 
 ::: {.roll-narrative}
 
-[Describe an unexpected circumstance in which a gap in the work or its explanation reaches another person. Connect the event to this choice and explain what becomes harder to understand or check.]
+Later, your classmate uses your interpretation to explain another filter. The results do not fit. After spending time tracing the problem, they realize that the grouping was not accounted for in your explanation. They become less confident in relying on your explanations during study sessions.
 
 :::
 
-::: {.effect-rationale data-meter="society"}
+::: {.effect-rationale data-meter="colleagues"}
 
-Temporary dice effect: a one-point decrease in the society meter. Replace this with a situation-specific explanation of how the event affects data literacy or trustworthy communication.
+Your classmate loses time relying on the inaccurate interpretation, weakening confidence in your study support. An additional one-point decrease in the colleagues meter.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="helps-others"}
+:::: {.dice-outcome-source data-result="no-further-peer-effect"}
 
 ::: {.roll-narrative}
 
-[Describe an unexpected opportunity for another person to use a checked result or clear explanation from this choice. Explain how they can follow the reasoning or check the work.]
+No later exchange adds a new consequence for the relationship in this event. Your inaccurate interpretation and unresolved understanding still need attention.
 
 :::
 
-::: {.effect-rationale data-meter="society"}
+::: {.effect-rationale data-meter="colleagues"}
 
-Temporary dice effect: a one-point increase in the society meter. Replace this with a situation-specific explanation of how the event supports data literacy or trustworthy communication.
+No further event changes the study relationship. No additional change to the colleagues meter.
 
 :::
 
@@ -275,79 +297,87 @@ Temporary dice effect: a one-point increase in the society meter. Replace this w
 
 ::: {.choice-label}
 
-Placeholder D: use a course resource or ask a person for help, without AI.
+Investigate the sources linked by the AI tutor.
 
 :::
 
 ::: {.choice-outcome}
 
-[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]
+You include the actual expression and ask the tutor:
+
+> “I understand what each condition does separately, but I’m confused about how they work together with parentheses. Explain the grouping and link to the official R documentation that supports your explanation. Tell me which parts to read.”
+
+The tutor links to R’s [Operator Syntax and Precedence](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Syntax.html){target="_blank" rel="noopener noreferrer" aria-label="R documentation: Operator Syntax and Precedence (opens in a new tab)"} and [Logical Operators](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Logic.html){target="_blank" rel="noopener noreferrer" aria-label="R documentation: Logical Operators (opens in a new tab)"} pages. You open the links and read the relevant sections rather than relying on the tutor’s summary alone.
+
+You and your classmate compare the documentation with the explanation, experiment in R, and consult the textbook where the technical wording is difficult. You return to the filter able to explain the combined conditions. Your notes identify the AI assistance, the sources you read, and what your checks showed.
+
+Following the sources and working through their meaning takes longer than you expected. You text your running group to head out without you.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You investigate the sources behind an AI explanation, test how they apply, and explain the combined conditions yourself. A two-point increase in the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The source investigation runs past the time you needed to leave for your group run. A one-point decrease in the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You and your classmate interpret the documentation and check the explanation together. A one-point increase in the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Your instructor is not directly involved in this exchange. No change to the instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You demonstrate R understanding and the ability to investigate the sources behind AI assistance. A one-point increase in the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You examine the sources behind an AI claim, check its application, and document the evidence and assistance used. A one-point increase in the society meter.
 
 :::
 
-:::: {.dice-outcome-source data-result="needs-attention"}
+:::: {.dice-outcome-source data-result="checked-explanation"}
 
 ::: {.roll-narrative}
 
-[Describe an unexpected circumstance in which a gap in the work or its explanation reaches another person. Connect the event to this choice and explain what becomes harder to understand or check.]
+Your checked explanation remains a useful record of the investigation. No later task adds a new learning effect in this event.
 
 :::
 
-::: {.effect-rationale data-meter="society"}
+::: {.effect-rationale data-meter="learner"}
 
-Temporary dice effect: a one-point decrease in the society meter. Replace this with a situation-specific explanation of how the event affects data literacy or trustworthy communication.
+The understanding developed through the source investigation is included in the fixed choice effects. No additional change to the learner meter.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="helps-others"}
+:::: {.dice-outcome-source data-result="independent-transfer"}
 
 ::: {.roll-narrative}
 
-[Describe an unexpected opportunity for another person to use a checked result or clear explanation from this choice. Explain how they can follow the reasoning or check the work.]
+A later task presents a different arrangement of conditions. You use the documentation you investigated to explain the grouping and check your interpretation in R, without asking the tutor to choose the meaning for you.
 
 :::
 
-::: {.effect-rationale data-meter="society"}
+::: {.effect-rationale data-meter="learner"}
 
-Temporary dice effect: a one-point increase in the society meter. Replace this with a situation-specific explanation of how the event supports data literacy or trustworthy communication.
+Applying the source-based investigation independently in a new situation demonstrates additional learning. An additional one-point increase in the learner meter.
 
 :::
 
@@ -357,7 +387,11 @@ Temporary dice effect: a one-point increase in the society meter. Replace this w
 
 :::: {.virtue-reflection}
 
-**Module focus: Open-mindedness.** [After the player sees the consequences, connect this decision to the module's definition of open-mindedness. Explain how the choice created an opportunity to practice that virtue, overlooked it, or balanced it with another responsibility.]
+**Module focus: Open-mindedness.**
+
+Giving a learning method fair consideration includes examining what it contributes. A clear-sounding AI answer may address only part of your question. You can ask a focused follow-up, investigate its sources, and compare the explanation with evidence before deciding what to accept.
+
+What did you learn about the subject, and what did you learn about using AI to understand it?
 
 ::::
 

@@ -7,14 +7,13 @@ Each scene offers four routes with fixed score changes, rationales, and a six-si
 ## Open and preview in RStudio
 
 1. Open the OER book project in RStudio.
-2. In RStudio's Terminal, render the homepage: `quarto render index.qmd --profile adventure-preview --to html`.
-3. Render the adventure as its own page inside the book project: `quarto render activities/ai-adventure/index.qmd --to html`.
-4. Start the book preview in one RStudio Terminal tab: `quarto preview --profile adventure-preview --port 4157 --host 127.0.0.1 --no-browser --no-navigate --render none`. Run this from the OER project folder and leave this Terminal tab running.
-5. Open `http://127.0.0.1:4157/activities/ai-adventure/`. You can also open `http://127.0.0.1:4157/` and use the large blue adventure button beside Thoroughness.
+2. In RStudio's Terminal, render the homepage and game together: `quarto render index.qmd --profile adventure-preview --to html`.
+3. Start the book preview in one RStudio Terminal tab: `quarto preview --profile adventure-preview --port 4157 --host 127.0.0.1 --no-browser --no-navigate --no-watch-inputs --render none`. Run this from the OER project folder and leave this Terminal tab running. This uses the manual-render workflow below so background rendering does not compete with game updates.
+4. Open `http://127.0.0.1:4157/activities/ai-adventure/`. You can also open `http://127.0.0.1:4157/` and use the large blue adventure button beside Thoroughness.
 
 The adventure is reached from the homepage and remains outside the book sidebar. Its small `_quarto.yml` supplies activity-specific settings and references the book stylesheet. The root post-render script builds the complete activity into the book output after a full book or homepage HTML render. Rendering the game alone still uses its local preview output.
 
-To update the game after saving edits, open a **second Terminal tab** and run `quarto render activities/ai-adventure/index.qmd --to html` from the OER project folder. Wait for **Output created**, then refresh the browser with Command–R. This rebuilds included character, stakeholder, reference, settings, and image content.
+To update the game after saving edits, open a **second Terminal tab** and run `quarto render index.qmd --profile adventure-preview --to html` from the OER project folder. Wait for **Output created**, then refresh the browser with Command–R. This rebuilds included character, stakeholder, reference, settings, and image content.
 
 RStudio keeps multiple Terminal sessions in one pane. Click the dropdown beside the current Terminal name and choose **New Terminal** (Option–Shift–R). This creates another Terminal session. You can switch between sessions using that same dropdown. An R session is separate from a Terminal session.
 
@@ -111,7 +110,7 @@ The interface moves forward through a run. A committed choice cannot be changed,
 
 ## Saving and privacy
 
-Browser saving is optional. If the player enables it, the activity stores the selected character, scores, choices, dice results, and current position in a game-specific browser record. The record expires after seven days; the game removes an expired record when it next loads. It is not an account and does not transfer between browsers or computers.
+Browser saving starts enabled. Unless the player unchecks **Save progress**, the activity stores the selected character, scores, choices, dice results, and current position in a game-specific browser record. The record expires after seven days; the game removes an expired record when it next loads. It is not an account and does not transfer between browsers or computers.
 
 The game adds no analytics, advertising, tracking cookies, or network submission of decisions. Hosting the book still involves the normal requests needed to load a website; this statement describes the game mechanics rather than making a claim about every hosting service or feature in the book.
 
@@ -152,7 +151,7 @@ After editing any included QMD or settings file, render `activities/ai-adventure
 
 ## Dice feedback flow
 
-A choice with a chance event first shows **Decision recorded** and a separate **A chance event** card. No score table appears until the die has been rolled. After the roll, one table shows all six relationships from before the decision to their final values, including both the choice and the dice event. Outcome-specific explanations replace pending-roll instructions; when both stages affect a relationship, both reasons appear together. The same combined table appears in the ending's decision history.
+A choice with a chance event first shows **Decision recorded** and a separate **A chance event** card. No score table appears until the die has been rolled. After the roll, the **Decision recorded** card and its narration player are removed. The result screen shows the **A chance event** card with the rolled face, event narrative, and one table showing all six relationships from before the decision to their final values, including both the choice and the dice event. The module reflection and Continue button remain below that result. Outcome-specific explanations replace pending-roll instructions; when both stages affect a relationship, both reasons appear together. The same combined table appears in the ending's decision history.
 
 Choice effects still commit once when the choice is made. Dice effects commit once when rolled. Saving and refreshing preserve pending or completed rolls; this display change does not change the scoring, odds, or forward-only progression. Score limits are applied separately at each step, and the combined table explains any limits reached.
 
@@ -187,7 +186,7 @@ The copyable vignette template includes an example image call. When creating a n
 
 ## Optional selection and dice sounds
 
-The compact controls include a **Sound** checkbox, off on each page load. Enabling it plays a sample click. Character selections, choices, and the **Begin adventure**, **Continue**, and **See your conclusion** buttons play `audio/selection.ogg`; dice rolls play `audio/dice-roll.ogg`. Turning Sound off stops effects and narration. Audio is optional and does not change scores, odds, saved progress, or the timing of a decision.
+The compact controls include a **Sound** checkbox, checked by default. Enabling it plays a sample click. Character selections, choices, and the **Begin adventure**, **Continue**, and **See your conclusion** buttons play `audio/selection.ogg`; dice rolls play `audio/dice-roll.ogg`. Turning Sound off stops effects and narration. Audio is optional and does not change scores, odds, saved progress, or the timing of a decision.
 
 See `audio/README.md` for source packs, exact original filenames, licenses, and replacement instructions. All files are hosted with the game, so players need no external sound-service account. The game's `index.qmd` writes the audio elements and content-hashed paths; `game.js` handles playback after successful actions. Sound is kept separate from the saved-run record.
 
@@ -195,11 +194,11 @@ See `audio/README.md` for source packs, exact original filenames, licenses, and 
 The question-mark button beside **Sound** uses the same hover, keyboard-focus, tap, and Escape behavior as saving help. To edit its wording, open `index.qmd` and find `EDIT SOUND HELP HERE` above `sound-effects-help-text`. Keep the button outside the checkbox label so reading the help does not turn sound on or off. This single control covers short effects and recorded narration.
 
 
-## Optional Scene 1 narration
+## Optional narration
 
-The same **Sound** checkbox controls effects and recorded storytelling, including native Play/Pause and **Replay narration** controls. It starts off on each page load and does not start narration automatically. Scene 1 has five approved recordings: its story and four choice outcomes. Later scenes have no narration player yet. Turning Sound off, moving screens, hiding the tab, or leaving stops playback; missing audio does not prevent gameplay.
+The same **Sound** checkbox controls effects and recorded storytelling, including native Play/Pause and **Replay narration** controls. Sound starts enabled. When enabled, each recorded scene and selected outcome starts automatically at 1.25× speed. The player retains Pause, Replay, and speed controls. Rolling the die does not restart the same outcome recording. If the browser blocks automatic playback, the player offers manual Play. Scene 1 has five approved recordings. Vignette 2 has five quicker review recordings available in the feedback version for pacing review. Later scenes show players as their named recordings are installed and the game is rendered. Turning Sound off, moving screens, hiding the tab, or leaving stops playback; missing audio does not prevent gameplay.
 
-Approved recordings and their public provenance record are under `audio/narration/`. See `audio/README.md` for file names, the source-text checks, and the separation between final website assets and private production material. Story QMDs remain authoritative. Render the game's `index.qmd` and refresh after approved audio or playback changes. Narration does not alter saved decisions, score changes, or dice odds.
+Installed recordings and their public provenance record are under `audio/narration/`. See `audio/README.md` for file names, the source-text checks, and the separation between final website assets and private production material. Story QMDs remain authoritative. Render the game's `index.qmd` and refresh after approved audio or playback changes. Narration does not alter saved decisions, score changes, or dice odds.
 
 
 ## Publishing updates
@@ -207,3 +206,10 @@ Approved recordings and their public provenance record are under `audio/narratio
 A full `quarto render --to html` from the OER project builds the book and then the game. The root post-render script also runs when rendering the homepage alone. It uses the current book output directory, so the adventure preview profile remains separate from `_book/`. The activity is a static website: character choices, dice, optional browser saving, and local MP3/OGG playback need no running R server or paid audio service.
 
 To prepare the homepage and game without rebuilding chapters, run `quarto render index.qmd --to html` from the OER project. This is a local build, not publication. Publish through the existing `gh-pages` branch only after reviewing the built output. Preserve already-published chapter files when making a game-only update; do not replace the whole publishing branch with a partial build. Include the complete `activities/ai-adventure/` output directory and the homepage's required local assets. Test the public URL after GitHub's deployment completes.
+
+
+## Default controls and opt-outs
+
+The `checked` attributes on the two inputs in `index.qmd` set the default for **Save progress** and **Sound**. A fresh tab starts with both checked. Explicit opt-outs are remembered in game-scoped `sessionStorage` for that tab, including after a refresh or returning from the book. This small preference record contains only the two checkbox values and disappears when the tab closes. It is separate from the saved journey, which keeps its existing seven-day expiry.
+
+With saving enabled, a valid journey is restored. A fresh journey is saved automatically when no valid saved journey exists. Only an actual restored journey receives the restoration announcement. An incompatible or expired saved journey is replaced with an accurate notice. If browser storage is unavailable, the existing warning appears and gameplay continues without saving. Preference storage failures also leave both controls usable.
