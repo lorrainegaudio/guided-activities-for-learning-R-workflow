@@ -210,6 +210,7 @@
     const storageStatus = document.getElementById("storage-status");
     let narrationUrls = {};
     let currentNarration = null;
+    let narrationPlayer = null;
     const soundControl = document.getElementById("sound-effects");
     const soundClips = {
       selection: document.getElementById("adventure-sound-selection"),
@@ -524,6 +525,25 @@
       helpPopovers.forEach(entry => { if (!entry.contains(event.target)) entry.close(); });
     });
     document.addEventListener("pointermove", event => { pointerPosition = {x: event.clientX, y: event.clientY}; });
+    function readControlPreferences() {
+      const defaults = {save: saveControl.defaultChecked, sound: Boolean(soundControl && soundControl.defaultChecked)};
+      try {
+        const raw = global.sessionStorage.getItem(config.storageKey + "-controls");
+        const preferences = raw ? JSON.parse(raw) : null;
+        if (preferences && typeof preferences === "object") {
+          if (typeof preferences.save === "boolean") defaults.save = preferences.save;
+          if (typeof preferences.sound === "boolean") defaults.sound = preferences.sound;
+        }
+      } catch (_) { /* Defaults remain usable when preference storage is blocked. */ }
+      return defaults;
+    }
+    function rememberControlPreferences() {
+      try {
+        global.sessionStorage.setItem(config.storageKey + "-controls", JSON.stringify({
+          save: saveControl.checked, sound: Boolean(soundControl && soundControl.checked)
+        }));
+      } catch (_) { /* Controls still work for the current page. */ }
+    }
     function updateStorageControls() {
       saveControl.checked = persistence;
       storageStatus.textContent = storageMessage;
@@ -563,7 +583,7 @@
       try {
         storage = global.localStorage;
         const raw = storage.getItem(config.storageKey);
-        if (!raw) return;
+        if (!raw) return "new";
         let candidate;
         try { candidate = JSON.parse(raw); }
         catch (_) { candidate = null; }
@@ -573,12 +593,14 @@
           persistence = true;
           storageWarning = false;
           storageMessage = "Your saved run is restored on this browser, including committed choices and dice results. It expires " + (config.storageDays || 7) + " days after the last saved action.";
+          return "restored";
         } else {
           storage.removeItem(config.storageKey);
           storageWarning = true;
-          storageMessage = "Your previous saved journey could not be restored. A new journey is ready; saving is off.";
+          storageMessage = "Your previous saved journey could not be restored. A new journey is ready.";
+          return "invalid";
         }
-      } catch (_) { storageFailure(); }
+      } catch (_) { storageFailure(); return "unavailable"; }
     }
     function announce(message) {
       live.textContent = "";
@@ -628,6 +650,8 @@
       clip.controls = true;
       clip.preload = "none";
       clip.src = path;
+      clip.defaultPlaybackRate = 1.25;
+      clip.playbackRate = 1.25;
       clip.setAttribute("aria-label", label);
       const status = el("p", "adventure-narration-status");
       status.setAttribute("role", "status");
@@ -640,25 +664,34 @@
         status.textContent = "Narration is unavailable. You can read the passage above and continue playing.";
       }
       clip.addEventListener("play", () => {
-        if (!soundControl.checked || document.hidden) { clip.pause(); return; }
+        if (!soundControl.checked || document.hidden || !clip.isConnected) { clip.pause(); return; }
         if (currentNarration && currentNarration !== clip) stopNarration();
         stopSounds();
         currentNarration = clip;
         status.textContent = "";
       });
       clip.addEventListener("error", unavailable);
-      replay.addEventListener("click", () => {
-        if (!soundControl.checked || document.hidden || replay.disabled) return;
+      function playNarration(rewind = false) {
+        if (!soundControl.checked || document.hidden || !clip.isConnected || replay.disabled) return;
+        if (currentNarration && currentNarration !== clip) stopNarration();
+        // Own pending playback immediately, so muting or leaving can cancel it.
+        currentNarration = clip;
         try {
-          clip.currentTime = 0;
+          if (rewind) clip.currentTime = 0;
+          status.textContent = "";
           const playback = clip.play();
-          if (playback && typeof playback.catch === "function") playback.catch(() => {
+          if (playback && typeof playback.catch === "function") playback.catch(error => {
+            if (currentNarration !== clip || !clip.isConnected || !soundControl.checked || document.hidden) return;
+            if (error && error.name === "AbortError") return;
+            currentNarration = null;
             status.textContent = "Use the audio player's Play button to listen.";
           });
         } catch (_) { unavailable(); }
-      });
+      }
+      replay.addEventListener("click", () => playNarration(true));
       wrapper.append(clip, replay, status);
       container.append(wrapper);
+      narrationPlayer = {key: vignetteId + "/" + clipId, play: playNarration};
     }
     function playSound(name) {
       if (!soundControl || !soundControl.checked || document.hidden) return;
@@ -876,14 +909,19 @@
       const node = vignetteSource(vignette.id);
       const choiceNode = choiceSource(vignette.id, choice.id);
       progress(vignette);
-      const title = heading("Your choice: " + vignette.title);
-      const feedback = el("section", "section-card adventure-feedback");
-      feedback.append(el("h3", "", "Decision recorded"));
-      feedback.append(el("p", "adventure-selected-choice", choiceNode.querySelector(".choice-label").textContent.trim()));
-      feedback.append(cloneContent(choiceNode, ".choice-outcome"));
-      addNarration(feedback, vignette.id, "outcome-" + choice.id, "Listen to this outcome");
-      stage.append(feedback);
-      let finalPanel = feedback;
+      const title = heading((entry.roll ? "Your result: " : "Your choice: ") + vignette.title);
+      let finalPanel;
+      // The recorded decision is read before the roll. Once resolved, focus on
+      // the chance event and combined changes without repeating its narration.
+      if (!choice.dice || !entry.roll) {
+        const feedback = el("section", "section-card adventure-feedback");
+        feedback.append(el("h3", "", "Decision recorded"));
+        feedback.append(el("p", "adventure-selected-choice", choiceNode.querySelector(".choice-label").textContent.trim()));
+        feedback.append(cloneContent(choiceNode, ".choice-outcome"));
+        addNarration(feedback, vignette.id, "outcome-" + choice.id, "Listen to this outcome");
+        stage.append(feedback);
+        finalPanel = feedback;
+      }
       if (choice.dice) {
         // A chance event is a sibling card, never a card inside the decision.
         const dicePanel = el("section", "section-card adventure-panel adventure-dice-panel");
@@ -907,7 +945,7 @@
         }
         stage.append(dicePanel);
         finalPanel = dicePanel;
-      } else feedback.append(decisionResultTable(details, choiceNode));
+      } else finalPanel.append(decisionResultTable(details, choiceNode));
       if (state.phase === "feedback") {
         finalPanel.append(cloneContent(node, ".virtue-reflection"));
         const last = state.index === config.vignettes.length - 1;
@@ -955,7 +993,9 @@
       return title;
     }
     function render(shouldFocus) {
+      const previousNarrationKey = narrationPlayer && narrationPlayer.key;
       stopNarration();
+      narrationPlayer = null;
       disposeHelpPopovers();
       renderHeader();
       renderMeters();
@@ -973,6 +1013,9 @@
         const scrollTarget = state.phase === "starting" && pageHeader ? pageHeader : title;
         scrollTarget.scrollIntoView({block: "start", behavior: "instant"});
       }
+      // Start only after the passage is attached. A dice result keeps the same
+      // outcome key and must not automatically read that outcome a second time.
+      if (narrationPlayer && narrationPlayer.key !== previousNarrationKey) narrationPlayer.play();
     }
 
     try {
@@ -985,21 +1028,33 @@
         const narrationConfig = document.getElementById("adventure-narration-config");
         narrationUrls = narrationConfig ? JSON.parse(narrationConfig.textContent) : {};
       } catch (_) { narrationUrls = {}; }
+      const preferences = readControlPreferences();
+      persistence = preferences.save;
       state = createInitialState(config);
-      restore();
+      const restoreResult = persistence ? restore() : "disabled";
+      if (persistence && restoreResult !== "restored") {
+        persist();
+        if (restoreResult === "invalid" && persistence) {
+          storageWarning = true;
+          storageMessage = "Your previous saved journey could not be restored. A new journey is ready and is saved in this browser.";
+        }
+      }
       updateStorageControls();
       saveControl.addEventListener("change", () => {
         if (saveControl.checked) { persistence = true; persist(); }
         else removeSave();
+        rememberControlPreferences();
       });
       if (soundControl) {
-        soundControl.checked = false;
+        soundControl.checked = preferences.sound;
         soundControl.addEventListener("change", () => {
           if (soundControl.checked) playSound("selection");
           else { stopSounds(); stopNarration(); }
           stage.querySelectorAll(".adventure-narration").forEach(player => {
             player.hidden = !soundControl.checked;
           });
+          if (soundControl.checked && narrationPlayer) narrationPlayer.play();
+          rememberControlPreferences();
         });
       }
       document.addEventListener("visibilitychange", () => {
@@ -1009,7 +1064,7 @@
       render(false);
       source.hidden = true;
       root.classList.add("adventure-ready");
-      if (persistence) announce("Your saved run has been restored.");
+      if (restoreResult === "restored") announce("Your saved run has been restored.");
     } catch (error) {
       console.error("Adventure initialization failed:", error);
       if (stage) stage.append(el("p", "adventure-error", "The interactive game could not start. The story text is available below. Please let your instructor know."));
