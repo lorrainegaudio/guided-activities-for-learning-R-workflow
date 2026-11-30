@@ -4,10 +4,10 @@
 # Keep every choice id and vignette id matched to its QMD data attributes.
 # Every nonzero effect needs a matching effect-rationale in the QMD.
 # Every choice has a D6 event. New events use provisional 1-3 / 4-6 odds.
-# Existing authored odds are preserved. Vignettes 12-14 use temporary Society -1/+1 rolls.
+# Existing authored odds are preserved. Vignettes 13-14 use temporary Society -1/+1 rolls.
 # If you change the story or scoring incompatibly, update contentVersion.
 
-contentVersion: "prototype-10-curiosity-1"
+contentVersion: "prototype-11-curiosity-2"
 storageKey: "oer-r-ai-adventure-prototype-v1"
 storageDays: 7
 minScore: 0
@@ -1084,93 +1084,95 @@ vignettes:
               effects:
                 personalLife: 0
   - id: "curiosity-2"
-    title: "Placeholder 12: a decision in the course"
+    title: "Ready to trade"
     module: "Curiosity"
     choices:
       - id: "a"
         effects:
-          learner: 0
+          learner: 2
           personalLife: 0
-          colleagues: 0
+          colleagues: 1
           instructor: 0
-          university: 0
-          society: 0
+          university: 1
+          society: 1
         dice:
           sides: 6
           outcomes:
-            - id: "needs-attention"
-              label: "Placeholder: a gap reaches another person"
-              faces: [1, 2, 3]
+            - id: "rule-order-unclear"
+              label: "Your partner needs clarification about the rule order"
+              faces: [1, 2]
               effects:
+                colleagues: -2
                 society: -1
-            - id: "helps-others"
-              label: "Placeholder: a useful explanation reaches another person"
-              faces: [4, 5, 6]
+            - id: "own-explanation-followed"
+              label: "Your partner can follow your description"
+              faces: [3, 4, 5, 6]
               effects:
-                society: 1
+                colleagues: 0
       - id: "b"
         effects:
-          learner: 0
+          learner: -1
           personalLife: 0
           colleagues: 0
           instructor: 0
-          university: 0
-          society: 0
+          university: -1
+          society: 1
         dice:
           sides: 6
           outcomes:
-            - id: "needs-attention"
-              label: "Placeholder: a gap reaches another person"
-              faces: [1, 2, 3]
+            - id: "partner-objects-ai-written"
+              label: "Your partner objects to the AI-written description"
+              faces: [1, 2, 3, 4]
               effects:
-                society: -1
-            - id: "helps-others"
-              label: "Placeholder: a useful explanation reaches another person"
-              faces: [4, 5, 6]
+                colleagues: -2
+            - id: "partner-accepts-ai-written"
+              label: "Your partner accepts the attributed description"
+              faces: [5, 6]
               effects:
-                society: 1
+                colleagues: 0
       - id: "c"
         effects:
           learner: 0
           personalLife: 0
           colleagues: 0
           instructor: 0
-          university: 0
-          society: 0
+          university: 1
+          society: 1
         dice:
           sides: 6
           outcomes:
-            - id: "needs-attention"
-              label: "Placeholder: a gap reaches another person"
+            - id: "partner-objects-ai-polish"
+              label: "Your partner objects to the AI-polished wording"
               faces: [1, 2, 3]
               effects:
-                society: -1
-            - id: "helps-others"
-              label: "Placeholder: a useful explanation reaches another person"
+                colleagues: -2
+            - id: "partner-accepts-feedback-use"
+              label: "Your partner accepts the disclosed feedback use"
               faces: [4, 5, 6]
               effects:
-                society: 1
+                colleagues: 0
       - id: "d"
         effects:
-          learner: 0
+          learner: 1
           personalLife: 0
-          colleagues: 0
+          colleagues: -1
           instructor: 0
-          university: 0
-          society: 0
+          university: 1
+          society: 1
         dice:
           sides: 6
           outcomes:
-            - id: "needs-attention"
-              label: "Placeholder: a gap reaches another person"
+            - id: "replacement-unclear"
+              label: "Your partner cannot tell whether values should be replaced"
               faces: [1, 2, 3]
               effects:
+                colleagues: -1
                 society: -1
-            - id: "helps-others"
-              label: "Placeholder: a useful explanation reaches another person"
+            - id: "textbook-explanation-followed"
+              label: "Your partner recreates the intended operation"
               faces: [4, 5, 6]
               effects:
-                society: 1
+                colleagues: 0
   - id: "thoroughness-1"
     title: "Placeholder 13: a decision in the course"
     module: "Thoroughness"

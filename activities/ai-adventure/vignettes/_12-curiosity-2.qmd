@@ -2,13 +2,17 @@
 
 :::: {.vignette-story}
 
-**Placeholder scene 12**
+**Scene 12: Ready to trade**
 
-[Describe one difficulty a beginning R student encounters during this part of the course. Include the task, the obstacle, and what the character needs to accomplish.]
+You’re in class for Hack-A-Prompt. You and your partner have different pieces of tidyverse code.
 
-[Add the competing responsibilities or relationships needed to understand the decision. Keep the character's background consistent with the selected character.]
+Each person must describe their code in plain English, exchange descriptions, and recreate the other person’s code. Your description can’t contain R code.
 
-The four routes below are placeholders. Fixed choice effects are currently zero. Each route includes a temporary D6 event: 1-3 decreases Society by one point; 4-6 increases Society by one point. Replace these example effects and explanations as the situation is developed.
+Your example assigns temperature labels to stars. You recognize the temperature column, but you’re uncertain what `temp_group` represents.
+
+Your partner is ready to trade.
+
+What do you do?
 
 ::::
 
@@ -23,79 +27,93 @@ The four routes below are placeholders. Fixed choice effects are currently zero.
 
 ::: {.choice-label}
 
-Placeholder A: ask AI for a hint, then take the next step yourself.
+Ask the AI tutor about the underlying concepts.
 
 :::
 
 ::: {.choice-outcome}
 
-[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]
+You ask the AI tutor:
+
+> “I’m confused about how `mutate()` and `case_when()` work together. What does the name before the equals sign represent? Use an unrelated example and ask me questions to check my understanding.”
+
+You do not provide the assigned code, its dataset, or its names.
+
+The discussion helps you understand how a name identifies the column being created or modified and how the rules determine its values. You return to your assigned example and work out how that applies.
+
+You write your own plain-English description, compare it with the original code, and identify the assistance you used. When you trade, you invite your partner to ask questions. Your willingness to work through the explanation together supports the exchange.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You investigate the underlying concepts and apply them personally to the assigned example. A two-point increase in the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+This exchange takes place within the classroom activity and does not change a personal commitment. No change to the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You contribute your own explanation and invite your partner to ask questions as you work together. A one-point increase in the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+No direct exchange changes your relationship with your instructor in this outcome. No change to the instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You demonstrate your own understanding while using AI for conceptual support. A one-point increase in the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You check your personally written explanation against the assigned code and identify the assistance used. A one-point increase in the society meter.
 
 :::
 
-:::: {.dice-outcome-source data-result="needs-attention"}
+:::: {.dice-outcome-source data-result="rule-order-unclear"}
 
 ::: {.roll-narrative}
 
-[Describe an unexpected circumstance in which a gap in the work or its explanation reaches another person. Connect the event to this choice and explain what becomes harder to understand or check.]
+Your description leaves the order of the rules ambiguous. Your partner recreates a version that tests the lower temperature threshold first, so the hottest stars receive the wrong label. Tracing the mismatch costs time, and your partner becomes frustrated because the explanation did not make the intended order clear.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+The unclear order leads your partner to reconstruct different behavior and spend time tracing the mismatch. An additional two-point decrease in the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-Temporary dice effect: a one-point decrease in the society meter. Replace this with a situation-specific explanation of how the event affects data literacy or trustworthy communication.
+An ambiguity in the description changes the classification another person produces. An additional one-point decrease in the society meter.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="helps-others"}
+:::: {.dice-outcome-source data-result="own-explanation-followed"}
 
 ::: {.roll-narrative}
 
-[Describe an unexpected opportunity for another person to use a checked result or clear explanation from this choice. Explain how they can follow the reasoning or check the work.]
+Your partner can follow the description and recreate the intended behavior. The collaboration benefit is the one already described, with no additional relationship effect.
 
 :::
 
-::: {.effect-rationale data-meter="society"}
+::: {.effect-rationale data-meter="colleagues"}
 
-Temporary dice effect: a one-point increase in the society meter. Replace this with a situation-specific explanation of how the event supports data literacy or trustworthy communication.
+The benefit of your constructive exchange is included in the fixed choice effects. No additional change to the colleagues meter.
 
 :::
 
@@ -107,79 +125,85 @@ Temporary dice effect: a one-point increase in the society meter. Replace this w
 
 ::: {.choice-label}
 
-Placeholder B: ask AI to explain or compare approaches, then test your understanding.
+Give the assigned code to the AI tutor for a description.
 
 :::
 
 ::: {.choice-outcome}
 
-[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]
+You paste the complete assigned code into the AI tutor and ask:
+
+> “Describe this in plain English so someone could recreate it without seeing the original.”
+
+The AI tutor supplies a ready-to-trade description. In this instance, it accurately describes keeping the temperature measurements, adding a column of labels, and applying the temperature rules in the intended order.
+
+You read it quickly and hand it to your partner without investigating the part you did not understand. You identify AI as the writer. The description is usable, but you still cannot explain what the unfamiliar name represents.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The finished description substitutes for investigating the concept you did not understand. A one-point decrease in the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+This exchange takes place within the classroom activity and does not change a personal commitment. No change to the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The AI-written description has been handed over, but your partner’s response is determined by the dice event. No fixed change to the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+No direct exchange changes your relationship with your instructor in this outcome. No change to the instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The completed description does not demonstrate your own understanding of the assigned transformation. A one-point decrease in the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The accurate, attributed description gives another person usable instructions for the intended data transformation, although your personal understanding remains unresolved. A one-point increase in the society meter.
 
 :::
 
-:::: {.dice-outcome-source data-result="needs-attention"}
+:::: {.dice-outcome-source data-result="partner-objects-ai-written"}
 
 ::: {.roll-narrative}
 
-[Describe an unexpected circumstance in which a gap in the work or its explanation reaches another person. Connect the event to this choice and explain what becomes harder to understand or check.]
+Your partner is frustrated that they have brought their own explanation while you have supplied one written by the AI tutor. “I wanted to hear how you would explain it,” they say. They become less willing to rely on this as a mutual learning exchange.
 
 :::
 
-::: {.effect-rationale data-meter="society"}
+::: {.effect-rationale data-meter="colleagues"}
 
-Temporary dice effect: a one-point decrease in the society meter. Replace this with a situation-specific explanation of how the event affects data literacy or trustworthy communication.
+Your partner feels the contributions are unequal and questions the value of the exchange for learning together. An additional two-point decrease in the colleagues meter.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="helps-others"}
+:::: {.dice-outcome-source data-result="partner-accepts-ai-written"}
 
 ::: {.roll-narrative}
 
-[Describe an unexpected opportunity for another person to use a checked result or clear explanation from this choice. Explain how they can follow the reasoning or check the work.]
+Your partner accepts the attributed description and uses it to recreate the intended behavior. No further relationship consequence occurs in this event. Your own conceptual question remains unresolved.
 
 :::
 
-::: {.effect-rationale data-meter="society"}
+::: {.effect-rationale data-meter="colleagues"}
 
-Temporary dice effect: a one-point increase in the society meter. Replace this with a situation-specific explanation of how the event supports data literacy or trustworthy communication.
+Your partner’s acceptance adds no new change to the relationship. No additional change to the colleagues meter.
 
 :::
 
@@ -191,79 +215,87 @@ Temporary dice effect: a one-point increase in the society meter. Replace this w
 
 ::: {.choice-label}
 
-Placeholder C: delegate part of the task to AI and decide how to use its output.
+Test and improve your own description with the AI tutor.
 
 :::
 
 ::: {.choice-outcome}
 
-[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]
+You first write a description yourself. You give only that description to the AI tutor, keeping the original code out of the conversation.
+
+You ask:
+
+> “Using only this description, explain what you would create. Where would you need clarification? Give me feedback on how clearly and precisely I’m communicating. How could I make the wording sound more polished?”
+
+You compare the tutor’s interpretation with the assigned code and revise the wording so the description fits the intended operations. You keep some of the suggested phrasing and identify the AI assistance when you trade.
+
+You focus on making the description sound smart and ready for your partner rather than pursuing the underlying conceptual question. The checked description communicates the task, but this route does not develop new understanding of the unfamiliar part.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You focus on testing and polishing the description’s presentation rather than investigating the underlying concept. No change to the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+This exchange takes place within the classroom activity and does not change a personal commitment. No change to the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The AI-polished wording has been handed over, but your partner’s response is determined by the dice event. No fixed change to the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+No direct exchange changes your relationship with your instructor in this outcome. No change to the instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You compare the interpretation with the assigned code and produce a description that communicates the intended operations. A one-point increase in the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You check what the description communicates and identify the assistance used to improve it. A one-point increase in the society meter.
 
 :::
 
-:::: {.dice-outcome-source data-result="needs-attention"}
+:::: {.dice-outcome-source data-result="partner-objects-ai-polish"}
 
 ::: {.roll-narrative}
 
-[Describe an unexpected circumstance in which a gap in the work or its explanation reaches another person. Connect the event to this choice and explain what becomes harder to understand or check.]
+Your partner is frustrated by the AI-polished wording. “I wanted to hear how you would explain it,” they say. Although the description began as your draft, the AI contribution makes them feel that the exchange is less personal and less useful for understanding one another’s thinking.
 
 :::
 
-::: {.effect-rationale data-meter="society"}
+::: {.effect-rationale data-meter="colleagues"}
 
-Temporary dice effect: a one-point decrease in the society meter. Replace this with a situation-specific explanation of how the event affects data literacy or trustworthy communication.
+A disagreement about the role of AI-polished wording strains the peer exchange. An additional two-point decrease in the colleagues meter.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="helps-others"}
+:::: {.dice-outcome-source data-result="partner-accepts-feedback-use"}
 
 ::: {.roll-narrative}
 
-[Describe an unexpected opportunity for another person to use a checked result or clear explanation from this choice. Explain how they can follow the reasoning or check the work.]
+Your partner accepts the disclosed use of AI feedback and works from the revised description. No additional relationship consequence occurs in this event.
 
 :::
 
-::: {.effect-rationale data-meter="society"}
+::: {.effect-rationale data-meter="colleagues"}
 
-Temporary dice effect: a one-point increase in the society meter. Replace this with a situation-specific explanation of how the event supports data literacy or trustworthy communication.
+The partner’s acceptance adds no new change to the relationship. No additional change to the colleagues meter.
 
 :::
 
@@ -275,79 +307,89 @@ Temporary dice effect: a one-point increase in the society meter. Replace this w
 
 ::: {.choice-label}
 
-Placeholder D: use a course resource or ask a person for help, without AI.
+Work through the textbook before writing your description.
 
 :::
 
 ::: {.choice-outcome}
 
-[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]
+You return to the textbook’s worked example showing `case_when()` inside `mutate()`. You compare its structure with your assigned code and investigate what each part contributes.
+
+You work out how the name identifies the label column and how the rules supply its values. You write your own description in plain English and compare it with the original code.
+
+Your partner has been waiting. The delayed trade leaves both of you with less class time to recreate and discuss the other person’s code.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You use the worked example to investigate the unfamiliar part and develop your own understanding. A one-point increase in the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The delay occurs within the classroom activity, with no separate personal commitment affected. No change to the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The delayed exchange leaves less class time for you and your partner to work together. A one-point decrease in the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+No direct exchange changes your relationship with your instructor in this outcome. No change to the instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You develop and demonstrate a personally understood explanation of the assigned code. A one-point increase in the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You compare your own explanation with the assigned transformation before sharing it. A one-point increase in the society meter.
 
 :::
 
-:::: {.dice-outcome-source data-result="needs-attention"}
+:::: {.dice-outcome-source data-result="replacement-unclear"}
 
 ::: {.roll-narrative}
 
-[Describe an unexpected circumstance in which a gap in the work or its explanation reaches another person. Connect the event to this choice and explain what becomes harder to understand or check.]
+After waiting, your partner still cannot tell whether the description means adding labels or replacing the temperature values. They recreate an operation that replaces the original measurements, and the results differ from the assigned example. The need to untangle the misunderstanding adds frustration to the delayed exchange.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+An unclear instruction creates further frustration after the initial waiting cost. An additional one-point decrease in the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-Temporary dice effect: a one-point decrease in the society meter. Replace this with a situation-specific explanation of how the event affects data literacy or trustworthy communication.
+The description leads another person to change the data differently from what the assigned code does. An additional one-point decrease in the society meter.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="helps-others"}
+:::: {.dice-outcome-source data-result="textbook-explanation-followed"}
 
 ::: {.roll-narrative}
 
-[Describe an unexpected opportunity for another person to use a checked result or clear explanation from this choice. Explain how they can follow the reasoning or check the work.]
+Your partner follows the description and recreates the intended operation. The initial cost of waiting remains, but no further frustration changes the relationship in this event.
 
 :::
 
-::: {.effect-rationale data-meter="society"}
+::: {.effect-rationale data-meter="colleagues"}
 
-Temporary dice effect: a one-point increase in the society meter. Replace this with a situation-specific explanation of how the event supports data literacy or trustworthy communication.
+No additional misunderstanding adds to the initial waiting cost. No additional change to the colleagues meter.
 
 :::
 
@@ -357,7 +399,11 @@ Temporary dice effect: a one-point increase in the society meter. Replace this w
 
 :::: {.virtue-reflection}
 
-**Module focus: Curiosity.** [After the player sees the consequences, connect this decision to the module's definition of curiosity. Explain how the choice created an opportunity to practice that virtue, overlooked it, or balanced it with another responsibility.]
+**Module focus: Curiosity.**
+
+The method you choose can help you understand an idea, obtain an answer, or improve how you appear to others. Those purposes can lead to different experiences for you and your partner.
+
+What did you want to find out? How did your chosen method help you understand and communicate it?
 
 ::::
 
