@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/index.html</loc>
-    <lastmod>2026-10-11T03:24:49.865Z</lastmod>
+    <lastmod>2026-11-29T19:37:59.841Z</lastmod>
   </url>
   <url>
     <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/front-matter/preface.html</loc>
@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/chapters/01-tenacity/tenacity.html</loc>
-    <lastmod>2026-08-24T03:48:23.616Z</lastmod>
+    <lastmod>2026-11-23T02:10:18.436Z</lastmod>
   </url>
   <url>
     <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/chapters/01-tenacity/ch01-navigation.html</loc>
@@ -18,11 +18,11 @@
   </url>
   <url>
     <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/chapters/01-tenacity/ch02-scripts.html</loc>
-    <lastmod>2026-09-02T02:28:12.880Z</lastmod>
+    <lastmod>2026-11-22T19:20:16.976Z</lastmod>
   </url>
   <url>
     <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/chapters/02-transparency/transparency.html</loc>
-    <lastmod>2026-08-30T21:24:15.316Z</lastmod>
+    <lastmod>2026-11-23T02:10:18.437Z</lastmod>
   </url>
   <url>
     <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/chapters/02-transparency/ch03-vectors.html</loc>
@@ -34,7 +34,7 @@
   </url>
   <url>
     <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/chapters/03-courage/courage.html</loc>
-    <lastmod>2026-09-16T02:56:06.947Z</lastmod>
+    <lastmod>2026-11-23T02:10:18.437Z</lastmod>
   </url>
   <url>
     <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/chapters/03-courage/ch05-help.html</loc>
@@ -46,7 +46,7 @@
   </url>
   <url>
     <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/chapters/04-autonomy/autonomy.html</loc>
-    <lastmod>2026-09-27T14:57:39.786Z</lastmod>
+    <lastmod>2026-11-23T02:10:18.437Z</lastmod>
   </url>
   <url>
     <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/chapters/04-autonomy/ch07-importing-data.html</loc>
@@ -58,7 +58,7 @@
   </url>
   <url>
     <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/chapters/05-openmindedness/openmindedness.html</loc>
-    <lastmod>2026-10-10T19:38:21.037Z</lastmod>
+    <lastmod>2026-11-23T02:10:18.438Z</lastmod>
   </url>
   <url>
     <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/chapters/05-openmindedness/ch09-github.html</loc>
@@ -70,11 +70,11 @@
   </url>
   <url>
     <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/chapters/05-openmindedness/ch11-dplyr-subsetting.html</loc>
-    <lastmod>2026-10-28T23:40:09.885Z</lastmod>
+    <lastmod>2026-11-22T19:20:16.976Z</lastmod>
   </url>
   <url>
     <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/chapters/06-curiosity/curiosity.html</loc>
-    <lastmod>2026-10-24T16:03:20.606Z</lastmod>
+    <lastmod>2026-11-23T02:10:18.438Z</lastmod>
   </url>
   <url>
     <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/chapters/06-curiosity/ch12-recoding.html</loc>
@@ -90,7 +90,7 @@
   </url>
   <url>
     <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/chapters/07-thoroughness/thoroughness.html</loc>
-    <lastmod>2026-10-28T22:22:32.666Z</lastmod>
+    <lastmod>2026-11-23T02:10:18.438Z</lastmod>
   </url>
   <url>
     <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/chapters/07-thoroughness/ch15-probability-functions.html</loc>
@@ -102,6 +102,6 @@
   </url>
   <url>
     <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/chapters/07-thoroughness/ch17-string-detect.html</loc>
-    <lastmod>2026-11-06T20:05:43.368Z</lastmod>
+    <lastmod>2026-11-16T19:43:58.882Z</lastmod>
   </url>
 </urlset>

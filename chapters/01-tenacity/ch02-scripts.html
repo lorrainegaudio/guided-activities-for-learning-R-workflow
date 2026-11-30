@@ -79,7 +79,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-30a6f3117ec04dc5da00a6077361ea08.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-c687014b6e94f91f508873c3b612f981.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-c8971607295254a5d87c0ee3b04cb448.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -735,6 +735,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="sequences" class="level3">
 <h3 class="anchored" data-anchor-id="sequences">Sequences with <code>:</code></h3>
 <p>Vector Method B. Use <code>:</code> to create a simple sequence that changes by 1.</p>
+<blockquote class="blockquote">
+<p>🧐 <strong>Notice:</strong> The sequence <code>1:3</code> contains <code>1</code>, <code>2</code>, and <code>3</code>. Later, <code>select(1:3)</code> uses these positions to keep the first three columns of a data frame. The double colon <code>::</code> in <code>dplyr::select()</code> does a different job: it tells R to use <code>select()</code> from the <code>dplyr</code> package.</p>
+</blockquote>
 <p>🎯 Create a numeric vector named <code>combination</code> that contains the integer values from 1 to 5 using the <code>:</code> operator.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Script</span></span>

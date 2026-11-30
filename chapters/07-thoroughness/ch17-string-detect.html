@@ -78,7 +78,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-30a6f3117ec04dc5da00a6077361ea08.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-c687014b6e94f91f508873c3b612f981.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-c8971607295254a5d87c0ee3b04cb448.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -391,14 +391,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>Many datasets include text, such as movie titles, country names, and survey answers. In this chapter, you will use <span class="glossary-term" data-term="str_detect()"><code>str_detect()</code></span> to find text that matches a pattern and combine those results with <code>dplyr::filter()</code> to select rows. You will also search passages from a research-integrity article, count matching passages, and retrieve them to read in context.</p>
+<p>Many datasets include text, such as movie titles, country names, and survey answers. In this chapter, you will use <span class="glossary-term" data-term="str_detect()"><code>str_detect()</code></span> to find text that matches a <span class="glossary-term" data-term="Pattern">pattern</span> and combine those results with <code>dplyr::filter()</code> to select rows. You will also search passages from a research-integrity article, count matching passages, and retrieve them to read in context.</p>
 <p>By the end of Chapter 17 you will be able to:</p>
 <ul>
 <li><p>🔍 Find matching text in row names and character columns with <code>str_detect()</code>.</p></li>
-<li><p>🎯 Use word boundaries, alternation, and capitalization options to define a search pattern.</p></li>
+<li><p>🎯 Use <span class="glossary-term" data-term="Word boundary">word boundaries</span>, <span class="glossary-term" data-term="Alternation">alternation</span>, and capitalization options to define a search pattern.</p></li>
 <li><p>🧺 Combine text-matching results with <code>filter()</code> to select rows.</p></li>
 <li><p>🔁 Use <span class="glossary-term" data-term="sapply()"><code>sapply()</code></span> and <span class="glossary-term" data-term="lapply()"><code>lapply()</code></span> to apply an operation to several objects or keywords.</p></li>
-<li><p>📖 Build a keyword index, retrieve matching passages, and distinguish passage counts from word-occurrence counts.</p></li>
+<li><p>📖 Build a <span class="glossary-term" data-term="Keyword index">keyword index</span>, retrieve matching passages, and distinguish passage counts from word-occurrence counts.</p></li>
 </ul>
 <p>Keep these goals in mind as you move through each section.</p>
 </section>
