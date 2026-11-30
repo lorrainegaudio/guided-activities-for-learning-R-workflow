@@ -4,10 +4,10 @@
 # Keep every choice id and vignette id matched to its QMD data attributes.
 # Every nonzero effect needs a matching effect-rationale in the QMD.
 # Every choice has a D6 event. New events use provisional 1-3 / 4-6 odds.
-# Existing authored odds are preserved. Vignettes 13-14 use temporary Society -1/+1 rolls.
+# Existing authored odds are preserved. All fourteen vignettes now use authored D6 events.
 # If you change the story or scoring incompatibly, update contentVersion.
 
-contentVersion: "prototype-11-curiosity-2"
+contentVersion: "prototype-13-thoroughness-2"
 storageKey: "oer-r-ai-adventure-prototype-v1"
 storageDays: 7
 minScore: 0
@@ -1174,178 +1174,187 @@ vignettes:
               effects:
                 colleagues: 0
   - id: "thoroughness-1"
-    title: "Placeholder 13: a decision in the course"
+    title: "What does that number mean?"
     module: "Thoroughness"
     choices:
       - id: "a"
         effects:
-          learner: 0
+          learner: -1
           personalLife: 0
           colleagues: 0
           instructor: 0
-          university: 0
-          society: 0
+          university: -1
+          society: -1
         dice:
           sides: 6
           outcomes:
-            - id: "needs-attention"
-              label: "Placeholder: a gap reaches another person"
-              faces: [1, 2, 3]
+            - id: "misinterpretation-spreads"
+              label: "The mistaken interpretation reaches other reports"
+              faces: [1, 2, 3, 4]
               effects:
-                society: -1
-            - id: "helps-others"
-              label: "Placeholder: a useful explanation reaches another person"
-              faces: [4, 5, 6]
+                colleagues: -2
+                society: -2
+            - id: "misinterpretation-stays-in-conversation"
+              label: "The misunderstanding stays in the conversation"
+              faces: [5, 6]
               effects:
-                society: 1
+                colleagues: 0
       - id: "b"
         effects:
-          learner: 0
+          learner: 1
           personalLife: 0
-          colleagues: 0
+          colleagues: 1
           instructor: 0
-          university: 0
-          society: 0
+          university: 2
+          society: 2
         dice:
           sides: 6
           outcomes:
-            - id: "needs-attention"
-              label: "Placeholder: a gap reaches another person"
-              faces: [1, 2, 3]
+            - id: "classmate-loses-patience"
+              label: "One classmate loses patience"
+              faces: [1, 2]
               effects:
-                society: -1
-            - id: "helps-others"
-              label: "Placeholder: a useful explanation reaches another person"
-              faces: [4, 5, 6]
+                colleagues: -1
+            - id: "group-understanding-stays-local"
+              label: "The benefit stays with this group"
+              faces: [3, 4]
+              effects:
+                society: 0
+            - id: "checked-explanation-reaches-others"
+              label: "The checked explanation helps more students"
+              faces: [5, 6]
               effects:
                 society: 1
       - id: "c"
         effects:
-          learner: 0
+          learner: 1
           personalLife: 0
-          colleagues: 0
+          colleagues: 1
           instructor: 0
-          university: 0
-          society: 0
+          university: 1
+          society: 1
         dice:
           sides: 6
           outcomes:
-            - id: "needs-attention"
-              label: "Placeholder: a gap reaches another person"
-              faces: [1, 2, 3]
+            - id: "classmate-feels-quizzed"
+              label: "A classmate feels put on the spot"
+              faces: [1, 2]
               effects:
-                society: -1
-            - id: "helps-others"
-              label: "Placeholder: a useful explanation reaches another person"
-              faces: [4, 5, 6]
+                colleagues: -1
+            - id: "classmates-discuss-explanation"
+              label: "Classmates discuss the explanation with you"
+              faces: [3, 4, 5, 6]
               effects:
-                society: 1
+                colleagues: 0
       - id: "d"
         effects:
-          learner: 0
+          learner: -1
           personalLife: 0
           colleagues: 0
           instructor: 0
-          university: 0
-          society: 0
+          university: -1
+          society: -1
         dice:
           sides: 6
           outcomes:
-            - id: "needs-attention"
-              label: "Placeholder: a gap reaches another person"
+            - id: "silence-taken-as-agreement"
+              label: "Your nodding is taken as agreement"
               faces: [1, 2, 3]
               effects:
+                colleagues: -2
                 society: -1
-            - id: "helps-others"
-              label: "Placeholder: a useful explanation reaches another person"
+            - id: "conversation-ends-without-sharing"
+              label: "The conversation ends without further sharing"
               faces: [4, 5, 6]
               effects:
-                society: 1
+                colleagues: 0
   - id: "thoroughness-2"
-    title: "Placeholder 14: a decision in the course"
+    title: "The story your graph tells"
     module: "Thoroughness"
     choices:
       - id: "a"
         effects:
-          learner: 0
-          personalLife: 0
+          learner: -1
+          personalLife: 1
           colleagues: 0
           instructor: 0
-          university: 0
-          society: 0
+          university: -1
+          society: -1
         dice:
           sides: 6
           outcomes:
-            - id: "needs-attention"
-              label: "Placeholder: a gap reaches another person"
+            - id: "unchecked-correction-incomplete"
+              label: "The unchecked correction leaves the misleading display"
               faces: [1, 2, 3]
               effects:
-                society: -1
-            - id: "helps-others"
-              label: "Placeholder: a useful explanation reaches another person"
+                colleagues: -1
+                society: -2
+            - id: "unchecked-correction-accurate"
+              label: "The correction is accurate but remains unexamined"
               faces: [4, 5, 6]
               effects:
-                society: 1
+                society: 0
       - id: "b"
         effects:
-          learner: 0
-          personalLife: 0
-          colleagues: 0
+          learner: -1
+          personalLife: 1
+          colleagues: -1
           instructor: 0
-          university: 0
-          society: 0
+          university: -1
+          society: -2
         dice:
           sides: 6
           outcomes:
-            - id: "needs-attention"
-              label: "Placeholder: a gap reaches another person"
+            - id: "unchanged-figure-reused"
+              label: "Another classmate relies on the misleading figure"
               faces: [1, 2, 3]
               effects:
-                society: -1
-            - id: "helps-others"
-              label: "Placeholder: a useful explanation reaches another person"
+                colleagues: -1
+                society: -2
+            - id: "unchanged-figure-not-reused"
+              label: "The misleading figure is not adopted elsewhere"
               faces: [4, 5, 6]
               effects:
-                society: 1
+                society: 0
       - id: "c"
         effects:
-          learner: 0
-          personalLife: 0
-          colleagues: 0
+          learner: 1
+          personalLife: -1
+          colleagues: 1
           instructor: 0
-          university: 0
-          society: 0
+          university: 1
+          society: 2
         dice:
           sides: 6
           outcomes:
-            - id: "needs-attention"
-              label: "Placeholder: a gap reaches another person"
-              faces: [1, 2, 3]
+            - id: "checked-correction-stays-in-exchange"
+              label: "The checked explanation helps your original reader"
+              faces: [1, 2, 3, 4]
               effects:
-                society: -1
-            - id: "helps-others"
-              label: "Placeholder: a useful explanation reaches another person"
-              faces: [4, 5, 6]
+                society: 0
+            - id: "checked-correction-helps-others"
+              label: "The explanation helps another student evaluate a figure"
+              faces: [5, 6]
               effects:
                 society: 1
       - id: "d"
         effects:
           learner: 0
-          personalLife: 0
-          colleagues: 0
+          personalLife: -2
+          colleagues: 1
           instructor: 0
           university: 0
-          society: 0
+          society: 1
         dice:
           sides: 6
           outcomes:
-            - id: "needs-attention"
-              label: "Placeholder: a gap reaches another person"
+            - id: "rushed-packing-missing-charger"
+              label: "Rushed packing leaves your charger behind"
               faces: [1, 2, 3]
               effects:
-                society: -1
-            - id: "helps-others"
-              label: "Placeholder: a useful explanation reaches another person"
+                personalLife: -1
+            - id: "rushed-packing-essentials-remembered"
+              label: "You remember the essentials before departure"
               faces: [4, 5, 6]
               effects:
-                society: 1
+                personalLife: 0

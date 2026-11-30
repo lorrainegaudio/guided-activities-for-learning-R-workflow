@@ -2,13 +2,19 @@
 
 :::: {.vignette-story}
 
-**Placeholder scene 14**
+**Scene 14: The story your graph tells**
 
-[Describe one difficulty a beginning R student encounters during this part of the course. Include the task, the obstacle, and what the character needs to accomplish.]
+You’re at home reviewing your final wildfire report. Your simulation estimated that 22.27% of the seasons contained at least 50 fast-growing ignitions: those spreading ten kilometres or more in eight hours.
 
-[Add the competing responsibilities or relationships needed to understand the decision. Keep the character's background consistent with the selected character.]
+You’ve made a histogram with `ggplot2` and posted your draft for peer review. A classmate asks:
 
-The four routes below are placeholders. Fixed choice effects are currently zero. Each route includes a temporary D6 event: 1-3 decreases Society by one point; 4-6 increases Society by one point. Replace these example effects and explanations as the situation is developed.
+“Your result says 22.27%, but your graph starts at 50. Where are the other seasons?”
+
+The code runs, and the figure looks finished. But can you explain whether it communicates the results accurately?
+
+The course is nearly over, and you’re looking forward to a trip with friends during break. You’d like to finish and start packing.
+
+What do you do?
 
 ::::
 
@@ -23,79 +29,91 @@ The four routes below are placeholders. Fixed choice effects are currently zero.
 
 ::: {.choice-label}
 
-Placeholder A: ask AI for a hint, then take the next step yourself.
+Ask the AI tutor to identify the problem and make the correction.
 
 :::
 
 ::: {.choice-outcome}
 
-[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]
+You provide your plotting code and your classmate’s question.
+
+> “Identify the problem and give me the corrected code and explanation.”
+
+You replace your work with the response, run the code, and submit. You do not inspect the revised figure or read the explanation. The report renders, so you assume the problem is resolved.
+
+You close your laptop and start packing. Whether the correction communicates the results accurately is revealed by the dice event.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You hand over the correction without practicing how to identify or explain the misleading display. A one-point decrease in the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Handing over the correction leaves more time and attention for packing and preparing for the trip. A one-point increase in the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You have submitted a revision, but your classmate’s response to it is determined by the dice event. No fixed change to the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+No direct exchange changes your relationship with your instructor in this outcome. No change to the instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The submitted correction does not demonstrate your own ability to evaluate the figure or explain why it is accurate. A one-point decrease in the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Accepting the correction without inspecting it leaves the judgment to AI and misses practice identifying misleading data communication. That habit carries a one-point decrease in the society meter, even if this particular correction is accurate.
 
 :::
 
-:::: {.dice-outcome-source data-result="needs-attention"}
+:::: {.dice-outcome-source data-result="unchecked-correction-incomplete"}
 
 ::: {.roll-narrative}
 
-[Describe an unexpected circumstance in which a gap in the work or its explanation reaches another person. Connect the event to this choice and explain what becomes harder to understand or check.]
+The returned code changes the figure’s appearance but retains the restricted range. The caption still presents the figure as the complete distribution, although 7,773 of the 10,000 simulated seasons are outside the display. Your classmate opens the revision and finds their question unanswered.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+Your classmate sees that the submitted revision does not address the concern they raised and becomes less confident in the exchange. An additional one-point decrease in the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-Temporary dice effect: a one-point decrease in the society meter. Replace this with a situation-specific explanation of how the event affects data literacy or trustworthy communication.
+The submitted figure still omits most simulated seasons while claiming to show the complete distribution. An additional two-point decrease in the society meter.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="helps-others"}
+:::: {.dice-outcome-source data-result="unchecked-correction-accurate"}
 
 ::: {.roll-narrative}
 
-[Describe an unexpected opportunity for another person to use a checked result or clear explanation from this choice. Explain how they can follow the reasoning or check the work.]
+The correction restores the complete distribution, labels the axes accurately, and identifies the results as simulations under the activity’s assumptions. Readers receive an appropriate figure. You have still not inspected the correction or investigated why it works.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-Temporary dice effect: a one-point increase in the society meter. Replace this with a situation-specific explanation of how the event supports data literacy or trustworthy communication.
+The accurate correction avoids an additional misleading display. The fixed decrease for leaving the judgment unchecked remains. No additional change to the society meter.
 
 :::
 
@@ -107,79 +125,89 @@ Temporary dice effect: a one-point increase in the society meter. Replace this w
 
 ::: {.choice-label}
 
-Placeholder B: ask AI to explain or compare approaches, then test your understanding.
+Leave the graph as it is and submit.
 
 :::
 
 ::: {.choice-outcome}
 
-[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]
+“It’s just a graph for class.”
+
+You leave the figure unchanged and submit without investigating the missing seasons. Your classmate sees that their question has gone unanswered and feels their feedback was brushed aside.
+
+The figure still displays only the 2,227 seasons reaching the threshold while presenting itself as the full distribution of 10,000 simulated seasons. You move on to packing.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You leave a recognized gap in interpreting the figure unresolved. A one-point decrease in the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Submitting without further work leaves more time for packing and preparing for the trip. A one-point increase in the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Your classmate offered a specific question, and seeing it brushed aside weakens their confidence that the exchange is useful. A one-point decrease in the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+No direct exchange changes your relationship with your instructor in this outcome. No change to the instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The coursework is submitted without demonstrating that you can connect a statistical result to its visual representation. A one-point decrease in the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You submit a misleading display after a reader has identified what is missing from it. A two-point decrease in the society meter.
 
 :::
 
-:::: {.dice-outcome-source data-result="needs-attention"}
+:::: {.dice-outcome-source data-result="unchanged-figure-reused"}
 
 ::: {.roll-narrative}
 
-[Describe an unexpected circumstance in which a gap in the work or its explanation reaches another person. Connect the event to this choice and explain what becomes harder to understand or check.]
+Another classmate uses your figure to explain the simulation to their study group. When someone compares it with the complete results, the group has to revisit its interpretation. The classmate who relied on the figure becomes less confident in using your work as a resource.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+A different classmate relies on the misleading figure and then has to correct the explanation they shared. An additional one-point decrease in the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-Temporary dice effect: a one-point decrease in the society meter. Replace this with a situation-specific explanation of how the event affects data literacy or trustworthy communication.
+The incomplete display carries a misleading interpretation into another group’s discussion. An additional two-point decrease in the society meter.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="helps-others"}
+:::: {.dice-outcome-source data-result="unchanged-figure-not-reused"}
 
 ::: {.roll-narrative}
 
-[Describe an unexpected opportunity for another person to use a checked result or clear explanation from this choice. Explain how they can follow the reasoning or check the work.]
+Nobody else adopts the figure. The misleading submission remains, but its reach does not expand in this event.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-Temporary dice effect: a one-point increase in the society meter. Replace this with a situation-specific explanation of how the event supports data literacy or trustworthy communication.
+The harm from the submitted display is included in the fixed effects, with no further spread in this event. No additional change to the society meter.
 
 :::
 
@@ -191,79 +219,89 @@ Temporary dice effect: a one-point increase in the society meter. Replace this w
 
 ::: {.choice-label}
 
-Placeholder C: delegate part of the task to AI and decide how to use its output.
+Use the AI tutor to investigate, then check and explain the correction.
 
 :::
 
 ::: {.choice-outcome}
 
-[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]
+You provide your plotting code and ask the AI tutor:
+
+> “Help me understand my classmate’s concern. Ask me questions about what my graph includes, what it leaves out, and how that compares with my calculated result.”
+
+You compare the plotted range with the complete simulation results. The figure leaves out 7,773 seasons with fewer than 50 fast-growing ignitions.
+
+You revise the plotting code yourself. You check that the figure shows the complete distribution, that the axes identify what is counted, and that the caption describes simulations under the activity’s assumptions. The 2,227 seasons reaching the threshold now appear in the context of all 10,000 simulated seasons.
+
+You answer your classmate’s question in your own words and document the AI assistance. The figure and calculation communicate a consistent result.
+
+Working through the question takes some of the time you had set aside for packing. You submit and prepare for the trip with less unhurried time than you had planned.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You identify the misleading display, connect it to the complete results, and explain why the correction is appropriate. A one-point increase in the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Investigating and explaining the correction takes time you had planned to use for packing and preparing for the trip. A one-point decrease in the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You respond constructively to your classmate’s feedback and share an explanation they can follow. A one-point increase in the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+No direct exchange changes your relationship with your instructor in this outcome. No change to the instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You demonstrate your own statistical understanding while using AI to investigate and evaluate a problem. A one-point increase in the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You practice identifying misleading communication, correct the figure, and explain the reasoning to another person. A two-point increase in the society meter.
 
 :::
 
-:::: {.dice-outcome-source data-result="needs-attention"}
+:::: {.dice-outcome-source data-result="checked-correction-stays-in-exchange"}
 
 ::: {.roll-narrative}
 
-[Describe an unexpected circumstance in which a gap in the work or its explanation reaches another person. Connect the event to this choice and explain what becomes harder to understand or check.]
+Your classmate understands the correction. The benefit of that exchange is already included in the fixed effects. No additional sharing occurs in this event.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-Temporary dice effect: a one-point decrease in the society meter. Replace this with a situation-specific explanation of how the event affects data literacy or trustworthy communication.
+The checked explanation helps the reader already described, without further reach in this event. No additional change to the society meter.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="helps-others"}
+:::: {.dice-outcome-source data-result="checked-correction-helps-others"}
 
 ::: {.roll-narrative}
 
-[Describe an unexpected opportunity for another person to use a checked result or clear explanation from this choice. Explain how they can follow the reasoning or check the work.]
+Your classmate uses the same comparison between complete results and displayed values to help another student recognize a misleading figure. They check what has been left out before deciding what the graph supports.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-Temporary dice effect: a one-point increase in the society meter. Replace this with a situation-specific explanation of how the event supports data literacy or trustworthy communication.
+The checked explanation helps another student practice recognizing and correcting misleading data communication. An additional one-point increase in the society meter.
 
 :::
 
@@ -275,79 +313,83 @@ Temporary dice effect: a one-point increase in the society meter. Replace this w
 
 ::: {.choice-label}
 
-Placeholder D: use a course resource or ask a person for help, without AI.
+Keep checking until you feel completely certain.
 
 :::
 
 ::: {.choice-outcome}
 
-[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]
+You invite your classmate to compare versions of the figure with you. You listen to how they read it and take their question seriously. With their help, you restore the complete distribution and clarify the labels and caption. They appreciate your willingness to work through the feedback together.
+
+After the exchange, you keep searching for certainty. You try explaining the result several different ways, rerun the same comparisons, revisit the textbook, and ask the AI tutor for more versions of the explanation. You keep switching between wordings without developing a clearer understanding of your own.
+
+You eventually submit the accurate figure you prepared with your classmate’s help. The repeated checking and rephrasing have added no useful information. The time you planned to spend packing has disappeared, and preparing for the trip becomes a rush.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You cycle through repeated checks and alternative explanations without developing a clearer understanding. No change to the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+Repeated checking and rephrasing consume the time and attention you intended to give to packing and preparing for the trip. A two-point decrease in the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+You take your classmate’s feedback seriously and cooperate in preparing a clearer figure. A one-point increase in the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+No direct exchange changes your relationship with your instructor in this outcome. No change to the instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The corrected figure is submitted, but cycling through explanations does not demonstrate additional personal understanding in this outcome. No change to the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.
+The submitted figure includes the complete distribution and communicates the simulated results accurately. A one-point increase in the society meter.
 
 :::
 
-:::: {.dice-outcome-source data-result="needs-attention"}
+:::: {.dice-outcome-source data-result="rushed-packing-missing-charger"}
 
 ::: {.roll-narrative}
 
-[Describe an unexpected circumstance in which a gap in the work or its explanation reaches another person. Connect the event to this choice and explain what becomes harder to understand or check.]
+In the rush to pack, you leave your phone charger behind. Part of your first day away goes toward finding a replacement instead of enjoying the trip with your friends.
 
 :::
 
-::: {.effect-rationale data-meter="society"}
+::: {.effect-rationale data-meter="personalLife"}
 
-Temporary dice effect: a one-point decrease in the society meter. Replace this with a situation-specific explanation of how the event affects data literacy or trustworthy communication.
+The packing rush creates another task that takes time from the trip. An additional one-point decrease in the personal life meter.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="helps-others"}
+:::: {.dice-outcome-source data-result="rushed-packing-essentials-remembered"}
 
 ::: {.roll-narrative}
 
-[Describe an unexpected opportunity for another person to use a checked result or clear explanation from this choice. Explain how they can follow the reasoning or check the work.]
+You catch the missing items before departure and leave prepared. The earlier time cost remains, but the packing rush creates no further problem in this event.
 
 :::
 
-::: {.effect-rationale data-meter="society"}
+::: {.effect-rationale data-meter="personalLife"}
 
-Temporary dice effect: a one-point increase in the society meter. Replace this with a situation-specific explanation of how the event supports data literacy or trustworthy communication.
+You remember the essentials and avoid an additional disruption to the trip. No additional change to the personal life meter.
 
 :::
 
@@ -357,7 +399,11 @@ Temporary dice effect: a one-point increase in the society meter. Replace this w
 
 :::: {.virtue-reflection}
 
-**Module focus: Thoroughness.** [After the player sees the consequences, connect this decision to the module's definition of thoroughness. Explain how the choice created an opportunity to practice that virtue, overlooked it, or balanced it with another responsibility.]
+Thoroughness means developing enough understanding to judge whether your work supports the message it communicates.
+
+Could you explain what the graph includes, what it leaves out, and why its interpretation fits the results? Once those questions are resolved, further checking needs a purpose too.
+
+These habits matter beyond an assignment. They help people recognize misleading information, avoid creating it, and communicate data responsibly.
 
 ::::
 
