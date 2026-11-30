@@ -124,7 +124,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <script id="adventure-config" type="application/json">
 {
-  "contentVersion": "prototype-11-curiosity-2",
+  "contentVersion": "prototype-13-thoroughness-2",
   "storageKey": "oer-r-ai-adventure-prototype-v1",
   "storageDays": 7,
   "minScore": 0,
@@ -1855,36 +1855,37 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     },
     {
       "id": "thoroughness-1",
-      "title": "Placeholder 13: a decision in the course",
+      "title": "What does that number mean?",
       "module": "Thoroughness",
       "choices": [
         {
           "id": "a",
           "effects": {
-            "learner": 0,
+            "learner": -1,
             "personalLife": 0,
             "colleagues": 0,
             "instructor": 0,
-            "university": 0,
-            "society": 0
+            "university": -1,
+            "society": -1
           },
           "dice": {
             "sides": 6,
             "outcomes": [
               {
-                "id": "needs-attention",
-                "label": "Placeholder: a gap reaches another person",
-                "faces": [1, 2, 3],
+                "id": "misinterpretation-spreads",
+                "label": "The mistaken interpretation reaches other reports",
+                "faces": [1, 2, 3, 4],
                 "effects": {
-                  "society": -1
+                  "colleagues": -2,
+                  "society": -2
                 }
               },
               {
-                "id": "helps-others",
-                "label": "Placeholder: a useful explanation reaches another person",
-                "faces": [4, 5, 6],
+                "id": "misinterpretation-stays-in-conversation",
+                "label": "The misunderstanding stays in the conversation",
+                "faces": [5, 6],
                 "effects": {
-                  "society": 1
+                  "colleagues": 0
                 }
               }
             ]
@@ -1893,28 +1894,36 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         {
           "id": "b",
           "effects": {
-            "learner": 0,
+            "learner": 1,
             "personalLife": 0,
-            "colleagues": 0,
+            "colleagues": 1,
             "instructor": 0,
-            "university": 0,
-            "society": 0
+            "university": 2,
+            "society": 2
           },
           "dice": {
             "sides": 6,
             "outcomes": [
               {
-                "id": "needs-attention",
-                "label": "Placeholder: a gap reaches another person",
-                "faces": [1, 2, 3],
+                "id": "classmate-loses-patience",
+                "label": "One classmate loses patience",
+                "faces": [1, 2],
                 "effects": {
-                  "society": -1
+                  "colleagues": -1
                 }
               },
               {
-                "id": "helps-others",
-                "label": "Placeholder: a useful explanation reaches another person",
-                "faces": [4, 5, 6],
+                "id": "group-understanding-stays-local",
+                "label": "The benefit stays with this group",
+                "faces": [3, 4],
+                "effects": {
+                  "society": 0
+                }
+              },
+              {
+                "id": "checked-explanation-reaches-others",
+                "label": "The checked explanation helps more students",
+                "faces": [5, 6],
                 "effects": {
                   "society": 1
                 }
@@ -1925,30 +1934,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         {
           "id": "c",
           "effects": {
-            "learner": 0,
+            "learner": 1,
             "personalLife": 0,
-            "colleagues": 0,
+            "colleagues": 1,
             "instructor": 0,
-            "university": 0,
-            "society": 0
+            "university": 1,
+            "society": 1
           },
           "dice": {
             "sides": 6,
             "outcomes": [
               {
-                "id": "needs-attention",
-                "label": "Placeholder: a gap reaches another person",
-                "faces": [1, 2, 3],
+                "id": "classmate-feels-quizzed",
+                "label": "A classmate feels put on the spot",
+                "faces": [1, 2],
                 "effects": {
-                  "society": -1
+                  "colleagues": -1
                 }
               },
               {
-                "id": "helps-others",
-                "label": "Placeholder: a useful explanation reaches another person",
-                "faces": [4, 5, 6],
+                "id": "classmates-discuss-explanation",
+                "label": "Classmates discuss the explanation with you",
+                "faces": [3, 4, 5, 6],
                 "effects": {
-                  "society": 1
+                  "colleagues": 0
                 }
               }
             ]
@@ -1957,30 +1966,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         {
           "id": "d",
           "effects": {
-            "learner": 0,
+            "learner": -1,
             "personalLife": 0,
             "colleagues": 0,
             "instructor": 0,
-            "university": 0,
-            "society": 0
+            "university": -1,
+            "society": -1
           },
           "dice": {
             "sides": 6,
             "outcomes": [
               {
-                "id": "needs-attention",
-                "label": "Placeholder: a gap reaches another person",
+                "id": "silence-taken-as-agreement",
+                "label": "Your nodding is taken as agreement",
                 "faces": [1, 2, 3],
                 "effects": {
+                  "colleagues": -2,
                   "society": -1
                 }
               },
               {
-                "id": "helps-others",
-                "label": "Placeholder: a useful explanation reaches another person",
+                "id": "conversation-ends-without-sharing",
+                "label": "The conversation ends without further sharing",
                 "faces": [4, 5, 6],
                 "effects": {
-                  "society": 1
+                  "colleagues": 0
                 }
               }
             ]
@@ -1990,36 +2000,37 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     },
     {
       "id": "thoroughness-2",
-      "title": "Placeholder 14: a decision in the course",
+      "title": "The story your graph tells",
       "module": "Thoroughness",
       "choices": [
         {
           "id": "a",
           "effects": {
-            "learner": 0,
-            "personalLife": 0,
+            "learner": -1,
+            "personalLife": 1,
             "colleagues": 0,
             "instructor": 0,
-            "university": 0,
-            "society": 0
+            "university": -1,
+            "society": -1
           },
           "dice": {
             "sides": 6,
             "outcomes": [
               {
-                "id": "needs-attention",
-                "label": "Placeholder: a gap reaches another person",
+                "id": "unchecked-correction-incomplete",
+                "label": "The unchecked correction leaves the misleading display",
                 "faces": [1, 2, 3],
                 "effects": {
-                  "society": -1
+                  "colleagues": -1,
+                  "society": -2
                 }
               },
               {
-                "id": "helps-others",
-                "label": "Placeholder: a useful explanation reaches another person",
+                "id": "unchecked-correction-accurate",
+                "label": "The correction is accurate but remains unexamined",
                 "faces": [4, 5, 6],
                 "effects": {
-                  "society": 1
+                  "society": 0
                 }
               }
             ]
@@ -2028,30 +2039,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         {
           "id": "b",
           "effects": {
-            "learner": 0,
-            "personalLife": 0,
-            "colleagues": 0,
+            "learner": -1,
+            "personalLife": 1,
+            "colleagues": -1,
             "instructor": 0,
-            "university": 0,
-            "society": 0
+            "university": -1,
+            "society": -2
           },
           "dice": {
             "sides": 6,
             "outcomes": [
               {
-                "id": "needs-attention",
-                "label": "Placeholder: a gap reaches another person",
+                "id": "unchanged-figure-reused",
+                "label": "Another classmate relies on the misleading figure",
                 "faces": [1, 2, 3],
                 "effects": {
-                  "society": -1
+                  "colleagues": -1,
+                  "society": -2
                 }
               },
               {
-                "id": "helps-others",
-                "label": "Placeholder: a useful explanation reaches another person",
+                "id": "unchanged-figure-not-reused",
+                "label": "The misleading figure is not adopted elsewhere",
                 "faces": [4, 5, 6],
                 "effects": {
-                  "society": 1
+                  "society": 0
                 }
               }
             ]
@@ -2060,28 +2072,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         {
           "id": "c",
           "effects": {
-            "learner": 0,
-            "personalLife": 0,
-            "colleagues": 0,
+            "learner": 1,
+            "personalLife": -1,
+            "colleagues": 1,
             "instructor": 0,
-            "university": 0,
-            "society": 0
+            "university": 1,
+            "society": 2
           },
           "dice": {
             "sides": 6,
             "outcomes": [
               {
-                "id": "needs-attention",
-                "label": "Placeholder: a gap reaches another person",
-                "faces": [1, 2, 3],
+                "id": "checked-correction-stays-in-exchange",
+                "label": "The checked explanation helps your original reader",
+                "faces": [1, 2, 3, 4],
                 "effects": {
-                  "society": -1
+                  "society": 0
                 }
               },
               {
-                "id": "helps-others",
-                "label": "Placeholder: a useful explanation reaches another person",
-                "faces": [4, 5, 6],
+                "id": "checked-correction-helps-others",
+                "label": "The explanation helps another student evaluate a figure",
+                "faces": [5, 6],
                 "effects": {
                   "society": 1
                 }
@@ -2093,29 +2105,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           "id": "d",
           "effects": {
             "learner": 0,
-            "personalLife": 0,
-            "colleagues": 0,
+            "personalLife": -2,
+            "colleagues": 1,
             "instructor": 0,
             "university": 0,
-            "society": 0
+            "society": 1
           },
           "dice": {
             "sides": 6,
             "outcomes": [
               {
-                "id": "needs-attention",
-                "label": "Placeholder: a gap reaches another person",
+                "id": "rushed-packing-missing-charger",
+                "label": "Rushed packing leaves your charger behind",
                 "faces": [1, 2, 3],
                 "effects": {
-                  "society": -1
+                  "personalLife": -1
                 }
               },
               {
-                "id": "helps-others",
-                "label": "Placeholder: a useful explanation reaches another person",
+                "id": "rushed-packing-essentials-remembered",
+                "label": "You remember the essentials before departure",
                 "faces": [4, 5, 6],
                 "effects": {
-                  "society": 1
+                  "personalLife": 0
                 }
               }
             ]
@@ -4869,368 +4881,422 @@ Interactive play needs JavaScript. The editable story material is available belo
 </div>
 <div class="vignette-source" data-vignette="thoroughness-1">
 <div class="vignette-story">
-<p><strong>Placeholder scene 13</strong></p>
-<p>[Describe one difficulty a beginning R student encounters during this part of the course. Include the task, the obstacle, and what the character needs to accomplish.]</p>
-<p>[Add the competing responsibilities or relationships needed to understand the decision. Keep the character’s background consistent with the selected character.]</p>
-<p>The four routes below are placeholders. Fixed choice effects are currently zero. Each route includes a temporary D6 event: 1-3 decreases Society by one point; 4-6 increases Society by one point. Replace these example effects and explanations as the situation is developed.</p>
+<p><strong>Scene 13: What does that number mean?</strong></p>
+<p>You’re in the university quad with a few classmates, comparing results from the wildfire simulation. The course is nearly over, and you’re ready for the upcoming break.</p>
+<p>Someone points to the probability estimate in a report. “So that’s the percentage of fires that spread at least ten kilometres?”</p>
+<p>You’re not sure that is what the number means. You recognize the steps in the activity, but explaining how those steps produce this result is harder.</p>
+<p>What do you do?</p>
 </div>
 <!-- Scene illustration: add the approved PNG at the path in images/image-slots.yml. -->
 <div class="vignette-image">
-<p><span class="adventure-image-slot" aria-hidden="true">Scene illustration to come</span></p>
+<p><img src="images/scenes/13-thoroughness-1.png?v=62a169a18073d6f06d4aa2092a0dffec" alt="" loading="lazy" decoding="async"></p>
 </div>
 <div class="choice-source" data-choice="a">
 <div class="choice-label">
-<p>Placeholder A: ask AI for a hint, then take the next step yourself.</p>
+<p>Go with your classmate’s interpretation.</p>
 </div>
 <div class="choice-outcome">
-<p>[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]</p>
+<p>That sounds reasonable. You agree that the result describes the percentage of fires that spread at least ten kilometres. Your classmates accept the explanation, and the conversation moves on.</p>
+<p>But the calculation counted simulated seasons that met a particular threshold: at least 50 ignitions spreading ten kilometres or more in eight hours. The group has turned a probability about seasons into a claim about individual fires.</p>
 </div>
 <div class="effect-rationale" data-meter="learner">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>You settle on an explanation without connecting it to what the calculation counted. A one-point decrease in the learner meter.</p>
 </div>
 <div class="effect-rationale" data-meter="personalLife">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>The conversation does not change a personal commitment or the time available for break. No change to the personal life meter.</p>
 </div>
 <div class="effect-rationale" data-meter="colleagues">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>Your classmates accept the explanation for now. Any further consequence for their confidence in your contribution is determined by the dice event. No fixed change to the colleagues meter.</p>
 </div>
 <div class="effect-rationale" data-meter="instructor">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>No direct exchange changes your relationship with your instructor in this outcome. No change to the instructor meter.</p>
 </div>
 <div class="effect-rationale" data-meter="university">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>The group accepts an interpretation that does not demonstrate the statistical understanding the coursework is meant to develop. A one-point decrease in the university meter.</p>
 </div>
 <div class="effect-rationale" data-meter="society">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>The group practices passing along a misleading statistical claim without checking what the percentage represents. A one-point decrease in the society meter.</p>
 </div>
-<div class="dice-outcome-source" data-result="needs-attention">
+<div class="dice-outcome-source" data-result="misinterpretation-spreads">
 <div class="roll-narrative">
-<p>[Describe an unexpected circumstance in which a gap in the work or its explanation reaches another person. Connect the event to this choice and explain what becomes harder to understand or check.]</p>
+<p>A classmate uses the explanation in their report, and others adopt it too. During peer review, someone identifies the mistake. The students have to revise their interpretations, and your classmate questions why you sounded so certain. The misleading claim has now reached more people and more reports.</p>
+</div>
+<div class="effect-rationale" data-meter="colleagues">
+<p>Your confident explanation leads classmates into corrections they did not expect, weakening their confidence in your support. An additional two-point decrease in the colleagues meter.</p>
 </div>
 <div class="effect-rationale" data-meter="society">
-<p>Temporary dice effect: a one-point decrease in the society meter. Replace this with a situation-specific explanation of how the event affects data literacy or trustworthy communication.</p>
+<p>The inaccurate interpretation spreads into other students’ reports before it is challenged. An additional two-point decrease in the society meter.</p>
 </div>
 </div>
-<div class="dice-outcome-source" data-result="helps-others">
+<div class="dice-outcome-source" data-result="misinterpretation-stays-in-conversation">
 <div class="roll-narrative">
-<p>[Describe an unexpected opportunity for another person to use a checked result or clear explanation from this choice. Explain how they can follow the reasoning or check the work.]</p>
+<p>Nobody repeats the explanation in another report. The misunderstanding remains within the conversation, and no additional consequence occurs in this event.</p>
 </div>
-<div class="effect-rationale" data-meter="society">
-<p>Temporary dice effect: a one-point increase in the society meter. Replace this with a situation-specific explanation of how the event supports data literacy or trustworthy communication.</p>
+<div class="effect-rationale" data-meter="colleagues">
+<p>No further change in classmates’ confidence occurs in this event. No additional change to the colleagues meter.</p>
 </div>
 </div>
 </div>
 <div class="choice-source" data-choice="b">
 <div class="choice-label">
-<p>Placeholder B: ask AI to explain or compare approaches, then test your understanding.</p>
+<p>Work through one simulated season together.</p>
 </div>
 <div class="choice-outcome">
-<p>[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]</p>
+<p>“Let’s work out what we counted.”</p>
+<p>You open the course activity and trace one simulated season with your classmates: 450 ignitions, a simulated spread distance for each, and a count of those spreading at least ten kilometres in eight hours.</p>
+<p>Then you look at the repetitions. Each of the 10,000 simulated seasons produces another count. The probability estimate is the proportion of those seasons with at least 50 qualifying ignitions.</p>
+<p>You take turns explaining the steps and comparing your explanations with the activity. Together, you identify the assumptions about where ignitions occur and how far they spread. The estimate describes what happens under those assumptions; it is not a validated forecast of an actual wildfire season.</p>
+<p>By the end, several members of the group can explain what the percentage means and how the simulation produced it.</p>
 </div>
 <div class="effect-rationale" data-meter="learner">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>You connect the individual simulation steps to the final probability estimate and practice explaining the connection. A one-point increase in the learner meter.</p>
 </div>
 <div class="effect-rationale" data-meter="personalLife">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>The conversation does not change a personal commitment or the time available for break. No change to the personal life meter.</p>
 </div>
 <div class="effect-rationale" data-meter="colleagues">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>You contribute to a shared explanation and give classmates room to work through their questions with one another. A one-point increase in the colleagues meter.</p>
 </div>
 <div class="effect-rationale" data-meter="instructor">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>No direct exchange changes your relationship with your instructor in this outcome. No change to the instructor meter.</p>
 </div>
 <div class="effect-rationale" data-meter="university">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>Several students develop and demonstrate the statistical understanding their coursework is meant to represent. The shared learning earns a two-point increase in the university meter.</p>
 </div>
 <div class="effect-rationale" data-meter="society">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>Several members of the group become better able to explain a statistical result, its units, and its assumptions. The benefit extends beyond your own understanding. A two-point increase in the society meter.</p>
 </div>
-<div class="dice-outcome-source" data-result="needs-attention">
+<div class="dice-outcome-source" data-result="classmate-loses-patience">
 <div class="roll-narrative">
-<p>[Describe an unexpected circumstance in which a gap in the work or its explanation reaches another person. Connect the event to this choice and explain what becomes harder to understand or check.]</p>
+<p>One classmate wanted a quick answer and leaves before the group finishes. The remaining classmates develop their explanation together, but the classmate who leaves feels frustrated by how long the discussion took.</p>
 </div>
-<div class="effect-rationale" data-meter="society">
-<p>Temporary dice effect: a one-point decrease in the society meter. Replace this with a situation-specific explanation of how the event affects data literacy or trustworthy communication.</p>
+<div class="effect-rationale" data-meter="colleagues">
+<p>One classmate’s impatience strains the interaction, while the learning and other classmates’ contributions remain. An additional one-point decrease in the colleagues meter.</p>
 </div>
 </div>
-<div class="dice-outcome-source" data-result="helps-others">
+<div class="dice-outcome-source" data-result="group-understanding-stays-local">
 <div class="roll-narrative">
-<p>[Describe an unexpected opportunity for another person to use a checked result or clear explanation from this choice. Explain how they can follow the reasoning or check the work.]</p>
+<p>Your classmates stay with the discussion and help explain the result. The benefit to this group is already included in the fixed effects. No additional opportunity to share the explanation occurs in this event.</p>
 </div>
 <div class="effect-rationale" data-meter="society">
-<p>Temporary dice effect: a one-point increase in the society meter. Replace this with a situation-specific explanation of how the event supports data literacy or trustworthy communication.</p>
+<p>The group’s improved understanding is included in the fixed choice effects. No additional change to the society meter.</p>
+</div>
+</div>
+<div class="dice-outcome-source" data-result="checked-explanation-reaches-others">
+<div class="roll-narrative">
+<p>Later, one of your classmates works with other students who have the same question. They use the activity to walk those students through one season and the repeated counts, including the model’s assumptions. More students can now distinguish the probability about seasons from a percentage of individual fires.</p>
+</div>
+<div class="effect-rationale" data-meter="society">
+<p>The checked explanation helps additional students interpret and communicate the statistical result responsibly. An additional one-point increase in the society meter.</p>
 </div>
 </div>
 </div>
 <div class="choice-source" data-choice="c">
 <div class="choice-label">
-<p>Placeholder C: delegate part of the task to AI and decide how to use its output.</p>
+<p>Ask the AI tutor to help you work out the explanation.</p>
 </div>
 <div class="choice-outcome">
-<p>[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]</p>
+<p>You pull out your phone and open the course AI tutor.</p>
+<blockquote class="blockquote">
+<p>“I understand that one simulated season contains 450 ignitions. I’m confused about how repeating seasons produces a probability. Help me reason through it, and ask me questions to check my understanding.”</p>
+</blockquote>
+<p>You compare the tutor’s explanation with the activity, including what each seasonal count represents and which counts meet the threshold. Then you explain the result to your classmates in your own words and identify the help you used.</p>
+<p>You explain that the estimate is the proportion of 10,000 simulated seasons with at least 50 ignitions spreading ten kilometres or more in eight hours, under the activity’s assumptions. You distinguish this from the percentage of individual fires and invite classmates to try explaining the difference too.</p>
 </div>
 <div class="effect-rationale" data-meter="learner">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>You use the AI tutor to develop your understanding, check it against the activity, and explain the result personally. A one-point increase in the learner meter.</p>
 </div>
 <div class="effect-rationale" data-meter="personalLife">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>The conversation does not change a personal commitment or the time available for break. No change to the personal life meter.</p>
 </div>
 <div class="effect-rationale" data-meter="colleagues">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>You bring an explanation back to the group and invite classmates to discuss it. A one-point increase in the colleagues meter.</p>
 </div>
 <div class="effect-rationale" data-meter="instructor">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>No direct exchange changes your relationship with your instructor in this outcome. No change to the instructor meter.</p>
 </div>
 <div class="effect-rationale" data-meter="university">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>You develop statistical understanding while practicing purposeful use of an AI tutor. A one-point increase in the university meter.</p>
 </div>
 <div class="effect-rationale" data-meter="society">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>You check an AI explanation against the activity before using it to communicate a statistical result and its assumptions. A one-point increase in the society meter.</p>
 </div>
-<div class="dice-outcome-source" data-result="needs-attention">
+<div class="dice-outcome-source" data-result="classmate-feels-quizzed">
 <div class="roll-narrative">
-<p>[Describe an unexpected circumstance in which a gap in the work or its explanation reaches another person. Connect the event to this choice and explain what becomes harder to understand or check.]</p>
+<p>When you invite classmates to explain the result back, one feels put on the spot. They wanted a conversation and feel as though they are being quizzed. They pull away from the discussion, even though you intended to help.</p>
 </div>
-<div class="effect-rationale" data-meter="society">
-<p>Temporary dice effect: a one-point decrease in the society meter. Replace this with a situation-specific explanation of how the event affects data literacy or trustworthy communication.</p>
+<div class="effect-rationale" data-meter="colleagues">
+<p>Your invitation to practice the explanation feels uncomfortable to one classmate and strains the exchange. An additional one-point decrease in the colleagues meter.</p>
 </div>
 </div>
-<div class="dice-outcome-source" data-result="helps-others">
+<div class="dice-outcome-source" data-result="classmates-discuss-explanation">
 <div class="roll-narrative">
-<p>[Describe an unexpected opportunity for another person to use a checked result or clear explanation from this choice. Explain how they can follow the reasoning or check the work.]</p>
+<p>Your classmates use the questions to discuss the explanation with you. The constructive exchange is the one already described, with no additional relationship consequence in this event.</p>
 </div>
-<div class="effect-rationale" data-meter="society">
-<p>Temporary dice effect: a one-point increase in the society meter. Replace this with a situation-specific explanation of how the event supports data literacy or trustworthy communication.</p>
+<div class="effect-rationale" data-meter="colleagues">
+<p>The benefit of sharing your explanation is included in the fixed choice effects. No additional change to the colleagues meter.</p>
 </div>
 </div>
 </div>
 <div class="choice-source" data-choice="d">
 <div class="choice-label">
-<p>Placeholder D: use a course resource or ask a person for help, without AI.</p>
+<p>Listen politely and call it good enough.</p>
 </div>
 <div class="choice-outcome">
-<p>[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]</p>
+<p>You stay with the group, but your thoughts drift toward break. The simulation ran, the report has a result, and you’re ready to be finished.</p>
+<p>You nod along without asking questions or helping work through the explanation. The group leaves the suggested interpretation unexamined. The conversation ends, and you leave with the same uncertainty about what the percentage represents.</p>
 </div>
 <div class="effect-rationale" data-meter="learner">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>You recognize a gap in your understanding but decide to leave it unresolved. A one-point decrease in the learner meter.</p>
 </div>
 <div class="effect-rationale" data-meter="personalLife">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>The conversation does not change a personal commitment or the time available for break. No change to the personal life meter.</p>
 </div>
 <div class="effect-rationale" data-meter="colleagues">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>You remain polite but do not contribute to resolving the group’s uncertainty. Any further relationship consequence is determined by the dice event. No fixed change to the colleagues meter.</p>
 </div>
 <div class="effect-rationale" data-meter="instructor">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>No direct exchange changes your relationship with your instructor in this outcome. No change to the instructor meter.</p>
 </div>
 <div class="effect-rationale" data-meter="university">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>Completing the coursework takes priority over developing the understanding it is meant to represent. A one-point decrease in the university meter.</p>
 </div>
 <div class="effect-rationale" data-meter="society">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>You let the group’s misleading interpretation stand without investigating it. A one-point decrease in the society meter.</p>
 </div>
-<div class="dice-outcome-source" data-result="needs-attention">
+<div class="dice-outcome-source" data-result="silence-taken-as-agreement">
 <div class="roll-narrative">
-<p>[Describe an unexpected circumstance in which a gap in the work or its explanation reaches another person. Connect the event to this choice and explain what becomes harder to understand or check.]</p>
+<p>A classmate takes your nodding as agreement and repeats the mistaken interpretation in their report. During peer review, they discover the error and become frustrated that the group seemed to agree without understanding it. The inaccurate claim has now reached another report.</p>
+</div>
+<div class="effect-rationale" data-meter="colleagues">
+<p>Your classmate took the nodding as support and is frustrated that the group’s apparent agreement did not rest on understanding. An additional two-point decrease in the colleagues meter.</p>
 </div>
 <div class="effect-rationale" data-meter="society">
-<p>Temporary dice effect: a one-point decrease in the society meter. Replace this with a situation-specific explanation of how the event affects data literacy or trustworthy communication.</p>
+<p>The unexamined interpretation is repeated in another report, extending its reach beyond the original conversation. An additional one-point decrease in the society meter.</p>
 </div>
 </div>
-<div class="dice-outcome-source" data-result="helps-others">
+<div class="dice-outcome-source" data-result="conversation-ends-without-sharing">
 <div class="roll-narrative">
-<p>[Describe an unexpected opportunity for another person to use a checked result or clear explanation from this choice. Explain how they can follow the reasoning or check the work.]</p>
+<p>The conversation moves on without anyone using the explanation elsewhere. The unresolved understanding and unexamined claim remain, but no additional consequence occurs in this event.</p>
 </div>
-<div class="effect-rationale" data-meter="society">
-<p>Temporary dice effect: a one-point increase in the society meter. Replace this with a situation-specific explanation of how the event supports data literacy or trustworthy communication.</p>
+<div class="effect-rationale" data-meter="colleagues">
+<p>No further relationship consequence occurs in this event. No additional change to the colleagues meter.</p>
 </div>
 </div>
 </div>
 <div class="virtue-reflection">
-<p><strong>Module focus: Thoroughness.</strong> [After the player sees the consequences, connect this decision to the module’s definition of thoroughness. Explain how the choice created an opportunity to practice that virtue, overlooked it, or balanced it with another responsibility.]</p>
+<p>Thoroughness means following an explanation far enough to understand how the parts fit together. A probability estimate can be calculated correctly and still be misunderstood.</p>
+<p>Could you explain what was simulated, what was counted, and what the final number represents? Working through those connections can help other people understand the result too.</p>
 </div>
 </div>
 <div class="vignette-source" data-vignette="thoroughness-2">
 <div class="vignette-story">
-<p><strong>Placeholder scene 14</strong></p>
-<p>[Describe one difficulty a beginning R student encounters during this part of the course. Include the task, the obstacle, and what the character needs to accomplish.]</p>
-<p>[Add the competing responsibilities or relationships needed to understand the decision. Keep the character’s background consistent with the selected character.]</p>
-<p>The four routes below are placeholders. Fixed choice effects are currently zero. Each route includes a temporary D6 event: 1-3 decreases Society by one point; 4-6 increases Society by one point. Replace these example effects and explanations as the situation is developed.</p>
+<p><strong>Scene 14: The story your graph tells</strong></p>
+<p>You’re at home reviewing your final wildfire report. Your simulation estimated that 22.27% of the seasons contained at least 50 fast-growing ignitions: those spreading ten kilometres or more in eight hours.</p>
+<p>You’ve made a histogram with <code>ggplot2</code> and posted your draft for peer review. A classmate asks:</p>
+<p>“Your result says 22.27%, but your graph starts at 50. Where are the other seasons?”</p>
+<p>The code runs, and the figure looks finished. But can you explain whether it communicates the results accurately?</p>
+<p>The course is nearly over, and you’re looking forward to a trip with friends during break. You’d like to finish and start packing.</p>
+<p>What do you do?</p>
 </div>
 <!-- Scene illustration: add the approved PNG at the path in images/image-slots.yml. -->
 <div class="vignette-image">
-<p><span class="adventure-image-slot" aria-hidden="true">Scene illustration to come</span></p>
+<p><img src="images/scenes/14-thoroughness-2.png?v=68bf97bf402f1ff5771592b51c9d73e8" alt="" loading="lazy" decoding="async"></p>
 </div>
 <div class="choice-source" data-choice="a">
 <div class="choice-label">
-<p>Placeholder A: ask AI for a hint, then take the next step yourself.</p>
+<p>Ask the AI tutor to identify the problem and make the correction.</p>
 </div>
 <div class="choice-outcome">
-<p>[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]</p>
+<p>You provide your plotting code and your classmate’s question.</p>
+<blockquote class="blockquote">
+<p>“Identify the problem and give me the corrected code and explanation.”</p>
+</blockquote>
+<p>You replace your work with the response, run the code, and submit. You do not inspect the revised figure or read the explanation. The report renders, so you assume the problem is resolved.</p>
+<p>You close your laptop and start packing. Whether the correction communicates the results accurately is revealed by the dice event.</p>
 </div>
 <div class="effect-rationale" data-meter="learner">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>You hand over the correction without practicing how to identify or explain the misleading display. A one-point decrease in the learner meter.</p>
 </div>
 <div class="effect-rationale" data-meter="personalLife">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>Handing over the correction leaves more time and attention for packing and preparing for the trip. A one-point increase in the personal life meter.</p>
 </div>
 <div class="effect-rationale" data-meter="colleagues">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>You have submitted a revision, but your classmate’s response to it is determined by the dice event. No fixed change to the colleagues meter.</p>
 </div>
 <div class="effect-rationale" data-meter="instructor">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>No direct exchange changes your relationship with your instructor in this outcome. No change to the instructor meter.</p>
 </div>
 <div class="effect-rationale" data-meter="university">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>The submitted correction does not demonstrate your own ability to evaluate the figure or explain why it is accurate. A one-point decrease in the university meter.</p>
 </div>
 <div class="effect-rationale" data-meter="society">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>Accepting the correction without inspecting it leaves the judgment to AI and misses practice identifying misleading data communication. That habit carries a one-point decrease in the society meter, even if this particular correction is accurate.</p>
 </div>
-<div class="dice-outcome-source" data-result="needs-attention">
+<div class="dice-outcome-source" data-result="unchecked-correction-incomplete">
 <div class="roll-narrative">
-<p>[Describe an unexpected circumstance in which a gap in the work or its explanation reaches another person. Connect the event to this choice and explain what becomes harder to understand or check.]</p>
+<p>The returned code changes the figure’s appearance but retains the restricted range. The caption still presents the figure as the complete distribution, although 7,773 of the 10,000 simulated seasons are outside the display. Your classmate opens the revision and finds their question unanswered.</p>
+</div>
+<div class="effect-rationale" data-meter="colleagues">
+<p>Your classmate sees that the submitted revision does not address the concern they raised and becomes less confident in the exchange. An additional one-point decrease in the colleagues meter.</p>
 </div>
 <div class="effect-rationale" data-meter="society">
-<p>Temporary dice effect: a one-point decrease in the society meter. Replace this with a situation-specific explanation of how the event affects data literacy or trustworthy communication.</p>
+<p>The submitted figure still omits most simulated seasons while claiming to show the complete distribution. An additional two-point decrease in the society meter.</p>
 </div>
 </div>
-<div class="dice-outcome-source" data-result="helps-others">
+<div class="dice-outcome-source" data-result="unchecked-correction-accurate">
 <div class="roll-narrative">
-<p>[Describe an unexpected opportunity for another person to use a checked result or clear explanation from this choice. Explain how they can follow the reasoning or check the work.]</p>
+<p>The correction restores the complete distribution, labels the axes accurately, and identifies the results as simulations under the activity’s assumptions. Readers receive an appropriate figure. You have still not inspected the correction or investigated why it works.</p>
 </div>
 <div class="effect-rationale" data-meter="society">
-<p>Temporary dice effect: a one-point increase in the society meter. Replace this with a situation-specific explanation of how the event supports data literacy or trustworthy communication.</p>
+<p>The accurate correction avoids an additional misleading display. The fixed decrease for leaving the judgment unchecked remains. No additional change to the society meter.</p>
 </div>
 </div>
 </div>
 <div class="choice-source" data-choice="b">
 <div class="choice-label">
-<p>Placeholder B: ask AI to explain or compare approaches, then test your understanding.</p>
+<p>Leave the graph as it is and submit.</p>
 </div>
 <div class="choice-outcome">
-<p>[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]</p>
+<p>“It’s just a graph for class.”</p>
+<p>You leave the figure unchanged and submit without investigating the missing seasons. Your classmate sees that their question has gone unanswered and feels their feedback was brushed aside.</p>
+<p>The figure still displays only the 2,227 seasons reaching the threshold while presenting itself as the full distribution of 10,000 simulated seasons. You move on to packing.</p>
 </div>
 <div class="effect-rationale" data-meter="learner">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>You leave a recognized gap in interpreting the figure unresolved. A one-point decrease in the learner meter.</p>
 </div>
 <div class="effect-rationale" data-meter="personalLife">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>Submitting without further work leaves more time for packing and preparing for the trip. A one-point increase in the personal life meter.</p>
 </div>
 <div class="effect-rationale" data-meter="colleagues">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>Your classmate offered a specific question, and seeing it brushed aside weakens their confidence that the exchange is useful. A one-point decrease in the colleagues meter.</p>
 </div>
 <div class="effect-rationale" data-meter="instructor">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>No direct exchange changes your relationship with your instructor in this outcome. No change to the instructor meter.</p>
 </div>
 <div class="effect-rationale" data-meter="university">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>The coursework is submitted without demonstrating that you can connect a statistical result to its visual representation. A one-point decrease in the university meter.</p>
 </div>
 <div class="effect-rationale" data-meter="society">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>You submit a misleading display after a reader has identified what is missing from it. A two-point decrease in the society meter.</p>
 </div>
-<div class="dice-outcome-source" data-result="needs-attention">
+<div class="dice-outcome-source" data-result="unchanged-figure-reused">
 <div class="roll-narrative">
-<p>[Describe an unexpected circumstance in which a gap in the work or its explanation reaches another person. Connect the event to this choice and explain what becomes harder to understand or check.]</p>
+<p>Another classmate uses your figure to explain the simulation to their study group. When someone compares it with the complete results, the group has to revisit its interpretation. The classmate who relied on the figure becomes less confident in using your work as a resource.</p>
+</div>
+<div class="effect-rationale" data-meter="colleagues">
+<p>A different classmate relies on the misleading figure and then has to correct the explanation they shared. An additional one-point decrease in the colleagues meter.</p>
 </div>
 <div class="effect-rationale" data-meter="society">
-<p>Temporary dice effect: a one-point decrease in the society meter. Replace this with a situation-specific explanation of how the event affects data literacy or trustworthy communication.</p>
+<p>The incomplete display carries a misleading interpretation into another group’s discussion. An additional two-point decrease in the society meter.</p>
 </div>
 </div>
-<div class="dice-outcome-source" data-result="helps-others">
+<div class="dice-outcome-source" data-result="unchanged-figure-not-reused">
 <div class="roll-narrative">
-<p>[Describe an unexpected opportunity for another person to use a checked result or clear explanation from this choice. Explain how they can follow the reasoning or check the work.]</p>
+<p>Nobody else adopts the figure. The misleading submission remains, but its reach does not expand in this event.</p>
 </div>
 <div class="effect-rationale" data-meter="society">
-<p>Temporary dice effect: a one-point increase in the society meter. Replace this with a situation-specific explanation of how the event supports data literacy or trustworthy communication.</p>
+<p>The harm from the submitted display is included in the fixed effects, with no further spread in this event. No additional change to the society meter.</p>
 </div>
 </div>
 </div>
 <div class="choice-source" data-choice="c">
 <div class="choice-label">
-<p>Placeholder C: delegate part of the task to AI and decide how to use its output.</p>
+<p>Use the AI tutor to investigate, then check and explain the correction.</p>
 </div>
 <div class="choice-outcome">
-<p>[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]</p>
+<p>You provide your plotting code and ask the AI tutor:</p>
+<blockquote class="blockquote">
+<p>“Help me understand my classmate’s concern. Ask me questions about what my graph includes, what it leaves out, and how that compares with my calculated result.”</p>
+</blockquote>
+<p>You compare the plotted range with the complete simulation results. The figure leaves out 7,773 seasons with fewer than 50 fast-growing ignitions.</p>
+<p>You revise the plotting code yourself. You check that the figure shows the complete distribution, that the axes identify what is counted, and that the caption describes simulations under the activity’s assumptions. The 2,227 seasons reaching the threshold now appear in the context of all 10,000 simulated seasons.</p>
+<p>You answer your classmate’s question in your own words and document the AI assistance. The figure and calculation communicate a consistent result.</p>
+<p>Working through the question takes some of the time you had set aside for packing. You submit and prepare for the trip with less unhurried time than you had planned.</p>
 </div>
 <div class="effect-rationale" data-meter="learner">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>You identify the misleading display, connect it to the complete results, and explain why the correction is appropriate. A one-point increase in the learner meter.</p>
 </div>
 <div class="effect-rationale" data-meter="personalLife">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>Investigating and explaining the correction takes time you had planned to use for packing and preparing for the trip. A one-point decrease in the personal life meter.</p>
 </div>
 <div class="effect-rationale" data-meter="colleagues">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>You respond constructively to your classmate’s feedback and share an explanation they can follow. A one-point increase in the colleagues meter.</p>
 </div>
 <div class="effect-rationale" data-meter="instructor">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>No direct exchange changes your relationship with your instructor in this outcome. No change to the instructor meter.</p>
 </div>
 <div class="effect-rationale" data-meter="university">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>You demonstrate your own statistical understanding while using AI to investigate and evaluate a problem. A one-point increase in the university meter.</p>
 </div>
 <div class="effect-rationale" data-meter="society">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>You practice identifying misleading communication, correct the figure, and explain the reasoning to another person. A two-point increase in the society meter.</p>
 </div>
-<div class="dice-outcome-source" data-result="needs-attention">
+<div class="dice-outcome-source" data-result="checked-correction-stays-in-exchange">
 <div class="roll-narrative">
-<p>[Describe an unexpected circumstance in which a gap in the work or its explanation reaches another person. Connect the event to this choice and explain what becomes harder to understand or check.]</p>
+<p>Your classmate understands the correction. The benefit of that exchange is already included in the fixed effects. No additional sharing occurs in this event.</p>
 </div>
 <div class="effect-rationale" data-meter="society">
-<p>Temporary dice effect: a one-point decrease in the society meter. Replace this with a situation-specific explanation of how the event affects data literacy or trustworthy communication.</p>
+<p>The checked explanation helps the reader already described, without further reach in this event. No additional change to the society meter.</p>
 </div>
 </div>
-<div class="dice-outcome-source" data-result="helps-others">
+<div class="dice-outcome-source" data-result="checked-correction-helps-others">
 <div class="roll-narrative">
-<p>[Describe an unexpected opportunity for another person to use a checked result or clear explanation from this choice. Explain how they can follow the reasoning or check the work.]</p>
+<p>Your classmate uses the same comparison between complete results and displayed values to help another student recognize a misleading figure. They check what has been left out before deciding what the graph supports.</p>
 </div>
 <div class="effect-rationale" data-meter="society">
-<p>Temporary dice effect: a one-point increase in the society meter. Replace this with a situation-specific explanation of how the event supports data literacy or trustworthy communication.</p>
+<p>The checked explanation helps another student practice recognizing and correcting misleading data communication. An additional one-point increase in the society meter.</p>
 </div>
 </div>
 </div>
 <div class="choice-source" data-choice="d">
 <div class="choice-label">
-<p>Placeholder D: use a course resource or ask a person for help, without AI.</p>
+<p>Keep checking until you feel completely certain.</p>
 </div>
 <div class="choice-outcome">
-<p>[Write what happens after this choice. Explain who does what, what the character learns or gives up, and how other people are affected. Keep the explanation tied to this specific situation.]</p>
+<p>You invite your classmate to compare versions of the figure with you. You listen to how they read it and take their question seriously. With their help, you restore the complete distribution and clarify the labels and caption. They appreciate your willingness to work through the feedback together.</p>
+<p>After the exchange, you keep searching for certainty. You try explaining the result several different ways, rerun the same comparisons, revisit the textbook, and ask the AI tutor for more versions of the explanation. You keep switching between wordings without developing a clearer understanding of your own.</p>
+<p>You eventually submit the accurate figure you prepared with your classmate’s help. The repeated checking and rephrasing have added no useful information. The time you planned to spend packing has disappeared, and preparing for the trip becomes a rush.</p>
 </div>
 <div class="effect-rationale" data-meter="learner">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>You cycle through repeated checks and alternative explanations without developing a clearer understanding. No change to the learner meter.</p>
 </div>
 <div class="effect-rationale" data-meter="personalLife">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>Repeated checking and rephrasing consume the time and attention you intended to give to packing and preparing for the trip. A two-point decrease in the personal life meter.</p>
 </div>
 <div class="effect-rationale" data-meter="colleagues">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>You take your classmate’s feedback seriously and cooperate in preparing a clearer figure. A one-point increase in the colleagues meter.</p>
 </div>
 <div class="effect-rationale" data-meter="instructor">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>No direct exchange changes your relationship with your instructor in this outcome. No change to the instructor meter.</p>
 </div>
 <div class="effect-rationale" data-meter="university">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>The corrected figure is submitted, but cycling through explanations does not demonstrate additional personal understanding in this outcome. No change to the university meter.</p>
 </div>
 <div class="effect-rationale" data-meter="society">
-<p>No change is assigned to this meter in this placeholder. Replace this explanation if the finished story gives this stakeholder a consequence.</p>
+<p>The submitted figure includes the complete distribution and communicates the simulated results accurately. A one-point increase in the society meter.</p>
 </div>
-<div class="dice-outcome-source" data-result="needs-attention">
+<div class="dice-outcome-source" data-result="rushed-packing-missing-charger">
 <div class="roll-narrative">
-<p>[Describe an unexpected circumstance in which a gap in the work or its explanation reaches another person. Connect the event to this choice and explain what becomes harder to understand or check.]</p>
+<p>In the rush to pack, you leave your phone charger behind. Part of your first day away goes toward finding a replacement instead of enjoying the trip with your friends.</p>
 </div>
-<div class="effect-rationale" data-meter="society">
-<p>Temporary dice effect: a one-point decrease in the society meter. Replace this with a situation-specific explanation of how the event affects data literacy or trustworthy communication.</p>
+<div class="effect-rationale" data-meter="personalLife">
+<p>The packing rush creates another task that takes time from the trip. An additional one-point decrease in the personal life meter.</p>
 </div>
 </div>
-<div class="dice-outcome-source" data-result="helps-others">
+<div class="dice-outcome-source" data-result="rushed-packing-essentials-remembered">
 <div class="roll-narrative">
-<p>[Describe an unexpected opportunity for another person to use a checked result or clear explanation from this choice. Explain how they can follow the reasoning or check the work.]</p>
+<p>You catch the missing items before departure and leave prepared. The earlier time cost remains, but the packing rush creates no further problem in this event.</p>
 </div>
-<div class="effect-rationale" data-meter="society">
-<p>Temporary dice effect: a one-point increase in the society meter. Replace this with a situation-specific explanation of how the event supports data literacy or trustworthy communication.</p>
+<div class="effect-rationale" data-meter="personalLife">
+<p>You remember the essentials and avoid an additional disruption to the trip. No additional change to the personal life meter.</p>
 </div>
 </div>
 </div>
 <div class="virtue-reflection">
-<p><strong>Module focus: Thoroughness.</strong> [After the player sees the consequences, connect this decision to the module’s definition of thoroughness. Explain how the choice created an opportunity to practice that virtue, overlooked it, or balanced it with another responsibility.]</p>
+<p>Thoroughness means developing enough understanding to judge whether your work supports the message it communicates.</p>
+<p>Could you explain what the graph includes, what it leaves out, and why its interpretation fits the results? Once those questions are resolved, further checking needs a purpose too.</p>
+<p>These habits matter beyond an assignment. They help people recognize misleading information, avoid creating it, and communicate data responsibly.</p>
 </div>
 </div>
 <div id="conclusion-source">
