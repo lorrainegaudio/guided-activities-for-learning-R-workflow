@@ -1,0 +1,84 @@
+# PHASE 1: provisional matching numbers, not calibrated outcomes or revised scene scoring.
+# All ranges below are inclusive raw points (currently 0–20); one point = 5 percentage points.
+# This is the one editable source for target ranges, weights, tie order, and preview samples.
+# scoreMin/scoreMax are supplied from settings.yml during rendering; do not duplicate them here.
+rulesVersion: "phase-1-provisional-1"
+weights:
+  learner: 1
+  personalLife: 1
+  colleagues: 1
+  instructor: 1
+  university: 1
+  society: 1
+profiles:
+  # Approved Rogue qualitative profile. Its starting character never enters selection.
+  - id: "which-number"
+    tieOrder: 1
+    targets:
+      learner: [0, 6]
+      personalLife: [7, 20]
+      colleagues: [7, 20]
+      instructor: [7, 20]
+      university: [7, 20]
+      society: [0, 6]
+  # Approved LATER Bard revision: high Learner, Instructor, University, and Society.
+  - id: "bring-the-check"
+    tieOrder: 2
+    targets:
+      learner: [14, 20]
+      personalLife: [7, 13]
+      colleagues: [14, 20]
+      instructor: [14, 20]
+      university: [14, 20]
+      society: [14, 20]
+  # Approved Paladin qualitative profile.
+  - id: "walk-you-through-it"
+    tieOrder: 3
+    targets:
+      learner: [14, 20]
+      personalLife: [0, 6]
+      colleagues: [14, 20]
+      instructor: [13, 15]
+      university: [13, 15]
+      society: [14, 20]
+  # Approved Tinkerer qualitative profile.
+  - id: "another-file"
+    tieOrder: 4
+    targets:
+      learner: [10, 13]
+      personalLife: [7, 13]
+      colleagues: [12, 15]
+      instructor: [10, 13]
+      university: [7, 13]
+      society: [7, 13]
+samples:
+  - id: "which-number"
+    label: "Which number should we trust?"
+    baselineCharacter: "rogue"
+    expectedEndingId: "which-number"
+    finalScores: {learner: 4, personalLife: 16, colleagues: 15, instructor: 14, university: 12, society: 4}
+  - id: "bring-the-check"
+    label: "Bring the check with you"
+    baselineCharacter: "bard"
+    expectedEndingId: "bring-the-check"
+    finalScores: {learner: 17, personalLife: 10, colleagues: 17, instructor: 17, university: 17, society: 17}
+  - id: "walk-you-through-it"
+    label: "I can walk you through it"
+    baselineCharacter: "paladin"
+    expectedEndingId: "walk-you-through-it"
+    finalScores: {learner: 17, personalLife: 4, colleagues: 17, instructor: 14, university: 14, society: 17}
+  - id: "another-file"
+    label: "Can we try it on another file?"
+    baselineCharacter: "tinkerer"
+    expectedEndingId: "another-file"
+    finalScores: {learner: 12, personalLife: 10, colleagues: 14, instructor: 12, university: 10, society: 10}
+  - id: "mixed"
+    label: "Mixed profile"
+    baselineCharacter: "paladin"
+    expectedEndingId: "another-file"
+    finalScores: {learner: 11, personalLife: 15, colleagues: 12, instructor: 14, university: 13, society: 8}
+  - id: "tie"
+    label: "Exact tie: Which number / Another file"
+    baselineCharacter: "rogue"
+    expectedEndingId: "which-number"
+    finalScores: {learner: 11, personalLife: 12, colleagues: 20, instructor: 8, university: 7, society: 8}

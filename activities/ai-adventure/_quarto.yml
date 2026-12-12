@@ -6,6 +6,7 @@ project:
     - index.qmd
   resources:
     - game.js
+    - epilogues.js
     - game.css
     - images/**/*.png
     - audio/**/*.ogg

@@ -217,3 +217,11 @@ With saving enabled, a valid journey is restored. A fresh journey is saved autom
 ## Action colors
 
 Clickable game cards use an orange stripe, orange action text, and the existing hover lift and keyboard focus. Primary buttons, Return to book, and Replay narration use orange action styling. The entire pending chance-event card is one native roll button, with no nested button. After rolling, it becomes a blue informational card containing the result and an orange Continue button. Native media controls retain the browser's appearance.
+
+## Phase 1 epilogues
+
+Four approved ending fragments live in `endings/`. Matching numbers, tie order, and sample score sets live in `endings.yml`. See `endings/README.md` for editing and source approval details.
+
+Render the homepage and game with `quarto render index.qmd --profile adventure-preview --to html` from the OER project root. Keep the usual book preview running on port 4157. Open `http://127.0.0.1:4157/activities/ai-adventure/?preview=epilogues` to preview all four passages, a mixed profile, and an exact tie through the real conclusion renderer. The preview is local-only and does not access saved-game or preference storage. `Return to game` leaves sample mode.
+
+The conclusion selects one epilogue from the six final scores only. Its six meters lead with change from the chosen starting baseline, followed by start/final values. Real journeys retain decision history. Numerical matching targets, equal weights, tie order, and samples are provisional. Phase 1 does not change scene scoring or establish playstyle reliability.

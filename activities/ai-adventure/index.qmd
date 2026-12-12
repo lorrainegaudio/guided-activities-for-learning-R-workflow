@@ -37,6 +37,16 @@ adventure_json <- jsonlite::toJSON(adventure_config, auto_unbox = TRUE, pretty =
 adventure_json <- gsub("<", "\\u003c", adventure_json, fixed = TRUE)
 cat('<script id="adventure-config" type="application/json">\n',
     adventure_json, '\n</script>\n', sep = "")
+# Endings have their own editable matching rules; score bounds still come from settings.yml.
+adventure_epilogues <- yaml::read_yaml("endings.yml")
+adventure_epilogues$scoreMin <- adventure_config$minScore
+adventure_epilogues$scoreMax <- adventure_config$maxScore
+epilogue_json <- jsonlite::toJSON(adventure_epilogues, auto_unbox = TRUE, pretty = TRUE)
+epilogue_json <- gsub("<", "\\u003c", epilogue_json, fixed = TRUE)
+cat('<script id="adventure-epilogue-config" type="application/json">\n',
+    epilogue_json, '\n</script>\n', sep = "")
+adventure_epilogue_version <- unname(tools::md5sum("epilogues.js"))
+cat('<script src="epilogues.js?v=', adventure_epilogue_version, '" defer></script>\n', sep = "")
 # Use content hashes so a fresh render also loads freshly edited mechanics/styles.
 adventure_js_version <- unname(tools::md5sum("game.js"))
 adventure_css_version <- unname(tools::md5sum("game.css"))

@@ -1,0 +1,12 @@
+<!-- Approved passage from Design Story Arc; approval turn d872ac2b-c666-460c-9613-237fec253c36. -->
+:::: {.epilogue-source data-epilogue="another-file"}
+
+::: {.epilogue-title}
+Can we try it on another file?
+:::
+
+::: {.epilogue-passage}
+In a later course, your team helps a local organization make sense of its volunteer records. You adapt an AI prompt, get a report running, and show your teammates where the tool helped. Then the coordinator asks, “Does this count people or shifts?” A teammate helps you trace a few entries. You find that volunteers who worked twice were counted twice. You fix the report together. Before handing it over, you ask the coordinator, “Can we try it on another month while we’re all here?”
+:::
+
+::::

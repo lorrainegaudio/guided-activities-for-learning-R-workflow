@@ -247,3 +247,29 @@
 #ai-adventure .adventure-narration-replay:is(:hover, :focus-visible):not(:disabled) { background: #fff7f2; border-color: #842904; }
 #ai-adventure .adventure-narration-replay:disabled { opacity: .65; cursor: default; }
 #ai-adventure .adventure-narration-status { margin: .35rem 0 0; font-size: .9rem; }
+
+/* Shared epilogue screen: one passage and one set of six relationship meters. */
+#ai-adventure .adventure-epilogue-panel { margin-block: .8rem 1.2rem; }
+#ai-adventure .adventure-ending-meters {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem;
+  margin-block: 1rem 1.5rem;
+}
+#ai-adventure .adventure-meter .adventure-meter-delta { margin-block: .4rem .65rem; line-height: 1.2; }
+#ai-adventure .adventure-meter-delta-number { display: block; font: bold 1.8rem Arial, Helvetica, sans-serif; color: var(--adventure-blue); }
+#ai-adventure .adventure-meter-delta-caption { display: block; margin-top: .2rem; font-size: .85rem; }
+#ai-adventure .adventure-meter .adventure-meter-baseline { margin-bottom: .5rem; font-weight: 700; }
+#ai-adventure .adventure-preview-panel { margin-block: .8rem 1.2rem; }
+#ai-adventure .adventure-preview-panel label { display: block; margin-top: .6rem; font-weight: 700; }
+#ai-adventure .adventure-preview-panel select {
+  display: block; max-width: 100%; min-height: 44px; margin-block: .25rem .65rem;
+  padding: .4rem .7rem; border: 2px solid var(--adventure-orange); border-radius: .3rem;
+  background: white; color: var(--adventure-ink); font: inherit;
+}
+#ai-adventure .adventure-preview-panel select:focus-visible { outline: 3px solid var(--adventure-blue); outline-offset: 3px; }
+#ai-adventure .adventure-preview-diagnostic { font-size: .9rem; }
+@media (max-width: 760px) {
+  #ai-adventure .adventure-ending-meters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+  #ai-adventure .adventure-ending-meters { grid-template-columns: 1fr; }
+}

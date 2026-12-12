@@ -1,0 +1,12 @@
+<!-- Approved passage from Design Story Arc; approval turn d872ac2b-c666-460c-9613-237fec253c36. -->
+:::: {.epilogue-source data-epilogue="walk-you-through-it"}
+
+::: {.epilogue-title}
+I can walk you through it
+:::
+
+::: {.epilogue-passage}
+You continue through the **Data Analytics with R Certificate**. Learning the tools takes time, and sometimes an evening you’d set aside for yourself goes into getting an analysis to run. By your capstone, a community partner is ready to share a chart that appears to show water quality improving. You check the records in R and find that fewer sites were sampled in the second year. You compare the sites sampled in both years and walk your partner through what changed. They publish the revised chart, and readers can see which sites the comparison represents.
+:::
+
+::::
