@@ -299,95 +299,83 @@ Have AI create a completed notebook you can download and submit.
 
 You give AI the assignment instructions and ask it to create the `.Rmd` file. It supplies completed vectors and polished memos explaining the results.
 
-You download the notebook and submit it unchanged, without doing the practice or acknowledging how the file was produced. You finish quickly and use the extra time for personal activities.
+You download the notebook and submit it unchanged, without doing the practice or acknowledging how the file was produced. Finishing quickly gives you time for a workout with your gym buddy and to organize your room when you get home.
 
-You are completely lost in the Mad Lib activity. You struggle to type code in the right places. Your partner takes over most of the typing so the activity can continue.
+During the Mad Lib, your partner asks you to add “pickle” and “dragon” to the list of nouns in the notebook. You have ideas for the story, but you can’t find where to put the words. Your partner takes the keyboard so you can keep going.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You bypass the practice of creating vectors, checking output, and explaining your understanding. A one-point decrease in the learner meter.
+You bypass the practice of creating vectors, checking output, and explaining your understanding. The gap shows up when you need to edit the Mad Lib notebook. A one-point decrease in the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-Downloading the completed file frees a substantial part of the time. You get in a workout with your gym buddy and organize your room when you get home. You are feeling very productive today. A two-point increase in the personal life meter.
+The shortcut gives you time for a workout with your gym buddy and to organize your room. A two-point increase in the personal life meter.
+
+:::
+
+:::: {.dice-outcome-source data-result="mad-lib-check"}
+
+::: {.roll-narrative}
+
+You read the story aloud while your partner handles the code. You catch a line where the old word is still showing. Your partner updates the vector and reruns the code. You read the line again and confirm the new word appears. Your partner appreciates the check. How you completed the Practice Space stays private.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your partner carries more of the Mad Lib because you cannot yet contribute the expected vector and notebook skills. A one-point decrease in the colleagues meter.
-
-:::
-
-::: {.effect-rationale data-meter="instructor"}
-
-No fixed change is assigned to the instructor meter. The dice event determines whether a follow-up conversation reveals how the submitted notebook was produced.
-
-:::
-
-::: {.effect-rationale data-meter="university"}
-
-The submitted notebook presents completed work without the learning it is supposed to demonstrate. A one-point decrease in the university meter.
-
-:::
-
-::: {.effect-rationale data-meter="society"}
-
-The notebook presents AI-generated explanations as if they were a record of your own learning. This practices misrepresentation instead of honest documentation. A one-point decrease in the society meter.
-
-:::
-
-:::: {.dice-outcome-source data-result="not-noticed"}
-
-::: {.roll-narrative}
-
-Your partner handles the keyboard while you read the changing story aloud. They notice that you need help, but they give you the benefit of the doubt.
-
-The AI-created submission is not discovered in this outcome. There are no additional score changes.
-
-:::
-
-::: {.effect-rationale data-meter="instructor"}
-
-The origin of the submitted notebook is not questioned in this outcome. No additional change to the instructor meter.
+You help your partner find a mismatch and check the corrected story. A one-point increase in the colleagues meter.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="noticed"}
+:::: {.dice-outcome-source data-result="partner-carries-activity"}
 
 ::: {.roll-narrative}
 
-Your partner asks you to add two words to a vector and write a short memo explaining the change. When you cannot locate the chunk, they ask how you completed the notebook you submitted.
-
-You admit that AI created the file and its explanations. But you underestimated your classmate. Annoyed, your partner brings the instructor into the conversation.
-
-Your partner finds your cheating reprehensible. Your instructor questions whether your past submissions represent your learning. She asks you to meet with her after class. You are required to redo the practice.
-
-Some of the time you thought you had freed for personal activities now goes toward redoing the work. Your partner is less willing to work with you, and your instructor now has less confidence that your submitted explanations show what you understand.
-
-:::
-
-::: {.effect-rationale data-meter="personalLife"}
-
-Meeting with the instructor and redoing the practice use time you had planned for other activities. An additional one-point decrease in the personal life meter.
+Your partner adds the words to the vector, checks the output, and writes the note explaining the change. You finish the Mad Lib together, with your partner doing most of the work. They leave the activity less confident that they can count on you as a study partner. The origin of your submitted notebook stays private.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your partner chooses to work with other classmates in future activities. An additional one-point decrease in the colleagues meter.
+Your partner takes on most of the work and is less confident about depending on you in a future activity. A one-point decrease in the colleagues meter.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="partner-tells-instructor"}
+
+::: {.roll-narrative}
+
+Your partner asks how you completed your Practice Space if you’re having trouble finding the code chunk. You tell them that AI created the notebook and wrote the explanations.
+
+After the Mad Lib, your partner tells the instructor how you completed the notebook. The instructor asks to see you after class and gives you a chance to explain. She asks you to redo the practice and write your own notes so she can see what you understand.
+
+Redoing the work takes some of the time you had saved. Your partner chooses someone else for the next activity. Your instructor is less confident that your submitted notes show your own understanding.
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+Meeting with the instructor and redoing the practice take time you had saved for yourself. An additional one-point decrease in the personal life meter.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+Your partner chooses to work with someone else for the next activity. A one-point decrease in the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your instructor is encouraging, but you know she is going to be more suspicious of your submissions going forward. A one-point decrease in the instructor relationship.
+The follow-up reveals that someone else wrote the explanations the instructor received as your work. Her confidence in those records decreases. A one-point decrease in the instructor meter.
 
 :::
 

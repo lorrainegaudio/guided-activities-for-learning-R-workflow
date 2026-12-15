@@ -201,81 +201,93 @@ Use an AI-generated solution.
 
 ::: {.choice-outcome}
 
+You did the calculations yesterday. With fifteen minutes left, you want a script you can turn in before you have to leave.
+
 You give AI the assignment instructions and save the returned script. It includes prepared memos explaining the calculations. You leave those explanations in place without working through them, changing them to reflect your own understanding, or acknowledging that AI wrote them.
 
-You compare the script to your classmate's. They are impressed. You submit the assignment on time and leave for your personal commitment with minutes to spare. The file is complete, although you still do not know what happened to yesterday's commands.
+You compare the script to your classmate’s. They are impressed. You submit the assignment on time and leave for your personal commitment with minutes to spare. The file is complete. You still don’t know what happened to yesterday’s commands.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You already practiced the calculations yesterday, but replacing the script does not help you understand where those commands went or how to preserve your work. No change to the learner meter.
+You practiced the calculations yesterday and miss a chance to learn how to recover and save your commands. No change to the Learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-Finishing quickly leaves more time and attention for the person you promised to meet. You even have time to stop to pick up a coffee. A one-point increase in the personal life meter.
+Finishing the script in time lets you keep your personal commitment. A one-point increase in the Personal Life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your `.R` script runs without errors during your peer study session. Your classmate is impressed but also curious about how you developed the detailed formatting. No change to the colleagues meter.
+You compare scripts with your classmate. What they see affects what happens next.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No fixed change is assigned to the instructor meter. The dice event determines whether a follow-up conversation reveals that the submitted explanations do not reflect your understanding.
+The exchange takes place between classmates. No change to the Course Instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-The submitted memos do not reflect your understanding. This weakens the connection between completed coursework and the skills the degree is meant to represent. A one-point decrease in the university meter.
+This choice has no immediate University effect. The roll determines whether your classmate also earns credit for work they cannot explain.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-You present AI-written explanations as a record of your own understanding without acknowledging their source. This practices misleading documentation. A one-point decrease in the society meter.
+No one relies on, repeats, or acts on misleading data communication in this exchange. No change to the Society meter.
 
 :::
 
-:::: {.dice-outcome-source data-result="noticed"}
+:::: {.dice-outcome-source data-result="peer-trust"}
 
 ::: {.roll-narrative}
 
-Before the next class, your instructor asks you to meet with her and explain a command and a memo from your script.
-
-You are unable to explain the reasoning in the prepared memo. You tell her that AI supplied it and that you left it in place without checking your understanding.
-
-The submitted notes gave her an inaccurate picture of your progress. She needs a clearer account before she can rely on those memos to guide your learning.
+Your classmate sees how the code and memos were made. “I thought we were comparing our own scripts,” they say. They become less willing to count on you as a study partner.
 
 :::
 
-::: {.effect-rationale data-meter="instructor"}
+::: {.effect-rationale data-meter="colleagues"}
 
-The submitted memos gave your instructor an inaccurate picture of your progress. She now needs a clearer account of what you understand and how you used AI. An additional one-point decrease in the instructor meter.
+Seeing how the script and memos were made makes your classmate less willing to rely on you as a study partner. A one-point decrease in the Colleagues meter.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="not-noticed"}
+:::: {.dice-outcome-source data-result="shortcut-spreads"}
 
 ::: {.roll-narrative}
 
-Your instructor does not ask you to explain the script, so the gap between the submitted memos and your understanding remains undiscovered.
-
-There is no additional change to the instructor meter.
+Your classmate tries the shortcut on their own assignment and earns credit for work they cannot explain. Now there is a second submission that received credit without demonstrating the expected skill.
 
 :::
 
-::: {.effect-rationale data-meter="instructor"}
+::: {.effect-rationale data-meter="university"}
 
-No new interaction changes the relationship in this outcome. No additional change to the instructor meter.
+A second student earns course credit without demonstrating the expected skill. A one-point decrease in the University meter.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="finished-script"}
+
+::: {.roll-narrative}
+
+Your classmate sees the finished script and leaves impressed. They have no reason to reconsider working with you or try the shortcut themselves.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+Your classmate sees only the finished script. Their willingness to work with you stays the same. No additional change.
 
 :::
 

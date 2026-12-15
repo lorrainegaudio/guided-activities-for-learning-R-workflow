@@ -31,15 +31,15 @@ Go with your classmate’s interpretation.
 
 ::: {.choice-outcome}
 
-That sounds reasonable. You agree that the result describes the percentage of fires that spread at least ten kilometres. Your classmates accept the explanation, and the conversation moves on.
+“Yeah, about 22 percent of the fires spread that far,” you say. The number matches the one in your report, so you assume your classmate’s explanation is right. One classmate writes “percent of fires” in their notes. The conversation moves on.
 
-But the calculation counted simulated seasons that met a particular threshold: at least 50 ignitions spreading ten kilometres or more in eight hours. The group has turned a probability about seasons into a claim about individual fires.
+The simulation counted seasons. Of the 10,000 simulated seasons, 2,227 had at least 50 fast-growing ignitions. The percentage describes how often a simulated season reached that threshold.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You settle on an explanation without connecting it to what the calculation counted. A one-point decrease in the learner meter.
+You treat a matching number as confirmation of what the number counts and adopt a mistaken interpretation. A one-point decrease in the learner meter.
 
 :::
 
@@ -51,7 +51,7 @@ The conversation does not change a personal commitment or the time available for
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your classmates accept the explanation for now. Any further consequence for their confidence in your contribution is determined by the dice event. No fixed change to the colleagues meter.
+Your classmate takes your explanation at face value during the conversation. The die determines whether they later have to correct a draft and reconsider your advice. No fixed change to the colleagues meter.
 
 :::
 
@@ -63,13 +63,13 @@ No direct exchange changes your relationship with your instructor in this outcom
 
 ::: {.effect-rationale data-meter="university"}
 
-The group accepts an interpretation that does not demonstrate the statistical understanding the coursework is meant to develop. A one-point decrease in the university meter.
+This conversation takes place while you compare results. It does not change how the coursework is assessed. No change to the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-The group practices passing along a misleading statistical claim without checking what the percentage represents. A one-point decrease in the society meter.
+Your classmate relies on the misleading explanation when taking notes. A one-point decrease in the society meter.
 
 :::
 
@@ -77,19 +77,19 @@ The group practices passing along a misleading statistical claim without checkin
 
 ::: {.roll-narrative}
 
-A classmate uses the explanation in their report, and others adopt it too. During peer review, someone identifies the mistake. The students have to revise their interpretations, and your classmate questions why you sounded so certain. The misleading claim has now reached more people and more reports.
+Your classmate uses the explanation in their report draft. A reviewer catches the mix-up. Your classmate has to rewrite the passage and is less willing to take your interpretation at face value next time.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your confident explanation leads classmates into corrections they did not expect, weakening their confidence in your support. An additional two-point decrease in the colleagues meter.
+Your classmate has to correct a draft that relied on your explanation. They become less confident in your interpretation. An additional one-point decrease in the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-The inaccurate interpretation spreads into other students’ reports before it is challenged. An additional two-point decrease in the society meter.
+The inaccurate claim reaches a report draft and its reviewer. An additional one-point decrease in the society meter.
 
 :::
 
@@ -99,13 +99,7 @@ The inaccurate interpretation spreads into other students’ reports before it i
 
 ::: {.roll-narrative}
 
-Nobody repeats the explanation in another report. The misunderstanding remains within the conversation, and no additional consequence occurs in this event.
-
-:::
-
-::: {.effect-rationale data-meter="colleagues"}
-
-No further change in classmates’ confidence occurs in this event. No additional change to the colleagues meter.
+The mistaken explanation stays in the original conversation and your classmate’s notes. No one uses it in a report draft. No additional meter changes.
 
 :::
 

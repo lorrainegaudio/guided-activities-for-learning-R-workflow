@@ -129,83 +129,83 @@ Submit the report. It rendered successfully.
 
 ::: {.choice-outcome}
 
-You upload the files and close your laptop. Having submitted ahead of time, you leave room in your weekend for your best friend’s birthday party. You attend and enjoy the celebration.
+You upload the files and close your laptop. You’ve submitted ahead of the deadline and are looking forward to your best friend’s birthday party.
 
-When your instructor reviews the report, she finds inline expressions displayed as text. The report was produced successfully, but some sentences never communicated their computed results.
+:::
 
-She marks it Not Ready and asks you to review the HTML, investigate what happened, and revise the explanations.
+:::: {.dice-outcome-source data-result="complete-first-submission"}
+
+::: {.roll-narrative}
+
+You used AI to fix the code that puts the calculated values into your sentences. The numbers appear where they belong, and your instructor marks the report Complete. You make it to your friend’s birthday party as planned. You still couldn’t explain how the code got those numbers into the sentences.
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+You make it to the birthday party as planned. A one-point increase in the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-Submitting without reviewing the results leaves an important gap in interpreting and communicating the recoding work unaddressed. A one-point decrease in the learner meter.
-
-:::
-
-::: {.effect-rationale data-meter="personalLife"}
-
-Working ahead leaves room in your weekend to attend and enjoy the birthday party. A one-point increase in the personal life meter.
-
-:::
-
-::: {.effect-rationale data-meter="colleagues"}
-
-No classmate participates in this outcome. No change to the colleagues meter.
-
-:::
-
-::: {.effect-rationale data-meter="instructor"}
-
-The missing results prevent your instructor from fully assessing your understanding and require further feedback and revision. A one-point decrease in the instructor meter.
-
-:::
-
-::: {.effect-rationale data-meter="university"}
-
-The submitted work does not yet demonstrate the reporting competence the assignment is intended to develop. A one-point decrease in the university meter.
-
-:::
-
-::: {.effect-rationale data-meter="society"}
-
-The unreviewed sentences do not communicate the computed results readers need. A one-point decrease in the society meter.
-
-:::
-
-:::: {.dice-outcome-source data-result="more-unchecked-memos"}
-
-::: {.roll-narrative}
-
-During revision, you discover additional inline sentences that were also left as code. Reconstructing their intended results consumes another personal break, separate from the birthday celebration. The additional gaps show that more of the report’s explanation was unusable than the first missing result revealed.
-
-:::
-
-::: {.effect-rationale data-meter="personalLife"}
-
-Reconstructing the additional memos uses a separate planned personal break during revision. An additional one-point decrease in the personal life meter.
-
-:::
-
-::: {.effect-rationale data-meter="society"}
-
-Additional unchecked sentences leave further results unexplained, extending the report’s communication failure. An additional one-point decrease in the society meter.
+The numbers appear correctly. How the code puts them into the sentences is still unclear to you. No change to the learner meter.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="no-additional-revision-consequence"}
+:::: {.dice-outcome-source data-result="not-ready-several-sentences"}
 
 ::: {.roll-narrative}
 
-No further consequence adds to the initial revision in this event. The missing results already identified still need to be investigated and explained.
+Your instructor marks the report Not Ready and points to a sentence that shows R code where a number should appear. When you open the HTML, you find the same problem in several sentences. You compare them with a working example, fix the code, and render again. This time, the numbers appear. Now you know to open the HTML and check what it actually shows. You use the time you planned to help set up for the birthday party and arrive after it starts.
 
 :::
 
-::: {.effect-rationale data-meter="society"}
+::: {.effect-rationale data-meter="learner"}
 
-No additional gap extends the communication consequence already described. No additional change to the society meter.
+You use the feedback to find and fix the inline code and check the results in the rendered HTML. A one-point increase in the learner meter.
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+The revision takes some of the time you planned to spend with your friend. A one-point decrease in the personal life meter.
+
+:::
+
+::: {.effect-rationale data-meter="instructor"}
+
+Not Ready is feedback that gives you a chance to revise. The result carries no change to your relationship with the instructor.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="not-ready-one-sentence"}
+
+::: {.roll-narrative}
+
+Your instructor marks the report Not Ready and points to a sentence that shows R code where a number should appear. You open the HTML, compare the sentence with a working example, and fix it. After you render again, the number appears. Now you know to open the HTML and check what it actually shows. The revision takes the time you planned to spend helping set up for the birthday party, so you arrive after it starts.
+
+:::
+
+::: {.effect-rationale data-meter="learner"}
+
+You use the feedback to fix the inline code and check that the result appears in the rendered HTML. A one-point increase in the learner meter.
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+The revision takes some of the time you planned to spend with your friend. A one-point decrease in the personal life meter.
+
+:::
+
+::: {.effect-rationale data-meter="instructor"}
+
+Not Ready is feedback that gives you a chance to revise. The result carries no change to your relationship with the instructor.
 
 :::
 

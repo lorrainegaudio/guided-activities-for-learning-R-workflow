@@ -4,7 +4,7 @@
 
 **Scene 14: The story your graph tells**
 
-You’re at home reviewing your final wildfire report. Your simulation estimated that 22.27% of the seasons contained at least 50 fast-growing ignitions: those spreading ten kilometres or more in eight hours.
+You’re at home reviewing your final wildfire report. Of the 10,000 simulated seasons, 2,227 (22.27%) had at least 50 fast-growing ignitions. An ignition counts as fast-growing if it spreads ten kilometres or more in eight hours.
 
 You’ve made a histogram with `ggplot2` and posted your draft for peer review. A classmate asks:
 
@@ -39,15 +39,15 @@ You provide your plotting code and your classmate’s question.
 
 > “Identify the problem and give me the corrected code and explanation.”
 
-You replace your work with the response, run the code, and submit. You do not inspect the revised figure or read the explanation. The report renders, so you assume the problem is resolved.
+You replace the plotting code and caption with the AI’s response. The report renders. You take that as a sign the problem is solved and submit without checking the figure or reading the caption. You post the revision in the peer-review thread.
 
-You close your laptop and start packing. Whether the correction communicates the results accurately is revealed by the dice event.
+You close your laptop and start packing. Your classmates can now open the revised report.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You hand over the correction without practicing how to identify or explain the misleading display. A one-point decrease in the learner meter.
+You miss a chance to check what the graph shows and explain the correction yourself. No change to the learner meter.
 
 :::
 
@@ -59,7 +59,7 @@ Handing over the correction leaves more time and attention for packing and prepa
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-You have submitted a revision, but your classmate’s response to it is determined by the dice event. No fixed change to the colleagues meter.
+Posting the revision gives your classmates a chance to read it. The roll determines what happens when they open it. No fixed change to the colleagues meter.
 
 :::
 
@@ -71,13 +71,13 @@ No direct exchange changes your relationship with your instructor in this outcom
 
 ::: {.effect-rationale data-meter="university"}
 
-The submitted correction does not demonstrate your own ability to evaluate the figure or explain why it is accurate. A one-point decrease in the university meter.
+The report is ready for peer review. Its evaluation for course credit is outside this outcome. No change to the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-Accepting the correction without inspecting it leaves the judgment to AI and misses practice identifying misleading data communication. That habit carries a one-point decrease in the society meter, even if this particular correction is accurate.
+Posting the revision gives classmates access to the figure. The roll determines if someone relies on a misleading result. No fixed change to the society meter.
 
 :::
 
@@ -85,19 +85,35 @@ Accepting the correction without inspecting it leaves the judgment to AI and mis
 
 ::: {.roll-narrative}
 
-The returned code changes the figure’s appearance but retains the restricted range. The caption still presents the figure as the complete distribution, although 7,773 of the 10,000 simulated seasons are outside the display. Your classmate opens the revision and finds their question unanswered.
+The returned code changes the figure’s appearance. The graph still starts at 50, leaving 7,773 simulated seasons out of view. A classmate shares the figure with their study group, and someone takes it to mean that reaching 50 fast-growing ignitions was typical. When the group checks the original counts, the classmate has to correct what they shared and becomes less confident relying on your work.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your classmate sees that the submitted revision does not address the concern they raised and becomes less confident in the exchange. An additional one-point decrease in the colleagues meter.
+Your classmate has to correct an explanation they shared and becomes less confident in your work. An additional one-point decrease in the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-The submitted figure still omits most simulated seasons while claiming to show the complete distribution. An additional two-point decrease in the society meter.
+The incomplete figure gives the study group a misleading impression of how often the simulated seasons reached 50. An additional two-point decrease in the society meter.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="unchecked-correction-caught"}
+
+::: {.roll-narrative}
+
+The graph still starts at 50. The classmate who asked about the missing seasons opens the revision and flags the incomplete display before anyone uses it to explain the results.
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+The reviewer catches the problem before anyone relies on the figure. No additional meter changes.
 
 :::
 
@@ -107,13 +123,13 @@ The submitted figure still omits most simulated seasons while claiming to show t
 
 ::: {.roll-narrative}
 
-The correction restores the complete distribution, labels the axes accurately, and identifies the results as simulations under the activity’s assumptions. Readers receive an appropriate figure. You have still not inspected the correction or investigated why it works.
+The correction restores the full distribution, labels the axes accurately, and identifies the results as simulations under the activity’s assumptions. Your classmate can now see the seasons with fewer than 50 fast-growing ignitions. You still haven’t inspected the revision or worked out why it answers their question.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-The accurate correction avoids an additional misleading display. The fixed decrease for leaving the judgment unchecked remains. No additional change to the society meter.
+The revised figure shows the full set of simulated seasons. No additional meter changes.
 
 :::
 

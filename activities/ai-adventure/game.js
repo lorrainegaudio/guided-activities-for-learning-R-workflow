@@ -12,6 +12,9 @@
     Object.keys(b).length === config.meters.length &&
     config.meters.every(meter => a[meter.id] === b[meter.id]);
 
+  const facesForCharacter = (outcome, characterId) =>
+    outcome.facesByCharacter?.[characterId] ?? outcome.faces;
+
   function validateConfig(config) {
     if (!config || !Array.isArray(config.meters) || !config.meters.length) fail("The meter settings are missing.");
     if (!(Number.isInteger(config.minScore) && Number.isInteger(config.maxScore) && config.maxScore > config.minScore)) fail("The score range is invalid.");
@@ -53,19 +56,31 @@
           const dice = choice.dice;
           if (!Number.isInteger(dice.sides) || dice.sides < 2 || dice.sides > 100) fail("A die needs between two and one hundred sides.");
           if (!Array.isArray(dice.outcomes) || !dice.outcomes.length) fail("A dice event needs outcomes.");
-          const faces = new Set();
           const results = new Set();
+          function checkFaces(faces) {
+            if (!Array.isArray(faces) || faces.some(face => !Number.isInteger(face) || face < 1 || face > dice.sides) ||
+                new Set(faces).size !== faces.length) fail("A die has an invalid or repeated face.");
+          }
           dice.outcomes.forEach(outcome => {
             if (!outcome.id || results.has(outcome.id)) fail("Dice result identifiers must be unique.");
             results.add(outcome.id);
             checkEffects(outcome.effects);
-            if (!Array.isArray(outcome.faces) || !outcome.faces.length) fail("A dice result needs at least one face.");
-            outcome.faces.forEach(face => {
-              if (!Number.isInteger(face) || face < 1 || face > dice.sides || faces.has(face)) fail("A die has an invalid or repeated face.");
-              faces.add(face);
-            });
+            checkFaces(outcome.faces);
+            if (outcome.facesByCharacter !== undefined) {
+              const overrides = outcome.facesByCharacter;
+              if (!overrides || typeof overrides !== "object" || Array.isArray(overrides)) fail("Character-specific die faces must be a mapping.");
+              Object.entries(overrides).forEach(([characterId, faces]) => {
+                if (!characterIds.has(characterId)) fail("A die face override names an unknown character.");
+                checkFaces(faces);
+              });
+            }
           });
-          if (faces.size !== dice.sides) fail("Every die face must lead to exactly one outcome.");
+          characterIds.forEach(characterId => {
+            const faces = dice.outcomes.flatMap(outcome => facesForCharacter(outcome, characterId));
+            if (faces.length !== dice.sides || new Set(faces).size !== dice.sides) {
+              fail("Every die face must lead to exactly one outcome for " + characterId + ".");
+            }
+          });
         }
       });
     });
@@ -118,7 +133,7 @@
     const entry = state.history[state.history.length - 1];
     const choice = vignette.choices.find(item => item.id === entry.choiceId);
     if (entry.roll || !choice.dice || !Number.isInteger(face)) fail("This dice event cannot be rolled again.");
-    const outcome = choice.dice.outcomes.find(item => item.faces.includes(face));
+    const outcome = choice.dice.outcomes.find(item => facesForCharacter(item, state.character).includes(face));
     if (!outcome) fail("The rolled face is out of range.");
     const next = copy(state);
     next.history[next.history.length - 1].roll = {face, outcomeId: outcome.id};

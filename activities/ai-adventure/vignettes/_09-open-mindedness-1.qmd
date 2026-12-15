@@ -6,7 +6,7 @@
 
 You’re studying with a classmate. A multi-condition filter combines weight, horsepower, and cylinder requirements. You understand the conditions separately, but lose track when they are combined. What do the parentheses make apply together?
 
-The activity asks you to compare your reasoning with an AI explanation.
+The activity asks you to compare your reasoning with an AI explanation. If you use the AI tutor, identify that assistance in your notes.
 
 Your classmate suggests the course AI tutor. “Let’s ask it to explain one condition at a time.”
 
@@ -23,89 +23,93 @@ What do you do?
 
 ::::
 
-::::: {.choice-source data-choice="a"}
+::::: {.choice-source data-choice="c"}
 
 ::: {.choice-label}
 
-Explain exactly where you get confused.
+Ask the AI tutor and trust its first explanation.
 
 :::
 
 ::: {.choice-outcome}
 
-You include the actual expression and tell the tutor:
-
-> “I understand what each condition does separately. I’m confused about how combining them and adding parentheses changes the meaning. Walk me through the grouping without completing my assignment.”
-
-The tutor’s explanation gives you something specific to investigate. You and your classmate translate it into your own words, try a small comparison in R, and check the textbook. You discover which conditions apply together and record what helped you understand, including the assistance you used.
-
-You finish in time to join your running group.
+You ask the course AI tutor about the filter and go with its first answer. You share the explanation with your classmate and identify the tutor in your notes. You close your notebook in time to meet your running group.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You ask a focused question, investigate the explanation, and demonstrate how the combined conditions work. A two-point increase in the learner meter.
+You accept the first answer and leave the grouping untested. No change to the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The focused exchange helps you finish in time to join your running group. A one-point increase in the personal life meter.
+You finish in time to join your running group. A one-point increase in the personal life meter.
 
 :::
 
-::: {.effect-rationale data-meter="colleagues"}
-
-You and your classmate work through the explanation and compare your understanding. A one-point increase in the colleagues meter.
-
-:::
-
-::: {.effect-rationale data-meter="instructor"}
-
-Your instructor is not directly involved in this exchange. No change to the instructor meter.
-
-:::
-
-::: {.effect-rationale data-meter="university"}
-
-You develop and demonstrate both R understanding and the ability to evaluate AI assistance. A one-point increase in the university meter.
-
-:::
-
-::: {.effect-rationale data-meter="society"}
-
-You check an AI-assisted explanation against R output and the textbook, then document what the evidence supports. A one-point increase in the society meter.
-
-:::
-
-:::: {.dice-outcome-source data-result="shared-understanding"}
+:::: {.dice-outcome-source data-result="correct-explanation"}
 
 ::: {.roll-narrative}
 
-You and your classmate leave with the shared understanding already described. No later exchange adds a new change to the relationship in this event.
+You give the tutor the full filter and ask which cars it keeps. It explains that the weight limit and the horsepower range apply to both four-cylinder and six-cylinder cars. You share that explanation with your classmate. It correctly describes the filter. You still haven’t tested the grouping yourself.
 
-:::
-
-::: {.effect-rationale data-meter="colleagues"}
-
-The collaboration benefit is included in the fixed choice effects. No additional change to the colleagues meter.
+The exchange ends with the explanation you shared. No additional meter changes.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="classmate-applies-explanation"}
+:::: {.dice-outcome-source data-result="correct-explanation-reused"}
 
 ::: {.roll-narrative}
 
-At a later study session, your classmate shows you another combined filter they worked through using your shared explanation. They explain the grouping and show how they checked it. Your earlier exchange has become a useful foundation for studying together.
+You give the tutor the full filter and ask which cars it keeps. It explains that the weight limit and the horsepower range apply to both four-cylinder and six-cylinder cars. You share that explanation with your classmate. It correctly describes the filter. You still haven’t tested the grouping yourself.
+
+At the next study session, your classmate shows you how the explanation helped them check a similar filter. They used a six-cylinder car over the weight limit to check that the filter leaves it out. They bring their results to you so you can compare them together.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-A later successful exchange strengthens your confidence in one another as study partners. An additional one-point increase in the colleagues meter.
+Your classmate’s successful check gives you a useful example to work through together. An additional one-point increase in the colleagues meter.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="mistaken-explanation-reused"}
+
+::: {.roll-narrative}
+
+You ask what `&`, `|`, and `%in%` mean one at a time. The tutor explains the operators. You put those pieces together and tell your classmate that any six-cylinder car gets through. In the actual filter, a six-cylinder car also has to meet the weight and horsepower requirements.
+
+Later, your classmate applies your interpretation to another filter and includes cars that fail the weight requirement. They spend time tracing the extra rows and rebuilding the selection. The mix-up makes them less confident in relying on your explanations during study sessions.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+Your classmate has to rework the filter after relying on your explanation. An additional one-point decrease in the colleagues meter.
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+The mistaken explanation changes which rows another person includes in their analysis. An additional one-point decrease in the society meter.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="mistaken-explanation-stays-local"}
+
+::: {.roll-narrative}
+
+You ask what `&`, `|`, and `%in%` mean one at a time. The tutor explains the operators. You put those pieces together and tell your classmate that any six-cylinder car gets through. In the actual filter, a six-cylinder car also has to meet the weight and horsepower requirements.
+
+The mistaken explanation stays in the original conversation and notes. No additional meter changes.
 
 :::
 
@@ -201,43 +205,41 @@ The later run restores an opportunity for exercise and connection, offsetting th
 
 :::::
 
-::::: {.choice-source data-choice="c"}
+::::: {.choice-source data-choice="a"}
 
 ::: {.choice-label}
 
-Ask AI and trust its first explanation.
+Explain to the AI tutor exactly where you’re confused.
 
 :::
 
 ::: {.choice-outcome}
 
-You ask the tutor:
+You include the actual expression and tell the tutor:
 
-> “What do `&`, `|`, and `%in%` mean in a filter?”
+> “I understand what each condition does separately. I’m confused about how combining them and adding parentheses changes the meaning. Walk me through the grouping without completing my assignment.”
 
-You do not include the complete expression. The tutor explains the individual operators without addressing the grouping that confused you.
+The tutor’s explanation gives you something specific to investigate. You and your classmate translate it into your own words, try a small comparison in R, and check the textbook. You discover which conditions apply together and record what helped you understand, including the assistance you used.
 
-The answer sounds clear. You treat it as an explanation of the whole filter and share that interpretation with your classmate. Your interpretation incorrectly describes which requirements apply together. You record it and identify AI as its source, but do not test whether it describes the actual expression correctly.
-
-Your original grouping confusion remains. You close your notebook and leave for the run.
+You finish in time to join your running group.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-The explanation addresses the individual conditions, while your question about their grouping remains unresolved. No change to the learner meter.
+You ask a focused question, investigate the explanation, and demonstrate how the combined conditions work. A two-point increase in the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-Finishing quickly allows you to join your running group on time. A one-point increase in the personal life meter.
+The focused exchange helps you finish in time to join your running group. A one-point increase in the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-You share the interpretation, but no further consequence for the study relationship has yet occurred. No fixed change to the colleagues meter.
+You and your classmate work through the explanation and compare your understanding. A one-point increase in the colleagues meter.
 
 :::
 
@@ -249,43 +251,43 @@ Your instructor is not directly involved in this exchange. No change to the inst
 
 ::: {.effect-rationale data-meter="university"}
 
-The recorded explanation does not demonstrate the understanding or evaluation of AI assistance that the activity is intended to develop. A one-point decrease in the university meter.
+You develop and demonstrate both R understanding and the ability to evaluate AI assistance. A one-point increase in the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-You communicate an unchecked interpretation that misrepresents how the combined filter works. Naming AI as the source does not establish that the interpretation is accurate. A one-point decrease in the society meter.
+You check an AI-assisted explanation against R output and the textbook, then document what the evidence supports. A one-point increase in the society meter.
 
 :::
 
-:::: {.dice-outcome-source data-result="classmate-loses-time"}
+:::: {.dice-outcome-source data-result="shared-understanding"}
 
 ::: {.roll-narrative}
 
-Later, your classmate uses your interpretation to explain another filter. The results do not fit. After spending time tracing the problem, they realize that the grouping was not accounted for in your explanation. They become less confident in relying on your explanations during study sessions.
+You and your classmate leave with the shared understanding already described. No later exchange adds a new change to the relationship in this event.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your classmate loses time relying on the inaccurate interpretation, weakening confidence in your study support. An additional one-point decrease in the colleagues meter.
+The collaboration benefit is included in the fixed choice effects. No additional change to the colleagues meter.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="no-further-peer-effect"}
+:::: {.dice-outcome-source data-result="classmate-applies-explanation"}
 
 ::: {.roll-narrative}
 
-No later exchange adds a new consequence for the relationship in this event. Your inaccurate interpretation and unresolved understanding still need attention.
+At a later study session, your classmate shows you another combined filter they worked through using your shared explanation. They explain the grouping and show how they checked it. Your earlier exchange has become a useful foundation for studying together.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No further event changes the study relationship. No additional change to the colleagues meter.
+A later successful exchange strengthens your confidence in one another as study partners. An additional one-point increase in the colleagues meter.
 
 :::
 

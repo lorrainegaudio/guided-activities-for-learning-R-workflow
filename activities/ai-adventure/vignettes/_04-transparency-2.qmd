@@ -161,19 +161,19 @@ Your unclear description leaves your partner filling in the missing reasoning an
 
 ::: {.effect-rationale data-meter="instructor"}
 
-The origin of your written explanations is not discussed with your instructor in this outcome. No change to the instructor meter.
+Your instructor does not follow up on the submission in either outcome. No change to the instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-Your submission presents explanations and checks as evidence of understanding you have not developed or demonstrated. This weakens confidence in what completed coursework represents. A one-point decrease in the university meter.
+The scene ends without an assessment or a separate consequence for what the course certifies. No change to the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-Your notebook describes checks you did not perform and leaves the source of its explanations unacknowledged. This practices misrepresentation of the process behind a result. A one-point decrease in the society meter.
+At this point, the claim about the check is still in your own notebook. No immediate change to the society meter.
 
 :::
 
@@ -181,13 +181,13 @@ Your notebook describes checks you did not perform and leaves the source of its 
 
 ::: {.roll-narrative}
 
-Another student later uses your notebook as an example of how to document an analysis. They copy a first-person statement about a completed check into their own notes without performing that check. Your inaccurate record becomes a model for another misleading account.
+Your partner asks how you wrote up your checks in the Practice Space. You show them a line from your reflection: “I tested the code with a second set of inputs.” Your partner uses that sentence in their own notes without running the check.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-The unsupported claims about checks are reused as a model for documenting data work. That spreads an unreliable practice beyond your own notebook. An additional one-point decrease in the society meter.
+Your partner now has a record that says they verified a result they never checked. A one-point decrease in the society meter.
 
 :::
 
@@ -197,13 +197,7 @@ The unsupported claims about checks are reused as a model for documenting data w
 
 ::: {.roll-narrative}
 
-No one else uses your notebook as an example in this encounter. The claims about checks you did not perform remain in your submission, with the consequences already described, but they do not spread to another person's work here.
-
-:::
-
-::: {.effect-rationale data-meter="society"}
-
-The original decrease accounts for misrepresenting your process. No additional reuse of that record occurs in this outcome. No additional change to the society meter.
+You and your partner keep working through the parts of your description that were hard to follow. You stick with the code in front of you. Your partner never sees the claim about the check in your reflection.
 
 :::
 

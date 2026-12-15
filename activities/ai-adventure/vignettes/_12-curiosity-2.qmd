@@ -4,13 +4,40 @@
 
 **Scene 12: Ready to trade**
 
-You’re in class for Hack-A-Prompt. You and your partner have different pieces of tidyverse code.
+You’re in class for Hack-A-Prompt. You and your partner each get a different piece of R code. Write a plain-English description of yours, then trade descriptions. Your partner will try to recreate your code from what you wrote, and you’ll do the same with theirs. Your description can’t contain R code.
 
-Each person must describe their code in plain English, exchange descriptions, and recreate the other person’s code. Your description can’t contain R code.
+Your assigned code uses the `temp` column, which gives each star’s surface temperature in Kelvin. Here’s the code you need to describe.
 
-Your example assigns temperature labels to stars. You recognize the temperature column, but you’re uncertain what `temp_group` represents.
+```r
+library(dplyr)
 
-Your partner is ready to trade.
+stars <- dslabs::stars
+
+stars_recode <- stars %>%
+  mutate(
+    temp_group = case_when(
+      temp < 4000  ~ "Cool",
+      temp <= 7500 ~ "Warm",
+      TRUE         ~ "Hot"
+    )
+  )
+
+stars_recode %>%
+  filter(star %in% c("Betelgeuse", "Sun", "SiriusA")) %>%
+  arrange(temp) %>%
+  select(star, temp, temp_group) %>%
+  print()
+```
+
+Here are three rows from the result.
+
+| Star | `temp` (Kelvin) | `temp_group` |
+| :--- | ---: | :--- |
+| Betelgeuse | 3,200 | Cool |
+| Sun | 5,840 | Warm |
+| Sirius A | 9,620 | Hot |
+
+You can see the original temperatures and the new labels side by side. You’re still figuring out which part of the code tells R to put the labels in a separate column. Your partner is ready to trade.
 
 What do you do?
 
@@ -85,7 +112,7 @@ You check your personally written explanation against the assigned code and iden
 
 ::: {.roll-narrative}
 
-Your description leaves the order of the rules ambiguous. Your partner recreates a version that tests the lower temperature threshold first, so the hottest stars receive the wrong label. Tracing the mismatch costs time, and your partner becomes frustrated because the explanation did not make the intended order clear.
+Your description leaves the order of the rules ambiguous. Your partner checks for temperatures at or below 7,500 K first. Betelgeuse, at 3,200 K, meets that condition and gets labeled Warm before the Cool rule is checked. Tracing the mismatch costs time, and your partner becomes frustrated because the explanation did not make the intended order clear.
 
 :::
 
@@ -131,19 +158,25 @@ Give the assigned code to the AI tutor for a description.
 
 ::: {.choice-outcome}
 
+Your partner is ready to trade. You want to give them something they can use while there’s still time for both of you to try the exchange.
+
 You paste the complete assigned code into the AI tutor and ask:
 
 > “Describe this in plain English so someone could recreate it without seeing the original.”
 
 The AI tutor supplies a ready-to-trade description. In this instance, it accurately describes keeping the temperature measurements, adding a column of labels, and applying the temperature rules in the intended order.
 
-You read it quickly and hand it to your partner without investigating the part you did not understand. You identify AI as the writer. The description is usable, but you still cannot explain what the unfamiliar name represents.
+You read the description quickly and hand it to your partner. You keep its source to yourself.
+
+Your partner’s version labels Betelgeuse Warm. You pull up the original output and point to the row. At 3,200 K, it’s labeled Cool. You stay while your partner checks the order of their rules and runs the code again. This time, Betelgeuse gets the same label in both versions.
+
+You still can’t explain how the original code creates the `temp_group` column.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-The finished description substitutes for investigating the concept you did not understand. A one-point decrease in the learner meter.
+Comparing the labels helps you spot a mismatch. You still can’t explain how the code creates the new column. No change to the learner meter.
 
 :::
 
@@ -155,7 +188,7 @@ This exchange takes place within the classroom activity and does not change a pe
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-The AI-written description has been handed over, but your partner’s response is determined by the dice event. No fixed change to the colleagues meter.
+You help your partner spot the mismatch and stay while they rerun their code. A one-point increase in the colleagues meter.
 
 :::
 
@@ -167,43 +200,43 @@ No direct exchange changes your relationship with your instructor in this outcom
 
 ::: {.effect-rationale data-meter="university"}
 
-The completed description does not demonstrate your own understanding of the assigned transformation. A one-point decrease in the university meter.
+This is a practice exchange between partners. No change to the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-The accurate, attributed description gives another person usable instructions for the intended data transformation, although your personal understanding remains unresolved. A one-point increase in the society meter.
+Your partner uses the description and the output check during the classroom exchange. No change to the society meter.
 
 :::
 
-:::: {.dice-outcome-source data-result="partner-objects-ai-written"}
+:::: {.dice-outcome-source data-result="partner-asks-about-column"}
 
 ::: {.roll-narrative}
 
-Your partner is frustrated that they have brought their own explanation while you have supplied one written by the AI tutor. “I wanted to hear how you would explain it,” they say. They become less willing to rely on this as a mutual learning exchange.
+Your partner points to `temp_group` and asks what putting that name before the equals sign does. You can show them where the labels appear in the output. You’re still unsure how the code creates the new column.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your partner feels the contributions are unequal and questions the value of the exchange for learning together. An additional two-point decrease in the colleagues meter.
+The question brings out what you’re still figuring out. The help you gave during the exchange is already reflected in the fixed gain. No additional change to the colleagues meter.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="partner-accepts-ai-written"}
+:::: {.dice-outcome-source data-result="partner-checks-another-example"}
 
 ::: {.roll-narrative}
 
-Your partner accepts the attributed description and uses it to recreate the intended behavior. No further relationship consequence occurs in this event. Your own conceptual question remains unresolved.
+In a later class, your partner brings you another example. “Can we check this one the way we did with the stars?” You work through the comparison together.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your partner’s acceptance adds no new change to the relationship. No additional change to the colleagues meter.
+Your partner remembers your help and seeks you out to work together again. An additional one-point increase in the colleagues meter.
 
 :::
 
@@ -227,7 +260,7 @@ You ask:
 
 > “Using only this description, explain what you would create. Where would you need clarification? Give me feedback on how clearly and precisely I’m communicating. How could I make the wording sound more polished?”
 
-You compare the tutor’s interpretation with the assigned code and revise the wording so the description fits the intended operations. You keep some of the suggested phrasing and identify the AI assistance when you trade.
+You compare the tutor’s interpretation with the assigned code. You clarify that your partner should keep the original temperatures and put the labels in a separate column. You keep some of the suggested phrasing and identify the AI assistance when you trade.
 
 You focus on making the description sound smart and ready for your partner rather than pursuing the underlying conceptual question. The checked description communicates the task, but this route does not develop new understanding of the unfamiliar part.
 
@@ -361,7 +394,7 @@ You compare your own explanation with the assigned transformation before sharing
 
 ::: {.roll-narrative}
 
-After waiting, your partner still cannot tell whether the description means adding labels or replacing the temperature values. They recreate an operation that replaces the original measurements, and the results differ from the assigned example. The need to untangle the misunderstanding adds frustration to the delayed exchange.
+After waiting, your partner still cannot tell where the labels should go. In their result, “Warm” replaces the Sun’s temperature of 5,840 K. In the original result, the temperature and the label appear side by side. Untangling the misunderstanding adds frustration to the delayed exchange.
 
 :::
 

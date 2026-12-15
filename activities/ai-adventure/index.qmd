@@ -27,6 +27,10 @@ for (v in seq_along(adventure_config$vignettes)) {
     if (!is.null(dice)) {
       for (o in seq_along(dice$outcomes)) {
         dice$outcomes[[o]]$faces <- I(as.integer(dice$outcomes[[o]]$faces))
+        if (!is.null(dice$outcomes[[o]]$facesByCharacter)) {
+          dice$outcomes[[o]]$facesByCharacter <- lapply(dice$outcomes[[o]]$facesByCharacter,
+                                                       function(faces) I(as.integer(faces)))
+        }
       }
       adventure_config$vignettes[[v]]$choices[[ch]]$dice <- dice
     }
@@ -55,10 +59,13 @@ cat('<link rel="stylesheet" href="game.css?v=', adventure_css_version, '">\n',
 # Discover narration in the numbered vignette folders; choices use authored IDs.
 adventure_narration <- list()
 for (v in seq_along(adventure_config$vignettes)) {
-  vignette_id <- adventure_config$vignettes[[v]]$id
+  vignette <- adventure_config$vignettes[[v]]
+  vignette_id <- vignette$id
   narration_folder <- sprintf("audio/narration/%02d-%s", v, vignette_id)
   vignette_clips <- list()
-  for (clip_name in c("scene", "outcome-a", "outcome-b", "outcome-c", "outcome-d")) {
+  narrated_choices <- Filter(function(choice) !identical(choice$narration, FALSE), vignette$choices)
+  outcome_clips <- vapply(narrated_choices, function(choice) paste0("outcome-", choice$id), character(1))
+  for (clip_name in c("scene", outcome_clips)) {
     clip_path <- paste0(narration_folder, "/", clip_name, ".mp3")
     if (file.exists(clip_path)) {
       clip_version <- unname(tools::md5sum(clip_path))

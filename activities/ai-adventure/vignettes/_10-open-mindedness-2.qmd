@@ -37,9 +37,7 @@ Accept the explanation and move on.
 
 You read the tutor’s answer and leave the setting in place. This report works, and you are ready when your friend arrives. You enjoy board-game night.
 
-However, you have not connected the setting with what happens when a report leaves its original folder. When you create a later report, you forget to include it. The report looks normal on your computer, but its formatting does not travel when you submit only the HTML without its accompanying resources.
-
-You have followed the advice for one report without developing an understanding you can carry into the next.
+You haven’t tried opening a copy of the HTML on its own. You’re still unsure when you’ll need to use the setting again.
 
 :::
 
@@ -69,13 +67,13 @@ No direct exchange changes your relationship with your instructor in this outcom
 
 ::: {.effect-rationale data-meter="university"}
 
-The explanation does not become a skill you can apply to later reports. This leaves part of the intended competence in AI-supported reporting undeveloped. A one-point decrease in the university meter.
+You keep the setting in this report. There is no change in how your work is assessed for course credit. No change to the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-The missing understanding affects your ability to prepare a report that others can use after it leaves your computer. A one-point decrease in the society meter.
+The report opens as expected on your computer. The roll determines whether someone has trouble using a later report. No fixed change to the society meter.
 
 :::
 
@@ -83,25 +81,19 @@ The missing understanding affects your ability to prepare a report that others c
 
 ::: {.roll-narrative}
 
-You use the later report as a starting point for another report, again leaving out the embedding setting. The sharing problem happens again. You spend another personal break repairing the file and checking the downloaded copy. The repeated problem shows that you still cannot explain which resources the HTML needs when it is shared.
+When you create a later report, you leave out the embedding setting. The report looks fine on your computer, so you send a classmate just the HTML. They open it and tell you the figure they need to check your result is missing. You spend part of another planned break repairing the file and checking that the copy opens on its own.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-Repairing a separate later report takes time from another planned personal break. An additional one-point decrease in the personal life meter.
-
-:::
-
-::: {.effect-rationale data-meter="university"}
-
-The repeated incident reveals another failure to apply the reporting skill in new work. An additional one-point decrease in the university meter.
+Repairing the report takes time from another planned break. An additional one-point decrease in the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-Another report reaches a reader without the resources needed to display it as intended. An additional one-point decrease in the society meter.
+Your classmate receives a report with a missing figure and cannot use it to check your result. An additional one-point decrease in the society meter.
 
 :::
 
@@ -111,13 +103,9 @@ Another report reaches a reader without the resources needed to display it as in
 
 ::: {.roll-narrative}
 
-No additional sharing incident occurs in this event. The later-report problem already described and the gap in your understanding remain.
+No reader runs into a sharing problem. You still haven’t tested what the HTML needs to display on its own.
 
-:::
-
-::: {.effect-rationale data-meter="university"}
-
-No further incident adds to the learning consequence already described. No additional change to the university meter.
+No additional meter changes.
 
 :::
 

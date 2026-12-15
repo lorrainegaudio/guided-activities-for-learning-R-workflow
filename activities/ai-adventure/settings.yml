@@ -7,8 +7,9 @@
 # Existing authored odds are preserved. All fourteen vignettes now use authored D6 events.
 # If you change the story or scoring incompatibly, update contentVersion.
 
-contentVersion: "prototype-13-thoroughness-2"
-storageKey: "oer-r-ai-adventure-prototype-v1"
+contentVersion: "prototype-23-scene-4b"
+# This playtest uses a fresh save slot. Earlier browser saves stay under their original keys.
+storageKey: "oer-r-ai-adventure-prototype-v1-scene-4b"
 storageDays: 7
 minScore: 0
 maxScore: 20
@@ -124,32 +125,36 @@ vignettes:
               effects:
                 society: 0
       - id: "c"
+        # The existing recording predates the revised passage. Remove this flag after replacing it.
+        narration: false
         effects:
           learner: 0
           personalLife: 1
           colleagues: 0
           instructor: 0
-          university: -1
-          society: -1
+          university: 0
+          society: 0
         dice:
           sides: 6
+          # The Rogue changes which event a face selects. The effects are shared.
           outcomes:
-            - id: "noticed"
-              label: "A follow-up conversation"
-              faces:
-                - 1
-                - 2
+            - id: "peer-trust"
+              label: "Your classmate becomes less willing to rely on you"
+              faces: [1, 2, 3]
+              facesByCharacter: {rogue: [1]}
               effects:
-                instructor: -1
-            - id: "not-noticed"
-              label: "No follow-up conversation"
-              faces:
-                - 3
-                - 4
-                - 5
-                - 6
+                colleagues: -1
+            - id: "shortcut-spreads"
+              label: "Your classmate adopts the shortcut"
+              faces: [4, 5, 6]
+              facesByCharacter: {rogue: [2]}
               effects:
-                instructor: 0
+                university: -1
+            - id: "finished-script"
+              label: "Your classmate sees only the finished script"
+              faces: []
+              facesByCharacter: {rogue: [3, 4, 5, 6]}
+              effects: {}
       - id: "d"
         effects:
           learner: 1
@@ -223,25 +228,21 @@ vignettes:
           personalLife: 1
           colleagues: 0
           instructor: 0
-          university: -1
-          society: -1
+          university: 0
+          society: 0
         dice:
           sides: 6
           outcomes:
             - id: "noticed"
               label: "The invented account is discovered"
-              faces:
-                - 1
-                - 2
-                - 3
+              faces: [1, 2, 3]
+              facesByCharacter: {rogue: [1]}
               effects:
                 instructor: -2
             - id: "not-noticed"
               label: "The invented account is not discovered"
-              faces:
-                - 4
-                - 5
-                - 6
+              faces: [4, 5, 6]
+              facesByCharacter: {rogue: [2, 3, 4, 5, 6]}
               effects:
                 instructor: 1
       - id: "d"
@@ -336,27 +337,29 @@ vignettes:
         effects:
           learner: -1
           personalLife: 2
-          colleagues: -1
+          colleagues: 0
           instructor: 0
-          university: -1
-          society: -1
+          university: 0
+          society: 0
         dice:
           sides: 6
           outcomes:
-            - id: "not-noticed"
-              label: "The AI submission is not discovered"
-              faces:
-                - 1
-                - 2
-                - 3
-                - 4
+            - id: "mad-lib-check"
+              label: "You help check the Mad Lib"
+              faces: []
+              facesByCharacter: {rogue: [2, 3, 4, 5, 6]}
               effects:
-                instructor: 0
-            - id: "noticed"
-              label: "The AI submission is discovered"
-              faces:
-                - 5
-                - 6
+                colleagues: 1
+            - id: "partner-carries-activity"
+              label: "Your partner carries the activity"
+              faces: [1, 2, 3, 4]
+              facesByCharacter: {rogue: []}
+              effects:
+                colleagues: -1
+            - id: "partner-tells-instructor"
+              label: "Your partner tells the instructor how the notebook was made"
+              faces: [5, 6]
+              facesByCharacter: {rogue: [1]}
               effects:
                 personalLife: -1
                 colleagues: -1
@@ -400,21 +403,22 @@ vignettes:
           personalLife: 2
           colleagues: -1
           instructor: 0
-          university: -1
-          society: -1
+          university: 0
+          society: 0
         dice:
           sides: 6
           outcomes:
             - id: "unchecked-record-reused"
-              label: "The unchecked record becomes someone else's example"
+              label: "Your partner uses the unchecked claim"
               faces: [1, 2, 3]
+              facesByCharacter: {rogue: [1]}
               effects:
                 society: -1
             - id: "unchecked-record-stays-local"
-              label: "The unchecked record stays in this assignment"
+              label: "The reflection stays private"
               faces: [4, 5, 6]
-              effects:
-                society: 0
+              facesByCharacter: {rogue: [2, 3, 4, 5, 6]}
+              effects: {}
       - id: "c"
         effects:
           learner: -1
@@ -595,24 +599,29 @@ vignettes:
                 colleagues: -1
       - id: "c"
         effects:
-          learner: 0
-          personalLife: -1
-          colleagues: -1
+          learner: 1
+          personalLife: 0
+          colleagues: 1
           instructor: 0
           university: 0
           society: 0
         dice:
           sides: 6
+          # Faces 1–3 depend on the starting character. Every character shares 4–6.
           outcomes:
-            - id: "concern-dismissed"
-              label: "The group submits the unchecked notebooks"
+            - id: "completion-stays-private"
+              label: "Your AI use stays private"
+              faces: []
+              facesByCharacter: {rogue: [1, 2, 3]}
+              effects: {}
+            - id: "classmate-adopts-shortcut"
+              label: "A classmate adopts the shortcut"
               faces: [1, 2, 3]
+              facesByCharacter: {rogue: []}
               effects:
-                colleagues: -1
                 university: -1
-                society: -1
-            - id: "submissions-paused"
-              label: "The group pauses before submitting"
+            - id: "invited-to-study-again"
+              label: "You are invited to study together again"
               faces: [4, 5, 6]
               effects:
                 colleagues: 1
@@ -817,27 +826,40 @@ vignettes:
     title: "One condition at a time"
     module: "Open-mindedness"
     choices:
-      - id: "a"
+      - id: "c"
         effects:
-          learner: 2
+          learner: 0
           personalLife: 1
-          colleagues: 1
+          colleagues: 0
           instructor: 0
-          university: 1
-          society: 1
+          university: 0
+          society: 0
         dice:
           sides: 6
           outcomes:
-            - id: "shared-understanding"
-              label: "The benefits remain as described"
-              faces: [1, 2, 3]
-              effects:
-                colleagues: 0
-            - id: "classmate-applies-explanation"
-              label: "Your classmate later uses the explanation"
-              faces: [4, 5, 6]
+            - id: "correct-explanation"
+              label: "You get the right explanation"
+              faces: []
+              facesByCharacter: {rogue: [1, 2, 3]}
+              effects: {}
+            - id: "correct-explanation-reused"
+              label: "Your explanation helps with another filter"
+              faces: []
+              facesByCharacter: {rogue: [4, 5, 6]}
               effects:
                 colleagues: 1
+            - id: "mistaken-explanation-reused"
+              label: "Your classmate relies on the mistaken explanation"
+              faces: [1, 2, 3]
+              facesByCharacter: {rogue: []}
+              effects:
+                colleagues: -1
+                society: -1
+            - id: "mistaken-explanation-stays-local"
+              label: "The mistake stays in the study conversation"
+              faces: [4, 5, 6]
+              facesByCharacter: {rogue: []}
+              effects: {}
       - id: "b"
         effects:
           learner: 1
@@ -859,27 +881,27 @@ vignettes:
               faces: [4, 5, 6]
               effects:
                 personalLife: 1
-      - id: "c"
+      - id: "a"
         effects:
-          learner: 0
+          learner: 2
           personalLife: 1
-          colleagues: 0
+          colleagues: 1
           instructor: 0
-          university: -1
-          society: -1
+          university: 1
+          society: 1
         dice:
           sides: 6
           outcomes:
-            - id: "classmate-loses-time"
-              label: "Your classmate relies on the interpretation"
+            - id: "shared-understanding"
+              label: "The benefits remain as described"
               faces: [1, 2, 3]
               effects:
-                colleagues: -1
-            - id: "no-further-peer-effect"
-              label: "No further peer consequence occurs"
+                colleagues: 0
+            - id: "classmate-applies-explanation"
+              label: "Your classmate later uses the explanation"
               faces: [4, 5, 6]
               effects:
-                colleagues: 0
+                colleagues: 1
       - id: "d"
         effects:
           learner: 2
@@ -911,23 +933,21 @@ vignettes:
           personalLife: 1
           colleagues: 0
           instructor: 0
-          university: -1
-          society: -1
+          university: 0
+          society: 0
         dice:
           sides: 6
           outcomes:
             - id: "repeated-sharing-problem"
-              label: "The sharing problem occurs in another report"
+              label: "A classmate cannot see the figure"
               faces: [1, 2, 3]
               effects:
                 personalLife: -1
-                university: -1
                 society: -1
             - id: "no-additional-sharing-incident"
-              label: "No additional sharing incident occurs"
+              label: "No later sharing problem occurs"
               faces: [4, 5, 6]
-              effects:
-                university: 0
+              effects: {}
       - id: "b"
         effects:
           learner: 1
@@ -1021,26 +1041,36 @@ vignettes:
                 learner: 0
       - id: "b"
         effects:
-          learner: -1
-          personalLife: 1
+          learner: 0
+          personalLife: 0
           colleagues: 0
-          instructor: -1
-          university: -1
-          society: -1
+          instructor: 0
+          university: 0
+          society: 0
         dice:
           sides: 6
+          # Rogue gets Complete on every face. For other starts the face selects the revision.
           outcomes:
-            - id: "more-unchecked-memos"
-              label: "Revision reveals more unchecked inline sentences"
+            - id: "complete-first-submission"
+              label: "Complete on the first submission"
+              faces: []
+              facesByCharacter: {rogue: [1, 2, 3, 4, 5, 6]}
+              effects:
+                personalLife: 1
+            - id: "not-ready-several-sentences"
+              label: "Not Ready, with several sentences to fix"
               faces: [1, 2, 3, 4]
+              facesByCharacter: {rogue: []}
               effects:
+                learner: 1
                 personalLife: -1
-                society: -1
-            - id: "no-additional-revision-consequence"
-              label: "No further consequence adds to the initial revision"
+            - id: "not-ready-one-sentence"
+              label: "Not Ready, with one sentence to fix"
               faces: [5, 6]
+              facesByCharacter: {rogue: []}
               effects:
-                society: 0
+                learner: 1
+                personalLife: -1
       - id: "c"
         effects:
           learner: 0
@@ -1111,25 +1141,25 @@ vignettes:
                 colleagues: 0
       - id: "b"
         effects:
-          learner: -1
+          learner: 0
           personalLife: 0
-          colleagues: 0
+          colleagues: 1
           instructor: 0
-          university: -1
-          society: 1
+          university: 0
+          society: 0
         dice:
           sides: 6
           outcomes:
-            - id: "partner-objects-ai-written"
-              label: "Your partner objects to the AI-written description"
+            - id: "partner-asks-about-column"
+              label: "Your partner asks about the new column"
               faces: [1, 2, 3, 4]
               effects:
-                colleagues: -2
-            - id: "partner-accepts-ai-written"
-              label: "Your partner accepts the attributed description"
+                colleagues: 0
+            - id: "partner-checks-another-example"
+              label: "Your partner asks to check another example together"
               faces: [5, 6]
               effects:
-                colleagues: 0
+                colleagues: 1
       - id: "c"
         effects:
           learner: 0
@@ -1183,22 +1213,21 @@ vignettes:
           personalLife: 0
           colleagues: 0
           instructor: 0
-          university: -1
+          university: 0
           society: -1
         dice:
           sides: 6
           outcomes:
             - id: "misinterpretation-spreads"
-              label: "The mistaken interpretation reaches other reports"
+              label: "The mistaken explanation reaches a report draft"
               faces: [1, 2, 3, 4]
               effects:
-                colleagues: -2
-                society: -2
+                colleagues: -1
+                society: -1
             - id: "misinterpretation-stays-in-conversation"
-              label: "The misunderstanding stays in the conversation"
+              label: "The misunderstanding stays in the conversation and notes"
               faces: [5, 6]
-              effects:
-                colleagues: 0
+              effects: {}
       - id: "b"
         effects:
           learner: 1
@@ -1274,26 +1303,29 @@ vignettes:
     choices:
       - id: "a"
         effects:
-          learner: -1
+          learner: 0
           personalLife: 1
           colleagues: 0
           instructor: 0
-          university: -1
-          society: -1
+          university: 0
+          society: 0
         dice:
           sides: 6
           outcomes:
             - id: "unchecked-correction-incomplete"
-              label: "The unchecked correction leaves the misleading display"
-              faces: [1, 2, 3]
+              label: "A classmate shares the incomplete figure"
+              faces: [1, 2]
               effects:
                 colleagues: -1
                 society: -2
+            - id: "unchecked-correction-caught"
+              label: "The reviewer catches the incomplete figure"
+              faces: [3]
+              effects: {}
             - id: "unchecked-correction-accurate"
-              label: "The correction is accurate but remains unexamined"
+              label: "The correction is accurate"
               faces: [4, 5, 6]
-              effects:
-                society: 0
+              effects: {}
       - id: "b"
         effects:
           learner: -1

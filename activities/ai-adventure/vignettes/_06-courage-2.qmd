@@ -215,95 +215,95 @@ Blaming one another after the follow-up strains the group's trust and willingnes
 
 ::: {.choice-label}
 
-Tell the group those records should not be submitted.
+Check one result together, then use AI to finish your notebook at home.
 
 :::
 
 ::: {.choice-outcome}
 
-You point to the generated notebooks. "We shouldn't submit work we haven't done ourselves. We need to stop and work through the assignment."
+Before everyone packs up, you point to one result in the AI-generated notebook. “It says the average is nine. Which scores went into that?”
 
-Your classmates feel criticized. The discussion turns toward whether you are judging them, and no one works through the calculations. You decline to use the generated reflections and keep your work separate. The group has not yet decided what to do with its files.
+You look at the example together. One score is missing. The code skips it and averages the two scores that are there, eight and ten. You can explain why the result is nine, and a classmate uses your explanation to check their own result. They plan to check the rest of their notebook at home.
 
-You have stated your concern, but the exchange leaves tension in the group and follows you into your personal time.
+When the meeting ends, you go home and use AI to finish the remaining sections. You keep that part of your work to yourself when you submit. You checked the result you discussed with the group. The rest goes in unchecked.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-The exchange focuses on the disagreement rather than investigating the R calculations. No change to the learner meter.
+You work out why the code used two scores to calculate this average. A one-point increase in the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The disagreement occupies your attention after the study session and makes it harder to relax. A one-point decrease in the personal life meter.
+The meeting ends and you finish at home. No change to the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your classmates feel criticized, and the initial exchange leaves the study relationship strained. A one-point decrease in the colleagues meter.
+Your classmate uses your explanation to check their own result. A one-point increase in the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your instructor is not involved in this exchange. No change to the instructor meter.
+You work directly with your classmates. No change to the instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-You do not submit the generated notebook. The dice event determines whether the group continues with those submissions. No fixed change to the university meter.
+The notebook is submitted. The roll determines whether your approach leads a classmate to change how they complete their own work. No fixed change to the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-You decline to adopt the unchecked explanations. The dice event determines whether the group submits the misleading records. No fixed change to the society meter.
+The group uses your explanation to check one result. No change to the society meter.
 
 :::
 
-:::: {.dice-outcome-source data-result="concern-dismissed"}
+:::: {.dice-outcome-source data-result="completion-stays-private"}
 
 ::: {.roll-narrative}
 
-The group dismisses your concern and submits the unchecked notebooks anyway. You are excluded from the next study meeting.
+When the group checks in again, your classmate sticks with their plan to review their results. They remember the average you discussed together. How you finished the rest of your notebook stays private.
 
-:::
-
-::: {.effect-rationale data-meter="colleagues"}
-
-Exclusion from the next meeting adds a further loss of collaboration beyond the initial disagreement. An additional one-point decrease in the colleagues meter.
-
-:::
-
-::: {.effect-rationale data-meter="university"}
-
-The group submits completed-looking work without demonstrating the learning it claims to represent. An additional one-point decrease in the university meter.
-
-:::
-
-::: {.effect-rationale data-meter="society"}
-
-The group's submitted accounts present unchecked work as if it had been carried out and understood. This extends the practice of misleading data communication. An additional one-point decrease in the society meter.
+No additional meter changes.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="submissions-paused"}
+:::: {.dice-outcome-source data-result="classmate-adopts-shortcut"}
 
 ::: {.roll-narrative}
 
-A classmate acknowledges your point. The group withdraws the invented reflections and pauses submission. They decide to work through the exercise before turning it in. Some of the initial tension eases, although the calculations have not yet been revisited in this encounter.
+When the group checks in again, a classmate learns that you used AI to finish the remaining sections. They had planned to check their own results. Seeing how quickly you finished, they use AI to complete their own notebook, skip the remaining checks, and earn credit for work they cannot explain.
+
+:::
+
+::: {.effect-rationale data-meter="university"}
+
+Your classmate follows your example and earns credit without demonstrating the skills the assignment is meant to assess. An additional one-point decrease in the university meter.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="invited-to-study-again"}
+
+::: {.roll-narrative}
+
+A classmate remembers how you helped them check the average. “Want to study together for the next assignment?” they ask. They invite you to the next study meeting.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Acknowledging your concern repairs the initial strain enough for the group to continue working together. An additional one-point increase in the colleagues meter.
+The invitation creates another opportunity to study together. An additional one-point increase in the colleagues meter.
 
 :::
 
