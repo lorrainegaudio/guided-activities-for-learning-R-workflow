@@ -303,79 +303,85 @@ Save the problem, ask for help, and return tomorrow.
 
 ::: {.choice-outcome}
 
-You save the script and write a short description of the problem: what you wanted to do, what you tried, and where the newest error appears.
+You save the script and write down what you wanted to do, what you tried, and where the newest error appears. You want to get some sleep before work and have a clear place to start tomorrow.
 
 You send your instructor a focused question and explain that the assignment will be late. Then you go to bed.
 
-During your lunch break the next day, you return to the problem. Your instructor has pointed you toward the course's comment example in the textbook. You test the `#` symbol, correct your memo, and run the script.
+The next day, you open the script during your lunch break. Your instructor has pointed you to the textbook example on comments. You add a `#` at the start of your memo line and run the script again. This time, R skips the memo and runs your calculations.
 
-You finish the work with an accurate account of the difficulty and the help you received. The assignment is late, and catching up takes up your planned lunch break.
+You document what went wrong and how your instructor helped. The fix takes up part of your lunch break, and the assignment will still be late.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You return to a specific question after a solid night's rest. You quickly add `#` to the memos and test the correction. You learn how to preserve a memo without asking R to execute it. A one-point increase in the learner meter.
+You use the textbook example to see why R tried to run your memo and how a `#` turns the line into a comment. A one-point increase.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-You protect your sleep, but catching up takes time from a planned mental break. Those gains and costs balance here. No change to the personal life meter.
+You get the sleep you need, and revisiting the script takes up part of your lunch break at work. A one-point decrease.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No additional change to the colleagues meter.
+No change.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Even though your work is late, your message and accurate memo help your instructor understand your progress and provide appropriate guidance. A one-point increase in the instructor meter.
+Your focused question shows the instructor where you need support. She gives you a place to start. No change.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-Your completed script and truthful learning record demonstrate understanding you have developed. This supports the connection between coursework and the competence a degree represents. A one-point increase in the university meter.
+Your corrected script and accurate memo show what you learned and how you checked the fix. A one-point increase.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-You keep an accurate account of your attempts, corrections, and assistance. This practices transparent recordkeeping that research communities depend on. A one-point increase in the society meter.
+Your troubleshooting record distinguishes what you tried, what you checked, and where you got help. That kind of record helps people understand how a result was produced. A one-point increase.
 
 :::
 
-:::: {.dice-outcome-source data-result="own-reference"}
+:::: {.dice-outcome-source data-result="fix-and-submit"}
 
 ::: {.roll-narrative}
 
-Your saved question and correction remain in your own script. They support the return to the problem described above; this event adds no further use by others.
-
-:::
-
-::: {.effect-rationale data-meter="society"}
-
-The recordkeeping practice is already reflected in the choice effects. No additional change to the society meter.
+You submit the corrected script and still have a little time to step away before getting back to work.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="shared-explanation"}
+:::: {.dice-outcome-source data-result="show-why-fix-works"}
 
 ::: {.roll-narrative}
 
-At a later study session, someone is unsure how to record an error they cannot solve yet. You show how your saved question, failed attempt, and later correction fit together. They use that structure to make their own troubleshooting record easier to follow.
+Before you submit, you try a different line of plain text in a small test script. You predict what R will do with and without a `#` in front, then run both versions. You add the result and a short explanation to your submission. By the time you send it, your lunch break is over.
 
 :::
 
-::: {.effect-rationale data-meter="society"}
+::: {.effect-rationale data-meter="learner"}
 
-Your accurate account provides another learner with a usable example of documenting uncertainty and correction. An additional one-point increase in the society meter.
+You use what you learned to predict and explain what R does in a new example. An additional one-point increase.
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+The extra check takes the rest of your lunch break. An additional one-point decrease.
+
+:::
+
+::: {.effect-rationale data-meter="instructor"}
+
+Your explanation shows the instructor how you applied her guidance to a new example. An additional one-point increase.
 
 :::
 

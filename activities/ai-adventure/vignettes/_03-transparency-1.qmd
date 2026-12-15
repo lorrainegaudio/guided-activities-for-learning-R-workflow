@@ -117,79 +117,79 @@ Work through the guided activity before completing the Practice Space.
 
 ::: {.choice-outcome}
 
-You create your first R Notebook and follow the examples. You learn how to put R commands inside code chunks and write your memos as regular paragraphs between them.
+You want to be ready for the Mad Lib and still get to the gym with your workout buddy before class. You create your first R Notebook and follow the examples. You learn how to put R commands inside code chunks and write your memos as regular paragraphs between them.
 
-As you build vectors, you run checks and explain what the outputs show. You type in questions about the lesson content and experiment with R code to answer them.
+As you build vectors, you run checks and explain what the outputs show. When you have a question, you try a small example in R to see what happens.
 
-The guided activity takes about 45 minutes of your time, but you complete the Practice Space in only about 15 minutes. Your file submission earns Complete on the first try.
+The guided activity takes about 45 minutes, and you complete the Practice Space in about 15. That cuts into the workout you planned. You text your gym buddy that you’ll be late. Your submission earns Complete on the first try.
 
-During the Mad Lib activity, you and your partner think of several funny words for your vectors and you are the first team to create a Mad Lib story. You leave class completely caught up. With the extra time, you make plans to get in a workout with your gym buddy.
+During the Mad Lib, you and your partner come up with funny words for your vectors. You both contribute to the story and use your notebook to check that the words you expected show up in the output.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You develop your understanding of vectors while learning how to organize code, output, and explanations in a notebook. A two-point increase in the learner meter.
+You build vectors, check the output, and explain what happened in your own words. A one-point increase.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The initial investment prevents repeated revisions and catch-up work. More of your planned personal time stays available. A one-point increase in the personal life meter.
+The guided work takes up part of the time you planned to spend at the gym. A one-point decrease.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-You contribute to the Mad Lib and keep notes your partner can follow. The activity becomes a reciprocal exchange. A one-point increase in the colleagues meter.
+You come prepared for the Mad Lib and both partners can contribute. A one-point increase.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your notebook makes your understanding and remaining questions visible. Your instructor can give feedback that fits your progress. A one-point increase in the instructor meter.
+Your instructor can see from your notebook what you learned from the guided activity and how you checked your work. A one-point increase.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-Your completed work demonstrates the skills and understanding the course is intended to develop. A one-point increase in the university meter.
+Your submission demonstrates skills the course is designed to teach. When students consistently demonstrate those skills, the university can stand behind what its degree represents. A one-point increase.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-You practice keeping an accurate record that others can inspect and understand. These are habits that support responsible research and data communication. A one-point increase in the society meter.
+You and your partner check what you say about the story against what R actually produced. Checking a claim against its source is a habit that helps people spot misleading results. A one-point increase.
 
 :::
 
-:::: {.dice-outcome-source data-result="pair-reference"}
+:::: {.dice-outcome-source data-result="shorter-workout"}
 
 ::: {.roll-narrative}
 
-You and your partner keep the completed Mad Lib notebook as a record of your activity. No one else uses it as an example in this event.
-
-:::
-
-::: {.effect-rationale data-meter="society"}
-
-The transparent work described in your choice remains. This event adds no further change to the society meter.
+You close your notebook when the Practice Space is ready and head to the gym. You and your gym buddy still have time for a shorter workout before class.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="readable-example"}
+:::: {.dice-outcome-source data-result="one-more-check"}
 
 ::: {.roll-narrative}
 
-Another pair asks how your Mad Lib was assembled. Your code chunks, outputs, and memos let them follow the steps and test a variation without relying on a finished story alone.
+Before closing your notebook, you spot a way to try the idea with a new example. You reorder the words in a vector, predict which word will appear, and rerun the chunk to check. You use the rest of the time you’d set aside for the gym, so you text your buddy that you’ll miss the workout.
 
 :::
 
-::: {.effect-rationale data-meter="society"}
+::: {.effect-rationale data-meter="learner"}
 
-Your readable record helps other learners connect an explanation with a check they can run. An additional one-point increase in the society meter.
+You apply what you learned to a new example and test your own prediction. An additional one-point increase.
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+The extra check takes the time you had left for the shortened workout. An additional one-point decrease.
 
 :::
 

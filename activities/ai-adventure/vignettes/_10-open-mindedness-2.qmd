@@ -6,7 +6,7 @@
 
 You’re at home working on your Quarto report. You add `embed-resources: true`, render again, and open the HTML. It looks exactly the same.
 
-You ask the course AI tutor:
+You read a course AI tutor example where a student asks the same question.
 
 > “What does this setting actually do? I added it, but nothing changed.”
 
@@ -209,97 +209,77 @@ You attend the evening after the initial delay, with no further time or connecti
 
 ::: {.choice-label}
 
-Remove the setting because nothing changed.
+Use the textbook to check the file you’ll share.
 
 :::
 
 ::: {.choice-outcome}
 
-You decide that a setting with no visible effect is unnecessary. You delete it and render again. The report still looks normal because its accompanying resources remain available on your computer.
+You want to know what a classmate will see if you send just the HTML file. You read the Quarto setup in the textbook and keep `embed-resources: true`.
 
-You write in your notes that the setting does not affect the report. You do not investigate the tutor’s explanation or test the file elsewhere.
+You copy only the finished HTML into an empty folder outside your project and open that copy. The plot and its caption are both there. You make a quick note about what you checked so you can find it later.
 
-You are ready when your friend arrives and leave for board-game night.
+You send the checked copy to a classmate for feedback. When your friend arrives, you close your laptop and head to board-game night.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You adopt an incorrect general conclusion from an incomplete observation. A one-point decrease in the learner meter.
+You check what a reader gets when they receive just the HTML. You can explain why opening the report in the project folder didn’t answer that question. A one-point increase.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-You finish in time to leave with your friend for board-game night. A one-point increase in the personal life meter.
+You make your ride and spend the evening with your friends as planned. No change.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No direct exchange changes your relationship with a classmate in this outcome. No change to the colleagues meter.
+You send the report for feedback. The roll determines what happens when your classmate asks about it. No fixed change.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No direct exchange changes your relationship with your instructor in this outcome. No change to the instructor meter.
+No change.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-You dismiss the AI explanation without investigating the reporting skill the setting supports. A one-point decrease in the university meter.
+You check a draft before sharing it for feedback. No change.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-Your notes present an unchecked conclusion about sharing reports as established. A one-point decrease in the society meter.
+The check is part of an exchange between classmates about a draft. No change.
 
 :::
 
-:::: {.dice-outcome-source data-result="unsupported-advice-spreads"}
+:::: {.dice-outcome-source data-result="look-up-the-figure"}
 
 ::: {.roll-narrative}
 
-Later, you tell a classmate that the setting is unnecessary. They follow your advice. When the HTML files are shared without their companion resources, the reports lose formatting.
-
-You discover that your explanation has also led someone else astray. Your unchecked conclusion has carried into another person’s reporting workflow.
-
-:::
-
-::: {.effect-rationale data-meter="learner"}
-
-Applying the mistaken conclusion to another report exposes a further gap in your understanding of the workflow. An additional one-point decrease in the learner meter.
-
-:::
-
-::: {.effect-rationale data-meter="university"}
-
-The reporting error extends into new coursework and advice that does not demonstrate the intended competence. An additional one-point decrease in the university meter.
-
-:::
-
-::: {.effect-rationale data-meter="society"}
-
-Another person acts on the unsupported claim, extending its consequences to their data communication. An additional two-point decrease in the society meter.
+Your classmate opens the report and asks which figure supports a sentence you wrote. Your note says the HTML opened and the plot was visible, so you still need to look up the figure that answers their question. You tell them you’ll take another look together in class.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="no-further-consequence"}
+:::: {.dice-outcome-source data-result="classmate-follows-evidence"}
 
 ::: {.roll-narrative}
 
-No further consequence occurs in this event. The mistaken conclusion in your notes remains, and the initial learning and communication effects still apply.
+Your classmate opens the report and asks which figure supports a sentence you wrote. Your note gives you the figure title and reminds you what you checked. You point them to the figure in the copy they already have. They can check the comparison for themselves and give you feedback on how you described it.
 
 :::
 
-::: {.effect-rationale data-meter="society"}
+::: {.effect-rationale data-meter="colleagues"}
 
-No additional event extends the consequences of the unchecked conclusion. No additional change to the society meter.
+You help your classmate connect the sentence to the evidence in the report so they can review it independently. A one-point increase.
 
 :::
 

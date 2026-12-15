@@ -346,83 +346,123 @@ Work through the textbook before writing your description.
 
 ::: {.choice-outcome}
 
-You return to the textbook’s worked example showing `case_when()` inside `mutate()`. You compare its structure with your assigned code and investigate what each part contributes.
+You tell your partner you need a minute to check where the labels go. You return to the textbook’s worked example of `case_when()` inside `mutate()` and compare it with your assigned code.
 
-You work out how the name identifies the label column and how the rules supply its values. You write your own description in plain English and compare it with the original code.
+You work out that the rules assign labels in a separate column. You write your own plain-English description and include a result your partner can check. “Keep the Sun’s temperature of 5,840 K. Put ‘Warm’ in a separate column beside it.”
 
-Your partner has been waiting. The delayed trade leaves both of you with less class time to recreate and discuss the other person’s code.
+You check the description against the assigned code and trade with your partner. They’ve been waiting, so you both have less class time to recreate each other’s code.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You use the worked example to investigate the unfamiliar part and develop your own understanding. A one-point increase in the learner meter.
+You use the worked example to figure out how the original temperatures are kept and where the new labels go. A one-point increase.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The delay occurs within the classroom activity, with no separate personal commitment affected. No change to the personal life meter.
+The delay uses class time. No change.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-The delayed exchange leaves less class time for you and your partner to work together. A one-point decrease in the colleagues meter.
+Your partner waits to trade, leaving you both less time to reconstruct and discuss each other’s work. A one-point decrease.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No direct exchange changes your relationship with your instructor in this outcome. No change to the instructor meter.
+No change.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-You develop and demonstrate a personally understood explanation of the assigned code. A one-point increase in the university meter.
+Your own description demonstrates that you can work out what the code does and explain it in plain English. A one-point increase.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-You compare your own explanation with the assigned transformation before sharing it. A one-point increase in the society meter.
+You check that your explanation preserves the original measurements and shows where the labels go. A reader can trace a label back to the value it describes. A one-point increase.
 
 :::
 
-:::: {.dice-outcome-source data-result="replacement-unclear"}
+:::: {.fixed-outcome-source data-character="paladin"}
 
-::: {.roll-narrative}
+::: {.choice-outcome}
 
-After waiting, your partner still cannot tell where the labels should go. In their result, “Warm” replaces the Sun’s temperature of 5,840 K. In the original result, the temperature and the label appear side by side. Untangling the misunderstanding adds frustration to the delayed exchange.
+You tell your partner you need a minute to check where the labels go. You return to the textbook’s worked example of `case_when()` inside `mutate()` and compare it with your assigned code.
+
+You’ve gotten used to opening the textbook when you get stuck. You know your way around the worked examples, so you go straight to the one that shows where the new column gets its name.
+
+You work out that the rules assign labels in a separate column. You write your own plain-English description and include a result your partner can check. “Keep the Sun’s temperature of 5,840 K. Put ‘Warm’ in a separate column beside it.”
+
+You check the description against the assigned code and trade with your partner. They’ve been waiting, so you both have less class time to recreate each other’s code.
+
+:::
+
+::: {.effect-rationale data-meter="learner"}
+
+You use the worked example to figure out how the original temperatures are kept and where the new labels go. A one-point increase.
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+The delay uses class time. No change.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-An unclear instruction creates further frustration after the initial waiting cost. An additional one-point decrease in the colleagues meter.
+Your partner waits to trade, leaving you both less time to reconstruct and discuss each other’s work. A one-point decrease.
+
+:::
+
+::: {.effect-rationale data-meter="instructor"}
+
+No change.
+
+:::
+
+::: {.effect-rationale data-meter="university"}
+
+Your own description demonstrates that you can work out what the code does and explain it in plain English. A one-point increase.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-The description leads another person to change the data differently from what the assigned code does. An additional one-point decrease in the society meter.
+You check that your explanation preserves the original measurements and shows where the labels go. A reader can trace a label back to the value it describes. A one-point increase.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="textbook-explanation-followed"}
+:::: {.dice-outcome-source data-result="class-moves-on-before-comparison"}
 
 ::: {.roll-narrative}
 
-Your partner follows the description and recreates the intended operation. The initial cost of waiting remains, but no further frustration changes the relationship in this event.
+You both begin working from the descriptions. Class moves on before you have a chance to compare your results and give each other feedback.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="compare-results-and-feedback"}
+
+::: {.roll-narrative}
+
+Your partner uses the Sun example to check that the temperature and the label appear side by side. You compare both reconstructions before class moves on and show each other which parts of the descriptions helped you check your results.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No additional misunderstanding adds to the initial waiting cost. No additional change to the colleagues meter.
+You both get useful feedback on the descriptions you traded. The exchange earns back the point lost while your partner waited. An additional one-point increase.
 
 :::
 

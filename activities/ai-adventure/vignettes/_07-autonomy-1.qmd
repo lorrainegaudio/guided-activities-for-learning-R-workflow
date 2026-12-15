@@ -211,81 +211,51 @@ Keep working through it independently.
 
 ::: {.choice-outcome}
 
-You decide you should be able to figure this out yourself. You return to the textbook and search online, but you keep switching between instructions without identifying which problem each addresses.
+You go back to the textbook’s worked example. You write down the exact filename in the error message and check where R is looking for it. Then you compare that folder with the files in Downloads. You try one change at a time and record what happens so you can tell which step helped.
 
-You download more copies and try more commands. Your notes become scattered, and you stop recording which changes produced which results.
-
-The work spills into another break you had planned for yourself.
-
-By tomorrow, you have missed your personal plans and the study-group exchange. You submit an incomplete notebook without a clear account of what you tried. Your instructor marks it Not Ready and asks you to reconstruct the troubleshooting process.
-
-The import remains unresolved, and you still need to work through the rest of the assignment.
-
-:::
-
-::: {.effect-rationale data-meter="learner"}
-
-The unresolved import prevents you from progressing through the data exercises. The learning gap remains. A one-point decrease in the learner meter.
+You text your friend that you’ll be late. You use part of the time you set aside together to make one more attempt.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The prolonged struggle uses time set aside for your friend and another personal break. A two-point decrease in the personal life meter.
+The extra troubleshooting takes time you planned to spend with your friend. A one-point decrease in the personal life meter.
 
 :::
 
-::: {.effect-rationale data-meter="colleagues"}
-
-You miss the planned study-group exchange, leaving your classmates without the contribution they expected. A one-point decrease in the colleagues meter.
-
-:::
-
-::: {.effect-rationale data-meter="instructor"}
-
-The unclear submission makes it harder for your instructor to identify what you tried and where you need support. A one-point decrease in the instructor meter.
-
-:::
-
-::: {.effect-rationale data-meter="university"}
-
-The incomplete coursework has not yet produced the import skills and understanding it is intended to develop. A one-point decrease in the university meter.
-
-:::
-
-::: {.effect-rationale data-meter="society"}
-
-You leave no usable account of the files, changes, and checks behind your attempts. These habits make data workflows difficult to reconstruct. A one-point decrease in the society meter.
-
-:::
-
-:::: {.dice-outcome-source data-result="reconstructing-attempts"}
+:::: {.dice-outcome-source data-result="import-needs-another-session"}
 
 ::: {.roll-narrative}
 
-During revision, reconstructing your undocumented attempts takes longer than you expected. You spend another planned personal break sorting through the duplicate files and trying to remember which commands you ran.
+The file still will not import. In your notebook, you save the location you checked, the command you ran, and the error message. Your instructor marks the import Not Ready, and your notes give you a place to start when you return. You use part of a separate break the next day for that next attempt.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-Reconstructing the missing record consumes a separate break during revision, beyond the time already lost. An additional one-point decrease in the personal life meter.
+The second session uses another break beyond the time you already spent. An additional one-point decrease in the personal life meter.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="fresh-download"}
+:::: {.dice-outcome-source data-result="import-located-and-verified"}
 
 ::: {.roll-narrative}
 
-When you begin revising, a fresh download is easy to identify among the older copies. You have a definite starting file for your next attempt. The unresolved learning and earlier time costs still apply.
+You find the right CSV in Downloads and move it beside your notebook. You run the import again and check that the columns match the ones you expected. In your notebook, you explain where R was looking, what you moved, and how you verified the result. Your instructor reads your note and can see why the fix worked.
 
 :::
 
-::: {.effect-rationale data-meter="personalLife"}
+::: {.effect-rationale data-meter="learner"}
 
-Identifying a fresh starting file avoids an additional search during revision. No additional change to the personal life meter.
+You identify the file-location problem, fix it, and verify the import. A one-point increase in the learner meter.
+
+:::
+
+::: {.effect-rationale data-meter="instructor"}
+
+Your submitted note shows your instructor how you diagnosed and checked the fix. A one-point increase in the instructor meter.
 
 :::
 

@@ -6,7 +6,7 @@
 
 You’re at home reviewing your final wildfire report. Of the 10,000 simulated seasons, 2,227 (22.27%) had at least 50 fast-growing ignitions. An ignition counts as fast-growing if it spreads ten kilometres or more in eight hours.
 
-You’ve made a histogram with `ggplot2` and posted your draft for peer review. A classmate asks:
+You’ve made a histogram with `ggplot2` and posted your draft on the course discussion board for peer review. A classmate replies under your post:
 
 “Your result says 22.27%, but your graph starts at 50. Where are the other seasons?”
 
@@ -379,83 +379,83 @@ The check helps another reader catch a misleading figure and see what the data s
 
 ::: {.choice-label}
 
-Keep checking until you feel completely certain.
+Check the full figure against your results before submitting.
 
 :::
 
 ::: {.choice-outcome}
 
-You invite your classmate to compare versions of the figure with you. You listen to how they read it and take their question seriously. With their help, you restore the complete distribution and clarify the labels and caption. They appreciate your willingness to work through the feedback together.
+You go back to the full table in R and count how many simulated seasons reached the threshold. There are 2,227 out of 10,000. Your graph starts at 50, so the other 7,773 seasons are missing from the display.
 
-After the exchange, you keep searching for certainty. You try explaining the result several different ways, rerun the same comparisons, revisit the textbook, and ask the AI tutor for more versions of the explanation. You keep switching between wordings without developing a clearer understanding of your own.
+You revise the graph to show all the seasons and check the caption against the count in R. The caption now explains that 22.27% is the share of simulated seasons with at least 50 fast-growing ignitions.
 
-You eventually submit the accurate figure you prepared with your classmate’s help. The repeated checking and rephrasing have added no useful information. The time you planned to spend packing has disappeared, and preparing for the trip becomes a rush.
+You reply on the discussion board with the corrected graph. “Thanks for catching that. My first graph only showed the seasons that hit 50. I checked the full table in R and added the other seasons back to the figure. The caption now says what the percentage counts.” You submit once the graph, the caption, and your result agree.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You cycle through repeated checks and alternative explanations without developing a clearer understanding. No change to the learner meter.
+You apply the checks you’ve already practiced to verify the figure. No change to the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-Repeated checking and rephrasing consume the time and attention you intended to give to packing and preparing for the trip. A two-point decrease in the personal life meter.
+The roll determines whether finishing the check takes time away from packing. No fixed change to the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-You take your classmate’s feedback seriously and cooperate in preparing a clearer figure. A one-point increase in the colleagues meter.
+You take your classmate’s question seriously and reply with the corrected graph and a clear explanation. A one-point increase in the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No direct exchange changes your relationship with your instructor in this outcome. No change to the instructor meter.
+Your reply is part of the peer-review exchange. No change to the instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-The corrected figure is submitted, but cycling through explanations does not demonstrate additional personal understanding in this outcome. No change to the university meter.
+The figure is ready for submission. Course assessment is outside this outcome. No change to the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-The submitted figure includes the complete distribution and communicates the simulated results accurately. A one-point increase in the society meter.
+Readers of your revised report can see the full distribution and what the percentage counts. A one-point increase in the society meter.
 
 :::
 
-:::: {.dice-outcome-source data-result="rushed-packing-missing-charger"}
+:::: {.dice-outcome-source data-result="render-still-shows-earlier-figure"}
 
 ::: {.roll-narrative}
 
-In the rush to pack, you leave your phone charger behind. Part of your first day away goes toward finding a replacement instead of enjoying the trip with your friends.
+The corrected graph looks right in RStudio, but the rendered report still shows the earlier figure. You render again and open the report to verify the update before submitting. The extra check uses some of the time you had set aside to pack.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The packing rush creates another task that takes time from the trip. An additional one-point decrease in the personal life meter.
+Verifying the revised figure in the actual report costs some packing time. A one-point decrease in the personal life meter.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="rushed-packing-essentials-remembered"}
+:::: {.dice-outcome-source data-result="verified-figure-ready"}
 
 ::: {.roll-narrative}
 
-You catch the missing items before departure and leave prepared. The earlier time cost remains, but the packing rush creates no further problem in this event.
+The rendered graph matches your count and caption. You finish the check, submit, and pack as planned.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-You remember the essentials and avoid an additional disruption to the trip. No additional change to the personal life meter.
+You finish within the time you planned for the report. No change to the personal life meter.
 
 :::
 

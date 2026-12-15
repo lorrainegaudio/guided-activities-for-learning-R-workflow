@@ -220,73 +220,81 @@ values_transport[["year"]]
 
 You inspect the outputs and compare their object types. Then you return to the Practice Space, choose the extraction method, and use the resulting vector with `table()` and `unique()`.
 
-Your notes explain what you selected, what R returned, and why that result fits the task. The focused review takes less time than you expected. You finish with time for your break.
+Your notes explain what you selected, what R returned, and why that result fits the task. You finish the exercise in time for your planned break.
+
+Just as you’re about to step away, a classmate sends you a message. “I saved `"year"` in an object called `column_name`. Why doesn’t `values_transport$column_name` give me the years?”
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You compare the outputs, test the examples with your own data, and choose a method according to the result you need. A two-point increase in the learner meter.
+Comparing the two results helps you choose double brackets when you need the column’s values as a vector. A one-point increase.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The focused review resolves the confusion in time for your planned break. A one-point increase in the personal life meter.
+You finish the exercise when you planned to take a break. No fixed change.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-You have not yet had an exchange with your classmates about this work. No change to the colleagues meter.
+Your classmate has asked a question. The roll determines how far you get together. No fixed change.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-You work through the examples without a direct exchange with your instructor. No change to the instructor meter.
+No change.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-You demonstrate an indexing choice and explain why it fits the task. This supports the understanding the coursework is intended to develop. A one-point increase in the university meter.
+You’ve checked your own work in the Practice Space. No change.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-You check the results and document the reasoning behind your choice. This supports data literacy and explanations that others can inspect. A one-point increase in the society meter.
+You record what you tested and why the output fits the task, so someone reading your notes could check your reasoning. A one-point increase.
 
 :::
 
-:::: {.dice-outcome-source data-result="own-reference"}
+:::: {.dice-outcome-source data-result="point-to-textbook"}
 
 ::: {.roll-narrative}
 
-Your checked explanation stays in your notebook as a reference for your own work. No later peer exchange adds a relationship effect in this event.
-
-:::
-
-::: {.effect-rationale data-meter="colleagues"}
-
-No classmate has used or discussed the explanation with you in this event. No additional change to the colleagues meter.
+You send them the worked example on using a stored column name. They’ll try it on their own, and you take your break.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="classmate-benefits"}
+:::: {.dice-outcome-source data-result="test-stored-column-name"}
 
 ::: {.roll-narrative}
 
-Later, a classmate asks why their output looks different from yours. You explain how to compare a one-column data frame with an extracted vector and point them toward the examples you tested. They try the comparison with their own data and tell you that the distinction now makes sense.
+You open the next textbook example together. You predict that `values_transport[[column_name]]` will use the column name stored in `column_name`. Your classmate runs it first with `"year"`, then stores a different column name and checks again. Both times, they get the values from the column they named. By the time they can repeat the check on their own, you’ve used part of your break.
+
+:::
+
+::: {.effect-rationale data-meter="learner"}
+
+You test how double brackets work when the column name is stored in an object and apply the idea to a second column. An additional one-point increase.
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+Working through the new example together takes part of your break. An additional one-point decrease.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your checked explanation helps a classmate investigate their own work and strengthens the study relationship. An additional one-point increase in the colleagues meter.
+Your classmate can now check their own indexing and carry on with the exercise. An additional one-point increase.
 
 :::
 

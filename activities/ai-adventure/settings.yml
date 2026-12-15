@@ -7,9 +7,9 @@
 # Existing authored odds are preserved. All fourteen vignettes now use authored D6 events.
 # If you change the story or scoring incompatibly, update contentVersion.
 
-contentVersion: "prototype-29-scene-10bd"
+contentVersion: "prototype-36-scene-12d"
 # This playtest uses a fresh save slot. Earlier browser saves stay under their original keys.
-storageKey: "oer-r-ai-adventure-prototype-v1-scene-10bd"
+storageKey: "oer-r-ai-adventure-prototype-v1-scene-12d"
 storageDays: 7
 minScore: 0
 maxScore: 20
@@ -246,26 +246,31 @@ vignettes:
               effects:
                 instructor: 1
       - id: "d"
+        # The existing recording predates the revised passage. Remove this flag after replacing it.
+        narration: false
         effects:
           learner: 1
-          personalLife: 0
+          personalLife: -1
           colleagues: 0
-          instructor: 1
+          instructor: 0
           university: 1
           society: 1
         dice:
           sides: 6
           outcomes:
-            - id: "own-reference"
-              label: "The record helps only your own return"
+            - id: "fix-and-submit"
+              label: "You fix the script and submit it"
               faces: [1, 2, 3]
-              effects:
-                society: 0
-            - id: "shared-explanation"
-              label: "Your return plan helps another learner"
+              facesByCharacter: {paladin: [1]}
+              effects: {}
+            - id: "show-why-fix-works"
+              label: "You show why the fix works"
               faces: [4, 5, 6]
+              facesByCharacter: {paladin: [2, 3, 4, 5, 6]}
               effects:
-                society: 1
+                learner: 1
+                personalLife: -1
+                instructor: 1
   - id: "transparency-1"
     title: "Vectors, notes, and a Mad Lib"
     module: "Transparency"
@@ -293,8 +298,8 @@ vignettes:
                 society: 0
       - id: "b"
         effects:
-          learner: 2
-          personalLife: 1
+          learner: 1
+          personalLife: -1
           colleagues: 1
           instructor: 1
           university: 1
@@ -302,16 +307,18 @@ vignettes:
         dice:
           sides: 6
           outcomes:
-            - id: "pair-reference"
-              label: "The notebook stays with your pair"
+            - id: "shorter-workout"
+              label: "You make it to a shorter workout"
               faces: [1, 2, 3]
-              effects:
-                society: 0
-            - id: "readable-example"
-              label: "Another pair can follow your notebook"
+              facesByCharacter: {paladin: [1]}
+              effects: {}
+            - id: "one-more-check"
+              label: "You use the last of your workout time for one more check"
               faces: [4, 5, 6]
+              facesByCharacter: {paladin: [2, 3, 4, 5, 6]}
               effects:
-                society: 1
+                learner: 1
+                personalLife: -1
       - id: "c"
         effects:
           learner: 2
@@ -695,25 +702,28 @@ vignettes:
                 colleagues: 1
       - id: "c"
         effects:
-          learner: -1
-          personalLife: -2
-          colleagues: -1
-          instructor: -1
-          university: -1
-          society: -1
+          learner: 0
+          personalLife: -1
+          colleagues: 0
+          instructor: 0
+          university: 0
+          society: 0
         dice:
           sides: 6
           outcomes:
-            - id: "reconstructing-attempts"
-              label: "Reconstructing your attempts takes another break"
+            - id: "import-needs-another-session"
+              label: "The import needs another session"
               faces: [1, 2, 3]
+              facesByCharacter: {paladin: [1]}
               effects:
                 personalLife: -1
-            - id: "fresh-download"
-              label: "A fresh download gives you a starting point"
+            - id: "import-located-and-verified"
+              label: "You locate the file and verify the import"
               faces: [4, 5, 6]
+              facesByCharacter: {paladin: [2, 3, 4, 5, 6]}
               effects:
-                personalLife: 0
+                learner: 1
+                instructor: 1
       - id: "d"
         effects:
           learner: 1
@@ -783,24 +793,27 @@ vignettes:
                 personalLife: 0
       - id: "c"
         effects:
-          learner: 2
-          personalLife: 1
+          learner: 1
+          personalLife: 0
           colleagues: 0
           instructor: 0
-          university: 1
+          university: 0
           society: 1
         dice:
           sides: 6
           outcomes:
-            - id: "own-reference"
-              label: "Your explanation remains your own reference"
+            - id: "point-to-textbook"
+              label: "You point your classmate to the textbook"
               faces: [1, 2, 3]
-              effects:
-                colleagues: 0
-            - id: "classmate-benefits"
-              label: "A classmate benefits from your explanation"
+              facesByCharacter: {paladin: [1]}
+              effects: {}
+            - id: "test-stored-column-name"
+              label: "You test a stored column name together"
               faces: [4, 5, 6]
+              facesByCharacter: {paladin: [2, 3, 4, 5, 6]}
               effects:
+                learner: 1
+                personalLife: -1
                 colleagues: 1
       - id: "d"
         effects:
@@ -993,27 +1006,26 @@ vignettes:
                 personalLife: 0
       - id: "c"
         effects:
-          learner: -1
-          personalLife: 1
+          learner: 1
+          personalLife: 0
           colleagues: 0
           instructor: 0
-          university: -1
-          society: -1
+          university: 0
+          society: 0
         dice:
           sides: 6
           outcomes:
-            - id: "unsupported-advice-spreads"
-              label: "A classmate follows your unsupported advice"
-              faces: [1, 2, 3, 4]
+            - id: "look-up-the-figure"
+              label: "You need to look up the figure"
+              faces: [1, 2, 3]
+              facesByCharacter: {paladin: [1]}
+              effects: {}
+            - id: "classmate-follows-evidence"
+              label: "Your classmate can follow the evidence"
+              faces: [4, 5, 6]
+              facesByCharacter: {paladin: [2, 3, 4, 5, 6]}
               effects:
-                learner: -1
-                university: -1
-                society: -2
-            - id: "no-further-consequence"
-              label: "No further consequence occurs"
-              faces: [5, 6]
-              effects:
-                society: 0
+                colleagues: 1
       - id: "d"
         effects: &scene10d_effects
           learner: 1
@@ -1222,27 +1234,31 @@ vignettes:
               effects:
                 colleagues: 0
       - id: "d"
-        effects:
+        effects: &scene12d_effects
           learner: 1
           personalLife: 0
           colleagues: -1
           instructor: 0
           university: 1
           society: 1
+        fixedByCharacter:
+          paladin:
+            # The Paladin knows the textbook well and shares the same fixed effects.
+            effects: *scene12d_effects
         dice:
           sides: 6
           outcomes:
-            - id: "replacement-unclear"
-              label: "Your partner cannot tell whether values should be replaced"
+            - id: "class-moves-on-before-comparison"
+              label: "Class moves on before you compare"
               faces: [1, 2, 3]
-              effects:
-                colleagues: -1
-                society: -1
-            - id: "textbook-explanation-followed"
-              label: "Your partner recreates the intended operation"
+              facesByCharacter: {paladin: [1]}
+              effects: {}
+            - id: "compare-results-and-feedback"
+              label: "You compare both results and exchange feedback"
               faces: [4, 5, 6]
+              facesByCharacter: {paladin: [2, 3, 4, 5, 6]}
               effects:
-                colleagues: 0
+                colleagues: 1
   - id: "thoroughness-1"
     title: "What does that number mean?"
     module: "Thoroughness"
@@ -1428,7 +1444,7 @@ vignettes:
       - id: "d"
         effects:
           learner: 0
-          personalLife: -2
+          personalLife: 0
           colleagues: 1
           instructor: 0
           university: 0
@@ -1436,13 +1452,14 @@ vignettes:
         dice:
           sides: 6
           outcomes:
-            - id: "rushed-packing-missing-charger"
-              label: "Rushed packing leaves your charger behind"
+            - id: "render-still-shows-earlier-figure"
+              label: "One more check takes some packing time"
               faces: [1, 2, 3]
+              facesByCharacter: {paladin: [1]}
               effects:
                 personalLife: -1
-            - id: "rushed-packing-essentials-remembered"
-              label: "You remember the essentials before departure"
+            - id: "verified-figure-ready"
+              label: "You finish the check and pack as planned"
               faces: [4, 5, 6]
-              effects:
-                personalLife: 0
+              facesByCharacter: {paladin: [2, 3, 4, 5, 6]}
+              effects: {}
