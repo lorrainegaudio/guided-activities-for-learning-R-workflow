@@ -7,9 +7,9 @@
 # Existing authored odds are preserved. All fourteen vignettes now use authored D6 events.
 # If you change the story or scoring incompatibly, update contentVersion.
 
-contentVersion: "prototype-23-scene-4b"
+contentVersion: "prototype-29-scene-10bd"
 # This playtest uses a fresh save slot. Earlier browser saves stay under their original keys.
-storageKey: "oer-r-ai-adventure-prototype-v1-scene-4b"
+storageKey: "oer-r-ai-adventure-prototype-v1-scene-10bd"
 storageDays: 7
 minScore: 0
 maxScore: 20
@@ -627,8 +627,8 @@ vignettes:
                 colleagues: 1
       - id: "d"
         effects:
-          learner: 2
-          personalLife: 1
+          learner: 1
+          personalLife: 0
           colleagues: 1
           instructor: 0
           university: 1
@@ -639,11 +639,12 @@ vignettes:
             - id: "useful-discussion"
               label: "The conversation leads to useful shared work"
               faces: [1, 2, 3]
-              effects:
-                colleagues: 0
+              facesByCharacter: {bard: [1]}
+              effects: {}
             - id: "shared-check-routine"
               label: "Another member brings an uncertainty to the group"
               faces: [4, 5, 6]
+              facesByCharacter: {bard: [2, 3, 4, 5, 6]}
               effects:
                 colleagues: 1
   - id: "autonomy-1"
@@ -809,17 +810,38 @@ vignettes:
           instructor: -1
           university: 1
           society: 1
+        fixedByCharacter:
+          bard:
+            effects:
+              learner: 1
+              personalLife: 0
+              colleagues: 0
+              instructor: 1
+              university: 1
+              society: 1
         dice:
           sides: 6
           outcomes:
             - id: "meeting-as-described"
               label: "The meeting goes as described"
               faces: [1, 2, 3]
-              effects:
-                instructor: 0
+              facesByCharacter: {bard: []}
+              effects: {}
             - id: "prepared-follow-up"
               label: "Your next question shows independent preparation"
               faces: [4, 5, 6]
+              facesByCharacter: {bard: []}
+              effects:
+                instructor: 1
+            - id: "bard-meeting-no-follow-up"
+              label: "There is no later follow-up"
+              faces: []
+              facesByCharacter: {bard: [1]}
+              effects: {}
+            - id: "bard-prediction-follow-up"
+              label: "Your instructor sees your prediction and R output"
+              faces: []
+              facesByCharacter: {bard: [2, 3, 4, 5, 6]}
               effects:
                 instructor: 1
   - id: "open-mindedness-1"
@@ -993,26 +1015,37 @@ vignettes:
               effects:
                 society: 0
       - id: "d"
-        effects:
+        effects: &scene10d_effects
           learner: 1
-          personalLife: -1
+          personalLife: 0
           colleagues: 1
           instructor: 0
           university: 1
           society: 1
+        fixedByCharacter:
+          bard:
+            # The Bard adds detail to the email and shares the same fixed effects.
+            effects: *scene10d_effects
         dice:
           sides: 6
           outcomes:
-            - id: "coordination-misses-ride"
-              label: "Coordination takes longer than expected"
+            - id: "comparison-delays-departure"
+              label: "Finishing the check delays your departure"
               faces: [1, 2, 3]
+              facesByCharacter: {bard: [1]}
               effects:
-                personalLife: -2
+                personalLife: -1
             - id: "comparison-before-departure"
-              label: "You complete the comparison and leave"
+              label: "You finish the check and leave on time"
               faces: [4, 5, 6]
+              facesByCharacter: {bard: []}
+              effects: {}
+            - id: "bard-comparison-finishes-early"
+              label: "The Bard’s short request frees up time"
+              faces: []
+              facesByCharacter: {bard: [2, 3, 4, 5, 6]}
               effects:
-                personalLife: 0
+                personalLife: 1
   - id: "curiosity-1"
     title: "The report rendered"
     module: "Curiosity"
@@ -1111,8 +1144,15 @@ vignettes:
             - id: "no-additional-checking-cost"
               label: "No later mismatch adds a new time cost"
               faces: [3, 4, 5, 6]
+              facesByCharacter: {bard: []}
               effects:
                 personalLife: 0
+            - id: "bard-reuses-saved-inline-example"
+              label: "The Bard reuses the saved example"
+              faces: []
+              facesByCharacter: {bard: [3, 4, 5, 6]}
+              effects:
+                personalLife: 1
   - id: "curiosity-2"
     title: "Ready to trade"
     module: "Curiosity"
@@ -1258,23 +1298,25 @@ vignettes:
         effects:
           learner: 1
           personalLife: 0
-          colleagues: 1
+          colleagues: 0
           instructor: 0
-          university: 1
+          university: 0
           society: 1
         dice:
           sides: 6
           outcomes:
-            - id: "classmate-feels-quizzed"
-              label: "A classmate feels put on the spot"
+            - id: "classmate-stays-wary"
+              label: "Your classmate is still wary"
               faces: [1, 2]
+              facesByCharacter: {bard: [1]}
               effects:
                 colleagues: -1
-            - id: "classmates-discuss-explanation"
-              label: "Classmates discuss the explanation with you"
+            - id: "classmate-checks-simulation"
+              label: "Your classmate checks the simulation with you"
               faces: [3, 4, 5, 6]
+              facesByCharacter: {bard: [2, 3, 4, 5, 6]}
               effects:
-                colleagues: 0
+                colleagues: 1
       - id: "d"
         effects:
           learner: -1
@@ -1362,12 +1404,26 @@ vignettes:
             - id: "checked-correction-stays-in-exchange"
               label: "The checked explanation helps your original reader"
               faces: [1, 2, 3, 4]
-              effects:
-                society: 0
+              facesByCharacter: {bard: []}
+              effects: {}
             - id: "checked-correction-helps-others"
               label: "The explanation helps another student evaluate a figure"
               faces: [5, 6]
+              facesByCharacter: {bard: []}
               effects:
+                colleagues: 1
+                society: 1
+            - id: "checked-correction-stays-in-exchange-bard"
+              label: "The checked explanation helps your original reader"
+              faces: []
+              facesByCharacter: {bard: [1, 2]}
+              effects: {}
+            - id: "checked-correction-helps-others-bard"
+              label: "The explanation helps another student evaluate a figure"
+              faces: []
+              facesByCharacter: {bard: [3, 4, 5, 6]}
+              effects:
+                colleagues: 1
                 society: 1
       - id: "d"
         effects:

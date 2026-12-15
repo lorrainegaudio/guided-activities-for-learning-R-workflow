@@ -249,7 +249,9 @@ You compare the plotted range with the complete simulation results. The figure l
 
 You revise the plotting code yourself. You check that the figure shows the complete distribution, that the axes identify what is counted, and that the caption describes simulations under the activity’s assumptions. The 2,227 seasons reaching the threshold now appear in the context of all 10,000 simulated seasons.
 
-You answer your classmate’s question in your own words and document the AI assistance. The figure and calculation communicate a consistent result.
+You reply to your classmate in the peer-review thread and post the revised graph.
+
+> “I used the AI tutor to think through your question. Then I checked the counts myself in R. There were 10,000 simulated seasons, and 2,227 reached 50 fast-growing ignitions. My first graph left out every season below 50. Here’s the check I ran so you can try it on your figure.”
 
 Working through the question takes some of the time you had set aside for packing. You submit and prepare for the trip with less unhurried time than you had planned.
 
@@ -295,13 +297,13 @@ You practice identifying misleading communication, correct the figure, and expla
 
 ::: {.roll-narrative}
 
-Your classmate understands the correction. The benefit of that exchange is already included in the fixed effects. No additional sharing occurs in this event.
+Your classmate understands the correction. They keep the check in this exchange.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-The checked explanation helps the reader already described, without further reach in this event. No additional change to the society meter.
+The immediate changes already account for your response and what your classmate learned.
 
 :::
 
@@ -311,13 +313,61 @@ The checked explanation helps the reader already described, without further reac
 
 ::: {.roll-narrative}
 
-Your classmate uses the same comparison between complete results and displayed values to help another student recognize a misleading figure. They check what has been left out before deciding what the graph supports.
+Your classmate tries your check on a second graph. They help another student see which results the graph leaves out, then reply in the peer-review thread to tell you how the check worked.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+Your classmate puts your check to work and follows up with you. A one-point increase in the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-The checked explanation helps another student practice recognizing and correcting misleading data communication. An additional one-point increase in the society meter.
+The check helps another reader catch a misleading figure and see what the data support. A one-point increase in the society meter.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="checked-correction-stays-in-exchange-bard"}
+
+::: {.roll-narrative}
+
+In the reply you already posted, you added a quick example. “Imagine a season with 40 fast-growing ignitions. It belongs in the graph, even though it doesn’t count toward the 2,227.”
+
+Your classmate understands the correction. They keep the check in this exchange.
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+The immediate changes already account for your response and what your classmate learned.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="checked-correction-helps-others-bard"}
+
+::: {.roll-narrative}
+
+In the reply you already posted, you added a quick example. “Imagine a season with 40 fast-growing ignitions. It belongs in the graph, even though it doesn’t count toward the 2,227.”
+
+Your classmate tries your check on a second graph. They help another student see which results the graph leaves out, then reply in the peer-review thread to tell you how the check worked.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+Your classmate puts your check to work and follows up with you. A one-point increase in the colleagues meter.
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+The check helps another reader catch a misleading figure and see what the data support. A one-point increase in the society meter.
 
 :::
 

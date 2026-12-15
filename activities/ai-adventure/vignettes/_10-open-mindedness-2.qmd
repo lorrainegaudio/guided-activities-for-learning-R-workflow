@@ -125,7 +125,7 @@ Ask the tutor how to test its explanation.
 
 You ask the tutor:
 
-> “Help me design a small test of that explanation. What should I compare, and what result would support or challenge what you said?”
+> “My Quarto report looks the same with and without `embed-resources: true`. You said the setting includes resources like plots inside the HTML. How can I test that using two copies of the same report and moving only the HTML files out of their original folders? What should I look for in each copy?”
 
 You render copies with and without embedding. You place only each HTML file in a separate empty folder and open the copies. You compare what happens, consult the textbook, and record what the test shows and how the tutor helped.
 
@@ -175,7 +175,7 @@ You test an AI explanation and document the evidence needed to prepare a report 
 
 ::: {.roll-narrative}
 
-An unexpected complication extends the investigation. Your friend cannot wait any longer and leaves without you. You miss board-game night.
+You already saw a difference in the first comparison, but now you wonder whether another plot would behave the same way. You swap in a different plot and render again. Your friend texts that they can’t wait any longer. You miss board-game night.
 
 :::
 
@@ -317,63 +317,113 @@ Email a classmate and investigate together.
 
 ::: {.choice-outcome}
 
-You email a classmate:
+You render two copies of the same report, one with resources embedded and one without. You email your classmate just the two HTML files.
 
-> “The tutor says this setting makes the HTML portable, but I can’t see a difference. Would you help me test what happens when someone else opens the file?”
+> “The course AI tutor said this setting bundles the resources the report needs. Could you open these two files on your computer and tell me whether the plot shows up in each one? One plot is enough to answer my question.”
 
-Your classmate is available. Together, you compare copies rendered with and without embedding. They open the HTML files without the accompanying folders and describe what they see. You compare their observations with the AI explanation and document what worked, including the assistance you received.
-
-The exchange develops your understanding and gives you both practice investigating an AI claim. Your friend waits while you finish.
+Your classmate opens both files away from the project folder. The plot shows up in the copy with resources embedded and is missing from the other. You jot down what the tutor suggested and what your classmate actually saw. You can explain why both copies looked fine at home, and you stop once the comparison answers your question.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You investigate the AI explanation with another person and use the comparison to develop your understanding. A one-point increase in the learner meter.
+You compare the AI explanation with what happens when another person opens the HTML files. A one-point increase in the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-Coordinating and completing the comparison makes your friend wait before leaving for board-game night. A one-point decrease in the personal life meter.
+The roll determines when you finish and what happens to your plans. No fixed change to the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-You and your classmate contribute observations and reasoning to a useful shared investigation. A one-point increase in the colleagues meter.
+You give a classmate a clear role, listen to what they see, and use it to work out the answer together. A one-point increase in the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No direct exchange changes your relationship with your instructor in this outcome. No change to the instructor meter.
+The exchange takes place between classmates. Course Instructor 0.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-You demonstrate AI-evaluation and report-preparation skills through the shared comparison. A one-point increase in the university meter.
+You practice preparing a report that a reader can open and explain how you checked it. A one-point increase in the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-You check what a reader receives and document the evidence behind your explanation of the report’s requirements. A one-point increase in the society meter.
+You verify what another reader actually receives and record the evidence behind your explanation. A one-point increase in the society meter.
 
 :::
 
-:::: {.dice-outcome-source data-result="coordination-misses-ride"}
+:::: {.fixed-outcome-source data-character="bard"}
 
-::: {.roll-narrative}
+::: {.choice-outcome}
 
-Coordinating the comparison takes longer than expected. Your friend can no longer wait and leaves without you. You miss board-game night.
+You render two copies of the same report, one with resources embedded and one without. You email your classmate just the two HTML files.
+
+> “The course AI tutor said this setting bundles the resources the report needs. Could you open these two files on your computer and tell me whether the plot shows up in each one? One plot is enough to answer my question.”
+
+You label the files and give your classmate an easy way to reply: “Plot in A? Plot in B?” You tell them you only need that one comparison before your ride.
+
+Your classmate opens both files away from the project folder. The plot shows up in the copy with resources embedded and is missing from the other. You jot down what the tutor suggested and what your classmate actually saw. You can explain why both copies looked fine at home, and you stop once the comparison answers your question.
+
+:::
+
+::: {.effect-rationale data-meter="learner"}
+
+You compare the AI explanation with what happens when another person opens the HTML files. A one-point increase in the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The initial delay becomes the loss of the evening with your friends. An additional two-point decrease in the personal life meter.
+The roll determines when you finish and what happens to your plans. No fixed change to the personal life meter.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+You give a classmate a clear role, listen to what they see, and use it to work out the answer together. A one-point increase in the colleagues meter.
+
+:::
+
+::: {.effect-rationale data-meter="instructor"}
+
+The exchange takes place between classmates. Course Instructor 0.
+
+:::
+
+::: {.effect-rationale data-meter="university"}
+
+You practice preparing a report that a reader can open and explain how you checked it. A one-point increase in the university meter.
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+You verify what another reader actually receives and record the evidence behind your explanation. A one-point increase in the society meter.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="comparison-delays-departure"}
+
+::: {.roll-narrative}
+
+Your classmate replies just after your friend arrives. You ask for a few minutes to confirm which file showed the plot and finish your note. Your friend waits, and you still make it to board-game night.
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+The delay takes time away from the evening you planned together. A one-point decrease in the personal life meter.
 
 :::
 
@@ -383,13 +433,23 @@ The initial delay becomes the loss of the evening with your friends. An addition
 
 ::: {.roll-narrative}
 
-You complete the comparison and leave with your friend. The initial waiting cost remains, but you still take part in board-game night.
+Your classmate’s reply arrives in time for you to finish your note and meet your ride as planned.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="bard-comparison-finishes-early"}
+
+::: {.roll-narrative}
+
+Your classmate answers both questions in one quick reply. You finish your note early and let your friend know you’re ready. You have time to grab a snack together before board-game night.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-You attend the evening after the initial delay, with no additional loss in this event. No additional change to the personal life meter.
+The short check frees up time you spend with your friend. A one-point increase in the personal life meter.
 
 :::
 

@@ -219,85 +219,85 @@ The checked explanation helps additional students interpret and communicate the 
 
 ::: {.choice-label}
 
-Ask the AI tutor to help you work out the explanation.
+Ask an AI app to help you work out what the percentage means.
 
 :::
 
 ::: {.choice-outcome}
 
-You pull out your phone and open the course AI tutor.
+You pull out your phone and open your favorite AI app.
 
-> “I understand that one simulated season contains 450 ignitions. I’m confused about how repeating seasons produces a probability. Help me reason through it, and ask me questions to check my understanding.”
+> “We simulated 10,000 wildfire seasons. In 2,227 of them, at least 50 ignitions spread ten kilometres or more in eight hours. A classmate thinks 22.27% is the percentage of individual fires that spread that far. Help me explain what the percentage counts. Then ask me one question to check my understanding.”
 
-You compare the tutor’s explanation with the activity, including what each seasonal count represents and which counts meet the threshold. Then you explain the result to your classmates in your own words and identify the help you used.
+You compare the app’s answer with the course activity. You tell the group, “I used the app to help me put it into words, then I checked the counts. The 22.27% is the share of simulated seasons that reached the threshold.”
 
-You explain that the estimate is the proportion of 10,000 simulated seasons with at least 50 ignitions spreading ten kilometres or more in eight hours, under the activity’s assumptions. You distinguish this from the percentage of individual fires and invite classmates to try explaining the difference too.
+One classmate corrects their notes. Another asks, “How do we know the app got that right?” You offer to show them where you checked.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You use the AI tutor to develop your understanding, check it against the activity, and explain the result personally. A one-point increase in the learner meter.
+You verify that 2,227 counts the simulated seasons that reached the threshold and 10,000 counts all the simulated seasons. You explain the percentage in your own words. A one-point increase in the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The conversation does not change a personal commitment or the time available for break. No change to the personal life meter.
+The exchange takes place during time you already set aside for the group. No change to the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-You bring an explanation back to the group and invite classmates to discuss it. A one-point increase in the colleagues meter.
+You offer to share the evidence behind your explanation. The roll determines how your classmate responds. No fixed change to the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No direct exchange changes your relationship with your instructor in this outcome. No change to the instructor meter.
+Your instructor does not take part in the discussion. No change to the instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-You develop statistical understanding while practicing purposeful use of an AI tutor. A one-point increase in the university meter.
+The group is comparing results outside the assessment of your coursework. No change to the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-You check an AI explanation against the activity before using it to communicate a statistical result and its assumptions. A one-point increase in the society meter.
+Your checked explanation helps a classmate correct a misleading interpretation in their notes. A one-point increase in the society meter.
 
 :::
 
-:::: {.dice-outcome-source data-result="classmate-feels-quizzed"}
+:::: {.dice-outcome-source data-result="classmate-stays-wary"}
 
 ::: {.roll-narrative}
 
-When you invite classmates to explain the result back, one feels put on the spot. They wanted a conversation and feel as though they are being quizzed. They pull away from the discussion, even though you intended to help.
+Your classmate is still wary of relying on an AI-assisted explanation. “I’d like to look through the activity myself first.” They turn back to their notes and step back from the conversation.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your invitation to practice the explanation feels uncomfortable to one classmate and strains the exchange. An additional one-point decrease in the colleagues meter.
+Your classmate prefers to check independently and steps back from the exchange. A one-point decrease in the colleagues meter.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="classmates-discuss-explanation"}
+:::: {.dice-outcome-source data-result="classmate-checks-simulation"}
 
 ::: {.roll-narrative}
 
-Your classmates use the questions to discuss the explanation with you. The constructive exchange is the one already described, with no additional relationship consequence in this event.
+Your classmate takes you up on the offer. You open the simulation results together and find the count of 2,227 seasons out of 10,000. After seeing where the count came from, your classmate says, “I’d feel comfortable bringing my next question to you.”
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-The benefit of sharing your explanation is included in the fixed choice effects. No additional change to the colleagues meter.
+Looking at the evidence together makes your classmate more comfortable asking you for help. A one-point increase in the colleagues meter.
 
 :::
 

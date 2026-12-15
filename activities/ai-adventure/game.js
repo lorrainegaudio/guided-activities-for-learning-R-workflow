@@ -15,6 +15,14 @@
   const facesForCharacter = (outcome, characterId) =>
     outcome.facesByCharacter?.[characterId] ?? outcome.faces;
 
+  function fixedOutcomeForCharacter(choice, characterId) {
+    const variants = choice.fixedByCharacter;
+    if (variants && Object.hasOwn(variants, characterId)) {
+      return {effects: variants[characterId].effects, characterId};
+    }
+    return {effects: choice.effects, characterId: null};
+  }
+
   function validateConfig(config) {
     if (!config || !Array.isArray(config.meters) || !config.meters.length) fail("The meter settings are missing.");
     if (!(Number.isInteger(config.minScore) && Number.isInteger(config.maxScore) && config.maxScore > config.minScore)) fail("The score range is invalid.");
@@ -52,6 +60,14 @@
         if (!choice.id || choiceIds.has(choice.id)) fail("Choice identifiers must be unique within a vignette.");
         choiceIds.add(choice.id);
         checkEffects(choice.effects);
+        const variants = choice.fixedByCharacter;
+        if (variants !== undefined) {
+          if (!variants || typeof variants !== "object" || Array.isArray(variants)) fail("Character-specific fixed outcomes must be a mapping.");
+          Object.entries(variants).forEach(([characterId, variant]) => {
+            if (!characterIds.has(characterId)) fail("A fixed outcome names an unknown character.");
+            checkEffects(variant?.effects);
+          });
+        }
         if (choice.dice) {
           const dice = choice.dice;
           if (!Number.isInteger(dice.sides) || dice.sides < 2 || dice.sides > 100) fail("A die needs between two and one hundred sides.");
@@ -121,7 +137,8 @@
     if (!choice) fail("This choice does not exist.");
     const next = copy(state);
     next.history.push({vignetteId: vignette.id, choiceId: choice.id, roll: null});
-    next.stats = applyEffects(config, state.stats, choice.effects);
+    const fixedOutcome = fixedOutcomeForCharacter(choice, state.character);
+    next.stats = applyEffects(config, state.stats, fixedOutcome.effects);
     next.phase = choice.dice ? "roll" : "feedback";
     next.updatedAt = timestamp(now);
     return next;
@@ -201,10 +218,11 @@
       const vignette = config.vignettes[position];
       const choice = vignette.choices.find(item => item.id === entry.choiceId);
       const before = copy(stats);
-      const fixedAfter = applyEffects(config, before, choice.effects);
+      const fixedOutcome = fixedOutcomeForCharacter(choice, state.character);
+      const fixedAfter = applyEffects(config, before, fixedOutcome.effects);
       const outcome = entry.roll ? choice.dice.outcomes.find(item => item.id === entry.roll.outcomeId) : null;
       const rollAfter = outcome ? applyEffects(config, fixedAfter, outcome.effects) : fixedAfter;
-      if (position === target) return {entry, vignette, choice, outcome, before, fixedAfter, rollAfter};
+      if (position === target) return {entry, vignette, choice, fixedOutcome, outcome, before, fixedAfter, rollAfter};
       stats = rollAfter;
     }
   }
@@ -298,12 +316,22 @@
     function choiceSource(vignetteId, choiceId) {
       return Array.from(vignetteSource(vignetteId).querySelectorAll(".choice-source")).find(node => node.dataset.choice === choiceId);
     }
+    function fixedSource(choiceNode, fixedOutcome) {
+      if (!fixedOutcome.characterId) return choiceNode;
+      return Array.from(choiceNode.querySelectorAll(".fixed-outcome-source"))
+        .find(node => node.dataset.character === fixedOutcome.characterId);
+    }
+    function fixedNarrative(container) {
+      return Array.from(container.querySelectorAll(".choice-outcome")).find(node =>
+        (node.closest(".fixed-outcome-source") ?? container) === container);
+    }
     function rollSource(choiceNode, outcomeId) {
       return Array.from(choiceNode.querySelectorAll(".dice-outcome-source")).find(node => node.dataset.result === outcomeId);
     }
     function rationale(container, meterId, excludeRolls) {
       return Array.from(container.querySelectorAll(".effect-rationale")).find(node =>
-        node.dataset.meter === meterId && (!excludeRolls || !node.closest(".dice-outcome-source")));
+        node.dataset.meter === meterId && (!excludeRolls ||
+          (!node.closest(".dice-outcome-source") && (node.closest(".fixed-outcome-source") ?? container) === container)));
     }
     function assertContent() {
       ["welcome-source", "starting-point-source", "conclusion-source"].forEach(id => {
@@ -326,9 +354,23 @@
         if (!node || !node.querySelector(".vignette-story")) fail("A vignette story is missing.");
         vignette.choices.forEach(choice => {
           const choiceNode = choiceSource(vignette.id, choice.id);
-          if (!choiceNode || !choiceNode.querySelector(".choice-label") || !choiceNode.querySelector(".choice-outcome")) fail("A choice or outcome is missing.");
-          config.meters.forEach(meter => {
-            if (choice.effects[meter.id] && !rationale(choiceNode, meter.id, true)) fail("A changed score needs an authored explanation.");
+          if (!choiceNode || !choiceNode.querySelector(".choice-label")) fail("A choice label is missing.");
+          function checkFixedContent(content, effects) {
+            if (!fixedNarrative(content)) fail("A fixed outcome is missing.");
+            config.meters.forEach(meter => {
+              if (effects[meter.id] && !rationale(content, meter.id, true)) fail("A changed score needs an authored explanation.");
+            });
+          }
+          checkFixedContent(choiceNode, choice.effects);
+          const variantNodes = Array.from(choiceNode.querySelectorAll(".fixed-outcome-source"));
+          const variantIds = Object.keys(choice.fixedByCharacter ?? {});
+          if (variantNodes.length !== variantIds.length || variantIds.some(characterId =>
+            variantNodes.filter(variant => variant.dataset.character === characterId).length !== 1)) {
+            fail("Character-specific fixed outcomes must have matching authored content.");
+          }
+          variantIds.forEach(characterId => {
+            const fixedOutcome = fixedOutcomeForCharacter(choice, characterId);
+            checkFixedContent(fixedSource(choiceNode, fixedOutcome), fixedOutcome.effects);
           });
           if (choice.dice) choice.dice.outcomes.forEach(outcome => {
             const resultNode = rollSource(choiceNode, outcome.id);
@@ -938,17 +980,19 @@
       return wrapper;
     }
     function decisionResultTable(details, choiceNode) {
-      const {choice, outcome, before, fixedAfter, rollAfter} = details;
-      if (!outcome) return effectTable(before, fixedAfter, choice.effects, choiceNode, false, "Changes from your decision");
+      const {fixedOutcome, outcome, before, fixedAfter, rollAfter} = details;
+      const fixedNode = fixedSource(choiceNode, fixedOutcome);
+      const fixedEffects = fixedOutcome.effects;
+      if (!outcome) return effectTable(before, fixedAfter, fixedEffects, fixedNode, false, "Changes from your decision");
       const resultNode = rollSource(choiceNode, outcome.id);
       function explanationFor(meter) {
         const explanation = el("div");
-        const fixedReason = rationale(choiceNode, meter.id, true);
+        const fixedReason = rationale(fixedNode, meter.id, true);
         const rollReason = rationale(resultNode, meter.id, false);
         // An outcome-specific explanation replaces a zero-effect base reason,
         // which may still ask the player to roll. Nonzero base effects keep
         // their own reason even if a later dice effect cancels their movement.
-        const includeFixed = fixedReason && ((choice.effects[meter.id] || 0) !== 0 || !rollReason);
+        const includeFixed = fixedReason && ((fixedEffects[meter.id] || 0) !== 0 || !rollReason);
         if (includeFixed) {
           if (rollReason) explanation.append(el("p", "adventure-reason-label", "Your choice:"));
           explanation.append(cloneContent(fixedReason));
@@ -960,7 +1004,7 @@
         if (!explanation.hasChildNodes()) explanation.append(el("p", "", "No change to this relationship."));
         // Limits apply in sequence, once for the choice and once for the roll.
         // A summed requested effect cannot explain clipping at either step.
-        [["Your choice", before, fixedAfter, choice.effects],
+        [["Your choice", before, fixedAfter, fixedEffects],
           ["The dice result", fixedAfter, rollAfter, outcome.effects]].forEach(([label, start, end, effects]) => {
           const planned = (effects[meter.id] || 0) * 100 / (config.maxScore - config.minScore);
           const actual = percentage(config, end[meter.id]) - percentage(config, start[meter.id]);
@@ -986,7 +1030,7 @@
     }
     function renderFeedback() {
       const details = getDecisionBreakdown(config, state);
-      const {entry, vignette, choice, outcome} = details;
+      const {entry, vignette, choice, fixedOutcome, outcome} = details;
       const node = vignetteSource(vignette.id);
       const choiceNode = choiceSource(vignette.id, choice.id);
       progress(vignette);
@@ -998,8 +1042,8 @@
         const feedback = el("section", "section-card adventure-feedback");
         feedback.append(el("h3", "", "Decision recorded"));
         feedback.append(el("p", "adventure-selected-choice", choiceNode.querySelector(".choice-label").textContent.trim()));
-        feedback.append(cloneContent(choiceNode, ".choice-outcome"));
-        addNarration(feedback, vignette.id, "outcome-" + choice.id, "Listen to this outcome");
+        feedback.append(cloneContent(fixedNarrative(fixedSource(choiceNode, fixedOutcome))));
+        if (!fixedOutcome.characterId) addNarration(feedback, vignette.id, "outcome-" + choice.id, "Listen to this outcome");
         stage.append(feedback);
         finalPanel = feedback;
       }

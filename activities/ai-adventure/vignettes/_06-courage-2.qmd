@@ -113,7 +113,7 @@ Being excluded from the next meeting adds a new loss of collaboration beyond the
 
 ::: {.choice-label}
 
-Try the same approach and finish with the group.
+Use the group’s prompt to finish your notebook.
 
 :::
 
@@ -315,55 +315,55 @@ The invitation creates another opportunity to study together. An additional one-
 
 ::: {.choice-label}
 
-Ask the group to compare how everyone is using AI.
+Ask the group how they used AI and what it helped them understand.
 
 :::
 
 ::: {.choice-outcome}
 
-You say, "Could we compare what we're asking AI to do? Which parts are helping us understand the code?"
+You say, “I asked AI why the average came back missing. The explanation sounded right, but I still wanted to see which scores R was using. Want to run both versions and see?”
 
-Someone describes asking for explanations. Another admits accepting complete answers because they are overwhelmed. You suggest trying one of the calculations together.
+One person says they asked AI for an explanation. Another says they had it write the whole notebook because they were stuck.
 
-The group checks the missing values and compares what happens with `mean(scores)` and `mean(scores, na.rm = TRUE)`. Each person runs the checks, explains the results in their own words, and identifies the assistance they used. The invented reflections are replaced with accounts of work actually performed.
+You run `mean(scores)` and `mean(scores, na.rm = TRUE)` together. One result is missing, and the other averages the scores you have. Everyone rewrites their own reflection to explain which scores went into the average, what they checked, and where AI helped.
 
-You leave with a better understanding of the lesson and more confidence that you can talk openly with this group. The supportive exchange leaves you more at ease when you return to your personal plans.
+You post a short example in the course discussion so other students can see how you checked the answer.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-The conversation leads you back to checking the missing values, testing the calculations, and explaining the results yourself. A two-point increase in the learner meter.
+You run both versions of the calculation and explain which scores went into the average. A one-point increase in the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The supportive conversation eases your concern about the group and leaves you more at ease during your personal time. A one-point increase in the personal life meter.
+The discussion changes how you study together. No change to the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-You compare approaches openly and contribute to one another's understanding. A one-point increase in the colleagues meter.
+Classmates can talk about where they got stuck and help one another with the check. A one-point increase in the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your instructor is not directly involved in this exchange. No change to the instructor meter.
+Your instructor does not take part in the exchange. No change to the instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-The group replaces unearned submissions with learning it can explain and demonstrate. This strengthens the educational community and confidence in what its coursework represents. A one-point increase in the university meter.
+Each reflection describes work the student actually did and can explain. A one-point increase in the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-You check AI-assisted work and communicate how the results were produced honestly. This puts data literacy and transparent communication into practice. A one-point increase in the society meter.
+Students beyond the group can see a checked explanation of which data the average represents and how AI helped. A one-point increase in the society meter.
 
 :::
 
@@ -371,13 +371,13 @@ You check AI-assisted work and communicate how the results were produced honestl
 
 ::: {.roll-narrative}
 
-The group finishes the session with the learning and relationship benefits already described. No further exchange changes the relationship in this event.
+The group checks the calculation together and finishes the session. The conversation helps the group today.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-The benefits of this discussion are included in the fixed choice effects. No additional change to the colleagues meter.
+The immediate changes already account for the checks and the chance to learn from one another.
 
 :::
 
@@ -387,13 +387,13 @@ The benefits of this discussion are included in the fixed choice effects. No add
 
 ::: {.roll-narrative}
 
-At the next meeting, another member openly brings an AI-generated explanation they cannot verify. The group works through it together. Your earlier conversation has made it easier to admit uncertainty and ask for a shared check.
+At the next meeting, a classmate brings an AI explanation they are unsure about. Before submitting, they ask the group to check it with them. Your earlier conversation makes it easier to say when an answer needs a closer look.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-A later exchange builds a more dependable study relationship through openness and mutual help. An additional one-point increase in the colleagues meter.
+Your classmate feels comfortable bringing work they are unsure about, and the group helps them check it. An additional one-point increase in the colleagues meter.
 
 :::
 

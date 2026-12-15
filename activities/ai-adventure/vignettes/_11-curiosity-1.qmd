@@ -319,7 +319,7 @@ You ask the tutor:
 
 You compare the guidance with your source file and the textbook. You discover that the expression was being treated as ordinary code text rather than executable inline R.
 
-After correcting it, you render again and compare the displayed result with the category counts. Your notes explain what surprised you, what you checked, and how the tutor helped. You record a broader question about dynamic memoing for later.
+After correcting it, you render again and compare the displayed result with the category counts. Your notes explain what surprised you, what you checked, and how the tutor helped. You save a working inline R example with your notes and record a broader question about dynamic memoing for later.
 
 The investigation uses time you had set aside for coursework. You still attend your best friend’s birthday party this weekend as planned. When your instructor reviews the assignment, she comments that your troubleshooting record makes your reasoning easy to follow.
 
@@ -388,6 +388,22 @@ No later mismatch adds a new time cost in this event. The understanding and chec
 ::: {.effect-rationale data-meter="personalLife"}
 
 No additional investigation takes time from your personal plans. No additional change to the personal life meter.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="bard-reuses-saved-inline-example"}
+
+::: {.roll-narrative}
+
+On your next report, you pull up the inline R example you saved and adapt it to the new memo. After rendering, you compare the number in the sentence with the count in R. The numbers agree, and you finish in time to spend the evening with a friend.
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+Reusing a checked example saves enough time to keep your plans with a friend. An additional one-point increase in the personal life meter.
 
 :::
 

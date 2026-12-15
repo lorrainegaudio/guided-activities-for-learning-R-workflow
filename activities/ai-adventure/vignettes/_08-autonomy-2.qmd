@@ -298,7 +298,7 @@ Your checked explanation helps a classmate investigate their own work and streng
 
 ::: {.choice-label}
 
-Schedule a Zoom walkthrough.
+Meet with your instructor on Zoom.
 
 :::
 
@@ -320,51 +320,99 @@ The appointment uses time you had planned for yourself. Your instructor has help
 
 ::: {.effect-rationale data-meter="learner"}
 
-You run the examples and explain the difference with your instructor's guidance. A one-point increase in the learner meter.
+You run the examples and explain which result fits the task.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The appointment takes time from a personal break you had planned. A one-point decrease in the personal life meter.
+The walkthrough uses time set aside for a personal break.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-The walkthrough does not directly involve your classmates. No change to the colleagues meter.
+This is a one-to-one meeting with the instructor.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Much of the meeting introduces examples you had not yet examined. Your instructor needs to establish an expectation about preparation before a walkthrough. A one-point decrease in the instructor meter.
+In the ordinary walkthrough, the instructor has to introduce the worked examples and establish what the student should try before asking for another walkthrough.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-You demonstrate the extraction and explain the output with guidance. This supports the learning the coursework is intended to develop. A one-point increase in the university meter.
+You complete a checked extraction and explain how you chose it.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-You compare the outputs and keep a useful record of the distinction and the help you received. A one-point increase in the society meter.
+Your notes give an accurate account of what R returned and how you checked it.
 
 :::
 
-:::: {.dice-outcome-source data-result="meeting-as-described"}
+:::: {.fixed-outcome-source data-character="bard"}
 
-::: {.roll-narrative}
+::: {.choice-outcome}
 
-The meeting ends with the learning and preparation expectations already described. No later exchange adds a new instructor-relationship effect in this event.
+You try the two worked examples before the call and book a short Zoom meeting during the time you’ve set aside for coursework. Both outputs show the same years. You bring the AI explanation you tried and tell your instructor where you’re still stuck.
+
+> “AI helps me when I’m stuck. The explanation makes sense while I’m reading it, but when I come back to the assignment, I have to ask again. Can I show you what I tried?”
+
+Your instructor looks at your notes. “Try asking it to quiz you. Make a prediction first, then run the code in R and see what comes back.”
+
+> “Quiz me on `values_transport["year"]` and `values_transport[["year"]]`. Ask me to predict what each one returns and wait for my answer. Then give me feedback and ask me how I’d check it in R.”
+
+You make a prediction, run both examples, and explain which one gives you the vector you need. You record what you predicted, what R returned, and how the AI quiz helped. You save the prompt to use again. The call fits inside your study time, and you still take your planned break.
+
+:::
+
+::: {.effect-rationale data-meter="learner"}
+
+You run the examples and explain which result fits the task.
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+The Bard meets during planned coursework time and keeps the break.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+This is a one-to-one meeting with the instructor.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-The initial concern about preparation remains as described, with no additional exchange to change it. No additional change to the instructor meter.
+The Bard shows the instructor the work they tried, explains the AI assistance, and uses the instructor’s suggestion to check a prediction.
+
+:::
+
+::: {.effect-rationale data-meter="university"}
+
+You complete a checked extraction and explain how you chose it.
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+Your notes give an accurate account of what R returned and how you checked it.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="meeting-as-described"}
+
+::: {.roll-narrative}
+
+The walkthrough ends with the preparation expectations already described. No additional changes.
 
 :::
 
@@ -380,7 +428,33 @@ Before your next question, you independently test an example and identify a focu
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your later preparation addresses the concern raised during the walkthrough and restores the initial decrease. An additional one-point increase in the instructor meter.
+Your later preparation addresses the concern raised during the walkthrough.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="bard-meeting-no-follow-up"}
+
+::: {.roll-narrative}
+
+The next assignment gives you no occasion to show the instructor the quiz routine again. No additional changes.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="bard-prediction-follow-up"}
+
+::: {.roll-narrative}
+
+A later assignment asks you to choose between two similar R expressions. You use the saved prompt, predict what the code will return, and run it in R. Your instructor sees your prediction and the output in your submitted notes. She can see that you used the routine independently.
+
+:::
+
+::: {.effect-rationale data-meter="instructor"}
+
+The later work gives your instructor new evidence that you can check your understanding on your own.
 
 :::
 
