@@ -141,89 +141,91 @@ The revised figure shows the full set of simulated seasons. No additional meter 
 
 ::: {.choice-label}
 
-Leave the graph as it is and submit.
+Put two versions of the graph side by side.
 
 :::
 
 ::: {.choice-outcome}
 
-“It’s just a graph for class.”
+You ask the AI tutor how to make two plots from the same simulation. You make one histogram with all 10,000 seasons and another with only the seasons that reached 50 fast-growing ignitions. You use the same scale so you can compare them.
 
-You leave the figure unchanged and submit without investigating the missing seasons. Your classmate sees that their question has gone unanswered and feels their feedback was brushed aside.
+Side by side, the difference is easy to see. The second graph shows 2,227 seasons and leaves out 7,773. You put the full histogram in your report, mark the cutoff at 50, and check that the caption says what 22.27% counts.
 
-The figure still displays only the 2,227 seasons reaching the threshold while presenting itself as the full distribution of 10,000 simulated seasons. You move on to packing.
+You post the revised figure on the discussion board. “Thanks for catching that. I used the AI tutor to help set up a comparison, then checked both plots against the simulation. My first graph only showed the seasons that hit 50. The revised one shows all 10,000.”
+
+Your classmate has one more question. “What if you move the cutoff to 40? Does that change how many seasons count toward the total?” You try it on a practice copy.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You leave a recognized gap in interpreting the figure unresolved. A one-point decrease in the learner meter.
+Comparing the two views shows you exactly which seasons the filter left out and what the percentage counts. A one-point increase.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-Submitting without further work leaves more time for packing and preparing for the trip. A one-point increase in the personal life meter.
+The roll determines whether the follow-up test takes time from packing. No fixed change.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your classmate offered a specific question, and seeing it brushed aside weakens their confidence that the exchange is useful. A one-point decrease in the colleagues meter.
+You act on your classmate’s feedback and show them what changed. A one-point increase.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No direct exchange changes your relationship with your instructor in this outcome. No change to the instructor meter.
+Your reply is part of peer review. No change.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-The coursework is submitted without demonstrating that you can connect a statistical result to its visual representation. A one-point decrease in the university meter.
+The figure is ready for submission. No change.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-You submit a misleading display after a reader has identified what is missing from it. A two-point decrease in the society meter.
+The revised figure shows all the simulated seasons so readers can see what the 22.27% refers to. A one-point increase.
 
 :::
 
-:::: {.dice-outcome-source data-result="unchanged-figure-reused"}
+:::: {.dice-outcome-source data-result="cutoff-test-needs-more-work"}
 
 ::: {.roll-narrative}
 
-Another classmate uses your figure to explain the simulation to their study group. When someone compares it with the complete results, the group has to revisit its interpretation. The classmate who relied on the figure becomes less confident in using your work as a resource.
+The line on the full graph moves to 40, but the filtered view is still using 50. You set the practice copy aside and submit the report you checked at 50. Working through the extra test takes part of the time you’d set aside to pack.
 
 :::
 
-::: {.effect-rationale data-meter="colleagues"}
+::: {.effect-rationale data-meter="personalLife"}
 
-A different classmate relies on the misleading figure and then has to correct the explanation they shared. An additional one-point decrease in the colleagues meter.
-
-:::
-
-::: {.effect-rationale data-meter="society"}
-
-The incomplete display carries a misleading interpretation into another group’s discussion. An additional two-point decrease in the society meter.
+You have less time to pack because the follow-up took longer than planned. An additional one-point decrease.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="unchanged-figure-not-reused"}
+:::: {.dice-outcome-source data-result="cutoff-comparison-works-again"}
 
 ::: {.roll-narrative}
 
-Nobody else adopts the figure. The misleading submission remains, but its reach does not expand in this event.
+You change the cutoff to 40 in one place and check both views. You show your classmate that changing the cutoff can change which seasons qualify. The full set still has 10,000 seasons, so the percentage is still out of 10,000. You submit the report you checked at 50 and pack as planned.
 
 :::
 
-::: {.effect-rationale data-meter="society"}
+::: {.effect-rationale data-meter="learner"}
 
-The harm from the submitted display is included in the fixed effects, with no further spread in this event. No additional change to the society meter.
+Testing a second cutoff helps you distinguish the seasons that qualify from the total used to calculate the percentage. An additional one-point increase.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+You answer your classmate’s new question with a comparison they can follow. An additional one-point increase.
 
 :::
 

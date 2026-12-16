@@ -161,6 +161,56 @@ You submit unchecked analysis and reflections that misrepresent how the work was
 
 :::
 
+:::: {.fixed-outcome-source data-character="tinkerer"}
+
+::: {.choice-outcome}
+
+“It even wrote the reflections?” You try the group’s prompt. A few seconds later, you have a notebook that looks ready to submit.
+
+“Hang on. Did it count the missing scores correctly?” You open the original data and check one column yourself. The count matches. You show the classmate next to you how you checked it, and they try the same check on their own work. When they ask whether you checked the rest, you say, “Just this column.”
+
+You add a note to your submission. “I used AI to help with the notebook and reflections. I checked the missing-score count in one column.” You submit the rest as generated and leave in time for your personal plans.
+
+:::
+
+::: {.effect-rationale data-meter="learner"}
+
+You use a check you already know on one column. The rest of the notebook goes in unchecked. No change.
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+The prompt saves enough time for you to keep your personal plans after the meeting. A two-point increase.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+A classmate uses the missing-score check you showed them on their own work. A one-point increase.
+
+:::
+
+::: {.effect-rationale data-meter="instructor"}
+
+The roll determines whether your instructor follows up on how the notebook was produced. No fixed change.
+
+:::
+
+::: {.effect-rationale data-meter="university"}
+
+You submit generated code and reflections for credit, with only one result you’ve verified and a partial account of how the notebook was produced. A one-point decrease.
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+You share the count you verified and tell the group how far your check went. No change.
+
+:::
+
+::::
+
 :::: {.dice-outcome-source data-result="no-follow-up"}
 
 ::: {.roll-narrative}
@@ -204,6 +254,44 @@ Redoing the practice takes time from another planned personal activity. An addit
 ::: {.effect-rationale data-meter="colleagues"}
 
 Blaming one another after the follow-up strains the group's trust and willingness to collaborate. An additional one-point decrease in the colleagues meter.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="tinkerer-note-reviewed"}
+
+::: {.roll-narrative}
+
+Your instructor sees your note about the AI assistance and the missing-score count you checked. She moves on without asking how much of the notebook the AI produced. The scope of the assistance remains unclear.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="tinkerer-notebook-follow-up"}
+
+::: {.roll-narrative}
+
+Your instructor asks the group to explain how you completed the notebook. You open the data and show her the missing-score count you checked. When she asks about the rest, you explain that the prompt produced the other sections and the reflections. She asks you to redo the unchecked parts and write the reflections in your own words. You use part of another break to revise, and some members of the group start blaming one another.
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+Revising the notebook takes part of another break. An additional one-point decrease.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+Blaming one another strains the group’s working relationship. An additional one-point decrease.
+
+:::
+
+::: {.effect-rationale data-meter="instructor"}
+
+You can show the check you did. The follow-up still reveals that your note gave an incomplete account of how the rest of the submission was produced. An additional one-point decrease.
 
 :::
 

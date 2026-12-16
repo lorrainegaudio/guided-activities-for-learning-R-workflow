@@ -119,79 +119,75 @@ Keep pushing through until you solve it.
 
 ::: {.choice-outcome}
 
-You decide that you have already spent too much time to stop now. Certain that if you keep looking at the script you will eventually see the problem, you continue to work through the lines. You keep changing the calculation, rerunning lines, and moving things around without keeping track of the changes you try.
+“One more try.” You go back to the last edit and run the script a few lines at a time. The calculation works. Then R stops at the sentence you wrote to explain your last fix. It’s trying to read your memo as code.
 
-After 20 minutes, you realize that the error isn't in the calculation at all. It is in the memo you added to record your previous troubleshooting. R is trying to run your text as if it were code. You can't remember how to make a comment in R. Is it the `%`?
-
-On top of that, you are struggling to remember what the code looked like before you started troubleshooting. Your eyes are burning from staring at the screen and lack of sleep.
-
-You realize that the deadline has already passed. You go to bed without submitting your work or sending your instructor a message.
+You rub your eyes and check the clock. You’re already up later than you planned, and the assignment is due at 11:59 p.m.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You locate the source of the error but do not work out how to correct it. The learning problem remains unresolved. No change to the learner meter.
+You’ve narrowed the error to the memo line. The roll determines whether you work out and verify the fix. No fixed change.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-You lose sleep and carry unfinished coursework into the next day. Both reduce the time and energy available for other parts of your life. A two-point decrease in the personal life meter.
+You keep working past the time you meant to go to bed, even though you have to get up early for work. A one-point decrease.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-This outcome does not involve an interaction with classmates. No change to the colleagues meter.
+You’re working on your own. No change.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Without a submission or message, your instructor cannot see where you are stuck. The opportunity to give timely guidance is delayed. A one-point decrease in the instructor meter.
+The roll determines whether you can submit before the deadline. No fixed change.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-You have unfinished work, but you have not presented it as completed learning. No change to the university meter.
+No change.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-You do not keep track of the changes you try and can no longer reconstruct your earlier code. This leaves an incomplete troubleshooting record. A one-point decrease in the society meter.
+No change.
 
 :::
 
-:::: {.dice-outcome-source data-result="tired-morning"}
+:::: {.dice-outcome-source data-result="deadline-passes"}
 
 ::: {.roll-narrative}
 
-The next morning brings an unexpected request at work. You spend the personal break you had planned taking care of that additional task. You are still tired, and the assignment remains unfinished.
+You try one more change. Same error. By the time you look at the clock, it’s past 11:59 p.m. You save the script and go to bed without submitting or sending your instructor a message.
 
 :::
 
-::: {.effect-rationale data-meter="personalLife"}
+::: {.effect-rationale data-meter="instructor"}
 
-An unexpected request at work takes the personal break you had planned. This adds another time cost to the effects of the late night. An additional one-point decrease in the personal life meter.
+Your instructor has neither a submission nor a message that shows where you’re stuck, so the chance to offer timely help passes. An additional one-point decrease.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="quieter-morning"}
+:::: {.dice-outcome-source data-result="submit-just-in-time"}
 
 ::: {.roll-narrative}
 
-The next morning brings no additional demands beyond the work you expected. You are still tired and the assignment is unfinished, but there is no further disruption in this event.
+“Right. A comment starts with `#`.” You add it to the memo lines and rerun the full script. This time R skips the memo and runs your calculations. You submit before 11:59 p.m. and finally head to bed.
 
 :::
 
-::: {.effect-rationale data-meter="personalLife"}
+::: {.effect-rationale data-meter="learner"}
 
-The costs of the late night remain those already recorded for your choice. No additional change to the personal life meter.
+You locate the error, test the fix, and see how an R comment lets you keep a note in a script. An additional one-point increase.
 
 :::
 

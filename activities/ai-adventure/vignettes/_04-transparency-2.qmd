@@ -209,87 +209,79 @@ You and your partner keep working through the parts of your description that wer
 
 ::: {.choice-label}
 
-Write a few brief notes and continue with the coding.
+Write down the rule and how you checked it.
 
 :::
 
 ::: {.choice-outcome}
 
-You write responses such as "It worked" and "This selects the values." You would rather keep moving than spend more time finding the words.
+“This selects the values.” You read it back. That could go under half the code in this notebook.
 
-Your instructor marks the notebook Not Ready. The feedback asks you to explain what the code does, what the output shows, and how you checked it. You will need to return to the notebook and revise those memos.
+You look at the quiz scores and the output. The code keeps scores of 80 or higher. There aren’t any 80s in the original list, so the output alone can’t tell you whether an 80 would count. You check the comparison in the code and write two short sentences. “This keeps quiz scores of 80 or higher. I checked the kept scores against the original list.”
 
-During Hack-a-Prompt, you receive code to describe in plain English without including any code. Your partner receives different code. You trade your descriptions and try to recreate one another's code.
+You close the laptop in time to eat lunch outside before class. When your instructor reviews the notebook, she can see what you compared to check the output.
 
-You stumble over your explanation, leaving out details your partner needs to recreate the code. You also struggle to turn your partner's description into code. You reopen your Practice Space for help, but its vague notes do not explain the steps you need.
-
-Much of the activity goes toward figuring out what the descriptions mean and filling in missing details. Your partner is frustrated, and you still have the notebook revisions to finish afterward.
+Later, in Hack-a-Prompt, you get a rule with a different cutoff. You write it in plain English and swap descriptions with your partner. Your partner has only your words to go on.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You leave your uncertainty unresolved instead of practicing an explanation. During Hack-a-Prompt, you struggle both to describe code and to recreate it from a description. A one-point decrease in the learner meter.
+You apply the habit you practiced in the previous chapter by writing down what you checked. No change.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-You must return to the notebook you hoped was finished for the required memo revisions. A one-point decrease in the personal life meter.
+A short, specific memo gives you time to take a real lunch break before class. A one-point increase.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your partner struggles to use your description, and you need help interpreting theirs. The exchange leaves less room for the useful practice and feedback they expected. A one-point decrease in the colleagues meter.
+The roll determines how your description works for your partner. No fixed change.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your instructor returns the notebook as Not Ready because the explanations do not meet the assignment's expectations. The incomplete record reduces her confidence in the care you took to document your work. A one-point decrease in the instructor meter.
+Your memo shows your instructor what you compared and how you checked the output. A one-point increase.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-The incomplete explanations are identified through feedback and require revision. No change to the university meter.
+The memo is part of the regular Practice Space. No change.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-Your vague notes leave an incomplete record of what you did and how you checked it. This practices inadequate recordkeeping. A one-point decrease in the society meter.
+Your explanation is used within your assignment and the class exchange. No change.
 
 :::
 
-:::: {.dice-outcome-source data-result="brief-notes-become-model"}
+:::: {.dice-outcome-source data-result="partner-asks-about-cutoff"}
 
 ::: {.roll-narrative}
 
-A student who sees your Practice Space takes its brief comments as an example of what a record of checked code should contain. They begin writing similarly vague notes. Another reader would have to reconstruct what was done and how the results were checked in both records.
-
-:::
-
-::: {.effect-rationale data-meter="society"}
-
-An incomplete record becomes an example that another learner follows. The difficulty of checking how a result was produced now extends beyond your own notebook. An additional one-point decrease in the society meter.
+Your partner pauses. “Hang on. If the score is right on the cutoff, do I keep it?” You realize you left that detail out. You clarify the rule, and your partner gets back to work.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="revision-stays-with-you"}
+:::: {.dice-outcome-source data-result="partner-can-follow-rule"}
 
 ::: {.roll-narrative}
 
-No one else uses these brief notes as a model in this encounter. You still have the required revisions and the consequences already described, but the incomplete record does not shape another person's documentation here.
+Your partner recreates the selection from your description and shows you what the code does with a value right on the cutoff. “That line told me what to keep.” You move on to comparing your results.
 
 :::
 
-::: {.effect-rationale data-meter="society"}
+::: {.effect-rationale data-meter="colleagues"}
 
-The original decrease accounts for the inadequate recordkeeping. There is no additional spread of that practice in this outcome. No additional change to the society meter.
+The detail you included lets your partner carry out their part of the exchange independently and leaves you time to compare results together. An additional one-point increase.
 
 :::
 

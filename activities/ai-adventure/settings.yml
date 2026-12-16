@@ -7,9 +7,9 @@
 # Existing authored odds are preserved. All fourteen vignettes now use authored D6 events.
 # If you change the story or scoring incompatibly, update contentVersion.
 
-contentVersion: "prototype-36-scene-12d"
+contentVersion: "prototype-46-scene-7d"
 # This playtest uses a fresh save slot. Earlier browser saves stay under their original keys.
-storageKey: "oer-r-ai-adventure-prototype-v1-scene-12d"
+storageKey: "oer-r-ai-adventure-prototype-v1-scene-7d"
 storageDays: 7
 minScore: 0
 maxScore: 20
@@ -202,26 +202,31 @@ vignettes:
               effects:
                 society: 1
       - id: "b"
+        # The existing recording predates the revised passage. Remove this flag after replacing it.
+        narration: false
         effects:
           learner: 0
-          personalLife: -2
+          personalLife: -1
           colleagues: 0
-          instructor: -1
+          instructor: 0
           university: 0
-          society: -1
+          society: 0
         dice:
+          # When a change introduces an error, the Tinkerer is more likely to go back to that edit and test the lines around it before changing anything else.
           sides: 6
           outcomes:
-            - id: "tired-morning"
-              label: "The tired morning disrupts another commitment"
+            - id: "deadline-passes"
+              label: "The deadline passes"
               faces: [1, 2, 3]
+              facesByCharacter: {tinkerer: [1]}
               effects:
-                personalLife: -1
-            - id: "quieter-morning"
-              label: "The next morning is comparatively quiet"
+                instructor: -1
+            - id: "submit-just-in-time"
+              label: "You submit just in time"
               faces: [4, 5, 6]
+              facesByCharacter: {tinkerer: [2, 3, 4, 5, 6]}
               effects:
-                personalLife: 0
+                learner: 1
       - id: "c"
         effects:
           learner: -1
@@ -278,24 +283,26 @@ vignettes:
       - id: "a"
         effects:
           learner: 1
-          personalLife: -2
-          colleagues: -1
+          personalLife: -1
+          colleagues: 1
           instructor: 0
           university: 0
-          society: -1
+          society: 0
         dice:
+          # The Tinkerer is more likely to bring the same habit from the Mad Lib into the revision by writing down what they expected and what they actually saw.
           sides: 6
           outcomes:
-            - id: "unclear-example"
-              label: "An unclear memo becomes someone else's example"
+            - id: "memo-needs-one-more-detail"
+              label: "Your memo needs one more detail"
               faces: [1, 2, 3]
-              effects:
-                society: -1
-            - id: "no-example"
-              label: "The unclear memos are not reused"
+              facesByCharacter: {tinkerer: [1]}
+              effects: {}
+            - id: "memo-shows-what-you-checked"
+              label: "Your memo shows what you checked"
               faces: [4, 5, 6]
+              facesByCharacter: {tinkerer: [2, 3, 4, 5, 6]}
               effects:
-                society: 0
+                instructor: 1
       - id: "b"
         effects:
           learner: 1
@@ -428,25 +435,27 @@ vignettes:
               effects: {}
       - id: "c"
         effects:
-          learner: -1
-          personalLife: -1
-          colleagues: -1
-          instructor: -1
+          learner: 0
+          personalLife: 1
+          colleagues: 0
+          instructor: 1
           university: 0
-          society: -1
+          society: 0
         dice:
+          # The Tinkerer is more likely to spot which detail another person needs because they’re used to looking for the small difference that changes a result.
           sides: 6
           outcomes:
-            - id: "brief-notes-become-model"
-              label: "The vague notes become a model"
+            - id: "partner-asks-about-cutoff"
+              label: "Your partner asks about the cutoff"
               faces: [1, 2, 3]
-              effects:
-                society: -1
-            - id: "revision-stays-with-you"
-              label: "The recordkeeping problem stays with this notebook"
+              facesByCharacter: {tinkerer: [1]}
+              effects: {}
+            - id: "partner-can-follow-rule"
+              label: "Your partner can follow the rule"
               faces: [4, 5, 6]
+              facesByCharacter: {tinkerer: [2, 3, 4, 5, 6]}
               effects:
-                society: 0
+                colleagues: 1
       - id: "d"
         effects:
           learner: 2
@@ -589,19 +598,43 @@ vignettes:
           instructor: 0
           university: -1
           society: -1
+        fixedByCharacter:
+          tinkerer:
+            effects:
+              learner: 0
+              personalLife: 2
+              colleagues: 1
+              instructor: 0
+              university: -1
+              society: 0
         dice:
           sides: 6
           outcomes:
             - id: "no-follow-up"
               label: "The submissions appear to show good progress"
               faces: [1, 2, 3]
+              facesByCharacter: {tinkerer: []}
               effects:
                 instructor: 1
             - id: "group-follow-up"
               label: "The instructor asks the whole group to explain"
               faces: [4, 5, 6]
+              facesByCharacter: {tinkerer: []}
               effects:
                 instructor: -2
+                personalLife: -1
+                colleagues: -1
+            - id: "tinkerer-note-reviewed"
+              label: "The instructor reviews your note"
+              faces: []
+              facesByCharacter: {tinkerer: [1, 2, 3]}
+              effects: {}
+            - id: "tinkerer-notebook-follow-up"
+              label: "The instructor asks how the notebook was produced"
+              faces: []
+              facesByCharacter: {tinkerer: [4, 5, 6]}
+              effects:
+                instructor: -1
                 personalLife: -1
                 colleagues: -1
       - id: "c"
@@ -731,17 +764,17 @@ vignettes:
           colleagues: 0
           instructor: 1
           university: 1
-          society: 1
+          society: 0
         dice:
           sides: 6
           outcomes:
             - id: "another-screenshot"
-              label: "Another import needs a second exchange"
+              label: "The Excel import takes another round."
               faces: [1, 2, 3]
               effects:
                 personalLife: -1
             - id: "clear-follow-up"
-              label: "Your follow-up shows how you checked the solution"
+              label: "You carry the check forward."
               faces: [4, 5, 6]
               effects:
                 instructor: 1
@@ -757,19 +790,40 @@ vignettes:
           instructor: -1
           university: 0
           society: 0
+        fixedByCharacter:
+          tinkerer:
+            effects:
+              learner: 0
+              personalLife: 0
+              colleagues: 0
+              instructor: 1
+              university: 0
+              society: 0
         dice:
           sides: 6
           outcomes:
-            - id: "reply-after-study"
-              label: "The reply arrives after your study block"
+            - id: "next-step-after-study"
+              label: "You get a usable next step after your study block"
               faces: [1, 2, 3]
+              facesByCharacter: {tinkerer: []}
               effects:
                 personalLife: -1
-            - id: "reply-during-study"
-              label: "The reply arrives while you are still studying"
+            - id: "next-step-during-study"
+              label: "You get a usable next step during your study block"
               faces: [4, 5, 6]
+              facesByCharacter: {tinkerer: []}
+              effects: {}
+            - id: "tinkerer-next-step-after-study"
+              label: "You get a usable next step after your study block"
+              faces: []
+              facesByCharacter: {tinkerer: [1]}
               effects:
-                personalLife: 0
+                personalLife: -1
+            - id: "tinkerer-next-step-during-study"
+              label: "You get a usable next step during your study block"
+              faces: []
+              facesByCharacter: {tinkerer: [2, 3, 4, 5, 6]}
+              effects: {}
       - id: "b"
         effects:
           learner: 0
@@ -986,24 +1040,27 @@ vignettes:
       - id: "b"
         effects:
           learner: 1
-          personalLife: -1
+          personalLife: 0
           colleagues: 0
-          instructor: 0
+          instructor: 1
           university: 1
           society: 1
         dice:
+          # Practice with small experiments makes the Tinkerer more likely to recognize when a comparison has answered the question and save the next idea for later.
           sides: 6
           outcomes:
-            - id: "investigation-delays-departure"
-              label: "The investigation extends past your ride"
+            - id: "second-plot-costs-game-night"
+              label: "One more plot costs you game night"
               faces: [1, 2]
+              facesByCharacter: {tinkerer: [1]}
               effects:
                 personalLife: -2
-            - id: "leave-after-wait"
-              label: "You finish and leave with your friend"
+            - id: "finish-for-first-game"
+              label: "You finish in time for the first game"
               faces: [3, 4, 5, 6]
+              facesByCharacter: {tinkerer: [2, 3, 4, 5, 6]}
               effects:
-                personalLife: 0
+                personalLife: 1
       - id: "c"
         effects:
           learner: 1
@@ -1064,26 +1121,27 @@ vignettes:
     choices:
       - id: "a"
         effects:
-          learner: 0
-          personalLife: -1
+          learner: 1
+          personalLife: 0
           colleagues: 0
-          instructor: -1
-          university: -1
-          society: -1
+          instructor: 0
+          university: 0
+          society: 0
         dice:
+          # Practice with small experiments makes the Tinkerer more likely to recognize when they’ve found one useful result and save the next idea for later.
           sides: 6
           outcomes:
-            - id: "rabbit-hole-continues"
-              label: "The side investigation displaces more required work"
+            - id: "ideas-keep-you-up"
+              label: "One idea after another keeps you up"
               faces: [1, 2, 3]
+              facesByCharacter: {tinkerer: [1]}
               effects:
-                learner: -1
-                personalLife: -2
-            - id: "side-investigation-stops"
-              label: "You stop before the exploration takes more time"
+                personalLife: -1
+            - id: "one-working-sentence-enough"
+              label: "One working sentence is enough for tonight"
               faces: [4, 5, 6]
-              effects:
-                learner: 0
+              facesByCharacter: {tinkerer: [2, 3, 4, 5, 6]}
+              effects: {}
       - id: "b"
         effects:
           learner: 0
@@ -1334,27 +1392,33 @@ vignettes:
               effects:
                 colleagues: 1
       - id: "d"
-        effects:
-          learner: -1
+        effects: &scene13d_effects
+          learner: 0
           personalLife: 0
-          colleagues: 0
+          colleagues: 1
           instructor: 0
-          university: -1
-          society: -1
+          university: 0
+          society: 1
+        fixedByCharacter:
+          tinkerer:
+            effects: *scene13d_effects
         dice:
           sides: 6
           outcomes:
-            - id: "silence-taken-as-agreement"
-              label: "Your nodding is taken as agreement"
+            - id: "checked-answer-afterward"
+              label: "You send the checked answer afterward"
               faces: [1, 2, 3]
+              facesByCharacter: {tinkerer: [1]}
               effects:
-                colleagues: -2
-                society: -1
-            - id: "conversation-ends-without-sharing"
-              label: "The conversation ends without further sharing"
+                personalLife: -1
+            - id: "mix-up-caught-together"
+              label: "You catch the mix-up while everyone is still there"
               faces: [4, 5, 6]
+              facesByCharacter: {tinkerer: [2, 3, 4, 5, 6]}
               effects:
-                colleagues: 0
+                personalLife: 1
+                colleagues: 1
+                society: 1
   - id: "thoroughness-2"
     title: "The story your graph tells"
     module: "Thoroughness"
@@ -1386,26 +1450,29 @@ vignettes:
               effects: {}
       - id: "b"
         effects:
-          learner: -1
-          personalLife: 1
-          colleagues: -1
+          learner: 1
+          personalLife: 0
+          colleagues: 1
           instructor: 0
-          university: -1
-          society: -2
+          university: 0
+          society: 1
         dice:
           sides: 6
+          # The Tinkerer’s practice with small experiments makes it more likely they’ll set up the comparison so they can change one thing and run it again.
           outcomes:
-            - id: "unchanged-figure-reused"
-              label: "Another classmate relies on the misleading figure"
+            - id: "cutoff-test-needs-more-work"
+              label: "The test needs more work"
               faces: [1, 2, 3]
+              facesByCharacter: {tinkerer: [1]}
               effects:
-                colleagues: -1
-                society: -2
-            - id: "unchanged-figure-not-reused"
-              label: "The misleading figure is not adopted elsewhere"
+                personalLife: -1
+            - id: "cutoff-comparison-works-again"
+              label: "The comparison works again"
               faces: [4, 5, 6]
+              facesByCharacter: {tinkerer: [2, 3, 4, 5, 6]}
               effects:
-                society: 0
+                learner: 1
+                colleagues: 1
       - id: "c"
         effects:
           learner: 1

@@ -31,79 +31,149 @@ Email your instructor for the next step.
 
 ::: {.choice-outcome}
 
-You send your instructor the task and ask which brackets to use.
+You want to finish the task before your break. After another try with the brackets, you send your instructor an email.
 
-She replies with a link to the chapter’s Names Indexing section:
+> “I’ve been stuck on the `year` question. I keep trying different brackets and I’m getting frustrated. Can you tell me what to do next?”
 
-> “This section compares the different methods and shows what each returns. Try the examples with your `year` column. If the results still don’t make sense, send me what you tried and what you expected to happen.”
+Your instructor knows which task you’re on. She needs to see what happened when you ran the code before she can point you to the right example.
 
-You now know where to begin, but you still need to run the examples and investigate the results. Your instructor asks you to include an attempted solution and a focused question in your next request for help.
+> “I can help. Can you send me the line you ran, what R gave you, and what you expected to get?”
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-The reply directs you to an example, but you have not yet tested it or explained which method fits the task. No change to the learner meter.
+You still need to run the comparison and explain what the brackets return.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-No fixed change is assigned to the personal life meter. The dice event determines whether the reply arrives during your study block.
+The roll determines whether you need to use part of your break to get back to the task.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-This exchange does not directly involve your classmates. No change to the colleagues meter.
+The exchange is between you and your instructor.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Requesting the next step before examining the available example raises a concern about your preparation. Your instructor sets an expectation that you try the example before bringing a follow-up question. A one-point decrease in the instructor meter.
+A vague email takes another exchange before your instructor can give specific guidance.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-The exchange has not yet produced an indexing choice you can demonstrate and explain. No change to the university meter.
+The exchange is between you and your instructor.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-You have received guidance, but no new checked explanation or documented comparison has been developed in this exchange. No change to the society meter.
+The exchange is between you and your instructor.
 
 :::
 
-:::: {.dice-outcome-source data-result="reply-after-study"}
+:::: {.fixed-outcome-source data-character="tinkerer"}
 
-::: {.roll-narrative}
+::: {.choice-outcome}
 
-The reply arrives after the time you had set aside for studying. Returning to the task uses another break you had planned for yourself. The actual comparison still needs to be worked through.
+You want to finish the task before your break. You look at the result from your last attempt and put what you see in the email.
+
+> “I need the `year` values as a vector. I tried `values_transport["year"]`. I can see the years, but R gives me a one-column data frame. What should I compare to figure out which brackets return a vector?”
+
+Your instructor can suggest a check in her first reply. “Try the single- and double-bracket examples in Names Indexing with that same column. Look at what kind of object each one returns.”
+
+:::
+
+::: {.effect-rationale data-meter="learner"}
+
+You still need to run the comparison and explain what the brackets return.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-Returning after the study block takes time from a separate planned personal break. An additional one-point decrease in the personal life meter.
+The roll determines whether you need to use part of your break to get back to the task.
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+The exchange is between you and your instructor.
+
+:::
+
+::: {.effect-rationale data-meter="instructor"}
+
+Showing what you ran, what it returned, and what you wanted lets her suggest a check right away.
+
+:::
+
+::: {.effect-rationale data-meter="university"}
+
+The exchange is between you and your instructor.
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+The exchange is between you and your instructor.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="reply-during-study"}
+:::: {.dice-outcome-source data-result="next-step-after-study"}
 
 ::: {.roll-narrative}
 
-The reply arrives while you are still at your computer. You have the link before your study block ends and do not need to set aside another personal break just to return to the task.
+Your study block ends before you finish the exchange. You use part of your break to rerun the line, copy the result, and send the details your instructor asked for. Her next reply gives you a comparison to try.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The timing of the reply creates no additional interruption to your personal plans. No additional change to the personal life meter.
+Sending the missing details takes part of your planned break. An additional one-point decrease.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="next-step-during-study"}
+
+::: {.roll-narrative}
+
+You have time to send the missing details. Your instructor replies while you’re still studying and points you to the two examples to compare.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="tinkerer-next-step-after-study"}
+
+::: {.roll-narrative}
+
+Your instructor sends a focused reply, but it comes after your study block. You use part of your break to reopen the notebook and pick up where you left off.
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+Reopening the notebook after your study block takes part of your planned break. An additional one-point decrease.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="tinkerer-next-step-during-study"}
+
+::: {.roll-narrative}
+
+The first reply gives you a comparison to try while you’re still studying. You can start the check and keep your planned break.
 
 :::
 

@@ -45,7 +45,7 @@ profiles:
   - id: "another-file"
     tieOrder: 4
     targets:
-      learner: [10, 13]
+      learner: [10, 17]
       personalLife: [7, 13]
       colleagues: [12, 15]
       instructor: [10, 13]

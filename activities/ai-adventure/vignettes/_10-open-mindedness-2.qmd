@@ -123,81 +123,83 @@ Ask the tutor how to test its explanation.
 
 ::: {.choice-outcome}
 
-You ask the tutor:
+You open the AI tutor.
 
-> “My Quarto report looks the same with and without `embed-resources: true`. You said the setting includes resources like plots inside the HTML. How can I test that using two copies of the same report and moving only the HTML files out of their original folders? What should I look for in each copy?”
+> “Both versions look the same here. I want to see what happens when the report has to travel on its own. How can I render the same report with `embed-resources` on and off, then open just the HTML copies from two empty folders on my desktop? Give me one thing to look for in both files. I’ve got half an hour.”
 
-You render copies with and without embedding. You place only each HTML file in a separate empty folder and open the copies. You compare what happens, consult the textbook, and record what the test shows and how the tutor helped.
+You render the same report twice, with embedding on for one copy and off for the other. You save each `.html` in its own empty folder on your desktop, leaving the companion files in the project folder. Then you open both desktop copies in your browser.
 
-Separating the HTML from its companion files makes the dependency visible. You can now explain why a report may look complete in its original folder while depending on resources that would not travel with the HTML alone.
+The plot appears in the embedded copy. There’s a blank where the plot should be in the other copy. You keep embedding on for your report and add a short memo explaining the experiment.
 
-The investigation takes longer than expected. Your friend waits while you finish your notes.
+> “Same report, same plot. I used the tutor to help set up the comparison, then changed one setting and opened each copy on its own. Only the embedded copy still showed the plot. That’s why I kept `embed-resources: true` for the HTML I’m submitting.”
+
+When your instructor reviews your work, she opens the HTML report and reads your memo. She sees how you ran the two-copy experiment and used the result to explain why the setting matters. She’s impressed that you took a question about the settings and worked out an answer by testing it yourself.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You use AI guidance to design an investigation and develop an explanation supported by the comparison. A one-point increase in the learner meter.
+You change one setting and compare what happens to the same plot. You can explain why the report needs embedding to carry that plot with it. A one-point increase.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-Finishing the investigation makes your friend wait and delays your departure for board-game night. A one-point decrease in the personal life meter.
+The roll determines whether you finish in time for game night. No fixed change.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-The investigation does not directly involve a classmate. No change to the colleagues meter.
+You run the experiment on your own. No change.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No direct exchange changes your relationship with your instructor in this outcome. No change to the instructor meter.
+Your instructor sees evidence of active learning in the report and memo. You designed a comparison, checked the result, and explained why it mattered for the person opening the report. A one-point increase.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-You demonstrate the ability to investigate AI guidance and apply what you learn to preparing reports. A one-point increase in the university meter.
+Your submission demonstrates that you can prepare an HTML report another person can open and explain how you verified it. A one-point increase.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-You test an AI explanation and document the evidence needed to prepare a report that others can use. A one-point increase in the society meter.
+A reader opening your report can see the plot and use it to judge what you say about the data. A one-point increase.
 
 :::
 
-:::: {.dice-outcome-source data-result="investigation-delays-departure"}
+:::: {.dice-outcome-source data-result="second-plot-costs-game-night"}
 
 ::: {.roll-narrative}
 
-You already saw a difference in the first comparison, but now you wonder whether another plot would behave the same way. You swap in a different plot and render again. Your friend texts that they can’t wait any longer. You miss board-game night.
+You wonder whether a different plot would behave the same way. You swap one in and render the report again. It takes longer than you expected. Your friend texts that they have to leave, and you miss board-game night.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The delay grows from initial lateness into missing the evening with your friends. An additional two-point decrease in the personal life meter.
+The extra experiment costs you the evening you’d planned with your friends. An additional two-point decrease.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="leave-after-wait"}
+:::: {.dice-outcome-source data-result="finish-for-first-game"}
 
 ::: {.roll-narrative}
 
-You finish your notes and leave with your friend. The initial waiting cost remains, but you still join board-game night.
+You jot “Try a different plot later” in your notes and close your laptop. The comparison answered the question you started with. You leave when your friend arrives and make it in time to play the first game.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-You attend the evening after the initial delay, with no further time or connection lost in this event. No additional change to the personal life meter.
+You finish the work in time to spend the evening playing with your friends. An additional one-point increase.
 
 :::
 

@@ -309,87 +309,147 @@ Looking at the evidence together makes your classmate more comfortable asking yo
 
 ::: {.choice-label}
 
-Listen politely and call it good enough.
+Go straight to what the percentage counts.
 
 :::
 
 ::: {.choice-outcome}
 
-You stay with the group, but your thoughts drift toward break. The simulation ran, the report has a result, and you’re ready to be finished.
+A classmate is typing “22% of fires” in the group’s notes. “Hang on,” you say. “What did we divide by?”
 
-You nod along without asking questions or helping work through the explanation. The group leaves the suggested interpretation unexamined. The conversation ends, and you leave with the same uncertainty about what the percentage represents.
+You open the part of the report that calculates the percentage and share just that calculation with the AI app. “Which table feeds this calculation? Point me to where I can check what one row represents.”
+
+You open the summary in R. Each row is a simulated season. You work out what to tell the group. “It’s 2,227 seasons that had at least 50 fast-growing ignitions, out of 10,000 simulated seasons. That’s what the 22.27% counts.” You jot down “one row = one season” next to the result for when you check your graph.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You recognize a gap in your understanding but decide to leave it unresolved. A one-point decrease in the learner meter.
+You apply a check you’ve already practiced to identify what the percentage counts. No change.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The conversation does not change a personal commitment or the time available for break. No change to the personal life meter.
+The roll determines whether you finish during the conversation or spend part of your break following up. No fixed change.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-You remain polite but do not contribute to resolving the group’s uncertainty. Any further relationship consequence is determined by the dice event. No fixed change to the colleagues meter.
+You take the group’s question seriously, find the source, and share a result they can check. A one-point increase.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No direct exchange changes your relationship with your instructor in this outcome. No change to the instructor meter.
+No change.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-Completing the coursework takes priority over developing the understanding it is meant to represent. A one-point decrease in the university meter.
+The group is comparing results in the quad. No change.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-You let the group’s misleading interpretation stand without investigating it. A one-point decrease in the society meter.
+You give the group an accurate explanation of what the estimate counts. A one-point increase.
 
 :::
 
-:::: {.dice-outcome-source data-result="silence-taken-as-agreement"}
+:::: {.fixed-outcome-source data-character="tinkerer"}
 
-::: {.roll-narrative}
+::: {.choice-outcome}
 
-A classmate takes your nodding as agreement and repeats the mistaken interpretation in their report. During peer review, they discover the error and become frustrated that the group seemed to agree without understanding it. The inaccurate claim has now reached another report.
+A classmate is typing “22% of fires” in the group’s notes. “Hang on,” you say. “What did we divide by?”
+
+You open the part of the report that calculates the percentage and share just that calculation with the AI app. “Which table feeds this calculation? Point me to where I can check what one row represents.”
+
+A semester of trying things out has made you quicker at spotting where to look. You know how to ask for one lead and go straight to the output that will settle the question.
+
+You open the summary in R. Each row is a simulated season. You work out what to tell the group. “It’s 2,227 seasons that had at least 50 fast-growing ignitions, out of 10,000 simulated seasons. That’s what the 22.27% counts.” You jot down “one row = one season” next to the result for when you check your graph.
+
+:::
+
+::: {.effect-rationale data-meter="learner"}
+
+You apply a check you’ve already practiced to identify what the percentage counts. No change.
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+The roll determines whether you finish during the conversation or spend part of your break following up. No fixed change.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your classmate took the nodding as support and is frustrated that the group’s apparent agreement did not rest on understanding. An additional two-point decrease in the colleagues meter.
+You take the group’s question seriously, find the source, and share a result they can check. A one-point increase.
+
+:::
+
+::: {.effect-rationale data-meter="instructor"}
+
+No change.
+
+:::
+
+::: {.effect-rationale data-meter="university"}
+
+The group is comparing results in the quad. No change.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-The unexamined interpretation is repeated in another report, extending its reach beyond the original conversation. An additional one-point decrease in the society meter.
+You give the group an accurate explanation of what the estimate counts. A one-point increase.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="conversation-ends-without-sharing"}
+:::: {.dice-outcome-source data-result="checked-answer-afterward"}
 
 ::: {.roll-narrative}
 
-The conversation moves on without anyone using the explanation elsewhere. The unresolved understanding and unexamined claim remain, but no additional consequence occurs in this event.
+By the time you find the summary, the others have headed off. You use part of your planned break to email the group the checked sentence and where to find the counts.
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+Writing the follow-up takes time you’d set aside for a break. An additional one-point decrease.
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="mix-up-caught-together"}
+
+::: {.roll-narrative}
+
+You turn your screen so everyone can see the summary. “Wait,” your classmate says, “I wrote ‘fires’ in my draft, too.” They open the draft and change the sentence to say “simulated seasons.” You look at the corrected sentence together. There’s still time to take the long way across campus with a friend and catch up before you head home.
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+Finishing the check in the quad gives you time to walk and catch up with your friend. An additional one-point increase.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No further relationship consequence occurs in this event. No additional change to the colleagues meter.
+Checking the sentence together gives your classmate a chance to use your help on their own report. An additional one-point increase.
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+Your classmate corrects the inaccurate sentence before sharing the draft. An additional one-point increase.
 
 :::
 

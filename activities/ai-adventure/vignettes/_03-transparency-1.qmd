@@ -29,77 +29,71 @@ Go straight to the Practice Space, skipping the guided activity.
 
 ::: {.choice-outcome}
 
-You submit the file and head to class. During the vector Mad Lib activity, your partner spends much of the session explaining code chunks, comments, and vector types. Your team doesn't finish in time to build the story.
+Your vector runs in the R Console, so you submit the notebook and head to class. During the Mad Lib, your partner points to the code in your notebook. “Where do I run this part?”
 
-After class, your submission receives Not Ready. The feedback asks for runnable code chunks and paragraph memos explaining your output and checks. Despite your partner's help, you are still unsure how to organize these parts of the notebook.
+They show you how to put the commands in a runnable chunk. “Let’s put ‘disco llama’ first and see which blank changes,” you say. You predict it’ll be the first blank and rerun the chunk. The llama lands right where you expected, and the two of you keep building the story.
 
-You make a few changes and resubmit. A second review returns Not Ready again. You decide to ask your instructor for clarification.
+After class, your Practice Space comes back Not Ready. The feedback asks for runnable code chunks and a memo that explains what you checked. You spend part of your planned break putting your commands into chunks and revising your memo.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You gain some practice creating vectors and begin learning the notebook workflow. A one-point increase in the learner meter.
+You learn to put commands in runnable code chunks and record what you checked in a memo underneath. A one-point increase.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The time saved by skipping the guided activity is overtaken by repeated revisions. Coursework spreads into time you had hoped to spend on other activities. A two-point decrease in the personal life meter.
+Revising the notebook takes part of the break you had planned. A one-point decrease.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your partner carries more of the activity while helping you catch up. They have less opportunity to practice their own contributions. A one-point decrease in the colleagues meter.
+Your partner shows you how to run code in the notebook, and you contribute a check that helps you both build the story. A one-point increase.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your instructor identifies the missing work and gives you feedback several times. Your participation in revision does not harm your relationship, but your instructor notes that you might need extra help and makes a note to monitor your progress closely in the gradebook. No change to the instructor meter.
+The first Not Ready gives you feedback you can use to revise. No fixed change.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No change to the university meter.
+No change.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-Your weak memos leave an incomplete record of your work. Inadequate recordkeeping works against the transparent research habits this course asks you to develop. A one-point decrease in the society meter.
+The check takes place within the pair’s class activity and your assignment revision. No change.
 
 :::
 
-:::: {.dice-outcome-source data-result="unclear-example"}
+:::: {.dice-outcome-source data-result="memo-needs-one-more-detail"}
 
 ::: {.roll-narrative}
 
-Before the formatting problem is resolved, another learner sees an early memo that says only "It worked." They copy that style into their own notes, leaving another result without an explanation of what was checked.
-
-:::
-
-::: {.effect-rationale data-meter="society"}
-
-An incomplete record becomes a model for another explanation. An additional one-point decrease in the society meter, representing the spread of unclear documentation.
+The chunks run in your revised notebook. Your memo still says little more than “it worked.” Your instructor asks you to add one specific check. “What did you expect the code to return, and what did you actually see?”
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="no-example"}
+:::: {.dice-outcome-source data-result="memo-shows-what-you-checked"}
 
 ::: {.roll-narrative}
 
-No other learner adopts your early memos as a model for their own notes. The documentation problems and their original consequences remain.
+Under a runnable chunk, you explain what you expected the code to return and how the output compared. When your instructor reviews the revision, she sees how you used her feedback and marks the submission Complete.
 
 :::
 
-::: {.effect-rationale data-meter="society"}
+::: {.effect-rationale data-meter="instructor"}
 
-No further use of the unclear explanations occurs in this event. No additional change to the society meter.
+The revised memo shows your instructor how you acted on her feedback and verified your work. An additional one-point increase.
 
 :::
 

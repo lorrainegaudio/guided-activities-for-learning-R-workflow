@@ -267,53 +267,59 @@ Your submitted note shows your instructor how you diagnosed and checked the fix.
 
 ::: {.choice-label}
 
-Email your instructor a question.
+Email your instructor and show what you tried.
 
 :::
 
 ::: {.choice-outcome}
 
-You send the error message, explain what you tried, and include a screenshot of your files. While waiting for a reply, you step away from the computer and keep tonight's personal commitment.
+You’ve already downloaded the file twice. Before you try a third time, you open a new email and copy in the line that keeps failing.
 
-Your instructor replies the next morning with a focused suggestion. You follow the instructions, place the CSV file beside your notebook, load `readr`, and import the file. You inspect the result and document the steps and the help you received.
+> “Hi, I’m working on the Chapter 7 Practice Space. `library(readr)` ran, but when I run `dplace_df <- read_csv("Values_Transport_dplace.csv")`, R says the file ‘does not exist in current working directory.’
+>
+> I downloaded it again and checked the spelling. I can see the CSV in Downloads, and my `.Rmd` is in my course folder. Should I move the CSV into that folder? I’ve attached my notebook and a screenshot of the files.”
 
-You can now explain this import, although you are still less confident about handling a different folder arrangement.
+You send the email, close your laptop, and go meet your friend. The next morning, there’s a reply.
+
+> “Yes, put the CSV in the same folder as your `.Rmd` and run that chunk again. Once it loads, open `dplace_df` and check that you see the columns you expected.”
+
+This time, the data open. In your notebook, you write down where the file was, what you moved, and how you checked the import.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You follow the guidance, import the CSV successfully, and explain the steps you used. A one-point increase in the learner meter.
+You apply the advice and verify that the import worked.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-You step away while waiting and keep your personal commitment. No change to the personal life meter.
+You keep your plans with your friend.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-The email exchange does not directly change your study-group relationship. No change to the colleagues meter.
+The exchange is between you and your instructor.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your focused question and account of what you tried help your instructor understand and support your progress. A one-point increase in the instructor meter.
+The code, error, and attempted fixes let your instructor answer on the first reply.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-You complete an import you can explain and check. This supports the learning the coursework is intended to represent. A one-point increase in the university meter.
+Your coursework shows a working import you can explain and check.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-You keep a clear record of the import steps, checks, and assistance you used. A one-point increase in the society meter.
+The work stays in your course notebook.
 
 :::
 
@@ -321,13 +327,13 @@ You keep a clear record of the import steps, checks, and assistance you used. A 
 
 ::: {.roll-narrative}
 
-When you move on to the Excel file, you encounter another import problem. Your instructor needs a second screenshot before identifying the issue. Preparing the follow-up and working through the reply take time from another personal activity you had planned.
+When you move on to the Excel file, you run into a different problem. You use part of a separate break to gather the details and follow up with your instructor.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-A second troubleshooting exchange takes time from a separate planned personal activity. An additional one-point decrease in the personal life meter.
+Gathering details about the Excel import and following up takes part of a separate break. An additional one-point decrease.
 
 :::
 
@@ -337,13 +343,13 @@ A second troubleshooting exchange takes time from a separate planned personal ac
 
 ::: {.roll-narrative}
 
-You send a brief follow-up showing the successful import and explaining how you checked it. Your instructor can see that you worked through the advice and understood why it helped.
+You check the Excel file’s location before running the import. You send a brief follow-up showing what loaded and how you checked it. Your instructor can see how you used the earlier advice on a second file.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your clear follow-up gives your instructor additional evidence of your understanding and responsible use of guidance. An additional one-point increase in the instructor meter.
+Your follow-up shows your instructor how you applied and checked her advice on a second file. An additional one-point increase.
 
 :::
 

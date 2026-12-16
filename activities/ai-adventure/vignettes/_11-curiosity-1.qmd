@@ -25,93 +25,79 @@ What do you do next?
 
 ::: {.choice-label}
 
-Explore what else AI can help you do with dynamic memos.
+See what else you can make an inline memo do.
 
 :::
 
 ::: {.choice-outcome}
 
-You ask the tutor:
+The count appears right where you wanted it. You read the sentence again. “Wait. If R can put the numbers in, can it pick the word that goes after them, too?”
 
-> “What else could I do with inline R? Show me some interesting ways to automate my reports.”
+You ask the AI tutor, “My Quarto memo already displays a category count using inline R. Can I use `ifelse()` to make it say ‘observation’ when the count is one and ‘observations’ otherwise? Show me how to use the count I already calculated.”
 
-One possibility leads to another. You experiment with increasingly elaborate sentences and report features. The exploration is interesting, but its focus moves away from the recoding results you are supposed to explain. You never return to checking whether the required memos communicate those results.
+You try it in a practice copy of the report. You render it once with a test count of one and again with a larger count. The word changes when the count does.
 
-You eventually submit the report without reviewing the HTML. Your instructor marks it Not Ready because several memos display code where computed values should appear.
-
-The time you hoped to free up by working ahead becomes revision time. By the weekend, you are reconstructing the memos during the free afternoon you had planned before the birthday party.
+You use the conditional in one memo in your actual report and note how the tutor helped. You open the finished HTML and verify that the required results appear correctly. The assignment is ready to submit.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-The exploration concerns extensions beyond the current task. It does not develop or demonstrate the recoding and result-interpretation skills required here. No fixed change to the learner meter.
+You test how to use a conditional in inline R so the wording of a sentence changes with its count. A one-point increase.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The unchecked report creates revision work during the weekend time you had planned to keep free before the party. A one-point decrease in the personal life meter.
+The first experiment fits into the time you set aside. The roll determines whether you keep going afterward. No fixed change.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No classmate participates in this outcome. No change to the colleagues meter.
+You work on the report at home. No change.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-The missing computed results prevent your instructor from fully assessing your understanding and require another round of feedback. A one-point decrease in the instructor meter.
+The experiment takes place before submission. No change.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-The submitted report does not yet demonstrate the required ability to explain the recoding results. A one-point decrease in the university meter.
+You check the required results after trying the optional change in the practice copy. No change.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-The unchecked memos leave readers without the computed results needed to follow your explanation. A one-point decrease in the society meter.
+Your experiment is about how you word a sentence in your course report. No change.
 
 :::
 
-:::: {.dice-outcome-source data-result="rabbit-hole-continues"}
+:::: {.dice-outcome-source data-result="ideas-keep-you-up"}
 
 ::: {.roll-narrative}
 
-While preparing to revise, you return to the tutor’s feature discussion and follow more side questions. The required recoding explanation remains unresolved. The extra exploration carries into the birthday celebration, and you arrive after your best friend’s toast.
-
-:::
-
-::: {.effect-rationale data-meter="learner"}
-
-Further exploration of report features unrelated to the current task displaces needed practice with recoding and interpreting the required results. An additional one-point decrease in the learner meter.
+“Could I make the whole sentence change?” You try that in your practice copy. Then you wonder if you can do it for every category. A few renders later, you look up and realize you’ve used the time you meant to spend winding down. You still make it to your friend’s birthday party this weekend.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The additional delay makes you miss a shared birthday moment, beyond the free afternoon already lost to revision. An additional two-point decrease in the personal life meter.
+Following one idea after another takes time out of your evening. An additional one-point decrease.
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="side-investigation-stops"}
+:::: {.dice-outcome-source data-result="one-working-sentence-enough"}
 
 ::: {.roll-narrative}
 
-You stop the side investigation before it takes more time from the required revision. You can still attend the birthday toast. The initial revision costs and the learning gap already described remain.
-
-:::
-
-::: {.effect-rationale data-meter="learner"}
-
-Stopping the detour avoids a further learning setback, but the side investigation has not supplied the required understanding. No additional change to the learner meter.
+You jot down the next idea and close your laptop. You have time to wind down, and you go to your friend’s birthday party as planned.
 
 :::
 
