@@ -305,15 +305,13 @@ Investigate the sources linked by the AI tutor.
 
 ::: {.choice-outcome}
 
-You include the actual expression and ask the tutor:
+You paste the filter into the AI tutor. “I understand the conditions one at a time. What do the parentheses make apply together? Can you link me to the part of the R documentation that explains it?”
 
-> “I understand what each condition does separately, but I’m confused about how they work together with parentheses. Explain the grouping and link to the official R documentation that supports your explanation. Tell me which parts to read.”
+The tutor points you to [Operator Syntax and Precedence](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Syntax.html){target="_blank" rel="noopener noreferrer" aria-label="R documentation: Operator Syntax and Precedence (opens in a new tab)"} and [Logical Operators](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Logic.html){target="_blank" rel="noopener noreferrer" aria-label="R documentation: Logical Operators (opens in a new tab)"}. The explanation sounds right. You open the links anyway. When the wording gets dense, your classmate pulls up the textbook example.
 
-The tutor links to R’s [Operator Syntax and Precedence](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Syntax.html){target="_blank" rel="noopener noreferrer" aria-label="R documentation: Operator Syntax and Precedence (opens in a new tab)"} and [Logical Operators](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Logic.html){target="_blank" rel="noopener noreferrer" aria-label="R documentation: Logical Operators (opens in a new tab)"} pages. You open the links and read the relevant sections rather than relying on the tutor’s summary alone.
+“Let’s see which cars get through,” you type in a memo above your code chunk. You write the two cylinder tests with `|` and try them with and without parentheses around them. Without the parentheses, a six-cylinder car that’s too heavy slips in. You put them back and run it again. This time, the car drops out.
 
-You and your classmate compare the documentation with the explanation, experiment in R, and consult the textbook where the technical wording is difficult. You return to the filter able to explain the combined conditions. Your notes identify the AI assistance, the sources you read, and what your checks showed.
-
-Following the sources and working through their meaning takes longer than you expected. You text your running group to head out without you.
+You jot down what the tutor pointed you to and which car made the difference. Then your phone lights up. Your running group is about to leave. “Go ahead,” you text. “I’m still at the library.”
 
 :::
 
@@ -357,7 +355,7 @@ You examine the sources behind an AI claim, check its application, and document 
 
 ::: {.roll-narrative}
 
-Your checked explanation remains a useful record of the investigation. No later task adds a new learning effect in this event.
+Before you close the notebook, you skim your memo once more. It's clear. You explained the two filters, the car that slipped through, and the sources that helped you work out why.
 
 :::
 
@@ -373,7 +371,9 @@ The understanding developed through the source investigation is included in the 
 
 ::: {.roll-narrative}
 
-A later task presents a different arrangement of conditions. You use the documentation you investigated to explain the grouping and check your interpretation in R, without asking the tutor to choose the meaning for you.
+The next day, you’re working with bird-banding records. You need birds from one site with either a red or a blue band. One row catches your eye. Blue band, wrong site. You think of the six-cylinder car that slipped through.
+
+You reopen the R documentation, put parentheses around the two color tests, and run the filter. You look for that bird in the results. It stays out, just as you expected.
 
 :::
 

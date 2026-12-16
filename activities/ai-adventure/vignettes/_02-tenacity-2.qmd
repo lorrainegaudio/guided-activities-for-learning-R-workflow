@@ -119,33 +119,33 @@ Keep pushing through until you solve it.
 
 ::: {.choice-outcome}
 
-“One more try.” You go back to the last edit and run the script a few lines at a time. The calculation works. Then R stops at the sentence you wrote to explain your last fix. It’s trying to read your memo as code.
+“One more try.” You go back to your last edit and run the script a few lines at a time. The calculation works. Then you reach the memo, and the error comes back. All you put there was the error message and a sentence about the capital letter you fixed.
 
-You rub your eyes and check the clock. You’re already up later than you planned, and the assignment is due at 11:59 p.m.
+You check the clock. It’s 11:54 p.m. The assignment is due at 11:59, and your alarm is set for an early shift. You pull the laptop closer.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You’ve narrowed the error to the memo line. The roll determines whether you work out and verify the fix. No fixed change.
+You’ve narrowed the error to the memo. The roll determines whether you work out and verify the fix. No fixed change.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-You keep working past the time you meant to go to bed, even though you have to get up early for work. A one-point decrease.
+You stay up past the time you meant to go to bed, with work early in the morning. A one-point decrease.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-You’re working on your own. No change.
+No change.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-The roll determines whether you can submit before the deadline. No fixed change.
+The roll determines whether you submit on time. No fixed change.
 
 :::
 
@@ -165,13 +165,17 @@ No change.
 
 ::: {.roll-narrative}
 
-You try one more change. Same error. By the time you look at the clock, it’s past 11:59 p.m. You save the script and go to bed without submitting or sending your instructor a message.
+You go back to the calculation and change a line you already checked. Same error. You undo the edit and read the line again.
+
+The next time you look at the clock, it’s two minutes past midnight. You open an email to your instructor and type, “I’m stuck.” You stare at those two words for a moment. You’d feel better sending her something you could explain.
+
+You save the script and go to bed. The email stays in drafts.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your instructor has neither a submission nor a message that shows where you’re stuck, so the chance to offer timely help passes. An additional one-point decrease.
+The deadline passes with your script still on your laptop and your email still in drafts. Your instructor misses the chance to help that evening. An additional one-point decrease.
 
 :::
 
@@ -181,13 +185,17 @@ Your instructor has neither a submission nor a message that shows where you’re
 
 ::: {.roll-narrative}
 
-“Right. A comment starts with `#`.” You add it to the memo lines and rerun the full script. This time R skips the memo and runs your calculations. You submit before 11:59 p.m. and finally head to bed.
+You look at the memo again. In your instructor’s example, every note started with a pound sign. You put a `#` at the start of each memo line and run the script from the top.
+
+You watch for the error. R goes right past the memo and finishes the calculations.
+
+You submit at 11:58 p.m. When the confirmation appears, you close the laptop. Your alarm is still set for the same time.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You locate the error, test the fix, and see how an R comment lets you keep a note in a script. An additional one-point increase.
+You test the fix and see how a comment lets you keep a note in your script while R runs the code. An additional one-point increase.
 
 :::
 

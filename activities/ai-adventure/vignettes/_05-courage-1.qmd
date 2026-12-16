@@ -207,9 +207,11 @@ Keep your guess to yourself and follow the demonstration.
 
 ::: {.choice-outcome}
 
-You stay silent and let the demonstration continue. Your instructor identifies the missing quotation mark in the YAML and corrects it. The report knits successfully.
+You spot the pound signs outside the code chunks. Could those be the problem? You almost raise your hand. You’d feel better speaking up if you could say for certain.
 
-You watch the fix, but you do not ask why the notebook has pound signs outside its code chunks. Your own question remains unspoken as the class moves to the next example.
+Your instructor finds the missing quotation mark in the YAML and puts it back. The report knits. For a second, you’re glad you kept your guess to yourself.
+
+Then she moves to the next example. You still want to ask what those pound signs were doing there.
 
 :::
 
@@ -253,7 +255,7 @@ No change is assigned to the society meter in this outcome.
 
 ::: {.roll-narrative}
 
-The next example introduces another heading outside a code chunk. Still unsure how headings differ from R comments, you misread the notebook's structure and have trouble following which explanation belongs with which code. The unresolved question now interferes with the next part of the lesson.
+The unresolved question now interferes with the next part of the lesson. The next example introduces another line that reads `## Results`. “Run the chunk under the heading,” your instructor says. You scan back, trying to work out which chunk she means. Still unsure how headings differ from code chunks or comments, you have trouble following which explanation belongs with which code. You believe that you are the only person in the room who is lost. It's best to keep quite and figure it out later than embarrass yourself by asking a dumb question.
 
 :::
 
@@ -269,7 +271,7 @@ A later example depends on the distinction you left unresolved. The growing conf
 
 ::: {.roll-narrative}
 
-The next example focuses on a familiar calculation. Your uncertainty about the pound signs remains, but it does not obstruct that calculation in this encounter. You follow along without resolving the earlier question.
+The next example starts with a calculation you recognize. You follow along, and when the output appears, it’s what you expected. You relax a little. Your confusion about the pound signs is all but forgotten.
 
 :::
 

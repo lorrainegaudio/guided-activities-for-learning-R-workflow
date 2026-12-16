@@ -165,11 +165,19 @@ You submit unchecked analysis and reflections that misrepresent how the work was
 
 ::: {.choice-outcome}
 
-“It even wrote the reflections?” You try the group’s prompt. A few seconds later, you have a notebook that looks ready to submit.
+The group’s prompt gives you a finished notebook in seconds. You scroll past a reflection that begins, “I checked each column for missing scores.” A chair scrapes back. Someone’s already packing up.
 
-“Hang on. Did it count the missing scores correctly?” You open the original data and check one column yourself. The count matches. You show the classmate next to you how you checked it, and they try the same check on their own work. When they ask whether you checked the rest, you say, “Just this column.”
+“Hang on,” you say. “Where did it get this count?”
 
-You add a note to your submission. “I used AI to help with the notebook and reflections. I checked the missing-score count in one column.” You submit the rest as generated and leave in time for your personal plans.
+You open the original data and count the missing scores in one column. The numbers match. “Here, try this,” you tell the classmate beside you. They repeat the check on their own notebook.
+
+“Did you check the other columns too?”
+
+“Just this one.”
+
+You feel better seeing that number match. You add a note. “I used AI to help with the notebook and reflections.” That's transparent enough, right?
+
+The reflection still says “I checked each column.” You click Submit and grab your bag. You’ll make it to your plans on time.
 
 :::
 
@@ -263,7 +271,9 @@ Blaming one another after the follow-up strains the group's trust and willingnes
 
 ::: {.roll-narrative}
 
-Your instructor sees your note about the AI assistance and the missing-score count you checked. She moves on without asking how much of the notebook the AI produced. The scope of the assistance remains unclear.
+Your instructor doesn't question your AI use reflection. When you get the notebook back, there’s no question about what you meant by “help.”
+
+You’d been bracing for that question. You close the file, relieved you can move on.
 
 :::
 
@@ -273,7 +283,9 @@ Your instructor sees your note about the AI assistance and the missing-score cou
 
 ::: {.roll-narrative}
 
-Your instructor asks the group to explain how you completed the notebook. You open the data and show her the missing-score count you checked. When she asks about the rest, you explain that the prompt produced the other sections and the reflections. She asks you to redo the unchecked parts and write the reflections in your own words. You use part of another break to revise, and some members of the group start blaming one another.
+Your instructor asks each student in the group to show how the notebooks were completed. The notebook formatting was just too perfect to be the result of introductory student work. Someone in the group comes forward and explains that they used AI to finish the notebook.
+
+She asks you to redo the practice space and write the reflections in your own words. A message comes in from the study group chat. “I only used that prompt because everybody else was doing it.”
 
 :::
 
@@ -291,7 +303,7 @@ Blaming one another strains the group’s working relationship. An additional on
 
 ::: {.effect-rationale data-meter="instructor"}
 
-You can show the check you did. The follow-up still reveals that your note gave an incomplete account of how the rest of the submission was produced. An additional one-point decrease.
+Your note left out how much of the notebook AI wrote. An additional one-point decrease.
 
 :::
 

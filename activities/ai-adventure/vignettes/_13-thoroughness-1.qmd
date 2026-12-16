@@ -363,13 +363,13 @@ You give the group an accurate explanation of what the estimate counts. A one-po
 
 ::: {.choice-outcome}
 
-A classmate is typing “22% of fires” in the group’s notes. “Hang on,” you say. “What did we divide by?”
+A classmate types “22% of fires” in the group’s notes. “Hang on,” you say. “What did we divide by?”
 
-You open the part of the report that calculates the percentage and share just that calculation with the AI app. “Which table feeds this calculation? Point me to where I can check what one row represents.”
+Before your group writes “22% of fires,” you want to see what R actually counted. You open your R notebook, find the line that calculates 22.27%, and paste it into the AI app.
 
-A semester of trying things out has made you quicker at spotting where to look. You know how to ask for one lead and go straight to the output that will settle the question.
+> I need to explain what 22.27% means in our wildfire simulation. Here’s the line that calculates it. Which table should I open in R to check what one row represents?
 
-You open the summary in R. Each row is a simulated season. You work out what to tell the group. “It’s 2,227 seasons that had at least 50 fast-growing ignitions, out of 10,000 simulated seasons. That’s what the 22.27% counts.” You jot down “one row = one season” next to the result for when you check your graph.
+You follow the lead and open the summary. One row is one simulated season. You write down the sentence you want to share. “Out of 10,000 simulated seasons, 2,227 had at least 50 fast-growing ignitions. That’s 22.27%.” You underline “simulated seasons” so you’ll remember what to look for when you check the graph.
 
 :::
 
@@ -415,7 +415,7 @@ You give the group an accurate explanation of what the estimate counts. A one-po
 
 ::: {.roll-narrative}
 
-By the time you find the summary, the others have headed off. You use part of your planned break to email the group the checked sentence and where to find the counts.
+You look up from your notebook. The others have already packed up to go. You email them the sentence you wrote and point them to the table where they can check the counts.
 
 :::
 
@@ -431,7 +431,7 @@ Writing the follow-up takes time you’d set aside for a break. An additional on
 
 ::: {.roll-narrative}
 
-You turn your screen so everyone can see the summary. “Wait,” your classmate says, “I wrote ‘fires’ in my draft, too.” They open the draft and change the sentence to say “simulated seasons.” You look at the corrected sentence together. There’s still time to take the long way across campus with a friend and catch up before you head home.
+You turn your screen so everyone can see the summary. “One row, one season.” “Wait,” your classmate says, “I wrote ‘fires’ in my draft, too.” They open the draft and change the sentence to say “simulated seasons had at least 50 fast-growing ignitions.” You look at the corrected sentence together. There’s still time to take the long way across campus with a friend and catch up before you head home.
 
 :::
 

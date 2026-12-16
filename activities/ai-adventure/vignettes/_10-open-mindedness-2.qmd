@@ -123,23 +123,19 @@ Ask the tutor how to test its explanation.
 
 ::: {.choice-outcome}
 
-You open the AI tutor.
+You ask the tutor, “I turned on `embed-resources` and my report looks exactly the same. How can I see what it changed?”
 
-> “Both versions look the same here. I want to see what happens when the report has to travel on its own. How can I render the same report with `embed-resources` on and off, then open just the HTML copies from two empty folders on my desktop? Give me one thing to look for in both files. I’ve got half an hour.”
+The tutor suggests opening each HTML file on its own. You render the report twice, changing only `embed-resources`, and copy each HTML into its own empty folder. In one copy, the table of contents still looks the way you set it up. In the other, it’s a plain list of links.
 
-You render the same report twice, with embedding on for one copy and off for the other. You save each `.html` in its own empty folder on your desktop, leaving the companion files in the project folder. Then you open both desktop copies in your browser.
+You keep embedding on and add a memo to your report.
 
-The plot appears in the embedded copy. There’s a blank where the plot should be in the other copy. You keep embedding on for your report and add a short memo explaining the experiment.
-
-> “Same report, same plot. I used the tutor to help set up the comparison, then changed one setting and opened each copy on its own. Only the embedded copy still showed the plot. That’s why I kept `embed-resources: true` for the HTML I’m submitting.”
-
-When your instructor reviews your work, she opens the HTML report and reads your memo. She sees how you ran the two-copy experiment and used the result to explain why the setting matters. She’s impressed that you took a question about the settings and worked out an answer by testing it yourself.
+> The AI tutor suggested opening the HTML files on their own. I changed only `embed-resources`. The copy with embedding on kept the table of contents formatting.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You change one setting and compare what happens to the same plot. You can explain why the report needs embedding to carry that plot with it. A one-point increase.
+You test what embedding changes when you open the HTML on its own. A one-point increase.
 
 :::
 
@@ -169,7 +165,7 @@ Your submission demonstrates that you can prepare an HTML report another person 
 
 ::: {.effect-rationale data-meter="society"}
 
-A reader opening your report can see the plot and use it to judge what you say about the data. A one-point increase.
+A reader can open the HTML on its own and use the table of contents as you intended. A one-point increase.
 
 :::
 
@@ -177,7 +173,7 @@ A reader opening your report can see the plot and use it to judge what you say a
 
 ::: {.roll-narrative}
 
-You wonder whether a different plot would behave the same way. You swap one in and render the report again. It takes longer than you expected. Your friend texts that they have to leave, and you miss board-game night.
+Would a different theme do the same thing? You try another theme and start rendering a second pair. While you wait, your friend texts, “I’ve got to head out.” You miss your ride to game night.
 
 :::
 
@@ -193,7 +189,7 @@ The extra experiment costs you the evening you’d planned with your friends. An
 
 ::: {.roll-narrative}
 
-You jot “Try a different plot later” in your notes and close your laptop. The comparison answered the question you started with. You leave when your friend arrives and make it in time to play the first game.
+You write “Try another theme later” in your notes. When your friend pulls up, you’re already at the door. You and your friend make it in time for the first game.
 
 :::
 

@@ -115,45 +115,55 @@ Get the missing code and memos from your classmate.
 
 ::: {.choice-outcome}
 
-You explain to your classmate that you already completed the assignment but somehow R didn't save your code. You note that you need to leave very soon to meet someone else. Your peer is sympathetic and lets you copy their work. From your point of view, this is totally acceptable because you *did* the work. You copy your peer's work into your `.R` file, save it, and submit on time.
+“I got it working yesterday,” you tell your classmate. “The results are still there. I just can’t find the lines that made them.” You check the time. “Could you send me your script? I promised I’d be somewhere in fifteen minutes.”
 
-Other classmates see the exchange. When your instructor reviews the submissions, she notices that your memos are identical to your classmate's and questions whose work they represent.
+“Sure,” they say. “The memos are in there too.”
+
+Your shoulders drop when the file comes through. You remember working through the calculations yesterday. Copying the missing pieces feels like putting back what you lost.
+
+A few classmates see the exchange. You paste the code and memos into your .R file and save it. There’s time to run the script from the top or get out the door on time. You click Submit. You make it to your plans right when you said you would.
+
+Later, your instructor emails you. “Your memo says you restarted R and ran the script from the top. I found the same memo in another submission. Can you walk me through what you did?”
+
+A message from your classmate comes in a few minutes later. “She asked me about mine too. I was trying to help. Next time, can we just compare what we did?”
+
+You remember how relieved you felt when the file came through. You open your submission and read the memo again. To your instructor, it looks like a record of a check you did yourself.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You do not learn anything new from copying the script. No change to the learner meter.
+The copied script gives you a file to submit. You’re still where you started in figuring out how to reconstruct the code yourself. No change to the learner meter.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-You make it to your personal commitment on time. A one-point increase in the personal life meter.
+You close your laptop in time to meet the person you promised to see. A one-point increase in the personal life meter.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-While your classmate is sympathetic, you do not have a collaborative exchange. They begin to question your reliability as a study partner. Other peers in the room see you copy. A one-point decrease in the colleagues meter.
+Your classmate wanted to help. They’d been expecting to compare approaches, and you leave with a copy of theirs. They wonder what they can count on you to bring next time. Other classmates see the exchange. A one-point decrease in the colleagues meter.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your instructor notices that your notes are identical to your classmate's. She begins to question your integrity and your classmate's. A one-point decrease in the instructor meter.
+Your instructor sees the same memo under two names. She has to ask both of you whose work it describes. A one-point decrease in the instructor meter.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-Peers see copied work submitted as if it were your own. This normalizes bypassing the learning that coursework is meant to demonstrate. A one-point decrease in the university meter.
+Classmates see one person’s work go into another person’s submission. Each file will be counted as evidence of what a different student can do. A one-point decrease in the university meter.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-You submit someone else's learning memos as if they were a record of your own work. This practices misleading documentation and copying without acknowledgment. A one-point decrease in the society meter.
+A reader would take “I restarted R” as your account of a check you performed. The sentence came from your classmate’s account. A one-point decrease in the society meter.
 
 :::
 
@@ -161,13 +171,13 @@ You submit someone else's learning memos as if they were a record of your own wo
 
 ::: {.roll-narrative}
 
-Later, someone who saw the exchange copies one of the personal learning memos into their own submission. They present it as a description of checks they performed, even though they did not perform them.
+Later, one of the students who saw you copy decides to copy too. Your choice to copy the missing code and memos has influenced another student to do the same. This leads to an increase in practices of misleading documentation and copying without acknowledgment. 
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-The copying practice spreads into another student's account of their work. A second submission now presents checks that were not performed as if they were an honest learning record. An additional one-point decrease in the society meter.
+Another student’s submission now claims they ran a check they skipped. Anyone reading it has one more account of the work that they can’t rely on. An additional one-point decrease in the society meter.
 
 :::
 
@@ -177,13 +187,15 @@ The copying practice spreads into another student's account of their work. A sec
 
 ::: {.roll-narrative}
 
-No one passes on the memos from your submission. The earlier consequences of copying remain, with no additional circulation of those learning records.
+At the next study session, one of the students who saw you copy gets stuck on a script. But they choose not the handle the situation the same way you did. “Can you show me how you checked yours?” they ask your classmate.
+
+Your classmate turns their laptop so they can look together. You are not invited to join their review. 
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No further circulation of the copied memos occurs in this event. No additional change to the society meter.
+Your classmate’s memo appear in your submission as a record of your own work. But the students who saw the exchange are not influenced by your actions. No additional change to the society meter.
 
 :::
 

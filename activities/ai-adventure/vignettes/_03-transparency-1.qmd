@@ -29,35 +29,37 @@ Go straight to the Practice Space, skipping the guided activity.
 
 ::: {.choice-outcome}
 
-Your vector runs in the R Console, so you submit the notebook and head to class. During the Mad Lib, your partner points to the code in your notebook. “Where do I run this part?”
+You build the sales vectors in the Console. At the growth exercise, you ask the AI tutor how R knows which numbers go together. Its example helps you write and run the calculation with your own numbers. To record the help, you save “The AI tutor helped me understand vectors” in an object called `memo`. You submit the `.RData` file, just as you did on an earlier assignment.
 
-They show you how to put the commands in a runnable chunk. “Let’s put ‘disco llama’ first and see which blank changes,” you say. You predict it’ll be the first blank and rerun the chunk. The llama lands right where you expected, and the two of you keep building the story.
+In class, you open the Mad Lib `.Rmd` template but start typing in the Console. Your partner points to a code chunk in the notebook. “Put your vector here, then click Run.” You try it and watch your words appear in the story. A little embarrassed, you explain that you skipped the guided activity and missed learning about using a R notebook. 
 
-After class, your Practice Space comes back Not Ready. The feedback asks for runnable code chunks and a memo that explains what you checked. You spend part of your planned break putting your commands into chunks and revising your memo.
+After class, your Practice Space comes back Not Ready. “Please submit your notebook with runnable code chunks,” your instructor writes. “I appreciate the memo object but it lacks detail. In a memo outside a code chunk, please explain exactly what AI helped you check and reflect on when you learned.”
+
+You’d planned to get your run in. Instead, you set your jacket back on the chair and open an R notebook.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You learn to put commands in runnable code chunks and record what you checked in a memo underneath. A one-point increase.
+You learn to run code in a notebook chunk and put your memo underneath it. A one-point increase.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-Revising the notebook takes part of the break you had planned. A one-point decrease.
+You spend the time you’d set aside for a run revising your notebook. A one-point decrease.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your partner shows you how to run code in the notebook, and you contribute a check that helps you both build the story. A one-point increase.
+Your partner shows you where to run your code. You tell them what you missed, and the two of you can keep building the Mad Lib together. A one-point increase.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-The first Not Ready gives you feedback you can use to revise. No fixed change.
+Your instructor gives you feedback you can use to revise. No fixed change.
 
 :::
 
@@ -69,7 +71,7 @@ No change.
 
 ::: {.effect-rationale data-meter="society"}
 
-The check takes place within the pair’s class activity and your assignment revision. No change.
+No change.
 
 :::
 
@@ -77,7 +79,11 @@ The check takes place within the pair’s class activity and your assignment rev
 
 ::: {.roll-narrative}
 
-The chunks run in your revised notebook. Your memo still says little more than “it worked.” Your instructor asks you to add one specific check. “What did you expect the code to return, and what did you actually see?”
+The sales calculation runs in your revised notebook. Under the chunk, you’ve written, “The AI tutor helped me understand vectors. It worked.”
+
+You earn "Not Ready" again. Your instructor leaves a question. “What did the tutor explain, and how did you check it with your own numbers?”
+
+You remember checking the first pair of sales figures. Oops! You’d left that part out of the memo.
 
 :::
 
@@ -87,13 +93,15 @@ The chunks run in your revised notebook. Your memo still says little more than �
 
 ::: {.roll-narrative}
 
-Under a runnable chunk, you explain what you expected the code to return and how the output compared. When your instructor reviews the revision, she sees how you used her feedback and marks the submission Complete.
+You run the sales calculation in a chunk and write underneath it. “The AI tutor showed me that R pairs the numbers by position. My first sales figures went from 10 to 14, so I expected the first difference to be 4. That’s what R returned.”
+
+Your instructor can follow the check from the numbers to the result. She marks the notebook Complete.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-The revised memo shows your instructor how you acted on her feedback and verified your work. An additional one-point increase.
+Your instructor can follow the check you made and see how you used her feedback. An additional one-point increase.
 
 :::
 

@@ -1,4 +1,3 @@
-<!-- Approved passage from Design Story Arc; approval turn d872ac2b-c666-460c-9613-237fec253c36. -->
 :::: {.epilogue-source data-epilogue="another-file"}
 
 ::: {.epilogue-title}
@@ -6,7 +5,15 @@ Can we try it on another file?
 :::
 
 ::: {.epilogue-passage}
-In a later course, your team helps a local organization make sense of its volunteer records. You adapt an AI prompt, get a report running, and show your teammates where the tool helped. Then the coordinator asks, “Does this count people or shifts?” A teammate helps you trace a few entries. You find that volunteers who worked twice were counted twice. You fix the report together. Before handing it over, you ask the coordinator, “Can we try it on another month while we’re all here?”
+You enjoyed learning Introduction to R so much that you decided to keep going toward the **Data Analytics with R Certificate**. While taking the Statistical Modeling in R course, you land an internship with a local organization. One of your first assignments is to help the team summarize last month’s volunteer activity.
+
+You get the summary working in R, then ask AI for two ways to lay out the table and try both in a practice copy. When the report is ready, you show the team where AI helped and how you ran the code. The coordinator points to the total. “Does this count people or shifts? I need a headcount for the newsletter.”
+
+You start to answer, then look back at the screen. “Can you help me trace a couple of rows?” you ask, turning the laptop toward your teammate. Together, you find two shifts logged under the same volunteer. “We counted this person twice.” You change the code to count each volunteer once, then rerun the report together and check what happened to the total.
+
+You think back to your first R class. Some days, one more check meant closing your laptop later than you’d planned. A classmate’s question or your instructor asking what you’d tried helped you see something you’d missed. Now you can give the coordinator a line to put beside the number so everyone on the team know what it means. “Each volunteer counts once, even if they worked more than one shift.”
+
+Before you hand over the report, you ask, “Can we try it on another month while we’re all here?” You can't help but keep tinkering. 
 :::
 
 ::::

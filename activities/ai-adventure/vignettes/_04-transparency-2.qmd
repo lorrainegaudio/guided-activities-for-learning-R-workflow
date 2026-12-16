@@ -217,47 +217,49 @@ Write down the rule and how you checked it.
 
 “This selects the values.” You read it back. That could go under half the code in this notebook.
 
-You look at the quiz scores and the output. The code keeps scores of 80 or higher. There aren’t any 80s in the original list, so the output alone can’t tell you whether an 80 would count. You check the comparison in the code and write two short sentences. “This keeps quiz scores of 80 or higher. I checked the kept scores against the original list.”
+You compare the output with the original quiz scores. The code says to keep scores of 80 or higher, and the original list happens to skip right over 80. You try the rule on three test scores, 79, 80, and 81. R keeps 80 and 81.
 
-You close the laptop in time to eat lunch outside before class. When your instructor reviews the notebook, she can see what you compared to check the output.
+Under the chunk, you write, “This keeps quiz scores of 80 or higher. I tested it with 79, 80, and 81. R kept 80 and 81.”
 
-Later, in Hack-a-Prompt, you get a rule with a different cutoff. You write it in plain English and swap descriptions with your partner. Your partner has only your words to go on.
+You close the laptop in time to eat lunch outside before class. When your instructor reads the memo, she can see exactly how you checked that an 80 counts.
+
+Later, in Hack-a-Prompt, you get a new cutoff of 75. You write the rule in plain English and trade descriptions with your partner. They’ll use your words to write their code.
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You apply the habit you practiced in the previous chapter by writing down what you checked. No change.
+You use the memo-writing habit you practiced in the previous chapter. No change.
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-A short, specific memo gives you time to take a real lunch break before class. A one-point increase.
+A short, specific memo leaves time to eat lunch outside before class. A one-point increase.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-The roll determines how your description works for your partner. No fixed change.
+You trade descriptions and each try to follow the other person’s rule. No fixed change.
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your memo shows your instructor what you compared and how you checked the output. A one-point increase.
+Your memo shows your instructor exactly what you tested and what R returned. A one-point increase.
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-The memo is part of the regular Practice Space. No change.
+No change.
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-Your explanation is used within your assignment and the class exchange. No change.
+No change.
 
 :::
 
@@ -265,7 +267,9 @@ Your explanation is used within your assignment and the class exchange. No chang
 
 ::: {.roll-narrative}
 
-Your partner pauses. “Hang on. If the score is right on the cutoff, do I keep it?” You realize you left that detail out. You clarify the rule, and your partner gets back to work.
+Your partner taps the number you wrote. “Does a 75 count?”
+
+You look at your description again. You put in the cutoff and left out what happens right at it. “Keep 75 and anything higher,” you say. Your partner turns back to their code.
 
 :::
 
@@ -275,13 +279,15 @@ Your partner pauses. “Hang on. If the score is right on the cutoff, do I keep 
 
 ::: {.roll-narrative}
 
-Your partner recreates the selection from your description and shows you what the code does with a value right on the cutoff. “That line told me what to keep.” You move on to comparing your results.
+Your partner turns their laptop toward you. “You wrote ‘75 or higher,’ so I tried 74, 75, and 76. See? The 75 stays in.”
+
+You nod and turn your own screen toward them. The code is identical. There is plenty of time to look at what you did with their rule, too.
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-The detail you included lets your partner carry out their part of the exchange independently and leaves you time to compare results together. An additional one-point increase.
+Your partner can write and check the code from your description. You have time to compare both results together. An additional one-point increase.
 
 :::
 

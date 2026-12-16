@@ -31,13 +31,13 @@ See what else you can make an inline memo do.
 
 ::: {.choice-outcome}
 
-The count appears right where you wanted it. You read the sentence again. “Wait. If R can put the numbers in, can it pick the word that goes after them, too?”
+The count lands right where you wanted it. You read the sentence aloud and stop at the word after the number.
 
-You ask the AI tutor, “My Quarto memo already displays a category count using inline R. Can I use `ifelse()` to make it say ‘observation’ when the count is one and ‘observations’ otherwise? Show me how to use the count I already calculated.”
+> In my Quarto report, I’m writing a memo that uses inline R to show how many observations are in a category. I typed “observations” after the count, so the memo can say “1 observations.” How can I use the count I already calculated to make the word singular when there’s one observation and plural for every other count?
 
-You try it in a practice copy of the report. You render it once with a test count of one and again with a larger count. The word changes when the count does.
+The tutor suggests `ifelse()`. You set up two examples in a practice copy and render it once. The same report shows “1 observation” in one example and “3 observations” in the other. You grin.
 
-You use the conditional in one memo in your actual report and note how the tutor helped. You open the finished HTML and verify that the required results appear correctly. The assignment is ready to submit.
+You add it to one memo in your report and note what the tutor suggested and how you tested it. You open the finished HTML, check the required results, and save it for submission.
 
 :::
 
@@ -81,7 +81,7 @@ Your experiment is about how you word a sentence in your course report. No chang
 
 ::: {.roll-narrative}
 
-“Could I make the whole sentence change?” You try that in your practice copy. Then you wonder if you can do it for every category. A few renders later, you look up and realize you’ve used the time you meant to spend winding down. You still make it to your friend’s birthday party this weekend.
+What should the sentence say if there are zero? You try that in the practice copy, then start wondering what you could do for the other categories. You keep experimenting. Your eyes start to burn. You look up from your screen and realize you’ve used the time you meant to spend winding down the house and getting ready for bed. As you crawl into bed you think, "At least I'm ready for the birthday party this weekend."
 
 :::
 
@@ -97,7 +97,7 @@ Following one idea after another takes time out of your evening. An additional o
 
 ::: {.roll-narrative}
 
-You jot down the next idea and close your laptop. You have time to wind down, and you go to your friend’s birthday party as planned.
+You write “What should it say when the count is zero?” in your notes and close the laptop. You have time to wind down. That weekend, you’re there when your friend blows out the candles.
 
 :::
 

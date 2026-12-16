@@ -81,11 +81,11 @@ The exchange is between you and your instructor.
 
 ::: {.choice-outcome}
 
-You want to finish the task before your break. You look at the result from your last attempt and put what you see in the email.
+The years are right there on the screen. You check the time and start typing, “Which brackets am I supposed to use?” Before you send it, you add what you tried and what came back.
 
-> “I need the `year` values as a vector. I tried `values_transport["year"]`. I can see the years, but R gives me a one-column data frame. What should I compare to figure out which brackets return a vector?”
+> I tried `values_transport["year"]`. I can see the years, and R still shows them in a little table. The task asks for a vector. How can I tell what I got?
 
-Your instructor can suggest a check in her first reply. “Try the single- and double-bracket examples in Names Indexing with that same column. Look at what kind of object each one returns.”
+She points you to Names Indexing. “Try one pair of brackets and then two, using the same column. Run `class()` on both results and see what changes.”
 
 :::
 
@@ -157,13 +157,13 @@ You have time to send the missing details. Your instructor replies while you’r
 
 ::: {.roll-narrative}
 
-Your instructor sends a focused reply, but it comes after your study block. You use part of your break to reopen the notebook and pick up where you left off.
+You’ve closed the notebook for your break when her reply comes in. Now you have something you can test. Before going to bed, you reopen the notebook to set up the two lines side by side. This shouldn't take too long, right?
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-Reopening the notebook after your study block takes part of your planned break. An additional one-point decrease.
+Reopening the notebook after your study block bites into your bedtime routine. An additional one-point decrease.
 
 :::
 
@@ -173,7 +173,7 @@ Reopening the notebook after your study block takes part of your planned break. 
 
 ::: {.roll-narrative}
 
-The first reply gives you a comparison to try while you’re still studying. You can start the check and keep your planned break.
+Her reply comes while you are still working. You set up the two lines side by side. You are able to finish your practice space before closing your laptop for the day.
 
 :::
 

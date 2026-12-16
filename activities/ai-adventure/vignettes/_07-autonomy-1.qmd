@@ -273,17 +273,17 @@ Email your instructor and show what you tried.
 
 ::: {.choice-outcome}
 
-You’ve already downloaded the file twice. Before you try a third time, you open a new email and copy in the line that keeps failing.
+You’ve already downloaded the file twice. Before you try again, you open an email and copy in what you’re seeing.
 
-> “Hi, I’m working on the Chapter 7 Practice Space. `library(readr)` ran, but when I run `dplace_df <- read_csv("Values_Transport_dplace.csv")`, R says the file ‘does not exist in current working directory.’
+> Hi, I’m stuck on the CSV part of the Chapter 7 Practice Space. `library(readr)` runs. When I try `dplace_df <- read_csv("Values_Transport_dplace.csv")`, R says the file doesn’t exist in the current working directory.
 >
-> I downloaded it again and checked the spelling. I can see the CSV in Downloads, and my `.Rmd` is in my course folder. Should I move the CSV into that folder? I’ve attached my notebook and a screenshot of the files.”
+> I downloaded it again and ran `list.files()` in my notebook. I see `chapter7_practice.Rmd` in the list, but I don’t see the CSV. I attached a screenshot of the output. What should I try next?
 
-You send the email, close your laptop, and go meet your friend. The next morning, there’s a reply.
+You send the email, close your laptop, and go meet your friend. The next morning, she replies.
 
-> “Yes, put the CSV in the same folder as your `.Rmd` and run that chunk again. Once it loads, open `dplace_df` and check that you see the columns you expected.”
+> Thanks for sending the file list. R can see your notebook. Check Downloads for the CSV. If you find it there, move it into the same folder as your notebook. Run `list.files()` again. Once the CSV shows up, rerun the import and check that `dplace_df` has the columns you expected.
 
-This time, the data open. In your notebook, you write down where the file was, what you moved, and how you checked the import.
+You find the CSV in Downloads and move it. This time, its name shows up in the list. You rerun the import and see the columns you expected. In your notebook, you write down what you moved and how you checked that it worked.
 
 :::
 
@@ -327,7 +327,7 @@ The work stays in your course notebook.
 
 ::: {.roll-narrative}
 
-When you move on to the Excel file, you run into a different problem. You use part of a separate break to gather the details and follow up with your instructor.
+The Excel import gives you a different error. You read it again and take a screenshot. This time, you know what to send your instructor. Putting the follow-up together takes part of the break you’d planned.
 
 :::
 
@@ -343,7 +343,7 @@ Gathering details about the Excel import and following up takes part of a separa
 
 ::: {.roll-narrative}
 
-You check the Excel file’s location before running the import. You send a brief follow-up showing what loaded and how you checked it. Your instructor can see how you used the earlier advice on a second file.
+Before you import the Excel file, you check where it’s saved. When it loads, you look for the columns you expected. You send a quick reply. “That worked for the CSV. I checked where the Excel file was saved, too. It loaded, and the columns I expected are there.”
 
 :::
 

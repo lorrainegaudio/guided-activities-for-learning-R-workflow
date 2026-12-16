@@ -8,43 +8,73 @@
 
 ::: {.character-description}
 
-You’ve experimented with AI to support your learning in several classes. You’ve found a few uses that seem helpful, and you’re interested in discovering more. You’re still figuring out what works for you. Along the way, you swap ideas with others and share your latest discoveries.
+You used RStudio Cloud in a math class. Once you got figure code to run, you wanted to change one thing and see what happened to the graph. When the result surprised you, you’d turn to a classmate. “Wait, try this.”
+
+You’ve experimented with AI in a few classes, too. Generally, you've used it to explain something to you. You are interested in testing novel ways of using AI.
+
+You can spend a long time on a problem if each try teaches you something. What gets to you is trying again and still having no idea what changed. You like swapping ideas with classmates, especially once you have something you can show them.
 
 :::
 
 ::: {.starting-rationale data-meter="learner"}
 
-You’re relatively comfortable with technology in general and know how to navigate and use your computer system. You used RStudio Cloud in one of your math classes.
+Before your first R class, you open RStudio Cloud to see what you remember. The console is right where you expect it to be. You type a line you remember from math class and smile when it runs. Then you change one number, just to see what happens.
 
 :::
 
 ::: {.starting-rationale data-meter="personalLife"}
 
-Studying sometimes spills into time you hoped to spend on other parts of your life.
+Your running shoes are by the door. You told the group you’d meet them. You check the time and figure you can scan the syllabus for a few minutes.
+
+One line makes you stop. For this course, you’ll install R and RStudio Desktop on your own computer. You decide to see how far you can get before you leave.
+
+By the time you’ve installed both, you want to see if that same line from math class runs on your computer. It does. Then your phone buzzes. “We’re heading out. Are you close?”
+
+“Go ahead,” you type. “I’ll catch up.” You grab your shoes and hurry out the door.
 
 :::
 
 ::: {.starting-rationale data-meter="colleagues"}
 
-You enjoy swapping ideas and working through learning challenges with others.
+On the first day of class, the instructor walks everyone through installing R and RStudio Desktop. You already have RStudio open, so when the student beside you finishes installing R, you point them to the RStudio Desktop download.
+
+They click the link. Nothing happens.
+
+“Mine started right away,” you say. They click again, and you pull your chair closer to see what you might have missed.
 
 :::
 
 ::: {.starting-rationale data-meter="instructor"}
 
-The course is just beginning. Your relationship with your instructor will develop through your work, questions, and communication.
+The instructor stops beside your table. “Show me what happens when you click it.”
+
+Your classmate tries again. The instructor points them to Safari’s download settings. “There it is. Safari’s set to block downloads from this site. Try changing that to Ask.”
+
+This time, Safari asks for permission. Your classmate clicks Allow, and the download starts.
+
+“I would’ve just kept clicking,” you say.
+
+The instructor smiles. “I’ve done that too.”
+
+Next time you get stuck, you think, you could just call her over and show her where it happened.
 
 :::
 
 ::: {.starting-rationale data-meter="university"}
 
-You share an investment in your education with other students, graduates, and the university. There is an established degree reputation associated with your university. What you and your cohort's AI use practices can strengthen or weaken that shared confidence.
+As you leave class, you think about how much has changed since you first tried R in math. You’ve already used AI to write bits of code.
+
+You’re about to spend a semester learning to program. When someone looks at your degree, what will they expect you to be able to do? If AI can write the code, how much programming will you still need to know?
 
 :::
 
 ::: {.starting-rationale data-meter="society"}
 
-The story begins in a community struggling to navigate misinformation online and uncertainty about research integrity. When you and your peers develop data literacy skills, you strengthen society’s ability to combat problematic data science communication. Responsible data use and an ability to explain research help others make sense of the evidence.
+Your phone buzzes as you leave class. A friend has shared a post from a mining company that wants to expand. “Five years of monitoring show no impact on local wells,” the caption says. The chart underneath is almost flat.
+
+“That seems awfully certain,” you think. You zoom in. In small print under the graph, it says “Average across monitoring wells.”
+
+You look at the line again. If the water in one well changed, would you see it here? You wish you knew how to tell whether the graph gives you a fair picture of what was measured.
 
 :::
 

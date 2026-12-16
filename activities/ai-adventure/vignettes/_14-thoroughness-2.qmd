@@ -4,7 +4,7 @@
 
 **Scene 14: The story your graph tells**
 
-You’re at home reviewing your final wildfire report. Of the 10,000 simulated seasons, 2,227 (22.27%) had at least 50 fast-growing ignitions. An ignition counts as fast-growing if it spreads ten kilometres or more in eight hours.
+You’re at home reviewing your final wildfire report. "Of the 10,000 simulated seasons, 2,227 (22.27%) had at least 50 fast-growing ignitions. An ignition counts as fast-growing if it spreads ten kilometres or more in eight hours."
 
 You’ve made a histogram with `ggplot2` and posted your draft on the course discussion board for peer review. A classmate replies under your post:
 
@@ -141,19 +141,23 @@ The revised figure shows the full set of simulated seasons. No additional meter 
 
 ::: {.choice-label}
 
-Put two versions of the graph side by side.
+With AI's help, put two versions of the graph side by side.
 
 :::
 
 ::: {.choice-outcome}
 
-You ask the AI tutor how to make two plots from the same simulation. You make one histogram with all 10,000 seasons and another with only the seasons that reached 50 fast-growing ignitions. You use the same scale so you can compare them.
+You wince when you read the comment. You thought the report was ready. You ask the AI tutor how to put a histogram of all the seasons next to the one you posted, using the same scale.
 
-Side by side, the difference is easy to see. The second graph shows 2,227 seasons and leaves out 7,773. You put the full histogram in your report, mark the cutoff at 50, and check that the caption says what 22.27% counts.
+You run both plots and count the seasons in each. Your original graph shows 2,227. The full one shows all 10,000. Now you can see the 7,773 seasons your classmate went looking for.
 
-You post the revised figure on the discussion board. “Thanks for catching that. I used the AI tutor to help set up a comparison, then checked both plots against the simulation. My first graph only showed the seasons that hit 50. The revised one shows all 10,000.”
+You put the full histogram in your report, mark the cutoff at 50, and check that the caption says what 22.27% counts. Then you post the revised graph.
 
-Your classmate has one more question. “What if you move the cutoff to 40? Does that change how many seasons count toward the total?” You try it on a practice copy.
+> Thanks for catching that. The tutor helped me set up the comparison. I checked both plots against the simulation. My first graph showed only the seasons that reached the cutoff. This one shows all 10,000.
+
+Your classmate replies. “What if the cutoff were 40? Would you still divide by 10,000?”
+
+You open a practice copy to try it.
 
 :::
 
@@ -197,7 +201,7 @@ The revised figure shows all the simulated seasons so readers can see what the 2
 
 ::: {.roll-narrative}
 
-The line on the full graph moves to 40, but the filtered view is still using 50. You set the practice copy aside and submit the report you checked at 50. Working through the extra test takes part of the time you’d set aside to pack.
+The line on the full graph moves to 40. You look over at the second graph. The filter is still set to 50. After tinkering with the code for a bit, you set the practice copy aside and submit the report you checked at 50. When you reach for your bag, you’ve already used some of the time you meant to spend packing.
 
 :::
 

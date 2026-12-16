@@ -254,15 +254,19 @@ Test and improve your own description with the AI tutor.
 
 ::: {.choice-outcome}
 
-You first write a description yourself. You give only that description to the AI tutor, keeping the original code out of the conversation.
+Your partner is ready to trade but you want to make sure it is perfect. You send the description to the AI tutor.
 
-You ask:
+> I’m doing a class activity called Hack-A-Prompt. My partner will try to recreate a piece of R code using only my written description. I’ve included my draft below. Read it as if you were my partner. Tell me what you’d do to the data, what you’d expect the finished table to show, and where you’d have to guess. Suggest clearer wording in plain English.
+>
+> My draft: Label stars by surface temperature. Below 4,000 K is Cool, 4,000 through 7,500 K is Warm, and above 7,500 K is Hot. Show Betelgeuse, the Sun, and Sirius A from coolest to hottest.
 
-> “Using only this description, explain what you would create. Where would you need clarification? Give me feedback on how clearly and precisely I’m communicating. How could I make the wording sound more polished?”
+The tutor reads your draft as saying to replace the temperatures with labels. You look back at the example and add a sentence. “Keep the original temperatures. Put the labels in a new column.” You keep some of the tutor’s wording.
 
-You compare the tutor’s interpretation with the assigned code. You clarify that your partner should keep the original temperatures and put the labels in a separate column. You keep some of the suggested phrasing and identify the AI assistance when you trade.
+“Ready?” your partner asks.
 
-You focus on making the description sound smart and ready for your partner rather than pursuing the underlying conceptual question. The checked description communicates the task, but this route does not develop new understanding of the unfamiliar part.
+You glance at the code. You can say what the finished table should look like. You still wonder which part tells R to make a new column.
+
+“Ready,” you say. “I wrote a draft explanation then asked the tutor how to improve on its wording.”
 
 :::
 
@@ -306,7 +310,9 @@ You check what the description communicates and identify the assistance used to 
 
 ::: {.roll-narrative}
 
-Your partner is frustrated by the AI-polished wording. “I wanted to hear how you would explain it,” they say. Although the description began as your draft, the AI contribution makes them feel that the exchange is less personal and less useful for understanding one another’s thinking.
+Your partner is frustrated by the AI-polished wording. “I wanted to hear how you would explain it,” they say. “I don't want to use AI slope.”
+
+Although the description began as your draft, the AI contribution makes them feel that the exchange is less authentic.
 
 :::
 
@@ -322,7 +328,7 @@ A disagreement about the role of AI-polished wording strains the peer exchange. 
 
 ::: {.roll-narrative}
 
-Your partner accepts the disclosed use of AI feedback and works from the revised description. No additional relationship consequence occurs in this event.
+Your partner accepts the disclosed use of AI feedback and works from the revised description. “Okay,” your partner says. “I’ll keep the temperatures and add a column for the labels.” They turn back to R, and you pull their description toward you. No additional relationship consequence occurs in this event.
 
 :::
 
