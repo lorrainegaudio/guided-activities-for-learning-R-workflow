@@ -12,6 +12,17 @@
     Object.keys(b).length === config.meters.length &&
     config.meters.every(meter => a[meter.id] === b[meter.id]);
 
+  const facesForCharacter = (outcome, characterId) =>
+    outcome.facesByCharacter?.[characterId] ?? outcome.faces;
+
+  function fixedOutcomeForCharacter(choice, characterId) {
+    const variants = choice.fixedByCharacter;
+    if (variants && Object.hasOwn(variants, characterId)) {
+      return {effects: variants[characterId].effects, characterId};
+    }
+    return {effects: choice.effects, characterId: null};
+  }
+
   function validateConfig(config) {
     if (!config || !Array.isArray(config.meters) || !config.meters.length) fail("The meter settings are missing.");
     if (!(Number.isInteger(config.minScore) && Number.isInteger(config.maxScore) && config.maxScore > config.minScore)) fail("The score range is invalid.");
@@ -49,23 +60,43 @@
         if (!choice.id || choiceIds.has(choice.id)) fail("Choice identifiers must be unique within a vignette.");
         choiceIds.add(choice.id);
         checkEffects(choice.effects);
+        const variants = choice.fixedByCharacter;
+        if (variants !== undefined) {
+          if (!variants || typeof variants !== "object" || Array.isArray(variants)) fail("Character-specific fixed outcomes must be a mapping.");
+          Object.entries(variants).forEach(([characterId, variant]) => {
+            if (!characterIds.has(characterId)) fail("A fixed outcome names an unknown character.");
+            checkEffects(variant?.effects);
+          });
+        }
         if (choice.dice) {
           const dice = choice.dice;
           if (!Number.isInteger(dice.sides) || dice.sides < 2 || dice.sides > 100) fail("A die needs between two and one hundred sides.");
           if (!Array.isArray(dice.outcomes) || !dice.outcomes.length) fail("A dice event needs outcomes.");
-          const faces = new Set();
           const results = new Set();
+          function checkFaces(faces) {
+            if (!Array.isArray(faces) || faces.some(face => !Number.isInteger(face) || face < 1 || face > dice.sides) ||
+                new Set(faces).size !== faces.length) fail("A die has an invalid or repeated face.");
+          }
           dice.outcomes.forEach(outcome => {
             if (!outcome.id || results.has(outcome.id)) fail("Dice result identifiers must be unique.");
             results.add(outcome.id);
             checkEffects(outcome.effects);
-            if (!Array.isArray(outcome.faces) || !outcome.faces.length) fail("A dice result needs at least one face.");
-            outcome.faces.forEach(face => {
-              if (!Number.isInteger(face) || face < 1 || face > dice.sides || faces.has(face)) fail("A die has an invalid or repeated face.");
-              faces.add(face);
-            });
+            checkFaces(outcome.faces);
+            if (outcome.facesByCharacter !== undefined) {
+              const overrides = outcome.facesByCharacter;
+              if (!overrides || typeof overrides !== "object" || Array.isArray(overrides)) fail("Character-specific die faces must be a mapping.");
+              Object.entries(overrides).forEach(([characterId, faces]) => {
+                if (!characterIds.has(characterId)) fail("A die face override names an unknown character.");
+                checkFaces(faces);
+              });
+            }
           });
-          if (faces.size !== dice.sides) fail("Every die face must lead to exactly one outcome.");
+          characterIds.forEach(characterId => {
+            const faces = dice.outcomes.flatMap(outcome => facesForCharacter(outcome, characterId));
+            if (faces.length !== dice.sides || new Set(faces).size !== dice.sides) {
+              fail("Every die face must lead to exactly one outcome for " + characterId + ".");
+            }
+          });
         }
       });
     });
@@ -106,7 +137,8 @@
     if (!choice) fail("This choice does not exist.");
     const next = copy(state);
     next.history.push({vignetteId: vignette.id, choiceId: choice.id, roll: null});
-    next.stats = applyEffects(config, state.stats, choice.effects);
+    const fixedOutcome = fixedOutcomeForCharacter(choice, state.character);
+    next.stats = applyEffects(config, state.stats, fixedOutcome.effects);
     next.phase = choice.dice ? "roll" : "feedback";
     next.updatedAt = timestamp(now);
     return next;
@@ -118,7 +150,7 @@
     const entry = state.history[state.history.length - 1];
     const choice = vignette.choices.find(item => item.id === entry.choiceId);
     if (entry.roll || !choice.dice || !Number.isInteger(face)) fail("This dice event cannot be rolled again.");
-    const outcome = choice.dice.outcomes.find(item => item.faces.includes(face));
+    const outcome = choice.dice.outcomes.find(item => facesForCharacter(item, state.character).includes(face));
     if (!outcome) fail("The rolled face is out of range.");
     const next = copy(state);
     next.history[next.history.length - 1].roll = {face, outcomeId: outcome.id};
@@ -186,10 +218,11 @@
       const vignette = config.vignettes[position];
       const choice = vignette.choices.find(item => item.id === entry.choiceId);
       const before = copy(stats);
-      const fixedAfter = applyEffects(config, before, choice.effects);
+      const fixedOutcome = fixedOutcomeForCharacter(choice, state.character);
+      const fixedAfter = applyEffects(config, before, fixedOutcome.effects);
       const outcome = entry.roll ? choice.dice.outcomes.find(item => item.id === entry.roll.outcomeId) : null;
       const rollAfter = outcome ? applyEffects(config, fixedAfter, outcome.effects) : fixedAfter;
-      if (position === target) return {entry, vignette, choice, outcome, before, fixedAfter, rollAfter};
+      if (position === target) return {entry, vignette, choice, fixedOutcome, outcome, before, fixedAfter, rollAfter};
       stats = rollAfter;
     }
   }
@@ -233,6 +266,8 @@
       });
     });
     let config;
+    let epilogueRules;
+    let epiloguePreview = null;
     let state;
     let persistence = false;
     let storage;
@@ -281,16 +316,31 @@
     function choiceSource(vignetteId, choiceId) {
       return Array.from(vignetteSource(vignetteId).querySelectorAll(".choice-source")).find(node => node.dataset.choice === choiceId);
     }
+    function fixedSource(choiceNode, fixedOutcome) {
+      if (!fixedOutcome.characterId) return choiceNode;
+      return Array.from(choiceNode.querySelectorAll(".fixed-outcome-source"))
+        .find(node => node.dataset.character === fixedOutcome.characterId);
+    }
+    function fixedNarrative(container) {
+      return Array.from(container.querySelectorAll(".choice-outcome")).find(node =>
+        (node.closest(".fixed-outcome-source") ?? container) === container);
+    }
     function rollSource(choiceNode, outcomeId) {
       return Array.from(choiceNode.querySelectorAll(".dice-outcome-source")).find(node => node.dataset.result === outcomeId);
     }
     function rationale(container, meterId, excludeRolls) {
       return Array.from(container.querySelectorAll(".effect-rationale")).find(node =>
-        node.dataset.meter === meterId && (!excludeRolls || !node.closest(".dice-outcome-source")));
+        node.dataset.meter === meterId && (!excludeRolls ||
+          (!node.closest(".dice-outcome-source") && (node.closest(".fixed-outcome-source") ?? container) === container)));
     }
     function assertContent() {
       ["welcome-source", "starting-point-source", "conclusion-source"].forEach(id => {
         if (!source.querySelector("#" + id)) fail("Missing authored content: " + id);
+      });
+      epilogueRules.profiles.forEach(profile => {
+        const passages = Array.from(source.querySelectorAll(".epilogue-source"))
+          .filter(node => node.dataset.epilogue === profile.id);
+        if (passages.length !== 1 || !passages[0].querySelector(".epilogue-title") || !passages[0].querySelector(".epilogue-passage")) fail("An epilogue passage is missing or duplicated: " + profile.id);
       });
       config.characters.forEach(character => {
         const node = characterSource(character.id);
@@ -304,9 +354,23 @@
         if (!node || !node.querySelector(".vignette-story")) fail("A vignette story is missing.");
         vignette.choices.forEach(choice => {
           const choiceNode = choiceSource(vignette.id, choice.id);
-          if (!choiceNode || !choiceNode.querySelector(".choice-label") || !choiceNode.querySelector(".choice-outcome")) fail("A choice or outcome is missing.");
-          config.meters.forEach(meter => {
-            if (choice.effects[meter.id] && !rationale(choiceNode, meter.id, true)) fail("A changed score needs an authored explanation.");
+          if (!choiceNode || !choiceNode.querySelector(".choice-label")) fail("A choice label is missing.");
+          function checkFixedContent(content, effects) {
+            if (!fixedNarrative(content)) fail("A fixed outcome is missing.");
+            config.meters.forEach(meter => {
+              if (effects[meter.id] && !rationale(content, meter.id, true)) fail("A changed score needs an authored explanation.");
+            });
+          }
+          checkFixedContent(choiceNode, choice.effects);
+          const variantNodes = Array.from(choiceNode.querySelectorAll(".fixed-outcome-source"));
+          const variantIds = Object.keys(choice.fixedByCharacter ?? {});
+          if (variantNodes.length !== variantIds.length || variantIds.some(characterId =>
+            variantNodes.filter(variant => variant.dataset.character === characterId).length !== 1)) {
+            fail("Character-specific fixed outcomes must have matching authored content.");
+          }
+          variantIds.forEach(characterId => {
+            const fixedOutcome = fixedOutcomeForCharacter(choice, characterId);
+            checkFixedContent(fixedSource(choiceNode, fixedOutcome), fixedOutcome.effects);
           });
           if (choice.dice) choice.dice.outcomes.forEach(outcome => {
             const resultNode = rollSource(choiceNode, outcome.id);
@@ -344,8 +408,8 @@
     }
     function renderHeader() {
       if (!pageTitle) return;
-      const playing = Boolean(state.character);
-      pageTitle.textContent = playing ? "Your relationships" : originalTitle;
+      const playing = Boolean(state.character || epiloguePreview);
+      pageTitle.textContent = epiloguePreview || state.phase === "conclusion" ? originalTitle : playing ? "Your relationships" : originalTitle;
       pageHeader.classList.toggle("is-playing", playing);
       if (pageSubtitle) pageSubtitle.hidden = playing;
     }
@@ -355,7 +419,7 @@
     }
     function initializeHelpPopovers() {
       const definitions = [
-        ...stage.querySelectorAll(".adventure-stakeholder-tile"),
+        ...stage.querySelectorAll(".adventure-stakeholder-tile, .adventure-meter"),
         ...meterRegion.querySelectorAll(".adventure-meter")
       ].map(tile => ({
         trigger: tile.querySelector(".adventure-stakeholder-trigger"),
@@ -734,55 +798,68 @@
       render(true);
       if (message) announce(message);
     }
+    function relationshipMeter(meter, scores, baseline) {
+      const colors = config.meterColors || {amberFrom: 35, greenFrom: 70};
+      const card = el("section", "section-card adventure-meter");
+      const label = el("h3", "adventure-meter-label", meter.label);
+      label.id = "adventure-meter-label-" + meter.id;
+      let detail;
+      // Reuse the landing-page definition, including its citations.
+      const sourceTile = Array.from(source.querySelectorAll(".adventure-stakeholder-tile"))
+        .find(tile => tile.dataset.meter === meter.id);
+      const sourceDetail = sourceTile && sourceTile.querySelector(".stakeholder-detail");
+      if (sourceDetail) {
+        const trigger = el("button", "adventure-stakeholder-trigger");
+        trigger.type = "button";
+        trigger.setAttribute("aria-expanded", "false");
+        const name = el("span", "adventure-help-name", meter.label);
+        const info = el("span", "adventure-info-mark", "ⓘ");
+        info.setAttribute("aria-hidden", "true");
+        trigger.append(name, info);
+        label.replaceChildren(trigger);
+        detail = cloneContent(sourceDetail);
+        detail.classList.add("stakeholder-detail");
+        detail.hidden = true;
+      }
+      const description = el("p", "adventure-meter-description", meter.description);
+      description.id = "adventure-meter-description-" + meter.id;
+      const value = percentage(config, scores[meter.id]);
+      const number = el("p", "adventure-meter-value", value + "%");
+      let delta;
+      if (baseline) {
+        const start = percentage(config, baseline[meter.id]);
+        delta = el("p", "adventure-meter-delta");
+        delta.id = "adventure-meter-delta-" + meter.id;
+        delta.append(el("span", "adventure-meter-delta-number", signed(value - start)),
+          el("span", "adventure-meter-delta-caption", "percentage points from baseline"));
+        number.className = "adventure-meter-baseline";
+        number.textContent = "Start " + start + "% · Final " + value + "%";
+      }
+      const track = el("div", "adventure-meter-track");
+      track.setAttribute("role", "meter");
+      // Keep the meter's name independent of its "About" help button.
+      track.setAttribute("aria-label", meter.label);
+      track.setAttribute("aria-describedby", description.id + (delta ? " " + delta.id : ""));
+      track.setAttribute("aria-valuemin", "0");
+      track.setAttribute("aria-valuemax", "100");
+      track.setAttribute("aria-valuenow", String(value));
+      track.setAttribute("aria-valuetext", value + " percent");
+      const fill = el("span", "adventure-meter-fill");
+      fill.dataset.band = value >= colors.greenFrom ? "green" : value >= colors.amberFrom ? "amber" : "red";
+      fill.style.width = value + "%";
+      track.append(fill);
+      card.append(label);
+      if (delta) card.append(delta, number, description, track);
+      else card.append(description, number, track);
+      if (detail) card.append(detail);
+      return card;
+    }
     function renderMeters() {
       meterRegion.replaceChildren();
-      meterRegion.hidden = !state.character;
-      if (!state.character) return;
-      const colors = config.meterColors || {amberFrom: 35, greenFrom: 70};
+      meterRegion.hidden = !state.character || state.phase === "conclusion" || Boolean(epiloguePreview);
+      if (meterRegion.hidden) return;
       if (!pageTitle) meterRegion.append(el("h2", "adventure-meters-title", "Your relationships"));
-      config.meters.forEach(meter => {
-        const card = el("section", "section-card adventure-meter");
-        const label = el("h3", "adventure-meter-label", meter.label);
-        label.id = "adventure-meter-label-" + meter.id;
-        let detail;
-        // Reuse the landing-page definition, including its citations.
-        const sourceTile = Array.from(source.querySelectorAll(".adventure-stakeholder-tile"))
-          .find(tile => tile.dataset.meter === meter.id);
-        const sourceDetail = sourceTile && sourceTile.querySelector(".stakeholder-detail");
-        if (sourceDetail) {
-          const trigger = el("button", "adventure-stakeholder-trigger");
-          trigger.type = "button";
-          trigger.setAttribute("aria-expanded", "false");
-          const name = el("span", "adventure-help-name", meter.label);
-          const info = el("span", "adventure-info-mark", "ⓘ");
-          info.setAttribute("aria-hidden", "true");
-          trigger.append(name, info);
-          label.replaceChildren(trigger);
-          detail = cloneContent(sourceDetail);
-          detail.classList.add("stakeholder-detail");
-          detail.hidden = true;
-        }
-        const description = el("p", "adventure-meter-description", meter.description);
-        description.id = "adventure-meter-description-" + meter.id;
-        const value = percentage(config, state.stats[meter.id]);
-        const number = el("p", "adventure-meter-value", value + "%");
-        const track = el("div", "adventure-meter-track");
-        track.setAttribute("role", "meter");
-        // Keep the meter's name independent of its "About" help button.
-        track.setAttribute("aria-label", meter.label);
-        track.setAttribute("aria-describedby", description.id);
-        track.setAttribute("aria-valuemin", "0");
-        track.setAttribute("aria-valuemax", "100");
-        track.setAttribute("aria-valuenow", String(value));
-        track.setAttribute("aria-valuetext", value + " percent");
-        const fill = el("span", "adventure-meter-fill");
-        fill.dataset.band = value >= colors.greenFrom ? "green" : value >= colors.amberFrom ? "amber" : "red";
-        fill.style.width = value + "%";
-        track.append(fill);
-        card.append(label, description, number, track);
-        if (detail) card.append(detail);
-        meterRegion.append(card);
-      });
+      config.meters.forEach(meter => meterRegion.append(relationshipMeter(meter, state.stats)));
     }
     function renderWelcome() {
       const title = heading("Your journey begins");
@@ -903,17 +980,19 @@
       return wrapper;
     }
     function decisionResultTable(details, choiceNode) {
-      const {choice, outcome, before, fixedAfter, rollAfter} = details;
-      if (!outcome) return effectTable(before, fixedAfter, choice.effects, choiceNode, false, "Changes from your decision");
+      const {fixedOutcome, outcome, before, fixedAfter, rollAfter} = details;
+      const fixedNode = fixedSource(choiceNode, fixedOutcome);
+      const fixedEffects = fixedOutcome.effects;
+      if (!outcome) return effectTable(before, fixedAfter, fixedEffects, fixedNode, false, "Changes from your decision");
       const resultNode = rollSource(choiceNode, outcome.id);
       function explanationFor(meter) {
         const explanation = el("div");
-        const fixedReason = rationale(choiceNode, meter.id, true);
+        const fixedReason = rationale(fixedNode, meter.id, true);
         const rollReason = rationale(resultNode, meter.id, false);
         // An outcome-specific explanation replaces a zero-effect base reason,
         // which may still ask the player to roll. Nonzero base effects keep
         // their own reason even if a later dice effect cancels their movement.
-        const includeFixed = fixedReason && ((choice.effects[meter.id] || 0) !== 0 || !rollReason);
+        const includeFixed = fixedReason && ((fixedEffects[meter.id] || 0) !== 0 || !rollReason);
         if (includeFixed) {
           if (rollReason) explanation.append(el("p", "adventure-reason-label", "Your choice:"));
           explanation.append(cloneContent(fixedReason));
@@ -925,7 +1004,7 @@
         if (!explanation.hasChildNodes()) explanation.append(el("p", "", "No change to this relationship."));
         // Limits apply in sequence, once for the choice and once for the roll.
         // A summed requested effect cannot explain clipping at either step.
-        [["Your choice", before, fixedAfter, choice.effects],
+        [["Your choice", before, fixedAfter, fixedEffects],
           ["The dice result", fixedAfter, rollAfter, outcome.effects]].forEach(([label, start, end, effects]) => {
           const planned = (effects[meter.id] || 0) * 100 / (config.maxScore - config.minScore);
           const actual = percentage(config, end[meter.id]) - percentage(config, start[meter.id]);
@@ -951,7 +1030,7 @@
     }
     function renderFeedback() {
       const details = getDecisionBreakdown(config, state);
-      const {entry, vignette, choice, outcome} = details;
+      const {entry, vignette, choice, fixedOutcome, outcome} = details;
       const node = vignetteSource(vignette.id);
       const choiceNode = choiceSource(vignette.id, choice.id);
       progress(vignette);
@@ -963,8 +1042,8 @@
         const feedback = el("section", "section-card adventure-feedback");
         feedback.append(el("h3", "", "Decision recorded"));
         feedback.append(el("p", "adventure-selected-choice", choiceNode.querySelector(".choice-label").textContent.trim()));
-        feedback.append(cloneContent(choiceNode, ".choice-outcome"));
-        addNarration(feedback, vignette.id, "outcome-" + choice.id, "Listen to this outcome");
+        feedback.append(cloneContent(fixedNarrative(fixedSource(choiceNode, fixedOutcome))));
+        if (!fixedOutcome.characterId) addNarration(feedback, vignette.id, "outcome-" + choice.id, "Listen to this outcome");
         stage.append(feedback);
         finalPanel = feedback;
       }
@@ -1010,22 +1089,80 @@
       }
       return title;
     }
-    function renderConclusion() {
-      const character = config.characters.find(item => item.id === state.character);
-      const title = heading("Your adventure: the conclusion");
-      stage.append(el("p", "adventure-progress", character.label + " · " + state.history.length + " decisions completed"));
-      stage.append(cloneContent(source.querySelector("#conclusion-source")));
-      const grid = el("div", "adventure-grid adventure-ending-grid");
-      config.meters.forEach(meter => {
-        const card = el("section", "section-card adventure-panel");
-        const start = percentage(config, character.starts[meter.id]);
-        const end = percentage(config, state.stats[meter.id]);
-        card.append(el("h3", "", meter.label + ": " + end + "%"));
-        card.append(el("p", "", "Started at " + start + "%. Finished at " + end + "%. " + (end === start ? "No net change." : "Net change: " + signed(end - start) + " percentage points.")));
-        card.append(el("p", "", meter.description));
-        grid.append(card);
+    function epilogueSource(id) {
+      return Array.from(source.querySelectorAll(".epilogue-source")).find(node => node.dataset.epilogue === id);
+    }
+    function epilogueTitle(id) {
+      return epilogueSource(id).querySelector(".epilogue-title").textContent.trim();
+    }
+    function previewControls() {
+      const panel = el("section", "section-card adventure-preview-panel");
+      panel.append(el("h2", "", "Local epilogue preview"),
+        el("p", "", "Sample scores only. This preview does not read or change your saved journey."));
+      const sampleLabel = el("label", "", "Sample scores");
+      const samples = el("select"); samples.id = "epilogue-preview-sample";
+      sampleLabel.htmlFor = samples.id;
+      epilogueRules.samples.forEach(sample => {
+        const option = el("option", "", sample.label); option.value = sample.id;
+        option.selected = sample.id === epiloguePreview.sampleId; samples.append(option);
       });
-      stage.append(grid);
+      const baselineLabel = el("label", "", "Starting baseline (display only)");
+      const baselines = el("select"); baselines.id = "epilogue-preview-baseline";
+      baselineLabel.htmlFor = baselines.id;
+      config.characters.forEach(character => {
+        const option = el("option", "", character.label); option.value = character.id;
+        option.selected = character.id === epiloguePreview.characterId; baselines.append(option);
+      });
+      function refreshPreview() {
+        const url = new global.URL(global.location.href);
+        url.searchParams.set("sample", epiloguePreview.sampleId);
+        url.searchParams.set("baseline", epiloguePreview.characterId);
+        global.history.replaceState(null, "", url);
+        render(true);
+      }
+      samples.addEventListener("change", () => {
+        const selected = epilogueRules.samples.find(sample => sample.id === samples.value);
+        epiloguePreview.sampleId = selected.id;
+        epiloguePreview.characterId = selected.baselineCharacter;
+        refreshPreview();
+      });
+      baselines.addEventListener("change", () => { epiloguePreview.characterId = baselines.value; refreshPreview(); });
+      panel.append(sampleLabel, samples, baselineLabel, baselines);
+      const exit = el("a", "adventure-button adventure-button-secondary", "Return to game");
+      exit.href = global.location.pathname; panel.append(exit); stage.append(panel);
+    }
+    function renderConclusion() {
+      const sample = epiloguePreview && epilogueRules.samples.find(item => item.id === epiloguePreview.sampleId);
+      const characterId = epiloguePreview ? epiloguePreview.characterId : state.character;
+      const character = config.characters.find(item => item.id === characterId);
+      const scores = sample ? sample.finalScores : state.stats;
+      // Only the six final scores enter selection. Baseline and history are display information.
+      const ranking = global.AdventureEpilogues.rankEndings(scores, epilogueRules);
+      const selected = ranking[0];
+      root.dataset.epilogue = selected.id;
+      if (epiloguePreview) previewControls();
+      const title = heading("Epilogue");
+      stage.append(el("p", "adventure-progress", sample ? "Sample scores · Baseline: " + character.label :
+        character.label + " · " + state.history.length + " decisions completed"));
+      const panel = el("section", "section-card adventure-panel adventure-epilogue-panel");
+      panel.dataset.epilogue = selected.id;
+      panel.append(el("h3", "adventure-epilogue-title", epilogueTitle(selected.id)),
+        cloneContent(epilogueSource(selected.id), ".epilogue-passage"));
+      stage.append(panel);
+      if (sample) {
+        const ties = ranking.filter(item => item.mismatch === selected.mismatch);
+        const diagnostic = el("p", "adventure-preview-diagnostic"); diagnostic.setAttribute("role", "status");
+        diagnostic.textContent = "Selected: " + epilogueTitle(selected.id) + ". " +
+          (sample.expectedEndingId === selected.id ? "Matches the sample expectation. " : "The edited rules differ from this sample's expected result. ") +
+          (ties.length > 1 ? "Equal match: " + ties.map(item => epilogueTitle(item.id)).join(" / ") + ". Fixed tie order selects the passage above." : "One closest profile.");
+        stage.append(diagnostic);
+      }
+      stage.append(cloneContent(source.querySelector("#conclusion-source"), ".conclusion-intro"));
+      const grid = el("div", "adventure-ending-meters");
+      grid.setAttribute("aria-label", "Final relationships and change from baseline");
+      config.meters.forEach(meter => grid.append(relationshipMeter(meter, scores, character.starts)));
+      stage.append(grid, cloneContent(source.querySelector("#conclusion-source"), ".conclusion-reflection"));
+      if (!sample) {
       const history = el("details", "adventure-history");
       history.append(el("summary", "", "Review your recorded decisions"));
       const list = el("ol");
@@ -1041,6 +1178,7 @@
         item.append(explanation); list.append(item);
       });
       history.append(list); stage.append(history);
+      } else stage.append(el("p", "adventure-preview-history", "Decision history is available after a played journey; sample scores do not create decisions."));
       const returnLink = el("a", "adventure-button", "Return to book");
       returnLink.href = config.bookHref;
       stage.append(returnLink);
@@ -1055,12 +1193,13 @@
       renderMeters();
       stage.replaceChildren();
       let title;
-      if (state.phase === "welcome") title = renderWelcome();
+      if (epiloguePreview) title = renderConclusion();
+      else if (state.phase === "welcome") title = renderWelcome();
       else if (state.phase === "starting") title = renderStarting();
       else if (state.phase === "choice") title = renderChoice();
       else if (state.phase === "roll" || state.phase === "feedback") title = renderFeedback();
       else title = renderConclusion();
-      root.dataset.phase = state.phase;
+      root.dataset.phase = epiloguePreview ? "conclusion" : state.phase;
       initializeHelpPopovers();
       if (shouldFocus) {
         title.focus({preventScroll: true});
@@ -1075,13 +1214,40 @@
     try {
       if (!source || !stage || !meterRegion || !live || !saveControl || !storageStatus) fail("The game interface is incomplete.");
       config = JSON.parse(document.getElementById("adventure-config").textContent);
+      epilogueRules = JSON.parse(document.getElementById("adventure-epilogue-config").textContent);
       validateConfig(config);
+      if (!global.AdventureEpilogues) fail("The epilogue matcher could not load.");
+      global.AdventureEpilogues.validateRules(epilogueRules);
+      if (epilogueRules.scoreMin !== config.minScore || epilogueRules.scoreMax !== config.maxScore) fail("The epilogue score bounds disagree with the game.");
       assertContent();
       initializeHeader();
       try {
         const narrationConfig = document.getElementById("adventure-narration-config");
         narrationUrls = narrationConfig ? JSON.parse(narrationConfig.textContent) : {};
       } catch (_) { narrationUrls = {}; }
+      const query = new global.URLSearchParams(global.location.search);
+      if (["localhost", "127.0.0.1", "[::1]"].includes(global.location.hostname) && query.get("preview") === "epilogues") {
+        if (!Array.isArray(epilogueRules.samples) || !epilogueRules.samples.length) fail("No epilogue preview samples are configured.");
+        epilogueRules.samples.forEach(sample => {
+          global.AdventureEpilogues.selectEnding(sample.finalScores, epilogueRules);
+          if (!config.characters.some(character => character.id === sample.baselineCharacter)) fail("A preview baseline character is invalid.");
+        });
+        const sample = epilogueRules.samples.find(item => item.id === query.get("sample")) || epilogueRules.samples[0];
+        const characterId = config.characters.some(item => item.id === query.get("baseline")) ? query.get("baseline") : sample.baselineCharacter;
+        epiloguePreview = {sampleId: sample.id, characterId};
+        state = createInitialState(config);
+        // Preview bypasses all browser-storage reads, writes, restores, and preference changes.
+        storageStatus.textContent = "Local epilogue preview. Saved progress is not read or changed.";
+        document.getElementById("sound-effects-summary").hidden = true;
+        saveControl.checked = false; saveControl.disabled = true;
+        saveControl.closest(".adventure-save-controls").hidden = true;
+        if (soundControl) {
+          soundControl.checked = false; soundControl.disabled = true;
+          soundControl.closest(".adventure-sound-controls").hidden = true;
+        }
+        render(false); source.hidden = true; root.classList.add("adventure-ready");
+        return;
+      }
       const preferences = readControlPreferences();
       persistence = preferences.save;
       state = createInitialState(config);
