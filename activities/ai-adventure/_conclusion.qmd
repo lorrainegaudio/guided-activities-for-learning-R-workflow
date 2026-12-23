@@ -6,6 +6,19 @@ Your final relationships reflect the choices and chance events in this run.
 
 :::
 
+::: {.conclusion-fireside}
+
+```{=html}
+<div class="adventure-closing-text">
+<h3>Return to the fireside</h3>
+<p>When we sat down here by the fire, we talked about where a class fits into your life. I keep thinking about how many people had a stake in what you learned. Some of them hadn’t even met you yet.</p>
+</div>
+```
+
+`r if (is.character(adventure_image_slots[["closing-storyteller"]]$file) && file.exists(adventure_image_slots[["closing-storyteller"]]$file)) adventure_image("closing-storyteller") else ""`
+
+:::
+
 ::: {.conclusion-reflection}
 
 ```{=html}

@@ -250,6 +250,42 @@ slots:
     generation_prompt: ""
     approved_on: ""
 
+  opening-storyteller:
+    file: "images/opening/storyteller.png"
+    alt: "A smiling, gray-haired storyteller holds an open book beside a glowing library fireplace, with an empty armchair waiting nearby."
+    credit: "AI-generated artwork created in ChatGPT with art direction and approval by Lorraine Gaudio."
+    generation_prompt: |-
+      Original generation prompt (style references: images/stakeholders/learner.png and images/stakeholders/personal-life.png):
+      Use case: illustration-story. Create a single new opening illustration for Human-Centered AI Adventure, an educational RPG. The first spoken words are “I saved you a chair by the fire.” Convey those words visually; do not print them. The two supplied approved illustrations are STYLE references only, not character or composition references. Match their softly painted, slightly stylized natural human proportions, richly textured visible brushwork, softened edges, selective focal detail, warmly illuminated contemporary surroundings, honey wood, amber, sage, muted teal, cream and slate colors. Avoid photographic realism.
+
+      A MAN is the storyteller, a completely new character outside the student's story. He is seated comfortably in a deep upholstered armchair in a beautiful, much-loved personal library beside a glowing hearth. He has just looked up from a substantial open book resting across his lap and makes natural direct eye contact with the viewer. A warm, knowing, subtly mischievous smile conveys genuine delight at our arrival. An approachable, intellectually curious mature man with expressive brown eyes, neat short salt-and-pepper hair, warm medium-brown complexion, simple understated reading glasses, clean-shaven face, softly textured moss-green cardigan over a cream casual collared shirt, comfortable dark trousers. Contemporary quiet academic clothing. He must look distinct from the people in the reference images. One anatomically natural hand rests on the open book pages to keep his place; his other hand rests comfortably on his chair's armrest, with believable relaxed posture.
+
+      A SECOND armchair is clearly empty and inviting, angled towards him; the viewer should immediately recognize this as the seat he saved for us. The chair seat is unobstructed. A glowing fireplace is visible between or behind the chairs, comfortably separated from the upholstery. Floor-to-ceiling wooden bookshelves hold varied well-loved books with no readable titles. A small wooden side table supports a ceramic mug and a couple of well-loved books. A window reveals cool slate-blue early evening light. Warm amber firelight softens the rich wood, deep greens, and warm rug. The subtle enchantment arises solely from the real-world setting, the book, the expressive storyteller, and inviting light. No costumes, overt magic, floating objects, or other people.
+
+      Landscape 3:2 composition, a cozy medium-wide eye-level view as if the viewer has just arrived. Storyteller's face and direct gaze are the main focal point, open book beautifully legible as a shape; the fireplace and the full empty chair are equally unmistakable at small game display size. Do not zoom so far out that the man's expression is lost. No lettering, captions, readable text (including on the book), labels, logos, or interface elements. One harmonious painterly illustration, full bleed.
+
+      Revision 1 (the original opening draft and images/scenes/08-autonomy-2.png as facial likeness reference):
+      Edit image 1, the male storyteller seated beside the library fireplace. Keep the image's composition, size and framing, exact seated pose and warm knowing smile, direct eye contact with the viewer, cardigan and collared shirt, hands, open book, empty chair, fireplace, lighting, bookshelves, plants, window, side table and every other scene detail. Change ONLY the storyteller's facial features and hair to more closely resemble the man reading a newspaper in image 2, the family kitchen scene. Give the storyteller that reference man's softly wavy, slightly fuller salt-and-pepper hairstyle, well-groomed salt-and-pepper short full beard and mustache, dark eyebrows, facial structure, complexion and rectangular glasses. Keep his inviting smile and eyes directed at the viewer, not looking down at the book. The second image is a facial likeness reference only. Preserve the original illustration's soft painterly RPG art style, lighting and color palette, and other contents. No text, no other people.
+    approved_on: "2026-12-23"
+
+  closing-storyteller:
+    file: "images/closing/storyteller.png"
+    alt: "Michael looks toward the listener with a hand resting on a closed book beside the low library fire. An empty armchair sits nearby."
+    credit: "AI-generated artwork created in ChatGPT with art direction and approval by Lorraine Gaudio."
+    generation_prompt: |-
+      Generation prompt (direct visual reference: approved images/opening/storyteller.png):
+      Edit the supplied approved opening illustration of Michael, the male fireside storyteller, to create the closing illustration for the same educational adventure. Use it as the exact visual base, not merely as general style inspiration. The closing should look as though we returned to precisely the same room and the same man a little later that evening.
+
+      Preserve the 3:2 landscape framing and general composition. Keep Michael's recognizable face, age, wavy salt-and-pepper hair, neatly trimmed beard and mustache, rectangular glasses, complexion, olive-green cardigan, cream collared shirt, dark trousers, seated posture, and direct natural eye contact with the listener (viewer). Preserve the same upholstered armchairs, clearly empty chair at the right, fireplace, wooden shelves, plants, rug, painting, lamp, window, side table, mug, small books, and all their placements. Match the original softly painted adventure-book illustration's fine brush texture, natural proportions, muted colors, and amber warmth.
+
+      Make these limited changes:
+      1. The large open book on Michael's lap is now FULLY CLOSED. The same substantial book, same dark worn cover, with a plain unlettered front cover facing up and natural cream page edges visible, resting securely across his lap. His hand that was holding the pages now rests gently and naturally flat on the closed cover. Preserve his other relaxed hand on the chair arm. Anatomically credible fingers and wrists; no extra fingers, no additional books on his lap.
+      2. Michael looks directly toward us, with a thoughtful, warm, quiet expression rather than his more mischievous welcoming grin. Very subtle facial adjustment, relaxed brows, a gentle slight closed-mouth smile, reflective eyes. No sadness, celebration, judgment, excessive sentimentality or changed facial identity. He is sharing a realization after a story, equally appropriate after a challenging or rewarding ending.
+      3. The flames have burned slightly lower with glowing embers. Deepen the cool blue twilight visible in the window just a little, as if time has passed, while keeping the room warm and clearly readable. No major relighting.
+
+      Retain the empty chair unobstructed, and do not add anyone else. No writing, lettering, labels, titles, symbols, interface elements or watermarks, including on the book cover. One cohesive illustration, same framing and painterly quality as the opening.
+    approved_on: "2026-12-23"
+
 # Shared staging for all fourteen scene illustrations. Lorraine supplies each scene brief.
 scene_series:
   reference_image: "images/stakeholders/learner.png"

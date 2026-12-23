@@ -35,8 +35,8 @@ For the already-rendered local copy, open `.quarto/adventure-preview/activities/
 | --- | --- |
 | `_welcome.qmd` | Purpose, brief directions, and introduction to the six stakeholders |
 | `_stakeholders.qmd` | Six stakeholder tiles, image slots, short summaries, and longer popover descriptions |
-| `characters/` | Four character descriptions, portrait slots, and six starting-score explanations per character |
-| `_starting-point.qmd` | Shared introduction to the starting-score summary |
+| `characters/` | Four character descriptions, portrait slots, and six passages per opening story |
+| `_starting-point.qmd` | Optional introduction below the character name. Leave empty to start directly with the story. |
 | `vignettes/` | Ten active stories and four inactive stories, choices, outcomes and rationales |
 | `_conclusion.qmd` | Closing explanation and the shared DEAL reflection |
 | `_references.qmd` | Full references in the shared collapsible Sources and references section |
@@ -57,7 +57,7 @@ In the spring QMD files, edit the prose inside the paragraph tags. Preserve the 
 - In `index.qmd`, find `<div id="adventure-controls"` for the book link, saving checkbox, and saving status. The checkbox controls saving directly.
 - Inside that same section, edit the paragraph with `id="save-progress-help-text"` to change the short saving explanation. The question-mark button opens it on hover, keyboard focus, or tap. Keep both ids.
 - Keep the outer `::: {#ai-adventure}` and its closing `:::`. They identify the game area; they are structure rather than student-facing text.
-- The game moves these controls beside the page heading. After character selection, the heading becomes **Your relationships** and the subtitle is hidden so the six meters come first.
+- The game moves these controls beside the page heading. During scenes, decisions and roll results, **Your relationships** appears above the compact meter panel.
 - In `_stakeholders.qmd`, edit a tile's ordinary paragraph for its short summary. Edit the paragraph inside `.stakeholder-detail` for the longer description. Keep its button, `data-meter`, and fenced-div markers in place.
 - Stakeholder tiles use the book's `.section-card` and `.section-card-grid` appearance. The game adds the stakeholder help interaction; it reuses the book's glossary popover appearance.
 - In each character QMD, `.character-image` reserves the portrait area. The character's whole card remains one selection button; do not add another button or link inside that card.
@@ -70,7 +70,8 @@ Stakeholder help is available by hover, keyboard focus, and tap or click. Escape
 
 ## Tile convention in the game
 
-- Information, stakeholder, starting-summary, feedback, and meter tiles retain the book's blue side border and remain still.
+- Information, stakeholder and feedback tiles retain the book's blue side border and remain still.
+- During play, one blue-edged panel holds six name-and-bar pairs. Each segment represents one point. Hover, focus or tap a relationship name for its current percentage and description. The panel fits three, two or one pair per row as space allows. Starting and final scores still show percentages.
 - Whole-card actions, including character selection and every vignette choice, use an orange side border and an underlined orange action label. They lift on hover and keyboard focus; reduced-motion settings suppress the movement.
 - The interactive stripe is Boise orange (`#D64309`). Small interactive labels use a darker orange (`#AA3507`) for contrast. Information stripes and prominent filled buttons remain blue (`#0033A0`).
 - Stakeholder help is limited to the dotted-underlined orange name and information symbol. The surrounding tile and image are informational. Focus, tap, or click the marked name to read its description; Escape closes it.
@@ -97,7 +98,7 @@ In `settings.yml`, find `characters:` and the character's `starts:` block. Edit 
 
 In `characters/_paladin.qmd`, `_tinkerer.qmd`, `_bard.qmd`, or `_rogue.qmd`, edit each `.starting-rationale` paragraph to explain that character's matching value. Keep `data-meter="learner"` and the other meter identifiers intact. The interface reads the number from settings automatically, so the explanation need not repeat the percentage.
 
-The temporary testing explanations have been replaced with brief introductions to the relationships. Tailor them as you enter your chosen scores. No numeric starting values were changed by the header cleanup.
+On the starting-point page, the six passages read as one story. Keep each passage in its existing character QMD block. The order of `meters` in `settings.yml` controls both reading and narration. The **Your starting scores** disclosure below the story shows the six values and the existing relationship help. The **Begin adventure** button works whether or not the player opens the scores.
 
 ## Scores and dice
 
@@ -170,7 +171,7 @@ The copyable vignette template includes an example image call. When creating a n
 
 ## Optional selection and dice sounds
 
-The compact controls include a **Sound** checkbox, checked by default. Enabling it plays a sample click. Character selections play their matching cue from `audio/characters/`. Choices and the **Begin adventure**, **Continue**, and **See your conclusion** buttons play `audio/selection.ogg`; dice rolls play `audio/dice-roll.ogg`. Turning Sound off stops effects and narration. Audio is optional and does not change scores, odds, saved progress, or the timing of a decision.
+The compact controls include a **Sound** checkbox, checked by default. Enabling Sound during a scene plays a sample click. The fireside opening and conclusion use their own recordings. Character selections play their matching cue from `audio/characters/`. Choosing an option, **Begin adventure** or **Continue** plays `audio/selection.ogg`. Dice rolls play `audio/dice-roll.ogg`. **See your conclusion** opens the ending directly so the narration can begin without an additional effect. Turning Sound off stops effects and narration. Audio is optional and does not change scores, odds, saved progress, or the timing of a decision.
 
 See `audio/README.md` for source packs, exact original filenames, licenses, and replacement instructions. All files are hosted with the game, so players need no external sound-service account. The game's `index.qmd` writes the audio elements and content-hashed paths; `game.js` handles playback after successful actions. Sound is kept separate from the saved-run record.
 
@@ -209,5 +210,9 @@ Clickable game cards use an orange stripe, orange action text, and the existing 
 Four approved ending fragments live in `endings/`. Matching numbers, tie order, and sample score sets live in `endings.yml`. See `endings/README.md` for editing and source approval details.
 
 Render the homepage and game with `quarto render index.qmd --profile adventure-preview --to html` from the OER project root. Keep the usual book preview running on port 4157. Open `http://127.0.0.1:4157/activities/ai-adventure/?preview=epilogues` to preview all four passages, a mixed profile, and an exact tie through the real conclusion renderer. The preview is local-only and does not access saved-game or preference storage. `Return to game` leaves sample mode.
+
+For a local listening check, open [the epilogue player](http://127.0.0.1:4157/activities/ai-adventure/?preview=epilogues&listen=1). Choose a sample and use Play or Replay narration if the browser waits for a click. Try the mixed sample and switch the starting baseline. The scores select the story and its audio, while the baseline changes the displayed gains and losses. This listening test has its own Sound switch. The original visual preview stays quiet.
+
+The local render looks beside the gameplay batch for `spring-v2-text-49-epilogues`. Each `audio/narration/epilogues/<id>.mp3` includes the epilogue, the shared paragraph in `_conclusion.qmd`, the fire and the book closing. The renderer checks the batch inventory in `narration.yml` against the current epilogues, shared paragraph, transcripts and MP3s. It uses only complete mixes with one verified closing and one book sound. Rerender after an updated batch arrives. A missing or stale mix leaves the story readable. The reflection is text only. Expand the final scores or, after a real journey, the recorded decisions below the reflection.
 
 The conclusion selects one epilogue from the six final scores only. Its six meters lead with change from the chosen starting baseline, followed by start/final values. Real journeys retain decision history. See [the current spring results](DEVELOPMENT.md#numerical-review) for the route checks and tie order.

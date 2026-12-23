@@ -1,6 +1,6 @@
 # Game audio
 
-The game uses four character-selection cues and two shared interface effects, all hosted locally. The single **Sound** checkbox controls both effects and narration and starts checked in a fresh tab. An explicit opt-out stays off when that tab is refreshed. Enabling it plays the interface click as a sample. Each character selection plays its matching cue once instead of that click. Choice selections and the Begin adventure, Continue, and See your conclusion buttons retain the interface click; rolling retains the dice throw. Hover, score changes, and result type have no separate sound.
+The game uses four character-selection cues and two shared interface effects, all hosted locally. The single **Sound** checkbox controls both effects and narration and starts checked in a fresh tab. An explicit opt-out stays off when that tab is refreshed. Enabling it plays the interface click as a sample. Each character selection plays its matching cue once instead of that click. Choice selections and the Begin adventure, Continue, and See your conclusion buttons retain the interface click; rolling retains the dice throw. Score changes and result types have no separate sound.
 
 | Game filename | Original file | Source pack | Approximate duration |
 | --- | --- | --- | --- |
@@ -47,17 +47,30 @@ All paths below are relative to `audio/narration/`. Use lowercase IDs from `sett
 | Shared immediate outcome | `01-tenacity-1/outcome-c.mp3` | The choice’s own `.choice-outcome` |
 | Character-specific immediate outcome | `06-courage-2/outcome-b-tinkerer.mp3` | The `.choice-outcome` inside the selected `.fixed-outcome-source` |
 | Chance story | `01-tenacity-1/rolls/c-shortcut-spreads.mp3` | The resolved result’s `.roll-narrative` |
-| Opening tile | `characters/bard/01-learner.mp3` | That character’s `.starting-rationale` for this meter |
+| Character card | `characters/bard/preview.mp3` | The paragraphs in `.character-description` |
+| Full character opening | `characters/bard/opening.mp3` | The six `.starting-rationale` passages, in order |
 
 Immediate files use `outcome-<choice-id>.mp3` or `outcome-<choice-id>-<character-id>.mp3`. If the character has a different passage and its audio is missing, that passage stays text-only.
 
 Chance files use `rolls/<choice-id>-<result-id>.mp3`. The result ID matches the QMD’s `data-result`. In 1C the Rogue’s 2 and other characters’ 4–6 all use `c-shortcut-spreads.mp3`. The Rogue’s 4 uses `c-finished-script.mp3`. Omit headings, the face, result label, scores, tables, `.effect-rationale` and reflection. Rolling stops the immediate outcome, plays the die once, then starts the chance story once. A failed or blocked cue is skipped. A stalled cue has a two-second limit before narration proceeds. Restoring the result screen does not roll again.
 
+### Character card previews
+
+Human-Centered AI Adventure character descriptions narrated with the Heart voice in [Kokoro-82M v1.0](https://huggingface.co/hexgrad/Kokoro-82M) by hexgrad. Generated locally using [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx).
+
+In the local listening preview, pause the fireside story or let it finish. With **Sound** on, hover over a character or use Tab to focus the card for 600 ms. The description plays once at 1×. Leave the card, move focus, press Escape or turn off Sound to stop. Touch selects directly. Choosing a character starts the name announcement and then the full character story.
+
+The four approved local recordings are listed in `audio/narration/narration.yml`. Each preview needs a matching card description and MP3 checksum. The listening preview copies the installed clips into its review folder. Keep them out of release resources until publication is approved.
+
 ### Character openings
 
-Keep the existing jingles in `audio/characters/`. With `narrateStartingStories: false` in `settings.yml` they remain active. After approval, set it to `true` and render again. The game will suppress the jingle and play the installed parts in order, highlighting the current tile. Each tile has its own replay. **Skip opening narration** stops the sequence, and **Begin adventure** moves on immediately. Missing parts are skipped. With no recordings, the screen stays readable without audio controls.
+The character page uses the vignette’s **Listen to the scene** player. A single track covers the full story, so pausing, seeking and changing speed work across passages. **Replay narration** repeats the story without the name. **Begin adventure** immediately stops opening audio.
 
-Use `audio/narration/characters/<character-id>/` for each of `paladin`, `tinkerer`, `bard` and `rogue`. Exclude headings, percentages and later meter explanations.
+For local review, the [preview setup](../INTERFACE-REVIEW.md#listening-preview) assembles the six matching WAV masters in meter order into a single `opening.mp3` per character. The brief announcement is a separate sound. The player highlights the current passage using its start time. If a master is missing or the source text has changed, the story stays readable.
+
+Keep the six source recordings in the Sound Partner’s staging folder. For future publication, install the approved full tracks at `audio/narration/characters/<character-id>/opening.mp3` for `paladin`, `tinkerer`, `bard` and `rogue`. The released game uses these ready-to-play files without FFmpeg. Keep both narration settings off in `settings.yml` until release approval. Preserve the existing jingles in `audio/characters/`.
+
+The six original passage filenames remain unchanged. Each excludes headings, percentages and later meter explanations.
 
 | Meter ID | Filename |
 | --- | --- |

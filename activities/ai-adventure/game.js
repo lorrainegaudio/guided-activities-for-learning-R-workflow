@@ -243,9 +243,7 @@
     const storageStatus = document.getElementById("storage-status");
     let narrationUrls = {};
     let currentNarration = null;
-    const narrationPlayers = [];
-    let remainingNarration = [];
-    let openingControl = null;
+    let narrationPlayer = null;
     const soundControl = document.getElementById("sound-effects");
     const soundClips = {
       selection: document.getElementById("adventure-sound-selection"),
@@ -407,11 +405,15 @@
       pageHeader.prepend(row);
       pageHeader.classList.add("adventure-header");
     }
+    function showGameplayMeters() {
+      return !epiloguePreview && ["choice", "roll", "feedback"].includes(state.phase);
+    }
     function renderHeader() {
       if (!pageTitle) return;
       const playing = Boolean(state.character || epiloguePreview);
-      pageTitle.textContent = epiloguePreview || state.phase === "conclusion" ? originalTitle : playing ? "Your relationships" : originalTitle;
+      pageTitle.textContent = showGameplayMeters() ? "Your relationships" : originalTitle;
       pageHeader.classList.toggle("is-playing", playing);
+      pageHeader.classList.toggle("has-relationship-panel", showGameplayMeters());
       if (pageSubtitle) pageSubtitle.hidden = playing;
     }
     function disposeHelpPopovers() {
@@ -599,6 +601,7 @@
       });
     }
     document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && currentSound?.card) stopSounds();
       if (event.key === "Escape" && helpPopovers.some(entry => entry.isOpen())) {
         helpPopovers.forEach(entry => entry.close(true, true));
         event.preventDefault();
@@ -740,8 +743,8 @@
         }
       };
       currentSound = cue;
-      // Selection is 0.10s and dice are 0.63s. Jingles have no waiting story.
-      const timer = after ? global.setTimeout(finish, 2000) : null;
+      // Give the spoken name (up to 1.64 s) time to load as well as finish.
+      const timer = after ? global.setTimeout(finish, state.phase === "starting" ? 4000 : 2000) : null;
       clip.addEventListener("ended", finish);
       clip.addEventListener("error", finish);
       try {
@@ -751,27 +754,13 @@
       } catch (_) { finish(); }
     }
 
-    function updateOpeningControl() {
-      if (openingControl) openingControl.textContent = currentNarration
-        ? "Skip opening narration" : "Play opening narration";
-    }
     function stopNarration() {
-      remainingNarration = [];
       if (currentNarration) {
         try { currentNarration.pause(); currentNarration.currentTime = 0; } catch (_) {}
         currentNarration = null;
       }
-      updateOpeningControl();
     }
-    function playNextPassage() {
-      if (canPlay()) remainingNarration.shift()?.play();
-      updateOpeningControl();
-    }
-    function playPassages() {
-      remainingNarration = narrationPlayers.slice();
-      playNextPassage();
-    }
-    function addNarration(container, key, path, label) {
+    function addNarration(container, key, path, label = "Listen to the scene") {
       if (!path || !soundControl) return;
       const wrapper = el("div", "adventure-narration");
       wrapper.hidden = !soundControl.checked;
@@ -789,23 +778,20 @@
       replay.type = "button";
       replay.setAttribute("aria-label", "Replay narration. " + label);
       function finished() {
-        if (currentNarration !== clip) return;
-        currentNarration = null;
-        playNextPassage();
+        if (currentNarration === clip) currentNarration = null;
       }
       function unavailable() {
         clip.hidden = true;
         replay.disabled = true;
-        status.textContent = "Narration is unavailable. You can read the passage above and continue playing.";
+        status.textContent = "Narration is unavailable. You can read the passage and continue playing.";
         finished();
       }
       clip.addEventListener("play", () => {
         if (!canPlay() || !clip.isConnected || clip.paused) { clip.pause(); return; }
-        // Native Play on another tile also cancels the previous queue or effect.
+        // Manual Play takes over from a pending sound effect.
         if (currentNarration && currentNarration !== clip) stopNarration();
         stopSounds();
         currentNarration = clip;
-        updateOpeningControl();
         status.textContent = "";
       });
       clip.addEventListener("playing", () => container.classList.add("is-narrating"));
@@ -818,13 +804,12 @@
         if (currentNarration !== clip || !clip.isConnected || !canPlay()) return;
         if (error?.name === "AbortError") return;
         if (error?.name === "NotSupportedError") { unavailable(); return; }
-        // A manual Play on a different tile must not resume a blocked queue.
         stopNarration();
         status.textContent = "Use the audio player's Play button to listen.";
       }
       function playNarration(rewind = false) {
         if (!canPlay() || !clip.isConnected) return;
-        if (replay.disabled) { playNextPassage(); return; }
+        if (replay.disabled) return;
         stopSounds();
         // Own pending playback immediately, so muting or leaving can cancel it.
         currentNarration = clip;
@@ -840,7 +825,8 @@
       });
       wrapper.append(clip, replay, status);
       container.append(wrapper);
-      narrationPlayers.push({key, play: playNarration});
+      narrationPlayer = {key, play: playNarration};
+      return clip;
     }
     function addSceneNarration(container, vignette, clipId, label) {
       addNarration(container, vignette.id + "/" + clipId, narrationUrls[vignette.id]?.[clipId], label);
@@ -853,7 +839,8 @@
     }
     function relationshipMeter(meter, scores, baseline) {
       const colors = config.meterColors || {amberFrom: 35, greenFrom: 70};
-      const card = el("section", "section-card adventure-meter");
+      const compact = showGameplayMeters();
+      const card = el("section", compact ? "adventure-meter" : "section-card adventure-meter");
       const label = el("h3", "adventure-meter-label", meter.label);
       label.id = "adventure-meter-label-" + meter.id;
       let detail;
@@ -902,28 +889,99 @@
       fill.style.width = value + "%";
       track.append(fill);
       card.append(label);
-      if (delta) card.append(delta, number, description, track);
+      if (compact) {
+        // Keep the exact value in the help popover and on the accessible meter.
+        description.classList.add("adventure-sr-only");
+        card.append(description, track);
+        if (detail) {
+          const summary = el("p");
+          summary.append(el("strong", "", number.textContent), " · " + meter.description);
+          detail.prepend(summary);
+        }
+      } else if (delta) card.append(delta, number, description, track);
       else card.append(description, number, track);
       if (detail) card.append(detail);
       return card;
     }
     function renderMeters() {
       meterRegion.replaceChildren();
-      meterRegion.hidden = !state.character || state.phase === "conclusion" || Boolean(epiloguePreview);
+      meterRegion.hidden = !showGameplayMeters();
       if (meterRegion.hidden) return;
+      meterRegion.classList.add("section-card");
+      meterRegion.style.setProperty("--meter-steps", String(config.maxScore - config.minScore));
       if (!pageTitle) meterRegion.append(el("h2", "adventure-meters-title", "Your relationships"));
       config.meters.forEach(meter => meterRegion.append(relationshipMeter(meter, state.stats)));
     }
+    // Use the cue slot even during the dwell delay so navigation, manual Play,
+    // mute and page hiding all cancel both pending and active card readings.
+    function attachCardPreview(card, path) {
+      if (!path || !soundControl) return;
+      function available() {
+        return canPlay() && state.phase === "welcome" && card.isConnected &&
+          (!currentNarration || currentNarration.paused);
+      }
+      function start() {
+        if (!available() || currentSound?.card === card) return;
+        if (currentSound && !currentSound.card) return;
+        stopSounds();
+        let clip;
+        const preview = {
+          card,
+          cancel() {
+            global.clearTimeout(timer);
+            if (!clip) return;
+            try { clip.pause(); clip.currentTime = 0; } catch (_) {}
+          }
+        };
+        currentSound = preview;
+        function finish() {
+          if (currentSound === preview) stopSounds();
+        }
+        const timer = global.setTimeout(() => {
+          if (currentSound !== preview || !available()) { finish(); return; }
+          clip = el("audio");
+          clip.preload = "none";
+          clip.src = path;
+          clip.defaultPlaybackRate = clip.playbackRate = 1;
+          clip.addEventListener("ended", finish);
+          clip.addEventListener("error", finish);
+          clip.addEventListener("play", () => {
+            if (currentSound !== preview || !available()) {
+              clip.pause();
+              finish();
+            }
+          });
+          try { clip.play()?.catch(finish); }
+          catch (_) { finish(); }
+        }, 600);
+      }
+      function leave() {
+        if (currentSound?.card === card) stopSounds();
+      }
+      card.addEventListener("pointerenter", event => {
+        if (event.pointerType !== "touch" && !event.buttons) start();
+      });
+      card.addEventListener("pointerleave", leave);
+      card.addEventListener("pointercancel", leave);
+      card.addEventListener("focus", () => {
+        if (card.matches(":focus-visible")) start();
+      });
+      card.addEventListener("blur", leave);
+    }
+
     function renderWelcome() {
       const title = heading("Your journey begins");
-      stage.append(cloneContent(source.querySelector("#welcome-source")));
+      const welcome = cloneContent(source.querySelector("#welcome-source"));
+      const visual = welcome.querySelector(".adventure-welcome-visual");
+      if (visual) addNarration(visual, "welcome", narrationUrls.welcome, "Listen to the opening");
+      stage.append(welcome);
       const grid = el("div", "adventure-grid adventure-character-grid");
       config.characters.forEach(character => {
         const node = characterSource(character.id);
         const card = button("", () => {
-          commit(selectCharacter(config, state, character.id), character.label + " selected. Review the starting relationships.",
-            config.narrateStartingStories ? null : character.id);
+          commit(selectCharacter(config, state, character.id), null, character.id);
         }, "section-card adventure-card adventure-character-card");
+        attachCardPreview(card, narrationUrls.cardPreviews?.[character.id]);
         card.append(characterPortrait(node));
         card.append(el("span", "adventure-card-title", "Choose " + character.label));
         // Keep paragraph breaks and inline emphasis within the character button.
@@ -940,36 +998,40 @@
     function renderStarting() {
       const character = config.characters.find(item => item.id === state.character);
       const node = characterSource(character.id);
-      const title = heading(character.label + ": your starting point");
-      stage.append(cloneContent(source.querySelector("#starting-point-source")));
-      const grid = el("div", "adventure-grid adventure-starting-grid");
-      const openings = config.narrateStartingStories && narrationUrls.characters?.[character.id];
-      const tiles = new Map();
-      config.meters.forEach(meter => {
-        const card = el("section", "section-card adventure-panel");
-        card.append(el("h3", "", meter.label + ": " + percentage(config, state.stats[meter.id]) + "%"));
-        const explanation = Array.from(node.querySelectorAll(".starting-rationale")).find(item => item.dataset.meter === meter.id);
-        card.append(cloneContent(explanation));
-        tiles.set(meter.id, {card, label: meter.label});
-        grid.append(card);
-      });
-      // The render manifest lists installed parts in permanent 01 through 06 order.
-      for (const [id, url] of Object.entries(openings || {})) {
-        const tile = tiles.get(id);
-        if (tile) addNarration(tile.card, "characters/" + character.id + "/" + id, url, "Listen to " + tile.label);
+      const title = heading(character.label);
+      const intro = source.querySelector("#starting-point-source");
+      if (intro.textContent.trim()) stage.append(cloneContent(intro));
+      // One native player spans the six authored passages, just like a vignette.
+      const story = el("div", "adventure-starting-story");
+      const track = config.narrateStartingStories && narrationUrls.characters?.[character.id];
+      const clip = addNarration(story, "characters/" + character.id, track?.opening);
+      const scores = el("details", "adventure-starting-scores");
+      scores.append(el("summary", "", "Your starting scores"));
+
+      const passages = new Map(Array.from(node.querySelectorAll(".starting-rationale"),
+        part => [part.dataset.meter, part]));
+      for (const meter of config.meters) {
+        const passage = cloneContent(passages.get(meter.id));
+        passage.dataset.meter = meter.id;
+        story.append(passage);
+
+        const row = relationshipMeter(meter, state.stats);
+        row.classList.remove("section-card");
+        row.querySelector(".adventure-meter-description").classList.add("adventure-sr-only");
+        scores.append(row);
       }
-      if (narrationPlayers.length) {
-        openingControl = el("button", "adventure-narration-replay adventure-opening-control");
-        openingControl.type = "button";
-        openingControl.hidden = !soundControl.checked;
-        openingControl.addEventListener("click", () => {
-          if (currentNarration) stopNarration();
-          else playPassages();
+      // Follow the audio clock so seeking and changing speed keep the text in sync.
+      if (clip && track.starts?.length === config.meters.length) {
+        const sections = story.querySelectorAll(":scope > [data-meter]");
+        const highlight = () => sections.forEach((section, i) => {
+          section.classList.toggle("is-narrating", !clip.paused && !clip.ended &&
+            clip.currentTime >= track.starts[i] && clip.currentTime < (track.starts[i + 1] ?? Infinity));
         });
-        updateOpeningControl();
-        stage.append(openingControl);
+        for (const event of ["playing", "timeupdate", "seeked", "pause", "ended"]) {
+          clip.addEventListener(event, highlight);
+        }
       }
-      stage.append(grid, button("Begin adventure", () => {
+      stage.append(story, scores, button("Begin adventure", () => {
         commit(beginAdventure(config, state), "Your adventure has begun.");
       }));
       return title;
@@ -990,7 +1052,7 @@
       const story = cloneContent(node, ".vignette-story");
       story.className = "adventure-scene-text";
       scene.append(story);
-      addSceneNarration(story, vignette, "scene", "Listen to the scene");
+      addSceneNarration(story, vignette, "scene");
       if (node.querySelector(".vignette-image")) {
         const illustration = cloneContent(node, ".vignette-image");
         illustration.className = "adventure-scene-image";
@@ -1164,7 +1226,8 @@
         if (reflection) finalPanel.append(cloneContent(reflection));
         const last = state.index === config.vignettes.length - 1;
         finalPanel.append(button(last ? "See your conclusion" : "Continue", () => {
-          commit(continueAdventure(config, state), last ? "Your adventure is complete." : "Your next vignette is ready.");
+          commit(continueAdventure(config, state), last ? "Your adventure is complete." : "Your next vignette is ready.",
+            last ? null : "selection");
         }));
       }
       return title;
@@ -1177,7 +1240,7 @@
     }
     function previewControls() {
       const panel = el("section", "section-card adventure-preview-panel");
-      panel.append(el("h2", "", "Local epilogue preview"),
+      panel.append(el("h2", "", epiloguePreview.listen ? "Local listening preview" : "Local epilogue preview"),
         el("p", "", "Sample scores only. This preview does not read or change your saved journey."));
       const sampleLabel = el("label", "", "Sample scores");
       const samples = el("select"); samples.id = "epilogue-preview-sample";
@@ -1207,9 +1270,17 @@
         refreshPreview();
       });
       baselines.addEventListener("change", () => { epiloguePreview.characterId = baselines.value; refreshPreview(); });
-      panel.append(sampleLabel, samples, baselineLabel, baselines);
+      const fields = el("div", "adventure-preview-fields");
+      fields.append(sampleLabel, samples, baselineLabel, baselines);
+      const mode = el("a", "adventure-preview-mode", epiloguePreview.listen ? "Visual preview" : "Listening preview");
+      const url = new global.URL(global.location.href);
+      if (epiloguePreview.listen) url.searchParams.delete("listen");
+      else url.searchParams.set("listen", "1");
+      mode.href = url.href;
+      panel.append(fields, mode);
       const exit = el("a", "adventure-button adventure-button-secondary", "Return to game");
       exit.href = global.location.pathname; panel.append(exit); stage.append(panel);
+      return panel;
     }
     function renderConclusion() {
       const sample = epiloguePreview && epilogueRules.samples.find(item => item.id === epiloguePreview.sampleId);
@@ -1220,58 +1291,81 @@
       const ranking = global.AdventureEpilogues.rankEndings(scores, epilogueRules);
       const selected = ranking[0];
       root.dataset.epilogue = selected.id;
-      if (epiloguePreview) previewControls();
+      const controls = sample && previewControls();
       const title = heading("Epilogue");
       stage.append(el("p", "adventure-progress", sample ? "Sample scores · Baseline: " + character.label :
         character.label + " · " + state.history.length + " decisions completed"));
-      const panel = el("section", "section-card adventure-panel adventure-epilogue-panel");
+      const panel = el("section", "adventure-epilogue adventure-epilogue-panel");
       panel.dataset.epilogue = selected.id;
-      panel.append(el("h3", "adventure-epilogue-title", epilogueTitle(selected.id)),
-        cloneContent(epilogueSource(selected.id), ".epilogue-passage"));
+      const name = el("h3", "adventure-epilogue-title", epilogueTitle(selected.id));
+      name.id = "adventure-epilogue-title";
+      panel.setAttribute("aria-labelledby", name.id);
+      panel.append(name);
+      // One mix contains the selected passage, the shared closing and both effects.
+      const track = narrationUrls.epilogues?.[selected.id];
+      if (!sample || epiloguePreview.listen) {
+        addNarration(panel, "epilogues/" + selected.id, track, "Listen to the epilogue and fireside closing");
+        if (sample && !track) controls.append(el("p", "adventure-preview-diagnostic",
+          "This recording is awaiting verification. You can read the full ending below."));
+      }
+      panel.append(cloneContent(epilogueSource(selected.id), ".epilogue-passage"));
       stage.append(panel);
+      const conclusion = source.querySelector("#conclusion-source");
+      for (const [selector, className] of [
+        [".conclusion-fireside", "adventure-fireside-closing"],
+        [".conclusion-reflection", "conclusion-reflection"]
+      ]) {
+        const section = el("section", className);
+        section.append(...cloneContent(conclusion, selector).childNodes);
+        const label = section.querySelector("h3");
+        label.id = className + "-title";
+        section.setAttribute("aria-labelledby", label.id);
+        stage.append(section);
+      }
       if (sample) {
         const ties = ranking.filter(item => item.mismatch === selected.mismatch);
         const diagnostic = el("p", "adventure-preview-diagnostic"); diagnostic.setAttribute("role", "status");
         diagnostic.textContent = "Selected: " + epilogueTitle(selected.id) + ". " +
           (sample.expectedEndingId === selected.id ? "Matches the sample expectation. " : "The edited rules differ from this sample's expected result. ") +
-          (ties.length > 1 ? "Equal match: " + ties.map(item => epilogueTitle(item.id)).join(" / ") + ". Fixed tie order selects the passage above." : "One closest profile.");
-        stage.append(diagnostic);
+          (ties.length > 1 ? "Equal match: " + ties.map(item => epilogueTitle(item.id)).join(" / ") + ". Fixed tie order selects the passage below." : "One closest profile.");
+        controls.append(diagnostic);
       }
-      stage.append(cloneContent(source.querySelector("#conclusion-source"), ".conclusion-intro"));
+      const results = el("details", "adventure-final-scores");
+      results.append(el("summary", "", "Review your final scores and changes"),
+        cloneContent(conclusion, ".conclusion-intro"));
       const grid = el("div", "adventure-ending-meters");
       grid.setAttribute("aria-label", "Final relationships and change from baseline");
       config.meters.forEach(meter => grid.append(relationshipMeter(meter, scores, character.starts)));
-      stage.append(grid);
+      results.append(grid);
+      stage.append(results);
       if (!sample) {
-      const history = el("details", "adventure-history");
-      history.append(el("summary", "", "Review your recorded decisions"));
-      const list = el("ol");
-      state.history.forEach((entry, index) => {
-        const breakdown = getDecisionBreakdown(config, state, index);
-        const item = el("li");
-        item.value = breakdown.vignette.sceneNumber ?? index + 1;
-        const authored = choiceSource(entry.vignetteId, entry.choiceId);
-        item.append(el("p", "", breakdown.vignette.title + ": " + authored.querySelector(".choice-label").textContent.trim()));
-        if (entry.roll) item.append(el("p", "", "Rolled " + entry.roll.face + ": " + breakdown.outcome.label + "."));
-        const explanation = el("details");
-        explanation.append(el("summary", "", "Score changes and reasons"));
-        explanation.append(decisionResultTable(breakdown, authored));
-        item.append(explanation); list.append(item);
-      });
-      history.append(list); stage.append(history);
+        const history = el("details", "adventure-history");
+        history.append(el("summary", "", "Review your recorded decisions"));
+        const list = el("ol");
+        state.history.forEach((entry, index) => {
+          const breakdown = getDecisionBreakdown(config, state, index);
+          const item = el("li");
+          item.value = breakdown.vignette.sceneNumber ?? index + 1;
+          const authored = choiceSource(entry.vignetteId, entry.choiceId);
+          item.append(el("p", "", breakdown.vignette.title + ": " + authored.querySelector(".choice-label").textContent.trim()));
+          if (entry.roll) item.append(el("p", "", "Rolled " + entry.roll.face + ": " + breakdown.outcome.label + "."));
+          const explanation = el("details");
+          explanation.append(el("summary", "", "Score changes and reasons"));
+          explanation.append(decisionResultTable(breakdown, authored));
+          item.append(explanation); list.append(item);
+        });
+        history.append(list); stage.append(history);
       } else stage.append(el("p", "adventure-preview-history", "Decision history is available after a played journey; sample scores do not create decisions."));
-      stage.append(cloneContent(source.querySelector("#conclusion-source"), ".conclusion-reflection"));
       const returnLink = el("a", "adventure-button", "Return to book");
       returnLink.href = config.bookHref;
       stage.append(returnLink);
       return title;
     }
     function render(shouldFocus, cue) {
-      const previousNarrationKey = narrationPlayers[0]?.key;
+      const previousNarrationKey = narrationPlayer?.key;
       stopSounds();
       stopNarration();
-      narrationPlayers.length = 0;
-      openingControl = null;
+      narrationPlayer = null;
       disposeHelpPopovers();
       renderHeader();
       renderMeters();
@@ -1291,8 +1385,28 @@
         scrollTarget.scrollIntoView({block: "start", behavior: "instant"});
       }
       // Commit and display immediately. Only playback waits for the cue.
-      const newPassage = narrationPlayers[0]?.key !== previousNarrationKey;
-      playSound(cue, newPassage && narrationPlayers.length ? playPassages : null);
+      const newPassage = narrationPlayer?.key !== previousNarrationKey;
+      playSound(cue, newPassage ? narrationPlayer?.play : null);
+    }
+
+    function initializePlayback(enabled) {
+      if (soundControl) {
+        soundControl.checked = enabled;
+        soundControl.addEventListener("change", () => {
+          stage.querySelectorAll(".adventure-narration").forEach(player => {
+            player.hidden = !soundControl.checked;
+          });
+          if (!soundControl.checked) { stopSounds(); stopNarration(); }
+          // Both fireside mixes have their own effects. Start directly in the user gesture.
+          else if (narrationPlayer?.key === "welcome" || root.dataset.phase === "conclusion") narrationPlayer?.play();
+          else playSound("selection", narrationPlayer?.play);
+          if (!epiloguePreview) rememberControlPreferences();
+        });
+      }
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) { stopSounds(); stopNarration(); }
+      });
+      global.addEventListener("pagehide", () => { stopSounds(); stopNarration(); });
     }
 
     try {
@@ -1318,14 +1432,15 @@
         });
         const sample = epilogueRules.samples.find(item => item.id === query.get("sample")) || epilogueRules.samples[0];
         const characterId = config.characters.some(item => item.id === query.get("baseline")) ? query.get("baseline") : sample.baselineCharacter;
-        epiloguePreview = {sampleId: sample.id, characterId};
+        epiloguePreview = {sampleId: sample.id, characterId, listen: query.get("listen") === "1"};
         state = createInitialState(config);
         // Preview bypasses all browser-storage reads, writes, restores, and preference changes.
         storageStatus.textContent = "Local epilogue preview. Saved progress is not read or changed.";
-        document.getElementById("sound-effects-summary").hidden = true;
+        document.getElementById("sound-effects-summary").hidden = !epiloguePreview.listen;
         saveControl.checked = false; saveControl.disabled = true;
         saveControl.closest(".adventure-save-controls").hidden = true;
-        if (soundControl) {
+        if (epiloguePreview.listen) initializePlayback(true);
+        else if (soundControl) {
           soundControl.checked = false; soundControl.disabled = true;
           soundControl.closest(".adventure-sound-controls").hidden = true;
         }
@@ -1349,21 +1464,7 @@
         else removeSave();
         rememberControlPreferences();
       });
-      if (soundControl) {
-        soundControl.checked = preferences.sound;
-        soundControl.addEventListener("change", () => {
-          stage.querySelectorAll(".adventure-narration, .adventure-opening-control").forEach(player => {
-            player.hidden = !soundControl.checked;
-          });
-          if (soundControl.checked) playSound("selection", narrationPlayers.length ? playPassages : null);
-          else { stopSounds(); stopNarration(); }
-          rememberControlPreferences();
-        });
-      }
-      document.addEventListener("visibilitychange", () => {
-        if (document.hidden) { stopSounds(); stopNarration(); }
-      });
-      global.addEventListener("pagehide", () => { stopSounds(); stopNarration(); });
+      initializePlayback(preferences.sound);
       render(false);
       source.hidden = true;
       root.classList.add("adventure-ready");

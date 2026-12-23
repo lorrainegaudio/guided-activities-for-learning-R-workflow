@@ -123,7 +123,43 @@
   text-decoration: underline; text-underline-offset: .18em;
 }
 #ai-adventure .adventure-button:disabled { opacity: .65; cursor: default; }
-#ai-adventure #adventure-meters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; margin-block: 1rem 1.5rem; }
+/* One panel during play. Fit 3, 2 or 1 name-and-bar pairs to the available width. */
+.adventure-header.has-relationship-panel { margin-bottom: .5rem !important; }
+.adventure-header.has-relationship-panel h1.title { font-size: 1.2rem; }
+#ai-adventure #adventure-meters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(30%, 16rem)), 1fr));
+  column-gap: clamp(1rem, 2.4vw, 2rem);
+  padding: .3rem clamp(.6rem, 1.5vw, 1.1rem);
+  margin-block: .5rem 1rem;
+}
+#adventure-meters .adventure-meter {
+  display: grid;
+  grid-template-columns: min(55%, 9rem) minmax(0, 1fr);
+  align-items: center;
+  column-gap: .5rem;
+}
+#ai-adventure #adventure-meters .adventure-meter-label {
+  min-width: 0;
+  margin: 0;
+  font: 700 .86rem/1.2 Arial, Helvetica, sans-serif;
+}
+#ai-adventure #adventure-meters .adventure-stakeholder-trigger {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#adventure-meters .stakeholder-detail { grid-column: 1 / -1; }
+#ai-adventure #adventure-meters .adventure-meter-track {
+  height: .72rem;
+  margin: 0;
+  border-radius: .16rem;
+  /* Each filled segment is one point. Keep the track intact for screen readers. */
+  --step: calc(100% / var(--meter-steps));
+  mask-image: repeating-linear-gradient(to right,
+    black 0 calc(var(--step) - 1px), transparent calc(var(--step) - 1px) var(--step));
+}
 #ai-adventure #adventure-meters .adventure-meters-title { grid-column: 1 / -1; font-size: 1.15rem; margin: .3rem 0; }
 #ai-adventure .adventure-meter {
   min-width: 0;
@@ -191,6 +227,44 @@
 #ai-adventure .adventure-reference { margin-block: .75rem 1rem; overflow-wrap: anywhere; }
 
 
+/* Let the prose use the full width again below the fireside illustration. */
+#ai-adventure .adventure-welcome {
+  display: flow-root;
+  margin-bottom: 1rem;
+  padding-bottom: .35rem;
+  border-bottom: 1px solid var(--adventure-line);
+}
+#ai-adventure .adventure-welcome-visual {
+  float: right;
+  width: 45%;
+  margin: .15rem 0 .6rem clamp(1rem, 3vw, 2rem);
+}
+#ai-adventure .adventure-welcome-image p { margin: 0; }
+#ai-adventure .adventure-welcome-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border-radius: .5rem;
+}
+#ai-adventure .adventure-welcome-visual .adventure-narration { margin-bottom: 0; }
+#ai-adventure .adventure-welcome-story > p:first-child {
+  font-weight: 700;
+  font-size: 1.15em;
+  line-height: 1.35;
+}
+@media (max-width: 760px) {
+  /* Show the invitation before the picture and player on a phone. */
+  #ai-adventure .adventure-welcome { display: grid; grid-template-columns: minmax(0, 1fr); }
+  #ai-adventure .adventure-welcome-story { display: contents; }
+  #ai-adventure .adventure-welcome-story > p:first-child { grid-row: 1; }
+  #ai-adventure .adventure-welcome-visual {
+    float: none;
+    width: min(100%, 24rem);
+    margin: 0 auto 1rem;
+  }
+}
+
 /* Scene illustrations support the story and are informational, rather than actions. */
 #ai-adventure .adventure-scene {
   display: grid;
@@ -219,12 +293,10 @@
   #ai-adventure .adventure-scene-image { width: min(100%, 30rem); justify-self: center; }
   #ai-adventure .adventure-grid { grid-template-columns: 1fr; }
   #ai-adventure .adventure-stakeholder-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #ai-adventure #adventure-meters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #ai-adventure .adventure-change-table { font-size: .86rem; }
 }
 @media (max-width: 420px) {
   #ai-adventure .adventure-stakeholder-grid { grid-template-columns: 1fr; }
-  #ai-adventure #adventure-meters { grid-template-columns: 1fr; }
   .adventure-header-row h1.title { flex-basis: 100%; }
   #adventure-controls { gap: .2rem .5rem; font-size: .8rem; }
 }
@@ -234,7 +306,12 @@
 }
 @media (forced-colors: active) {
   #ai-adventure :is(.adventure-card, .adventure-meter, .adventure-panel, .adventure-button) { border: 2px solid ButtonText; }
-  #ai-adventure .adventure-meter-fill { background: Highlight; forced-color-adjust: none; }
+  #ai-adventure #adventure-meters .adventure-meter { border: 0; }
+  #ai-adventure #adventure-meters .adventure-meter-track {
+    outline: 1px solid CanvasText;
+    mask-image: none;
+  }
+  #ai-adventure .adventure-meter-fill[data-band] { background: Highlight; forced-color-adjust: none; }
 }
 
 /* Narration uses native keyboard-accessible media controls. */
@@ -253,8 +330,43 @@
 #ai-adventure .adventure-narration-replay:disabled { opacity: .65; cursor: default; }
 #ai-adventure .adventure-narration-status { margin: .35rem 0 0; font-size: .9rem; }
 
-/* Shared epilogue screen: one passage and one set of six relationship meters. */
-#ai-adventure .adventure-epilogue-panel { margin-block: .8rem 1.2rem; }
+/* Give the story, fireside farewell and reflection a continuous reading order. */
+#ai-adventure[data-phase="conclusion"] #adventure-stage {
+  max-width: 46rem; margin-inline: auto; overflow-wrap: anywhere;
+}
+#ai-adventure .adventure-epilogue-panel { margin-block: .8rem 1.5rem; line-height: 1.7; }
+#ai-adventure :is(.adventure-epilogue-title, .adventure-fireside-closing h3, .conclusion-reflection h3) {
+  margin: 0 0 .7rem; color: var(--adventure-blue);
+}
+#ai-adventure .adventure-fireside-closing {
+  display: flex; align-items: center; gap: 1.25rem;
+  padding: clamp(.9rem, 2.5vw, 1.4rem); margin-block: 1.5rem 1.9rem;
+  background: #fff8ed; border: 1px solid #e9d3b7; border-radius: .7rem;
+}
+#ai-adventure .adventure-closing-text { flex: 1; min-width: 0; }
+#ai-adventure .adventure-closing-text p { margin: 0; font-size: 1.08em; }
+#ai-adventure .adventure-fireside-closing > p { margin: 0; flex: 0 0 45%; min-width: 0; }
+#ai-adventure .adventure-fireside-closing img {
+  display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: .5rem;
+}
+#ai-adventure .conclusion-reflection { margin-bottom: 1.2rem; }
+#ai-adventure .conclusion-reflection h4 { margin: 1.25rem 0 .25rem; color: var(--adventure-ink); }
+#ai-adventure :is(.adventure-final-scores, .adventure-history) {
+  border-top: 1px solid var(--adventure-line); padding-block: .15rem;
+}
+#ai-adventure .adventure-history { margin-bottom: 1rem; }
+#ai-adventure .adventure-history li + li { margin-top: .8rem; }
+#ai-adventure .adventure-preview-fields {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto auto; grid-auto-flow: column; column-gap: 1rem;
+}
+#ai-adventure .adventure-preview-mode { display: inline-block; margin: .5rem 1rem .5rem 0; }
+#ai-adventure .adventure-preview-panel .adventure-preview-diagnostic { margin: .7rem 0 0; }
+@media (max-width: 760px) {
+  #ai-adventure .adventure-fireside-closing { flex-direction: column; gap: .85rem; }
+  #ai-adventure .adventure-fireside-closing > p { width: min(100%, 24rem); flex: auto; }
+  #ai-adventure .adventure-preview-fields { display: block; }
+}
 #ai-adventure .adventure-ending-meters {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem;
   margin-block: 1rem 1.5rem;
@@ -266,7 +378,7 @@
 #ai-adventure .adventure-preview-panel { margin-block: .8rem 1.2rem; }
 #ai-adventure .adventure-preview-panel label { display: block; margin-top: .6rem; font-weight: 700; }
 #ai-adventure .adventure-preview-panel select {
-  display: block; max-width: 100%; min-height: 44px; margin-block: .25rem .65rem;
+  display: block; width: 100%; min-width: 0; min-height: 44px; margin-block: .25rem .65rem;
   padding: .4rem .7rem; border: 2px solid var(--adventure-orange); border-radius: .3rem;
   background: white; color: var(--adventure-ink); font: inherit;
 }
@@ -279,9 +391,41 @@
   #ai-adventure .adventure-ending-meters { grid-template-columns: 1fr; }
 }
 
-/* Opening stories retain their tile layout while the active passage is read. */
-#ai-adventure .adventure-opening-control { margin: 0 0 1rem; }
-#ai-adventure .adventure-starting-grid .is-narrating {
-  outline: 3px solid var(--adventure-blue);
-  outline-offset: 3px;
+/* Starting point only. Keep the prose together and let players inspect scores separately. */
+#ai-adventure[data-phase="starting"] #adventure-stage {
+  max-width: 68ch;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+#ai-adventure .adventure-starting-story { line-height: 1.7; }
+#ai-adventure .adventure-starting-story > [data-meter].is-narrating {
+  background-color: var(--adventure-soft);
+}
+#ai-adventure .adventure-starting-scores {
+  margin-block: .6rem 1.2rem;
+}
+#ai-adventure :is(.adventure-starting-scores, .adventure-final-scores, .adventure-history) summary {
+  padding-block: .55rem;
+  min-height: 44px;
+  cursor: pointer;
+  font: 600 1rem/1.5 Arial, Helvetica, sans-serif;
+  color: var(--adventure-orange);
+  text-decoration: underline;
+  text-underline-offset: .17em;
+}
+#ai-adventure .adventure-starting-scores .adventure-meter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1rem;
+  align-items: center;
+  padding-bottom: .65rem;
+}
+#ai-adventure .adventure-starting-scores :is(.adventure-meter-label, .adventure-meter-value) {
+  margin: 0;
+  font-size: 1rem;
+}
+#ai-adventure .adventure-starting-scores .adventure-meter-value { font-weight: bold; }
+#ai-adventure .adventure-starting-scores :is(.adventure-meter-track, .stakeholder-detail) {
+  grid-column: 1 / -1;
+  margin: 0;
 }

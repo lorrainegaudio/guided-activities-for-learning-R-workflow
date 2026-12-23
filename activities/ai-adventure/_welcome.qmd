@@ -1,9 +1,37 @@
 ::::::: {#welcome-source}
 
+:::::: {.adventure-welcome}
+
+::::: {.adventure-welcome-visual}
+
+::: {.adventure-welcome-image}
+
+`r adventure_image("opening-storyteller")`
+
+:::
+
+:::::
+
+::::: {.adventure-welcome-story}
+
 ```{=html}
-<p>You’re beginning a course in R and RStudio. Along the way, you’ll encounter problems, competing responsibilities, and decisions about when and how to use AI.</p>
-<p><strong>Who’s affected by your choices?</strong></p>
-<p>Sometimes it’s the classmate sitting beside you or the friend who’s waiting for you after class. Sometimes it’s someone you’ll never meet who relies on the information you share.</p>
+<p>Welcome! I saved you a chair by the fire.</p>
+<p>You know, it’s one thing to figure out where a class fits on your calendar. It’s quite another to figure out where it fits in your life.</p>
+<p>We have to negotiate several competing interests throughout our education. We have to decide how much effort we’re willing to invest in developing our understanding while still making time for ourselves and the people we care about.</p>
+<p>AI gives us new ways to learn. It can help us think through something we’re struggling with. It can also do the very thinking we need to practice. How do we tell the difference?</p>
+<p>Then there’s the part we play in one another’s education. We rely on our classmates to share what they know and to be honest about what they don’t. They place that same trust in us.</p>
+<p>Our instructor needs to know how we arrived at our answers. That helps her see where we’re struggling and what she might teach differently. By asking us to demonstrate what we’ve learned, she also helps protect the integrity of the degrees our university awards.</p>
+<p>After all, your university puts its name right alongside yours on your diploma. When you graduate, you want employers to see that degree as a testament to your knowledge and your character.</p>
+<p>Your classmates want that, too. And wherever your degrees take you, you’ll still have a stake in one another’s education. The data literacy you help each other develop in class goes with you into your communities. The more of us who can recognize when data are being misrepresented, the better equipped we are as a society to challenge misinformation online and avoid spreading it ourselves.</p>
+<p>An education is one of the most personal investments we make in our lives. And yet, we’re never the only ones who experience the consequences of our choices.</p>
+<p>Now, let’s turn the page. You’ve signed up for Introduction to R Programming at Boise State University, and the semester is about to begin.</p>
+```
+
+:::::
+
+::::::
+
+```{=html}
 <p>Hover over a name, use the Tab key to reach it, or tap it to read more. Press Escape to close the description.</p>
 ```
 
@@ -11,7 +39,7 @@
 
 ```{=html}
 <p><strong>Choose your character</strong></p>
-<p>Each character brings different experiences, habits, and relationships into the course. Choose whose story you’d like to explore. You’ll decide what they do next.</p>
+<p>There’s no wrong way to play. At each turn, you can choose what you think your character would do, what you’d do yourself, or something entirely different just to see what happens. While selecting choices and hearing the outcome, try to recognize how your values, motivations, and habits influence your decisions and consider how you might approach similar situations in the future.</p>
 ```
 
 :::::::

@@ -19,6 +19,11 @@ if (!nzchar(quarto_bin)) stop("Quarto is required to build the AI Adventure.")
 quarto_project_vars <- grep("^QUARTO_PROJECT_", names(Sys.getenv()), value = TRUE)
 Sys.unsetenv(c(quarto_project_vars, "QUARTO_PROFILE"))
 Sys.setenv(AI_ADVENTURE_CHILD_RENDER = "1")
+# Only the book's local adventure-preview profile can use the listening copies.
+Sys.unsetenv("AI_ADVENTURE_REVIEW_OUTPUT")
+if (identical(book_output, file.path(book_root, ".quarto", "adventure-preview"))) {
+  Sys.setenv(AI_ADVENTURE_REVIEW_OUTPUT = activity_output)
+}
 setwd(activity_root)
 message("Building Human-Centered AI Adventure into ", activity_output)
 status <- system2(quarto_bin, c("render", "index.qmd", "--to", "html",
