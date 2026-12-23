@@ -21,7 +21,8 @@ Sys.unsetenv(c(quarto_project_vars, "QUARTO_PROFILE"))
 Sys.setenv(AI_ADVENTURE_CHILD_RENDER = "1")
 # Only the book's local adventure-preview profile can use the listening copies.
 Sys.unsetenv("AI_ADVENTURE_REVIEW_OUTPUT")
-if (identical(book_output, file.path(book_root, ".quarto", "adventure-preview"))) {
+if (identical(book_output, file.path(book_root, ".quarto", "adventure-preview")) &&
+    identical(Sys.getenv("AI_ADVENTURE_STAGED_AUDIO"), "1")) {
   Sys.setenv(AI_ADVENTURE_REVIEW_OUTPUT = activity_output)
 }
 setwd(activity_root)

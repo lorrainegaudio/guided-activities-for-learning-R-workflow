@@ -17,20 +17,7 @@ adventure_opening_parts <- c(
 )
 
 # Look up only authored passages. The browser never probes for missing audio.
-adventure_clips <- function(folder, stems) {
-  # Published openings use the assembled file and need no encoding tools.
-  if (startsWith(folder, "characters/") &&
-      file.exists(file.path("audio/narration", folder, "opening.mp3"))) stems <- c(opening = "opening")
-  directory <- if (nzchar(folder)) file.path("audio/narration", folder) else "audio/narration"
-  paths <- file.path(directory, paste0(stems, ".mp3"))
-  keep <- file.exists(paths) & file.size(paths) > 0
-  if (!any(keep)) return(list())
-  hashes <- unname(tools::md5sum(paths[keep]))
-  urls <- setNames(paste0(paths[keep], "?v=", hashes), names(stems)[keep])
-  as.list(urls[!is.na(hashes)])
-}
-
-adventure_narration_map <- function(config, lookup = adventure_clips) {
+adventure_narration_map <- function(config, lookup) {
   recordings <- list()
   for (scene in config$vignettes) {
     number <- adventure_scene_numbers[scene$id]
@@ -57,6 +44,165 @@ adventure_narration_map <- function(config, lookup = adventure_clips) {
   }
   recordings
 }
+
+# Use the same approved static files for ordinary builds and local playtesting.
+# A changed story or recording stays readable while its replacement is pending.
+adventure_release_audio <- function(config) {
+  media <- list(narration = list(), cues = list())
+  if (!isTRUE(config$narrationEnabled)) return(media)
+  manifest <- jsonlite::read_json("audio/narration/narration.yml")
+  if (!identical(manifest$content_version, config$contentVersion)) return(media)
+  matches <- function(path, hash) {
+    file.exists(path) && file.size(path) > 0 &&
+      identical(digest::digest(file = path, algo = "sha256"), hash)
+  }
+  checked_url <- function(path, hash) {
+    if (matches(path, hash)) paste0(path, "?v=", substr(hash, 1L, 16L))
+  }
+  verified <- vapply(names(manifest$source_files), function(src) {
+    matches(src, manifest$source_files[[src]])
+  }, logical(1))
+  clips <- manifest$approved_clips
+  names(clips) <- vapply(clips, function(clip) clip$final_audio_path, "")
+  url <- function(path) {
+    clip <- clips[[path]]
+    if (is.null(clip) || !isTRUE(verified[clip$source_qmd])) return(NULL)
+    checked_url(file.path("audio/narration", path), clip$final_audio_sha256)
+  }
+  lookup <- function(folder, stems) {
+    if (startsWith(folder, "characters/")) {
+      if (!isTRUE(config$narrateStartingStories)) return(list())
+      path <- file.path(folder, "opening.mp3")
+      opening <- url(path)
+      if (is.null(opening)) return(list())
+      return(list(opening = opening, starts = clips[[path]]$starts))
+    }
+    found <- list()
+    for (key in names(stems)) {
+      found[[key]] <- url(file.path(folder, paste0(stems[[key]], ".mp3")))
+    }
+    found
+  }
+  media$narration <- adventure_narration_map(config, lookup)
+  media$narration$welcome <- url("welcome.mp3")
+  for (character in config$characters) {
+    id <- character$id
+    media$narration$cardPreviews[[id]] <- url(file.path("characters", id, "preview.mp3"))
+  }
+  # Each ending already contains the common fireside paragraph and effects.
+  if (isTRUE(verified["_conclusion.qmd"])) {
+    for (profile in yaml::read_yaml("endings.yml")$profiles) {
+      id <- profile$id
+      media$narration$epilogues[[id]] <- url(paste0("epilogues/", id, ".mp3"))
+    }
+  }
+  announcements <- jsonlite::read_json("audio/characters/sources.json")
+  for (clip in announcements$clips) {
+    id <- clip$character
+    if (identical(clip$audio_path, paste0(id, ".mp3"))) {
+      media$cues[[id]] <- checked_url(file.path("audio/characters", clip$audio_path), clip$audio_sha256)
+    }
+  }
+  media
+}
+
+
+# Only the local book preview sets this output folder. Staging paths stay in
+# ignored files under .quarto and never appear in the rendered game.
+adventure_review_copy <- function(config, staging, path, hash) {
+  output <- Sys.getenv("AI_ADVENTURE_REVIEW_OUTPUT")
+  if (!nzchar(output) || is.null(hash)) return(NULL)
+  matches <- function(p) file.exists(p) && file.size(p) > 0 &&
+    identical(digest::digest(file = p, algo = "sha256"), hash)
+  from <- file.path(staging, path)
+  if (!matches(from)) return(NULL)
+  url <- file.path("review", config$contentVersion, path)
+  to <- file.path(output, url)
+  if (!matches(to)) {
+    dir.create(dirname(to), recursive = TRUE, showWarnings = FALSE)
+    if (!file.copy(from, to, overwrite = TRUE) || !matches(to)) return(NULL)
+  }
+  paste0(url, "?v=", substr(hash, 1L, 16L))
+}
+
+# Make a single seekable timeline from the six verified masters. The paragraph
+# pauses are already in the recordings. No speech is synthesized at render time.
+adventure_review_story <- function(config, staging, folder, takes, encoder) {
+  ids <- vapply(config$meters, function(m) m$id, "")
+  if (!setequal(names(takes), ids)) return(list())
+  takes <- takes[ids]
+  masters <- file.path(staging, "originals", folder, paste0(adventure_opening_parts[ids], ".wav"))
+  for (i in seq_along(masters)) {
+    if (!file.exists(masters[i]) ||
+        !identical(digest::digest(file = masters[i], algo = "sha256"), takes[[i]]$wav_sha256))
+      return(list())
+  }
+  durations <- vapply(takes, function(take) take$duration, numeric(1))
+  offsets <- unname(cumsum(c(0, head(durations, -1))))
+  url <- file.path("review", config$contentVersion, "audio/narration", folder, "opening.mp3")
+  target <- file.path(Sys.getenv("AI_ADVENTURE_REVIEW_OUTPUT"), url)
+  dir.create(dirname(target), recursive = TRUE, showWarnings = FALSE)
+  tmp <- tempfile(tmpdir = dirname(target), fileext = ".mp3")
+  on.exit(unlink(tmp), add = TRUE)
+  args <- c("-nostdin", "-v", "error", "-xerror", as.vector(rbind("-i", shQuote(masters))),
+            "-filter_complex", paste0("concat=n=", length(ids), ":v=0:a=1"),
+            "-codec:a", "libmp3lame", "-b:a", "96k", shQuote(tmp))
+  if (system2(encoder, args) != 0L || !file.exists(tmp) || file.size(tmp) < 1000L ||
+      !file.rename(tmp, target)) return(list())
+  list(opening = paste0(url, "?v=", unname(tools::md5sum(target))), starts = offsets)
+}
+
+adventure_review_batch <- function(config, staging, openings = FALSE, encoder = "") {
+  meta <- jsonlite::read_json(file.path(staging, "narration.yml"))
+  if (!identical(meta$version, config$contentVersion)) return(list())
+  inputs <- jsonlite::read_json(file.path(staging, "checks", "source-files.json"))
+  files <- setNames(meta$recordings, vapply(meta$recordings, function(x) x$mp3, ""))
+  if (openings) {
+    if (!nzchar(encoder) || file.access(encoder, 1L) != 0L) {
+      message("Character story assembly needs FFmpeg in the listening preview.")
+      return(list())
+    }
+    config$vignettes <- list()
+  } else {
+    config$characters <- list()
+  }
+  lookup <- function(folder, stems) {
+    if (startsWith(folder, "characters/")) {
+      if (!isTRUE(config$narrateStartingStories)) return(list())
+      path <- file.path(folder, "opening.mp3")
+      opening <- url(path)
+      if (is.null(opening)) return(list())
+      return(list(opening = opening, starts = clips[[path]]$starts))
+    }
+    found <- list()
+    for (key in names(stems)) {
+      found[[key]] <- url(file.path(folder, paste0(stems[[key]], ".mp3")))
+    }
+    found
+  }
+  media$narration <- adventure_narration_map(config, lookup)
+  media$narration$welcome <- url("welcome.mp3")
+  for (character in config$characters) {
+    id <- character$id
+    media$narration$cardPreviews[[id]] <- url(file.path("characters", id, "preview.mp3"))
+  }
+  # Each ending already contains the common fireside paragraph and effects.
+  if (isTRUE(verified["_conclusion.qmd"])) {
+    for (profile in yaml::read_yaml("endings.yml")$profiles) {
+      id <- profile$id
+      media$narration$epilogues[[id]] <- url(paste0("epilogues/", id, ".mp3"))
+    }
+  }
+  announcements <- jsonlite::read_json("audio/characters/sources.json")
+  for (clip in announcements$clips) {
+    id <- clip$character
+    if (identical(clip$audio_path, paste0(id, ".mp3"))) {
+      media$cues[[id]] <- checked_url(file.path("audio/characters", clip$audio_path), clip$audio_sha256)
+    }
+  }
+  media
+}
+
 
 # Only the local book preview sets this output folder. Staging paths stay in
 # ignored files under .quarto and never appear in the rendered game.
@@ -197,7 +343,7 @@ adventure_review_welcome <- function(config, staging) {
   list(welcome = adventure_review_copy(config, staging, path, take$mp3_sha256))
 }
 
-# Card descriptions are installed locally, with approval for listening review only.
+# Use the installed card descriptions in optional staging reviews too.
 # Their source is independent of the six passages in each character's opening.
 adventure_review_cards <- function(config, staging) {
   inventory <- jsonlite::read_json(file.path(staging, "audio/narration/narration.yml"))

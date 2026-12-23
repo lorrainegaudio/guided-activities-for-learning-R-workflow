@@ -14,10 +14,13 @@ project:
     - audio/narration/[0-9][0-9]-*/scene.mp3
     - audio/narration/[0-9][0-9]-*/outcome-[a-d]*.mp3
     - audio/narration/[0-9][0-9]-*/rolls/[a-d]-*.mp3
+    # The inactive second scene still has legacy takes in the editable source.
+    - "!audio/narration/02-tenacity-2/**"
     - audio/narration/welcome.mp3
+    - audio/narration/characters/*/preview.mp3
+    - audio/narration/epilogues/*.mp3
     - audio/narration/characters/*/opening.mp3
     - audio/characters/*.mp3
-    - audio/characters/KENNEY-LICENSE.txt
     - audio/characters/sources.json
     - audio/*-LICENSE.txt
 

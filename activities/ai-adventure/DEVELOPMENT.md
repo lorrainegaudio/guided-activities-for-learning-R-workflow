@@ -1,6 +1,6 @@
 # Human-Centered AI Adventure · Spring V2
 
-[Play the spring game](https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/activities/ai-adventure/) · `spring-v2-text-49` · [Pages release a576531](https://github.com/lorrainegaudio/guided-activities-for-learning-R-workflow/commit/a5765315122ef2ade83a72776b495ec191767922)
+[Play the spring game](https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/activities/ai-adventure/) · `spring-v2-text-49` · [Previous text release a576531](https://github.com/lorrainegaudio/guided-activities-for-learning-R-workflow/commit/a5765315122ef2ade83a72776b495ec191767922)
 
 [Preview in RStudio](README.md#open-and-preview-in-rstudio) to try an edit locally before publishing. The spring release has its own save key, `oer-r-ai-adventure-spring-v2-49`. Players start a new spring run even if they have an older save.
 
@@ -30,9 +30,9 @@ The active QMD files hold 10 openings, 40 choices, 42 immediate passages, 86 cha
 * Match each choice by its permanent ID. Scene 09 displays `c, b, a, d` in that order. Visible A is `c` and visible C is `a`.
 * Keep the Tinkerer's 08A and Bard's 08D immediate variants. 06B has a shared immediate passage. 08A has two shared chance events. 08D has four events across the starting characters.
 * Each QMD `data-result` must match its result ID in [settings.yml](settings.yml). A change in the story may affect the explanation of a score even if the points stay the same.
-* The release includes the approved 01B, 13D and 14D wording corrections. Edit the four epilogues in [endings/](endings/). Edit the shared DEAL reflection in [_conclusion.qmd](_conclusion.qmd). It follows the decision history.
+* The release includes the approved 01B, 13D and 14D wording corrections. Edit the four epilogues in [endings/](endings/). The shared fireside closing and DEAL reflection live in [_conclusion.qmd](_conclusion.qmd). The scores and decision history follow the reflection.
 
-Keep `narrationEnabled: false` until recordings match the revised passages. Existing audio and illustrations are retained. Check the recording inventory against these passages before recording new audio.
+The [audio guide](audio/README.md) describes the approved local MP3s and verification records. The source recovery tag is `ai-adventure-fireside-49`. The previous Pages tree is tagged `ai-adventure-before-fireside-pages-49`. For a rollback, restore only `activities/ai-adventure/` from that Pages tag in a new commit on top of the current Pages branch. Leave the rest of the book in place.
 
 ## Numerical review
 

@@ -49,14 +49,17 @@ for (v in seq_along(adventure_config$vignettes)) {
     }
   }
 }
-# Enable verified listening copies in the preview without changing release settings.
-review <- tryCatch(adventure_review_map(adventure_config), error = function(e) {
-  message("Audio review unavailable: ", conditionMessage(e))
+# By default both builds use the approved files in this project.
+# A separately requested local listening review may use staged replacements.
+reviewing_audio <- nzchar(Sys.getenv("AI_ADVENTURE_REVIEW_OUTPUT"))
+media <- tryCatch({
+  if (reviewing_audio) adventure_review_map(adventure_config) else adventure_release_audio(adventure_config)
+}, error = function(e) {
+  message("Narration unavailable: ", conditionMessage(e))
   list(narration = list(), cues = list())
 })
-review_map <- review$narration
-reviewing_audio <- length(review_map) > 0L
-if (length(review_map$characters)) adventure_config$narrateStartingStories <- TRUE
+narration <- media$narration
+if (length(narration$characters)) adventure_config$narrateStartingStories <- TRUE
 adventure_json <- jsonlite::toJSON(adventure_config, auto_unbox = TRUE, pretty = TRUE)
 # Prevent a future authored setting from closing this JSON script element.
 adventure_json <- gsub("<", "\\u003c", adventure_json, fixed = TRUE)
@@ -77,12 +80,6 @@ adventure_js_version <- unname(tools::md5sum("game.js"))
 adventure_css_version <- unname(tools::md5sum("game.css"))
 cat('<link rel="stylesheet" href="game.css?v=', adventure_css_version, '">\n',
     '<script src="game.js?v=', adventure_js_version, '" defer></script>\n', sep = "")
-# Keep recordings from earlier scripts off until replacements have been reviewed.
-narration <- review_map
-if (!reviewing_audio && isTRUE(adventure_config$narrationEnabled)) {
-  narration <- adventure_narration_map(adventure_config)
-  narration$welcome <- adventure_clips("", c(welcome = "welcome"))$welcome
-}
 narration_json <- if (length(narration)) jsonlite::toJSON(narration, auto_unbox = TRUE) else "{}"
 cat('<script id="adventure-narration-config" type="application/json">',
     narration_json, '</script>\n', sep = "")
@@ -95,9 +92,9 @@ adventure_sounds <- c(
 )
 for (sound_name in names(adventure_sounds)) {
   sound_path <- adventure_sounds[[sound_name]]
-  url <- review$cues[[sound_name]]
+  url <- media$cues[[sound_name]]
   if (is.null(url)) {
-    if (isTRUE(adventure_config$narrateStartingStories) && startsWith(sound_path, "audio/characters/")) next
+    if (startsWith(sound_path, "audio/characters/")) next
     if (!file.exists(sound_path)) next
     url <- paste0(sound_path, "?v=", unname(tools::md5sum(sound_path)))
   }
@@ -120,7 +117,7 @@ for (sound_name in names(adventure_sounds)) {
   </span>
   <span id="sound-effects-summary" class="adventure-sr-only">Character, click and dice sounds start enabled. Uncheck Sound for quiet.</span>
   <!-- EDIT SOUND HELP HERE. Keep this paragraph's id and the button above. -->
-  <p id="sound-effects-help-text" hidden>Sound plays a short cue when you select a character, make a choice or roll the die.`r if (!is.null(narration$welcome)) " Use Play to listen to the opening if it doesn’t start automatically. Story playback starts at 1×." else if (reviewing_audio) " It also plays the scene, your choice outcome and the chance story at 1×." else ""` `r if (length(narration$cardPreviews)) "After the opening ends or pauses, hover over a character or use Tab to hear the description. Press Escape to stop. " else ""`Turn it off for quiet or when using a screen reader. All stories and results appear as text.</p>
+  <p id="sound-effects-help-text" hidden>Sound plays a short cue when you select a character, make a choice or roll the die.`r if (!is.null(narration$welcome)) " Use Play to listen to the opening if it doesn’t start automatically. Story playback starts at 1×." else if (length(narration)) " It also plays the scene, your choice outcome and the chance story at 1×." else ""` `r if (length(narration$cardPreviews)) "After the opening ends or pauses, hover over a character or use Tab to hear the description. Press Escape to stop. " else ""`Turn it off for quiet or when using a screen reader. All stories and results appear as text.</p>
   <!-- EDIT SAVING HELP HERE. Keep this paragraph's id and the button above. -->
   <p id="save-progress-help-text" hidden>Save progress starts on. Your character, choices, meters, dice results, and position stay in this browser for seven days after your last game action. Nothing is sent to your instructor. Uncheck Save progress to remove the saved copy.</p>
   <p id="storage-status" class="adventure-sr-only" role="status" aria-live="polite">Progress is saved in this browser when browser storage is available.</p>

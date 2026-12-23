@@ -20,10 +20,9 @@ meterColors:
   amberFrom: 35
   greenFrom: 70
 bookHref: "../../index.html"
-# Older audio stays on disk. Enable narration only after reviewing the recordings against this script.
-narrationEnabled: false
-# Use the six starting stories instead of the jingle once those recordings are ready.
-narrateStartingStories: false
+# Approved spring recordings, including continuous six-part character stories.
+narrationEnabled: true
+narrateStartingStories: true
 meters:
   - id: "learner"
     label: "Learner"
@@ -109,8 +108,6 @@ vignettes:
               effects:
                 learner: 1
       - id: "b"
-        # The existing recording predates the revised passage. Remove this flag after replacing it.
-        narration: false
         effects:
           learner: 1
           personalLife: 0
@@ -132,8 +129,6 @@ vignettes:
               effects:
                 learner: 1
       - id: "c"
-        # The existing recording predates the revised passage. Remove this flag after replacing it.
-        narration: false
         effects:
           learner: -1
           personalLife: 1

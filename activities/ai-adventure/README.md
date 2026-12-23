@@ -181,11 +181,11 @@ The question-mark button beside **Sound** uses the same hover, keyboard-focus, t
 
 ## Optional narration
 
-The spring release keeps `narrationEnabled: false` in `settings.yml` so older narration stays off. Selection and dice effects remain available. Once the recordings match the spring text and narration is enabled, **Sound** controls both narration and effects. Recorded passages start at **1×**. Use the audio player to pause, change speed or press Play if the browser blocks autoplay. **Replay narration** restarts only that passage. The die sound plays before the chance story. Players can act immediately, even during playback. Moving on, turning off Sound or leaving the tab stops audio and cancels anything waiting to play.
+The fireside release uses the finished MP3s in this project. `narrationEnabled` and `narrateStartingStories` are both on. **Sound** controls narration and effects. Recorded passages start at **1×**. Use the player to pause, change speed or press Play if the browser waits for a click. **Replay narration** restarts the current passage. Players can move on while it plays. Leaving the tab, moving on or switching off Sound stops playback.
 
 The original scene numbers stay with their QMDs if you remove or reorder scenes. Keep the existing folder and choice IDs. A missing recording leaves that passage readable. A missing character-specific outcome never plays the shared recording in its place.
 
-Keep `narrateStartingStories: false` in `settings.yml` for character jingles. After approval, set it to `true` to play each character’s starting stories in relationship order. See [the audio guide](audio/README.md) for exact file names, held recordings and how to test changes. Render the game and refresh after installing approved audio. Audio changes leave saved decisions, scores and dice odds intact.
+See [the audio guide](audio/README.md) for filenames, source checks and the optional staging workflow. Render and refresh after installing replacements. Audio updates leave saved decisions, scores and dice odds intact.
 
 
 ## Publishing updates
@@ -213,6 +213,6 @@ Render the homepage and game with `quarto render index.qmd --profile adventure-p
 
 For a local listening check, open [the epilogue player](http://127.0.0.1:4157/activities/ai-adventure/?preview=epilogues&listen=1). Choose a sample and use Play or Replay narration if the browser waits for a click. Try the mixed sample and switch the starting baseline. The scores select the story and its audio, while the baseline changes the displayed gains and losses. This listening test has its own Sound switch. The original visual preview stays quiet.
 
-The local render looks beside the gameplay batch for `spring-v2-text-49-epilogues`. Each `audio/narration/epilogues/<id>.mp3` includes the epilogue, the shared paragraph in `_conclusion.qmd`, the fire and the book closing. The renderer checks the batch inventory in `narration.yml` against the current epilogues, shared paragraph, transcripts and MP3s. It uses only complete mixes with one verified closing and one book sound. Rerender after an updated batch arrives. A missing or stale mix leaves the story readable. The reflection is text only. Expand the final scores or, after a real journey, the recorded decisions below the reflection.
+Each `audio/narration/epilogues/<id>.mp3` contains the selected story, the shared closing in `_conclusion.qmd`, the fire and one book closing. Only the six final scores select the story and recording. The reflection is text only. Expand the final scores and recorded decisions below the reflection.
 
 The conclusion selects one epilogue from the six final scores only. Its six meters lead with change from the chosen starting baseline, followed by start/final values. Real journeys retain decision history. See [the current spring results](DEVELOPMENT.md#numerical-review) for the route checks and tie order.

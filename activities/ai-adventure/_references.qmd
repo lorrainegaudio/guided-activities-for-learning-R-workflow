@@ -65,7 +65,7 @@ Spearing, E. R., Fiori, R., Newman, E. J., Prike, T., & Ecker, U. K. H. (2026). 
 
 ::: {.adventure-reference}
 
-`r if (length(review$cues)) '**Character selection.** The four spoken names use the Michael voice from [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M){target="_blank" rel="noopener noreferrer"} by hexgrad, generated locally with sherpa-onnx. Each metallic latch combines short, edited samples from Kenney’s *Interface Sounds* and *Casino Audio*, credited below.' else 'Vleugels, K. (2014). *Music jingles* [Audio files]. Kenney. [Source](https://kenney.nl/assets/music-jingles){target="_blank" rel="noopener noreferrer" aria-label="Kenney Music Jingles (opens in a new tab)"}. License: [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/){target="_blank" rel="noopener noreferrer" aria-label="CC0 1.0 Universal (opens in a new tab)"}. Character-selection cues use MP3 conversions of the original recordings.'`
+`r if (length(media$cues)) '**Character selection.** The four spoken names use the Michael voice from [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M){target="_blank" rel="noopener noreferrer"} by hexgrad, generated locally with sherpa-onnx. Each metallic latch combines short, edited samples from Kenney’s *Interface Sounds* and *Casino Audio*, credited below.' else ""`
 
 :::
 
@@ -78,14 +78,12 @@ Spearing, E. R., Fiori, R., Newman, E. J., Prike, T., & Ecker, U. K. H. (2026). 
 
 ::: {.adventure-reference}
 
-`r if (reviewing_audio) "**Local listening preview.** Character stories and gameplay use the Heart voice from Kokoro-82M v1.0 by hexgrad, generated locally with sherpa-onnx. Playback starts at 1×." else ""`
+`r if (length(narration)) "**Narration.** Character stories and gameplay use the Heart voice from Kokoro-82M v1.0 by hexgrad, generated locally with sherpa-onnx. Playback starts at 1×." else ""`
 
 `r if (length(narration$cardPreviews)) '**Character cards.** Human-Centered AI Adventure character descriptions narrated with the Heart voice in [Kokoro-82M v1.0](https://huggingface.co/hexgrad/Kokoro-82M){target="_blank" rel="noopener noreferrer"} by hexgrad. Generated locally using [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx){target="_blank" rel="noopener noreferrer"}.' else ""`
 
 `r if (!is.null(narration$welcome)) '**Fireside opening.** Michael narrates the story using Kokoro-82M by hexgrad via sherpa-onnx. The mix includes [wind chimes](https://commons.wikimedia.org/wiki/File:Windchimes.ogg){target="_blank" rel="noopener noreferrer"} by Esc861, [a page turn](https://commons.wikimedia.org/wiki/File:Turning_a_page.ogg){target="_blank" rel="noopener noreferrer"} by planish, and [a crackling fire](https://commons.wikimedia.org/wiki/File:Fire_Crackle.wav){target="_blank" rel="noopener noreferrer"} by Dma62, all from Wikimedia Commons.' else ""`
 
 `r if (length(narration$epilogues)) '**Epilogues and fireside closing.** Michael narrates each ending using Kokoro-82M by hexgrad via sherpa-onnx. The closing uses [Fire Crackle](https://commons.wikimedia.org/wiki/File:Fire_Crackle.wav){target="_blank" rel="noopener noreferrer"} by Dma62 and *Closing the hardcover*, an original sound effect created for this adventure.' else ""`
-
-**Earlier narration.** The earlier recordings used [Google Gemini text-to-speech](https://aistudio.google.com/docs/speech-generation){target="_blank" rel="noopener noreferrer" aria-label="Google Gemini text-to-speech documentation (opens in a new tab)"}, Gemini 3.8 Flash TTS, using the Sulafat voice. `r if (reviewing_audio) "These earlier recordings are inactive." else "Narration is off for this edition."`
 
 :::

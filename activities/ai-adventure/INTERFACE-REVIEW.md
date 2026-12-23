@@ -32,11 +32,13 @@ Use a fresh private window for the walkthrough if your regular window already ha
 - [Character files](characters/) contain the prose. Keep the six `.starting-rationale` sections and their `data-meter` identifiers. The order is Learner, Personal Life, Colleagues, Course Instructor, University, Society.
 - [_starting-point.qmd](_starting-point.qmd) is intentionally empty so the story begins directly under the character’s name.
 - [game.js](game.js) assembles the starting page in `renderStarting()`. [game.css](game.css) sets the reading width and score list styling.
-- [Audio guide](audio/README.md) lists the starting-story filenames and playback settings. Leave the release’s narration switches off until replacements are approved.
+- [Audio guide](audio/README.md) lists the starting-story filenames and playback settings. The released game uses the installed MP3s by default.
 
 Keep the scoring, character advantages, ending selection and forward-only play intact. Review local changes before publishing. The recovery tag is `ai-adventure-spring-v2-text-49`.
 
-## Listening preview
+## Optional staging review
+
+For an unreleased batch only, use `AI_ADVENTURE_STAGED_AUDIO=1 quarto render index.qmd --profile adventure-preview --to html` from the book root. A regular preview uses the same installed recordings as the production build.
 
 The fireside introduction uses one mixed `audio/narration/welcome.mp3` with Michael, chimes, page turn and fireplace. The listening preview looks in the sibling folder `spring-v2-text-49-welcome/` beside the gameplay batch. It compares `source/Fireside-Opening-V2.txt` there with the ten story paragraphs in [_welcome.qmd](_welcome.qmd). Keep the navigation instructions, relationships and character directions outside the recording. A missing mix or changed script leaves the text and picture available without a player.
 
@@ -46,4 +48,4 @@ Run the usual `quarto render index.qmd --profile adventure-preview --to html` fr
 
 The local file `.quarto/adventure-narration-review.txt` at the book root points to the Sound Partner’s staged spring folder. Move that pointer out of the way and render again to turn off listening mode. If a vignette’s QMD has changed since recording, that scene stays text-only until its recordings are updated. The normal publication build ignores both local pointers.
 
-The optional file `.quarto/adventure-openings-review.txt` lists the opening batch folder on line 1 and the selection cue folder on line 2. Both paths point to folders containing `audio/`. The third line gives the local FFmpeg executable path if it is outside the system search path. The preview combines the six checked WAV masters for each character and keeps the originals intact. A changed character QMD pauses narration for that character until matching recordings are available. Render again after replacing a batch and refresh the browser. The original jingles and release settings stay in place.
+The optional file `.quarto/adventure-openings-review.txt` lists the character story batch folder on line 1, the selection cue folder on line 2 and the local FFmpeg executable on line 3. This opt-in review combines the six checked WAV masters for each character and keeps the originals intact. The normal game uses the four preassembled stories.
