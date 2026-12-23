@@ -99,6 +99,11 @@
   text-decoration: underline; text-underline-offset: .18em;
 }
 #ai-adventure .adventure-card-description { display: block; }
+#ai-adventure .adventure-card-description + .adventure-card-description { margin-top: .75rem; }
+#ai-adventure .adventure-feedback table { border-collapse: collapse; margin-block: 1rem; }
+#ai-adventure .adventure-feedback :is(th, td) { text-align: left; padding: .35rem .9rem; border-bottom: 1px solid var(--adventure-line); }
+#ai-adventure .adventure-feedback th { background: var(--adventure-soft); color: var(--adventure-blue); }
+#ai-adventure :is(.adventure-feedback, .adventure-scene-text) code { white-space: pre-wrap; overflow-wrap: anywhere; }
 #ai-adventure .adventure-card p:last-child { margin-bottom: 0; }
 #ai-adventure .adventure-card:disabled { cursor: default; }
 #ai-adventure .adventure-panel, #ai-adventure .adventure-feedback {
@@ -272,4 +277,11 @@
 }
 @media (max-width: 420px) {
   #ai-adventure .adventure-ending-meters { grid-template-columns: 1fr; }
+}
+
+/* Opening stories retain their tile layout while the active passage is read. */
+#ai-adventure .adventure-opening-control { margin: 0 0 1rem; }
+#ai-adventure .adventure-starting-grid .is-narrating {
+  outline: 3px solid var(--adventure-blue);
+  outline-offset: 3px;
 }
