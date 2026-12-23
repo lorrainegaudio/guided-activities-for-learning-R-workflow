@@ -2,19 +2,20 @@
 
 :::: {.vignette-story}
 
-**Scene 11: The report rendered**
-
-You’re at home finishing your Recoding Practice Space. Your report contains new category labels and sentences intended to display computed results.
-
-Rendering finishes without an error. The HTML is ready to open.
-
-The assignment isn’t due for another two days. You’ve been working ahead so you can enjoy your best friend’s birthday party this weekend.
-
-What do you do next?
+```{=html}
+<p>You’re at home finishing your Recoding Practice Space. You promised to help set up for your best friend’s birthday party on Saturday, so you’re working ahead.</p>
+<p>In Task 2, you’ve labeled heights over 68 inches as “Tall” and the rest as “Not Tall.”</p>
+<p>You decide to try dynamic memoing. Instead of typing a number into your sentence, you can have R calculate it every time you render the report.</p>
+<p>You type your first attempt.</p>
+<p>There are <code>&#96;sum(height_label == "Tall")&#96;</code> observations labeled Tall.</p>
+<p>You click Render.</p>
+<p>No errors!</p>
+<p>Your HTML report is ready to open, and the assignment isn’t due for another two days.</p>
+<p>What do you do next?</p>
+```
 
 ::::
 
-<!-- Scene illustration: add the approved PNG at the path in images/image-slots.yml. -->
 :::: {.vignette-image}
 
 `r adventure_image("scene-11-curiosity-1")`
@@ -25,55 +26,75 @@ What do you do next?
 
 ::: {.choice-label}
 
-See what else you can make an inline memo do.
+```{=html}
+<p>See what else you can make an inline memo do.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-The count lands right where you wanted it. You read the sentence aloud and stop at the word after the number.
-
-> In my Quarto report, I’m writing a memo that uses inline R to show how many observations are in a category. I typed “observations” after the count, so the memo can say “1 observations.” How can I use the count I already calculated to make the word singular when there’s one observation and plural for every other count?
-
-The tutor suggests `ifelse()`. You set up two examples in a practice copy and render it once. The same report shows “1 observation” in one example and “3 observations” in the other. You grin.
-
-You add it to one memo in your report and note what the tutor suggested and how you tested it. You open the finished HTML, check the required results, and save it for submission.
+```{=html}
+<p>You open the HTML. Well, there’s your code. Where’s the number?</p>
+<p>You pull up the textbook example and notice the little <code>&#123;r&#125;</code> you left out. You add it and render again. There it is!</p>
+<p>You start wondering what would happen if there were only one observation. You make a practice copy with just one height over 68 inches and try it.</p>
+<p>“1 observations.”</p>
+<p><em>I bet I could use that </em><code>ifelse()</code><em> function for this, too.</em></p>
+<p>You open the AI tutor.</p>
+<p>“I just learned how to use <code>ifelse()</code> to assign category labels. Could I use it inside a Quarto memo to change ‘observations’ to ‘observation’ when the count is one?”</p>
+<p>You try the tutor’s suggestion with two different counts.</p>
+<p>“R labeled 1 observation as Tall.”</p>
+<p>“R labeled 3 observations as Tall.”</p>
+<p>You grin. You hadn’t realized you could program the wording of an entire sentence. You note what the tutor suggested and how you tested it.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You test how to use a conditional in inline R so the wording of a sentence changes with its count. A one-point increase.
+```{=html}
+<p>You discover how to apply a conditional function to a problem you identified yourself.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The first experiment fits into the time you set aside. The roll determines whether you keep going afterward. No fixed change.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-You work on the report at home. No change.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-The experiment takes place before submission. No change.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-You check the required results after trying the optional change in the practice copy. No change.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-Your experiment is about how you word a sentence in your course report. No change.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
@@ -81,13 +102,20 @@ Your experiment is about how you word a sentence in your course report. No chang
 
 ::: {.roll-narrative}
 
-What should the sentence say if there are zero? You try that in the practice copy, then start wondering what you could do for the other categories. You keep experimenting. Your eyes start to burn. You look up from your screen and realize you’ve used the time you meant to spend winding down the house and getting ready for bed. As you crawl into bed you think, "At least I'm ready for the birthday party this weekend."
+```{=html}
+<p><em>What should it say when there aren’t any?</em></p>
+<p>You try “No observations.” That works! Then you start experimenting with sentences for the other categories.</p>
+<p>Your eyes are getting tired. You glance at the clock.</p>
+<p>It’s nearly midnight. You were going to bed an hour ago.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-Following one idea after another takes time out of your evening. An additional one-point decrease.
+```{=html}
+<p>One interesting question leads to another, and you lose an hour of sleep.</p>
+```
 
 :::
 
@@ -97,7 +125,10 @@ Following one idea after another takes time out of your evening. An additional o
 
 ::: {.roll-narrative}
 
-You write “What should it say when the count is zero?” in your notes and close the laptop. You have time to wind down. That weekend, you’re there when your friend blows out the candles.
+```{=html}
+<p><em>What should it say when there aren’t any?</em></p>
+<p>You type the question into your notes for another day. You check the required results, submit your notebook and get ready for bed.</p>
+```
 
 :::
 
@@ -109,89 +140,125 @@ You write “What should it say when the count is zero?” in your notes and clo
 
 ::: {.choice-label}
 
-Submit the report. It rendered successfully.
+```{=html}
+<p>Ask AI to correct your report before submitting.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-You upload the files and close your laptop. You’ve submitted ahead of the deadline and are looking forward to your best friend’s birthday party.
+```{=html}
+<p>You open an AI app and paste in your draft memos.</p>
+<p>“Check the formatting of the inline R expressions in my Quarto notebook. Correct anything that would prevent the HTML from earning Complete.”</p>
+<p>The app returns the revised sentences and offers to explain the changes.</p>
+<p><em>Why did it render the first time if I had it wrong?</em></p>
+<p>You start typing the question. Then you stop.</p>
+<p><em>I’ll look into it if I need to revise.</em></p>
+<p>You paste the revisions into your notebook, render the report, and submit your files.</p>
+```
 
 :::
+
+::: {.effect-rationale data-meter="learner"}
+
+```{=html}
+<p>No change.</p>
+```
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+```{=html}
+<p>No change.</p>
+```
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+```{=html}
+<p>No change.</p>
+```
+
+:::
+
+::: {.effect-rationale data-meter="instructor"}
+
+```{=html}
+<p>No change.</p>
+```
+
+:::
+
+::: {.effect-rationale data-meter="university"}
+
+```{=html}
+<p>No change.</p>
+```
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+```{=html}
+<p>No change.</p>
+```
+
+:::
+
+:::: {.dice-outcome-source data-result="not-ready"}
+
+::: {.roll-narrative}
+
+```{=html}
+<p>On Saturday, just as you’re getting ready to leave, you see your instructor’s feedback. Not Ready.</p>
+<p>“Take another look at your memo in Task 2. What did you expect your reader to see?”</p>
+<p>You open the HTML. There’s still a line of R code where a number should be. You return to the AI conversation. Frustrated, you type the prompt, “Why did my report render without an error if the inline code was wrong?”</p>
+<p>You read the explanation. You compare the working expressions with the one that still needs the <code>&#123;r&#125;</code> marker. You add it, render again, and check the count.</p>
+<p>By the time you get to your friend’s house, the decorations are already up.</p>
+```
+
+:::
+
+::: {.effect-rationale data-meter="learner"}
+
+```{=html}
+<p>Your instructor’s feedback prompts you to find out why the expression didn’t work.</p>
+```
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+```{=html}
+<p>Revising your notebook takes time you promised to spend helping your friend.</p>
+```
+
+:::
+
+::::
 
 :::: {.dice-outcome-source data-result="complete-first-submission"}
 
 ::: {.roll-narrative}
 
-You used AI to fix the code that puts the calculated values into your sentences. The numbers appear where they belong, and your instructor marks the report Complete. You make it to your friend’s birthday party as planned. You still couldn’t explain how the code got those numbers into the sentences.
+```{=html}
+<p>You open your instructor’s feedback.</p>
+<p>Complete!</p>
+<p>You find the AI conversation you left open. The offer to explain the changes is still there.</p>
+<p>You close the tab.</p>
+<p>On Saturday, you’re at your friend’s house early, trying to figure out how to assemble a balloon arch.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-You make it to the birthday party as planned. A one-point increase in the personal life meter.
-
-:::
-
-::: {.effect-rationale data-meter="learner"}
-
-The numbers appear correctly. How the code puts them into the sentences is still unclear to you. No change to the learner meter.
-
-:::
-
-::::
-
-:::: {.dice-outcome-source data-result="not-ready-several-sentences"}
-
-::: {.roll-narrative}
-
-Your instructor marks the report Not Ready and points to a sentence that shows R code where a number should appear. When you open the HTML, you find the same problem in several sentences. You compare them with a working example, fix the code, and render again. This time, the numbers appear. Now you know to open the HTML and check what it actually shows. You use the time you planned to help set up for the birthday party and arrive after it starts.
-
-:::
-
-::: {.effect-rationale data-meter="learner"}
-
-You use the feedback to find and fix the inline code and check the results in the rendered HTML. A one-point increase in the learner meter.
-
-:::
-
-::: {.effect-rationale data-meter="personalLife"}
-
-The revision takes some of the time you planned to spend with your friend. A one-point decrease in the personal life meter.
-
-:::
-
-::: {.effect-rationale data-meter="instructor"}
-
-Not Ready is feedback that gives you a chance to revise. The result carries no change to your relationship with the instructor.
-
-:::
-
-::::
-
-:::: {.dice-outcome-source data-result="not-ready-one-sentence"}
-
-::: {.roll-narrative}
-
-Your instructor marks the report Not Ready and points to a sentence that shows R code where a number should appear. You open the HTML, compare the sentence with a working example, and fix it. After you render again, the number appears. Now you know to open the HTML and check what it actually shows. The revision takes the time you planned to spend helping set up for the birthday party, so you arrive after it starts.
-
-:::
-
-::: {.effect-rationale data-meter="learner"}
-
-You use the feedback to fix the inline code and check that the result appears in the rendered HTML. A one-point increase in the learner meter.
-
-:::
-
-::: {.effect-rationale data-meter="personalLife"}
-
-The revision takes some of the time you planned to spend with your friend. A one-point decrease in the personal life meter.
-
-:::
-
-::: {.effect-rationale data-meter="instructor"}
-
-Not Ready is feedback that gives you a chance to revise. The result carries no change to your relationship with the instructor.
+```{=html}
+<p>Finishing early gives you time to help your friend prepare for the party.</p>
+```
 
 :::
 
@@ -203,83 +270,143 @@ Not Ready is feedback that gives you a chance to revise. The result carries no c
 
 ::: {.choice-label}
 
-Save a question for later and review the required results.
+```{=html}
+<p>Review the HTML and investigate anything unexpected (without AI).</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-You wonder whether dynamic memos could make future reports easier to maintain. You record that question in your notes, then return to the current assignment.
-
-Opening the HTML reveals an R expression where a computed value should appear. You follow the textbook’s existing inline-code example to correct the memo, render again, and check that the displayed value matches the category count.
-
-You apply the required checks without pursuing the broader question today. You submit the checked report ahead of the deadline and preserve the weekend for the birthday party. The question in your notes is available to investigate another day.
+```{=html}
+<p>You open the HTML and read your first dynamic memo.</p>
+<p><em>Wait. That’s supposed to be a number.</em></p>
+<p>After weeks of working through textbook examples, you know just where to look. You open the Dynamic memoing section beside your notebook.</p>
+<p>Just inside the opening backtick, the textbook has <code>&#123;r&#125;</code> followed by a space. Yours is missing it.</p>
+<p><em>But why didn’t I get an error?</em></p>
+<p>You read the explanation again. Without the <code>&#123;r&#125;</code>, Quarto displays the code. With it, Quarto runs the code and displays the result.</p>
+<p>You correct the memo.</p>
+<p>There are <code>&#96;&#123;r&#125; sum(height_label == "Tall")&#96;</code> observations labeled Tall.</p>
+<p>You render again and compare the number with the count in your table. They match.</p>
+<p>You start to write how many people in the dataset are tall.</p>
+<p><em>Tall according to whom?</em></p>
+<p>You revise the sentence to explain that, for this activity, you labeled heights greater than 68 inches as Tall.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-Recording a question preserves a future opportunity to learn. In this route you apply the existing worked example and required checks while postponing the broader inquiry. No change to the learner meter.
+```{=html}
+<p>Investigating why the report rendered helps you understand how Quarto interprets inline R.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-Completing the required review ahead of time preserves the weekend for your best friend’s birthday celebration. A one-point increase in the personal life meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No classmate participates in this outcome. No change to the colleagues meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No additional exchange changes your relationship with your instructor in this outcome. No change to the instructor meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-The checked report demonstrates the required reporting skills, even though you postpone a broader investigation. A one-point increase in the university meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-You verify that the memo displays the computed result and communicates it accurately. A one-point increase in the society meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
-:::: {.dice-outcome-source data-result="different-inline-problem"}
+:::: {.dice-outcome-source data-result="wrong-occasion"}
 
 ::: {.roll-narrative}
 
-A later report presents a different inline problem that your saved example does not resolve. Investigating beyond that example takes time from a separate personal break you had planned.
+```{=html}
+<p>You check the remaining memos and submit your notebook. On Saturday, you’ve got a little time before you’re due at your friend’s house. You open Supplemental Materials and follow a link to Quarto’s HTML guide.</p>
+<p>You discover that you can organize sections into clickable tabs. You try it in a practice copy. It works!</p>
+<p>Your phone buzzes. “I’m getting a little overwhelmed trying to set everything up.”</p>
+<p>“I’ll be there as soon as I finish.”</p>
+<p>You try one more formatting option. Then another.</p>
+<p>By the time you arrive, the decorations are up and the first guests are walking through the door.</p>
+<p>“I could’ve really used your help earlier,” your friend says.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-Investigating a new problem consumes a separate planned break, beyond the weekend time already protected. An additional one-point decrease in the personal life meter.
+```{=html}
+<p>You pursue worthwhile questions at the wrong time, leaving your friend feeling unsupported.</p>
+```
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="no-additional-follow-up-cost"}
+:::: {.dice-outcome-source data-result="question-for-another-day"}
 
 ::: {.roll-narrative}
 
-No later problem adds a new time cost in this event. Your checked report and recorded follow-up question remain as described.
+```{=html}
+<p>You spot the link to Quarto’s HTML guide in Supplemental Materials. You bookmark it and make a note to explore other ways of formatting your memos.</p>
+<p>You finish checking your report and submit it ahead of the deadline.</p>
+<p>On Saturday, you and your best friend spend the afternoon putting up decorations, arranging snacks and laughing at your attempts to assemble a balloon arch.</p>
+<p>“Can somebody tall hold this end?” your friend calls as the first guests arrive.</p>
+<p>“I’m five foot eight,” says one of your R classmates. “According to our homework, I don’t qualify.”</p>
+<p>“You do here,” you say, handing them the balloons. “That’s why I wrote ‘over 68 inches’ in my memo.”</p>
+<p>At your next study session, that classmate suggests a test. “Can you tell who I counted just from my memo?” Soon everyone’s trading memos and checking their predictions against the code.</p>
+<p>Later, another classmate sends the group a screenshot she saw online. Under a chart claiming most rentals near campus are affordable, they’ve asked, “What monthly rent counts as affordable?”</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-No additional event takes time from your personal plans. No additional change to the personal life meter.
+```{=html}
+<p>You recognize which questions can wait and make time to support your friend.</p>
+```
+
+:::
+
+::: {.effect-rationale data-meter="university"}
+
+```{=html}
+<p>When more graduates can verify and explain their results, employers have more reason to trust the degree.</p>
+```
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+```{=html}
+<p>Your classmates show others how a vague label can make an online chart misleading.</p>
+```
 
 :::
 
@@ -291,120 +418,141 @@ No additional event takes time from your personal plans. No additional change to
 
 ::: {.choice-label}
 
-Review the HTML and investigate anything unexpected.
+```{=html}
+<p>Review the HTML and investigate anything unexpected with AI.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-You open the HTML and read the memos. Where you expected a computed count, you see an R expression.
-
-You ask the tutor:
-
-> “My report rendered, but this sentence shows code instead of the computed result. Help me understand why. What should I inspect before changing it?”
-
-You compare the guidance with your source file and the textbook. You discover that the expression was being treated as ordinary code text rather than executable inline R.
-
-After correcting it, you render again and compare the displayed result with the category counts. Your notes explain what surprised you, what you checked, and how the tutor helped. You save a working inline R example with your notes and record a broader question about dynamic memoing for later.
-
-The investigation uses time you had set aside for coursework. You still attend your best friend’s birthday party this weekend as planned. When your instructor reviews the assignment, she comments that your troubleshooting record makes your reasoning easy to follow.
+```{=html}
+<p>You open the HTML. “Wait, that’s supposed to be a number!”</p>
+<p>You show the AI tutor your memo and the HTML. It spots the missing <code>&#123;r&#125;</code>. You check the textbook, add the marker and render again. The count matches your table.</p>
+<p><em>Could the number be right and the sentence still be wrong?</em></p>
+<p>You want to see if you can spot a mistake in a dynamic memo just by reading the inline R code. What if you made a game of it? You imagine hearing your partner say, “Wait, you made this?”</p>
+<p>Smiling at the thought, you ask the AI tutor to quiz you.</p>
+<p>“Create a small R data frame called <code>runs</code> with one row per run on the Greenbelt this week. Show me the table and two sentences with inline R code. Both expressions should run, but only one sentence should be accurate. Wait for my answer before showing me the results.”</p>
+<table><thead><tr><th scope="col">day</th><th scope="col">runner</th></tr></thead><tbody><tr><td>Monday</td><td>Alex</td></tr><tr><td>Tuesday</td><td>Jo</td></tr><tr><td>Thursday</td><td>Sam</td></tr><tr><td>Friday</td><td>Alex</td></tr></tbody></table>
+<p>The tutor asks, “Which sentence will be accurate when you render the report?”</p>
+<p>1. <code>&#96;&#123;r&#125; length(runs&#36;runner)&#96;</code> runners hit the Greenbelt this week.</p>
+<p>2. Our group logged <code>&#96;&#123;r&#125; nrow(runs)&#96;</code> runs this week.</p>
+<p>“I select the second one,” you type. “Alex ran twice. That’s four runs, but only three runners.”</p>
+<p>“Exactly! Both return 4. <code>length()</code> counts entries in the runner column, including Alex twice. <code>nrow()</code> counts rows, one for each run.”</p>
+<p>You test both memos in a practice copy. Sure enough, both say 4. You explain why in your troubleshooting memo, credit the tutor and submit your notebook.</p>
+<p>The next day in class, your instructor stops by. “I loved your running example. I can see that you are gaining excellent R skills.”</p>
+<p>You’re still grinning as you and your partner start Hack-A-Prompt. “Hey, I got the AI tutor to make me a quiz last night. Want to try it?”</p>
+<p>You scroll back to the running log and the two memos, stopping just before your answer.</p>
+<p>“The second one,” your partner says. “Alex ran twice.”</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You investigate the unexpected output, explain why it occurred, and develop a focused workflow for seeking and checking AI guidance. A two-point increase in the learner meter.
+```{=html}
+<p>You investigate how a correctly calculated number can make a sentence misleading.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The investigation uses planned coursework time, and you still attend the weekend party as planned. No change to the personal life meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-No classmate participates in this outcome. No change to the colleagues meter.
+```{=html}
+<p>You give your partner a chance to work out the answer before showing yours.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your troubleshooting record helps your instructor follow your reasoning and understand your progress. A one-point increase in the instructor meter.
+```{=html}
+<p>Your instructor is impressed with your running example memo.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-You demonstrate the required reporting competence and explain how you investigated the problem. A one-point increase in the university meter.
+```{=html}
+<p>Sharing ways to investigate statistical claims helps students develop the analytical skills their degrees represent.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-You check an AI-assisted correction against the source file, textbook, and computed results, then communicate what the evidence supports. A one-point increase in the society meter.
+```{=html}
+<p>Checking what a number counts helps you catch misleading claims before sharing them online.</p>
+```
 
 :::
 
-:::: {.dice-outcome-source data-result="version-mismatch-caught"}
+:::: {.dice-outcome-source data-result="hoping-to-impress"}
 
 ::: {.roll-narrative}
 
-In a later report, the tutor gives directions for a different version of the reporting software. You catch the mismatch while comparing the guidance with the textbook, but checking the difference takes another personal break. The inaccurate guidance does not enter your finished report.
+```{=html}
+<p>“Did I tell you I got the tutor to do all that with one prompt?”</p>
+<p>“Yeah, I’ve made quizzes with AI, too. I was thinking we could…”</p>
+<p>“Here, let me show you what I typed.”</p>
+<p>Your partner turns back to their notebook. “Can we get back to Hack-A-Prompt?”</p>
+<p>“Never mind,” you say. <em>That’s it? I thought they’d be a little more impressed.</em></p>
+```
 
 :::
 
-::: {.effect-rationale data-meter="personalLife"}
+::: {.effect-rationale data-meter="colleagues"}
 
-Checking the later mismatch uses a separate planned personal break. An additional one-point decrease in the personal life meter.
+```{=html}
+<p>You’re so eager to impress your partner that you talk right over their idea.</p>
+```
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="no-additional-checking-cost"}
+:::: {.dice-outcome-source data-result="one-more-round"}
 
 ::: {.roll-narrative}
 
-No later mismatch adds a new time cost in this event. The understanding and checked report already described remain.
+```{=html}
+<p>“Ooh! What if you could click on the right answer instead of chatting back and forth with a bot?”</p>
+<p>Together, you revise the prompt. “Turn this into an interactive HTML quiz with 20 different scenarios. Show one table and two sentences with inline R code at a time. Let me click the sentence that will be accurate. Then show both results and highlight what each expression counted.”</p>
+<p>You try the first question. Both rows for Alex light up.</p>
+<p>“Okay, that’s brilliant,” your partner says. “I never would’ve thought to use the tutor that way. Can we share this with the class?”</p>
+<p>You’d planned to grab lunch together anyway. Over fries, you check all 20 answers and laugh at the ones that trip you both up. Then you share the quiz on the class discussion board.</p>
+<p>“I was only going to try one,” a classmate writes. “I just finished all 20. Do you two have any more?”</p>
+```
 
 :::
 
-::: {.effect-rationale data-meter="personalLife"}
+::: {.effect-rationale data-meter="colleagues"}
 
-No additional investigation takes time from your personal plans. No additional change to the personal life meter.
-
-:::
-
-::::
-
-:::: {.dice-outcome-source data-result="bard-reuses-saved-inline-example"}
-
-::: {.roll-narrative}
-
-On your next report, you pull up the inline R example you saved and adapt it to the new memo. After rendering, you compare the number in the sentence with the count in R. The numbers agree, and you finish in time to spend the evening with a friend.
+```{=html}
+<p>You build on your partner’s idea and make a quiz the class can use.</p>
+```
 
 :::
 
-::: {.effect-rationale data-meter="personalLife"}
+::: {.effect-rationale data-meter="society"}
 
-Reusing a checked example saves enough time to keep your plans with a friend. An additional one-point increase in the personal life meter.
+```{=html}
+<p>More students can spot misleading counts in online claims.</p>
+```
 
 :::
 
 ::::
 
 :::::
-
-:::: {.virtue-reflection}
-
-**Module focus: Curiosity.**
-
-Curiosity includes choosing what to investigate and when. An unexpected result can deserve attention now, while an interesting extension can wait. Exploring a different topic does not necessarily develop the understanding your current task requires.
-
-What question helped you understand the current work? What question was worth saving for later?
-
-::::
 
 ::::::

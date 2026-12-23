@@ -1,18 +1,28 @@
-::: {#conclusion-source}
+:::: {#conclusion-source}
 
 ::: {.conclusion-intro}
+
 Your final relationships reflect the choices and chance events in this run.
+
 :::
 
 ::: {.conclusion-reflection}
-**Take a moment to reflect**
 
-- Which decision helped your character learn something they could explain independently?
-- Where did a choice benefit one person while creating a cost for someone else?
-- What would your character consider before making a similar decision in the future?
+```{=html}
+<h3>Take a moment to reflect</h3>
+<p>That’s where we’ll leave your character. Before you go, look back through your decision history and find a choice that’s stayed with you.</p>
+<h4>Describe</h4>
+<p>What did you choose, what were you hoping to accomplish, and what happened next?</p>
+<h4>Examine</h4>
+<p>Consider what you learned or missed out on and what your choice meant for another person or the wider community. Which relationship change mattered most to you, and why?</p>
+<h4>Articulate Learning</h4>
+<p>What did you discover about how you learn, and how would you use that insight to check your understanding the next time you face a similar choice?</p>
+<p>You can now return to the Introduction to R Programming book.</p>
+```
+
 :::
 
-:::
+::::
 
 {{< include endings/which-number.qmd >}}
 

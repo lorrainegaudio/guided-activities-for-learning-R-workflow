@@ -1,19 +1,27 @@
 :::: {.epilogue-source data-epilogue="another-file"}
 
 ::: {.epilogue-title}
-Can we try it on another file?
+
+```{=html}
+<p>Can we try it on another file?</p>
+```
+
 :::
 
 ::: {.epilogue-passage}
-You enjoyed learning Introduction to R so much that you decided to keep going toward the **Data Analytics with R Certificate**. While taking the Statistical Modeling in R course, you land an internship with a local organization. One of your first assignments is to help the team summarize last month’s volunteer activity.
 
-You get the summary working in R, then ask AI for two ways to lay out the table and try both in a practice copy. When the report is ready, you show the team where AI helped and how you ran the code. The coordinator points to the total. “Does this count people or shifts? I need a headcount for the newsletter.”
+```{=html}
+<p>You enjoyed learning Introduction to R so much that you decided to keep going toward the Data Analytics with R Certificate. While taking the Statistical Modeling in R course, you land an internship with a local organization. One of your first assignments is to help the team summarize last month’s volunteer activity.</p>
+<p>You get the summary working in R, then ask AI for two ways to lay out the table and try both in a practice copy. When the report is ready, you show the team where AI helped and how you ran the code. The coordinator points to the total. “Does this count people or shifts? I need a headcount for the newsletter.”</p>
+<p>You start to answer, then look back at the screen. “Can you help me trace a couple of rows?” you ask, turning the laptop toward your teammate. Together, you find two shifts logged under the same volunteer. “We counted this person twice.” You change the code to count each volunteer once, then rerun the report together and check what happened to the total.</p>
+<p>“Wait, can we keep that first number, too?” you ask. “That’s how many shifts people worked.”</p>
+<p>You put the two counts side by side.</p>
+<p>You think back to your first R class. Some days, one more check meant closing your laptop later than you’d planned. A classmate’s question or your instructor asking what you’d tried helped you see something you’d missed. Now you can give the coordinator a line to put beside the number so everyone on the team knows what it means. “Each volunteer counts once, even if they worked more than one shift.”</p>
+<p>“We added Saturday mornings last month,” the coordinator says. “I’ve been telling the board we’re getting more volunteers. Now I’m wondering if the same people are picking up another shift.”</p>
+<p>Your teammate pulls up the schedule. “I know a few who are.”</p>
+<p>Before you hand over the report, you ask, “Can we try it on another month while we’re all here?” You can’t help but keep tinkering.</p>
+```
 
-You start to answer, then look back at the screen. “Can you help me trace a couple of rows?” you ask, turning the laptop toward your teammate. Together, you find two shifts logged under the same volunteer. “We counted this person twice.” You change the code to count each volunteer once, then rerun the report together and check what happened to the total.
-
-You think back to your first R class. Some days, one more check meant closing your laptop later than you’d planned. A classmate’s question or your instructor asking what you’d tried helped you see something you’d missed. Now you can give the coordinator a line to put beside the number so everyone on the team know what it means. “Each volunteer counts once, even if they worked more than one shift.”
-
-Before you hand over the report, you ask, “Can we try it on another month while we’re all here?” You can't help but keep tinkering. 
 :::
 
 ::::

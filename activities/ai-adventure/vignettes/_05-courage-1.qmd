@@ -2,17 +2,17 @@
 
 :::: {.vignette-story}
 
-**Scene 5: Is it just me?**
-
-Your instructor is demonstrating this week's lesson: turning an R Notebook into an HTML report. The notebook contains a YAML header, headings, and code chunks. This time, it will not knit.
-
-"What do you think might be causing this?" she asks. "Based on what we've learned, what would you check?"
-
-You think you might have an explanation, but you are not certain. No one has answered yet. You wonder whether your guess will sound silly.
+```{=html}
+<p>You’re following along on your laptop as your instructor tries to knit an R Notebook into an HTML report. An error pops up.</p>
+<p>“What do you think might be causing this?” she asks. “What would you check?”</p>
+<p>Just above a code chunk, you notice a line that reads <code>## Results</code>.</p>
+<p><em>Wait. I thought pound signs were for comments in R. What are they doing outside the code chunk?</em></p>
+<p>You glance around the room. Nobody’s raised a hand. You’re starting to hope someone else will say it first.</p>
+<p>What do you do?</p>
+```
 
 ::::
 
-<!-- Scene illustration: add the approved PNG at the path in images/image-slots.yml. -->
 :::: {.vignette-image}
 
 `r adventure_image("scene-05-courage-1")`
@@ -23,81 +23,108 @@ You think you might have an explanation, but you are not certain. No one has ans
 
 ::: {.choice-label}
 
-Check with the chatbot before offering an answer.
+```{=html}
+<p>Check with the AI tutor before offering an answer.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-Sitting in class, you show the course tutor the example and ask why it will not knit. It points out a missing closing quotation mark in the YAML title and explains why that prevents the report from being created.
-
-By the time you finish reading the response, your instructor has corrected the YAML and moved on. The explanation helps you understand the problem, but you do not share your idea or ask about the pound signs you noticed outside the code chunks.
+```{=html}
+<p>“You’ve got an idea, don’t you?” the student beside you whispers. You nod. <em>Great. Now I really don’t want to be wrong.</em></p>
+<p>You paste the top of your notebook into the AI course tutor. “We’re trying to knit this to HTML. Do you see anything here that would stop it from working?”</p>
+<p>The AI tutor gives you the answer. You raise your hand. “There’s a quotation mark at the beginning of the title, but there isn’t one at the end.”</p>
+<p>Your instructor adds it, and the report knits. “How did you spot that so fast?” the student beside you whispers. You grin.</p>
+<p><em>Good thing I checked first.</em> You still have a question about those pound signs.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You gain some understanding from the demonstration and the chatbot's explanation. A one-point increase in the learner meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-This exchange takes place during class and does not change your time or relationships outside the course. No change to the personal life meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-You do not exchange ideas with classmates during this part of the lesson. No change to the colleagues meter.
+```{=html}
+<p>Your quick answer impresses the student beside you.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your instructor does not hear your question or explanation in this outcome. No change to the instructor meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No additional change to the university meter is assigned in this outcome.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change is assigned to the society meter in this outcome.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
-:::: {.dice-outcome-source data-result="explanation-stays-familiar"}
+:::: {.dice-outcome-source data-result="compliment-with-question"}
 
 ::: {.roll-narrative}
 
-The remaining examples focus on other parts of the notebook, so you do not encounter another quotation-mark problem during this lesson. You keep the understanding gained from the chatbot's explanation, with no additional opportunity to apply it here.
+```{=html}
+<p>“I thought it was those pound signs,” your classmate says. “What are they doing there, anyway?”</p>
+<p><em>That’s what I wanted to ask.</em> You glance back at the chat. Your instructor starts the next example.</p>
+```
 
 :::
 
-::: {.effect-rationale data-meter="learner"}
+::: {.effect-rationale data-meter="colleagues"}
 
-The original learner increase accounts for understanding the explanation. This encounter supplies no further practice with that error. No additional change to the learner meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="recognize-yaml-pattern"}
+:::: {.dice-outcome-source data-result="classmate-recommends-you"}
 
 ::: {.roll-narrative}
 
-Later in the lesson, another example has an unmatched quotation mark in its YAML header. This time you recognize the pattern and can follow why the correction allows the report to knit. Seeing the explanation applied to a second example makes the connection clearer.
+```{=html}
+<p>As you pack up, someone behind you says their notebook won’t knit. The student beside you points your way. “Ask them. They spotted that missing quote in about two seconds.”</p>
+```
 
 :::
 
-::: {.effect-rationale data-meter="learner"}
+::: {.effect-rationale data-meter="colleagues"}
 
-A second example lets you connect the explanation to a recognizable YAML pattern. That reinforces your understanding beyond the first explanation. An additional one-point increase in the learner meter.
+```{=html}
+<p>Your classmate trusts you to help someone else troubleshoot.</p>
+```
 
 :::
 
@@ -109,57 +136,69 @@ A second example lets you connect the explanation to a recognizable YAML pattern
 
 ::: {.choice-label}
 
-Share your guess, even though you are unsure.
+```{=html}
+<p>Share your guess, even though you are unsure.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-You raise your hand. "Is it because those pound signs aren't inside a code chunk?"
-
-Last chapter, you learned to move your memos outside code chunks and remove their comment prefixes. Now the instructor has added pound signs outside the chunks. You thought those signs belonged only inside R code.
-
-"That's a useful question," your instructor says. She points to `# Notebook set up` and `## Markdown structure`. Outside a code chunk, these are Markdown headings. The number of pound signs sets the heading level. Inside an R code chunk, a pound sign starts a comment that R ignores. Ordinary memo paragraphs outside chunks do not need a pound sign.
-
-The headings are not causing this knit failure. Your instructor finds the missing closing quotation mark in the YAML title, corrects it, and knits the report. She shows how the heading levels organize the rendered HTML report.
-
-A classmate says they had also wondered why the pound signs were back. Your guess did not identify the original problem, but it prompted a clarification that helped both of you.
+```{=html}
+<p>You take a breath and raise your hand. “Could it be those pound signs? I thought they were for comments in R.”</p>
+<p>“I’m glad you asked. In R, you’re right.” Your instructor points to <code>## Results</code>. “Here, outside the code chunk, those two pound signs make ‘Results’ a heading.”</p>
+<p>She finds a missing quotation mark at the end of the title in the YAML header. She adds it, and the report knits. There’s the heading, just as she said.</p>
+<p><em>Oh, I was way off.</em> You feel your face get warm. Then a classmate leans over. “I was wondering about those pound signs, too!”</p>
+<p>You smile, relieved. This time your hand goes straight up. “Can we try it with just one?”</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-Your question leads to an explanation of the YAML error, heading levels, and R comments. You learn from investigating an uncertain guess. A two-point increase in the learner meter.
+```{=html}
+<p>Your guess leads you to two discoveries. You see what makes a heading and what stopped the report from knitting.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-This exchange takes place during class and does not change your time or relationships outside the course. No change to the personal life meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your question helps a classmate work through the same confusion and contributes to the shared discussion. A one-point increase in the colleagues meter.
+```{=html}
+<p>Your classmate felt comfortable admitting they had the same question.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your instructor appreciates your engagement and gains a clearer picture of what students find confusing. A one-point increase in the instructor meter.
+```{=html}
+<p>Your question shows her where a familiar rule is confusing the class.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-Your contribution helps the class learn together and strengthens its educational community. A one-point increase in the university meter.
+```{=html}
+<p>When students can explain how their reports work, employers have more reason to trust the skills a degree represents.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change is assigned to the society meter in this outcome.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
@@ -167,13 +206,17 @@ No change is assigned to the society meter in this outcome.
 
 ::: {.roll-narrative}
 
-The classmate who shared your confusion thanks you, and the demonstration continues. The benefit of helping one another understand the distinction is already included in your choice. No further exchange develops in this encounter.
+```{=html}
+<p>Your instructor tries it. With one pound sign, “Results” moves up a heading level. “Oh, I see it now,” your classmate whispers. You both turn back to the demonstration.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-The original increase includes your contribution to the shared clarification. This outcome adds no further collaboration. No additional change to the colleagues meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
@@ -183,13 +226,18 @@ The original increase includes your contribution to the shared clarification. Th
 
 ::: {.roll-narrative}
 
-After class, the student who shared your confusion approaches you. They say your question made it easier to admit what they did not understand and invite you to compare notebook examples together. The brief classroom exchange becomes an opening for future collaboration.
+```{=html}
+<p>With one pound sign, “Results” moves up a heading level. After class, your classmate catches up with you. “I almost asked that, too. Want to compare our notebooks sometime?”</p>
+<p>“Absolutely!”</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-A classmate responds to your openness by inviting a further exchange of ideas. This creates an additional connection beyond the clarification during class. An additional one-point increase in the colleagues meter.
+```{=html}
+<p>Speaking up gives you a chance to keep learning together.</p>
+```
 
 :::
 
@@ -201,53 +249,68 @@ A classmate responds to your openness by inviting a further exchange of ideas. T
 
 ::: {.choice-label}
 
-Keep your guess to yourself and follow the demonstration.
+```{=html}
+<p>Keep your guess to yourself and follow the demonstration.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-You spot the pound signs outside the code chunks. Could those be the problem? You almost raise your hand. You’d feel better speaking up if you could say for certain.
-
-Your instructor finds the missing quotation mark in the YAML and puts it back. The report knits. For a second, you’re glad you kept your guess to yourself.
-
-Then she moves to the next example. You still want to ask what those pound signs were doing there.
+```{=html}
+<p>You almost raise your hand. <em>Let me try it first. Then I’ll know for sure.</em></p>
+<p>You highlight one of the pound signs in your copy. Before you can delete it, your instructor spots a missing quotation mark in the YAML title. She adds it and the report knits.</p>
+<p>For a second, you’re glad you kept your guess to yourself. <em>How did I miss that?</em></p>
+<p>You still want to know about those pound signs. You type a question in your notes. “What would happen if I took just one of them out?” You leave a little room underneath for the answer.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You watch the demonstration without investigating or testing the idea that concerned you. No additional learner gain is assigned in this scene. No change to the learner meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-This exchange takes place during class and does not change your time or relationships outside the course. No change to the personal life meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-You do not exchange ideas with classmates during this part of the lesson. No change to the colleagues meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your instructor does not hear your uncertainty in this outcome. No change to the instructor meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No change is assigned to the university meter in this outcome.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change is assigned to the society meter in this outcome.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
@@ -255,13 +318,18 @@ No change is assigned to the society meter in this outcome.
 
 ::: {.roll-narrative}
 
-The unresolved question now interferes with the next part of the lesson. The next example introduces another line that reads `## Results`. “Run the chunk under the heading,” your instructor says. You scan back, trying to work out which chunk she means. Still unsure how headings differ from code chunks or comments, you have trouble following which explanation belongs with which code. You believe that you are the only person in the room who is lost. It's best to keep quite and figure it out later than embarrass yourself by asking a dumb question.
+```{=html}
+<p>“Run the chunk under the Results heading,” your instructor says. You scroll right past <code>## Results</code>. <em>That’s a comment. Where’s the heading?</em></p>
+<p>The student beside you is already checking their answer. <em>If I ask now, everyone will know I’m still stuck on the first example.</em> By the time you find the chunk, you’ve missed how she got the answer.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-A later example depends on the distinction you left unresolved. The growing confusion makes it harder to interpret the notebook's structure. A one-point decrease in the learner meter from this chance event.
+```{=html}
+<p>You miss a step because you’re afraid to let anyone see you’re lost.</p>
+```
 
 :::
 
@@ -271,13 +339,17 @@ A later example depends on the distinction you left unresolved. The growing conf
 
 ::: {.roll-narrative}
 
-The next example starts with a calculation you recognize. You follow along, and when the output appears, it’s what you expected. You relax a little. Your confusion about the pound signs is all but forgotten.
+```{=html}
+<p>You lose your place. <em>Wait. Which chunk gave her that number?</em> You spot a calculation you’ve tried a few different ways. You run it. The number on your screen matches hers. You relax a little and keep typing below the blank space in your notes.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-The question remains unresolved, but the next example does not depend on that distinction. No additional change to the learner meter.
+```{=html}
+<p>You use a familiar calculation to find your place. You still don’t know what the pound signs do.</p>
+```
 
 :::
 
@@ -289,100 +361,131 @@ The question remains unresolved, but the next example does not depend on that di
 
 ::: {.choice-label}
 
-Watch the recording from home. You slept in today.
+```{=html}
+<p>Draft an email to your instructor.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-You did not attend class today. You slept in, thinking, "This class is pretty easy. I'm sure I can figure it out on my own."
-
-Later, you watch the instructor's recording from home. You see the failed knit and hear her invite the class to suggest a cause. You let the video continue through the YAML correction without pausing to test your own idea.
-
-You have had some extra rest and can work through the course material on your own schedule.
+```{=html}
+<p>Your instructor adds a missing quotation mark to the title, and the report knits. You’re still looking at those pound signs.</p>
+<p>You worked through every example in the chapter. <em>What if she thinks I didn’t even do the reading?</em></p>
+<p>After class, you start an email. You type “I did the reading” and erase it.</p>
+<p>“In R, I use a pound sign to start a comment. In today’s notebook, I saw <code>## Results</code> above the code chunk. Why are there two pound signs there? If I’m writing a memo for the reader above my chunk, do I need one, too?”</p>
+<p>You read the email one more time. Your sandwich is still wrapped. You’ve got five minutes left for lunch, and you haven’t even hit Send.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You watch the recorded demonstration without testing or discussing your own explanation in this scene. No additional learner gain is assigned. No change to the learner meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-Sleeping in gives you extra rest and time at home. A one-point increase in the personal life meter.
+```{=html}
+<p>You spend most of lunch drafting and rereading the email.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-You do not interact with classmates during this lesson. No change to the colleagues meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Attendance is optional. You do not have an interaction with your instructor during this lesson. No change to the instructor meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No change is assigned to the university meter in this outcome.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change is assigned to the society meter in this outcome.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
-:::: {.dice-outcome-source data-result="unexpected-interruption"}
+:::: {.dice-outcome-source data-result="question-in-drafts"}
 
 ::: {.roll-narrative}
 
-After you watch the recording, an unexpected household task takes up a break you had planned for yourself. You keep the extra rest from sleeping in, but another personal activity has to wait.
+```{=html}
+<p><em>I worked through that whole chapter. I should know this by now.</em> You close the draft.</p>
+<p>At home, you put a pound sign and a space before each sentence of your memo. When you knit the report, every sentence looks like a heading. You spend the rest of your study time trying to change the font size.</p>
+```
 
 :::
 
-::: {.effect-rationale data-meter="personalLife"}
+::: {.effect-rationale data-meter="learner"}
 
-The unexpected task reduces the time available for another personal activity. An additional one-point decrease in the personal life meter offsets the earlier rest benefit.
+```{=html}
+<p>You keep a question to yourself and end up trying to fix the wrong problem.</p>
+```
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="uninterrupted-morning"}
+:::: {.dice-outcome-source data-result="question-sent"}
 
 ::: {.roll-narrative}
 
-No unexpected demand takes up the personal time you had planned. You keep the extra rest and flexibility already included in your choice. There is no additional score change.
+```{=html}
+<p>Your finger hovers over Send. <em>I did the reading. This is the part I still don’t understand.</em> You send it.</p>
+<p>Her reply comes just as you’re lacing up for a run. “Those two pound signs make ‘Results’ a heading. For a memo outside the code chunk, just type your sentence.”</p>
+<p>You reopen the notebook, type the sentence without a pound sign, and knit the report. There’s your memo, right under “Results.” There’s time for one lap around the park before dinner instead of two.</p>
+```
+
+:::
+
+::: {.effect-rationale data-meter="learner"}
+
+```{=html}
+<p>You ask the question you almost kept to yourself. You can explain why “Results” is a heading and your memo is a paragraph when you knit the report.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The original increase includes the extra rest and flexible schedule. No further event changes that benefit. No additional change to the personal life meter.
+```{=html}
+<p>Revising the memo after your instructor replies shortens your run.</p>
+```
+
+:::
+
+::: {.effect-rationale data-meter="instructor"}
+
+```{=html}
+<p>You show your instructor exactly where the pound signs confused you. She can answer your question in one email.</p>
+```
 
 :::
 
 ::::
 
 :::::
-
-:::: {.virtue-reflection}
-
-**Module focus: Courage.**
-
-Sharing an unfinished idea can feel vulnerable. You may worry about asking a silly question or giving an incorrect answer.
-
-In this scene, a tentative guess gives the instructor a chance to explain a distinction that more than one student finds confusing. Being willing to speak before you are certain creates an opportunity to learn together.
-
-Courage can mean offering a reasonable possibility, acknowledging uncertainty, and being willing to learn from the response.
-
-::::
 
 ::::::

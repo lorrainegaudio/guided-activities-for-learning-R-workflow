@@ -8,42 +8,67 @@
 
 ::: {.character-description}
 
-You like to look before you leap. You’ve used AI a few times to help with your education. You’re curious, but cautious. You might have tried it for something small, but you haven’t found it useful. AI hasn’t become part of your learning routine, and feel somewhat resistant to it.
+```{=html}
+<p>Last semester, a friend asked you to help them study for an exam. You made practice questions and stayed at the library until you could both answer them. You love the moment when you can close the book and explain something in your own words.</p>
+<p>You’ve tried an AI chatbot a few times. Once, you asked it about a class reading but couldn’t find its answer in the article. You prefer working through the course material anyway. When you need help, you’d rather ask a person. You want to feel confident that you really know what you’re learning.</p>
+```
 
 :::
 
 ::: {.starting-rationale data-meter="learner"}
 
-You bring strong study habits, but R and RStudio are unfamiliar territory. Technology is not your strong point.  
+```{=html}
+<p>The evening before your first R class, you open the syllabus. You’re excited to learn how people turn data into graphs and tables in R. You’ve never used R or RStudio, but you know your way around data tables in Excel.</p>
+```
+
 :::
 
 ::: {.starting-rationale data-meter="personalLife"}
 
-You make time for the people who matter to you. You are studious, but you do well to balance your life.
+```{=html}
+<p>Your running shoes are by the door. You told the group you’d meet them. You check the time and figure you can scan the syllabus for a few minutes.</p>
+<p>One line makes you stop. For this course, you’ll install R and RStudio Desktop on your own computer. You make a note to install both later.</p>
+<p>Your phone alarm goes off. Time for your run. You message your friend, “Are you close?” You put on your shoes and head out.</p>
+```
 
 :::
 
 ::: {.starting-rationale data-meter="colleagues"}
 
-Your classmates know you as an honest, dependable, considerate person who takes shared commitments seriously.
+```{=html}
+<p>On the first day of class, your instructor walks everyone through installing R and RStudio Desktop. You finish installing R and click the RStudio Desktop download link. Nothing happens.</p>
+<p>The student beside you looks over. “Mine started right away.” You click again, and they pull their chair closer to see what went wrong.</p>
+```
 
 :::
 
 ::: {.starting-rationale data-meter="instructor"}
 
-The course is just beginning. Your relationship with your instructor will develop through your work, questions, and communication.
+```{=html}
+<p>The instructor stops beside your table. “Show me what happens when you click it.”</p>
+<p>You try again. She points you to Safari’s download settings. “There it is. Safari’s set to block downloads from this site. Try changing that to Ask.”</p>
+<p>This time, Safari asks for permission. You click Allow, and the download starts. You turn to the student beside you. “Thanks for sticking with me.”</p>
+<p>Before leaving, you ask your instructor, “Will we have to use AI to pass the class? I really want to learn how to do this myself.”</p>
+<p>“No,” she says. “Core activities don’t require AI. Some optional Advanced activities use it, but you can choose non-AI alternatives and still earn an A,” she explains. “If you’re unsure what an assignment requires, please don’t hesitate to email me.”</p>
+<p>You’re glad you asked.</p>
+```
 
 :::
 
 ::: {.starting-rationale data-meter="university"}
 
-You share an investment in your education with other students, graduates, and the university. There is an established degree reputation associated with your university. What you and your cohort's AI use practices can strengthen or weaken that shared confidence.
+```{=html}
+<p>As you leave class, you’re looking forward to learning how to work with data on your own. But you keep hearing that employers want people who know how to use AI. You wonder whether the skills you work so hard to learn will be valued when you graduate. Will your degree help you find work where you can decide for yourself whether to use AI?</p>
+<p>You try to picture the interview. “We use AI to put these reports together,” someone says, sliding one across the desk. “Would you be comfortable putting your name on this one?”</p>
+```
 
 :::
 
 ::: {.starting-rationale data-meter="society"}
 
-The story begins in a community struggling to navigate misinformation online and uncertainty about research integrity. When you and your peers develop data literacy skills, you strengthen society’s ability to combat problematic data science communication. Responsible data use and an ability to explain research help others make sense of the evidence.
+```{=html}
+<p>On your way home, you see a graph in a post a friend shared. People in the comments are arguing about whether AI made it. The graph looks real enough to you. You could trace a quotation back to an article, but numbers and graphs have always intimidated you a little. How would you know if the data were real or if the graph accurately represented them?</p>
+```
 
 :::
 

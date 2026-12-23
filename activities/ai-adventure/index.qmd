@@ -20,8 +20,21 @@ execute:
 # Story text is in the included QMD files. Numeric settings are kept separately.
 # Image slots use approved local artwork, or keep their existing placeholders.
 source("_image-helpers.R", local = TRUE)
+source("_narration-helpers.R", local = TRUE)
 adventure_config <- yaml::read_yaml("settings.yml")
+
+# One ordered list drives the rendered stories, browser settings, saves and media.
+# Match permanent scene numbers rather than positions in this semester's journey.
+active <- adventure_config$activeScenes
+ids <- vapply(adventure_config$vignettes, function(scene) scene$id, "")
+numbers <- unname(adventure_scene_numbers[ids])
+if (!length(active) || anyDuplicated(active) || anyNA(numbers) ||
+    anyDuplicated(numbers) || !all(active %in% numbers)) {
+  stop("Check activeScenes and the permanent vignette IDs in settings.yml.")
+}
+adventure_config$vignettes <- adventure_config$vignettes[match(active, numbers)]
 for (v in seq_along(adventure_config$vignettes)) {
+  adventure_config$vignettes[[v]]$sceneNumber <- active[[v]]
   for (ch in seq_along(adventure_config$vignettes[[v]]$choices)) {
     dice <- adventure_config$vignettes[[v]]$choices[[ch]]$dice
     if (!is.null(dice)) {
@@ -56,26 +69,12 @@ adventure_js_version <- unname(tools::md5sum("game.js"))
 adventure_css_version <- unname(tools::md5sum("game.css"))
 cat('<link rel="stylesheet" href="game.css?v=', adventure_css_version, '">\n',
     '<script src="game.js?v=', adventure_js_version, '" defer></script>\n', sep = "")
-# Discover narration in the numbered vignette folders; choices use authored IDs.
-adventure_narration <- list()
-for (v in seq_along(adventure_config$vignettes)) {
-  vignette <- adventure_config$vignettes[[v]]
-  vignette_id <- vignette$id
-  narration_folder <- sprintf("audio/narration/%02d-%s", v, vignette_id)
-  vignette_clips <- list()
-  narrated_choices <- Filter(function(choice) !identical(choice$narration, FALSE), vignette$choices)
-  outcome_clips <- vapply(narrated_choices, function(choice) paste0("outcome-", choice$id), character(1))
-  for (clip_name in c("scene", outcome_clips)) {
-    clip_path <- paste0(narration_folder, "/", clip_name, ".mp3")
-    if (file.exists(clip_path)) {
-      clip_version <- unname(tools::md5sum(clip_path))
-      vignette_clips[[clip_name]] <- paste0(clip_path, "?v=", clip_version)
-    }
-  }
-  if (length(vignette_clips)) adventure_narration[[vignette_id]] <- vignette_clips
-}
+# Keep recordings from earlier scripts off until replacements have been reviewed.
+narration_json <- if (isTRUE(adventure_config$narrationEnabled)) {
+  jsonlite::toJSON(adventure_narration_map(adventure_config), auto_unbox = TRUE)
+} else "{}"
 cat('<script id="adventure-narration-config" type="application/json">',
-    jsonlite::toJSON(adventure_narration, auto_unbox = TRUE), '</script>\n', sep = "")
+    narration_json, '</script>\n', sep = "")
 
 # Optional short effects are local assets; changing a file refreshes its URL on render.
 adventure_sounds <- c(
@@ -105,9 +104,9 @@ for (sound_name in names(adventure_sounds)) {
   <label class="adventure-sound-label"><input id="sound-effects" type="checkbox" checked aria-describedby="sound-effects-summary"> Sound</label>
   <button id="sound-effects-help" class="adventure-saving-help" type="button" aria-label="About sound" aria-expanded="false"><span aria-hidden="true">?</span></button>
   </span>
-  <span id="sound-effects-summary" class="adventure-sr-only">Click sounds, dice sounds, and recorded narration start enabled. Uncheck Sound for quiet.</span>
+  <span id="sound-effects-summary" class="adventure-sr-only">Character, click and dice sounds start enabled. Uncheck Sound for quiet.</span>
   <!-- EDIT SOUND HELP HERE. Keep this paragraph's id and the button above. -->
-  <p id="sound-effects-help-text" hidden>Sound starts on. Recorded passages start automatically at 1.25× when Sound is on. Use the player to pause, replay, or change speed. Turn Sound off for quiet or a screen reader. All stories and results remain available as text.</p>
+  <p id="sound-effects-help-text" hidden>Sound plays a short cue when you select a character, make a choice or roll the die. Turn it off for quiet or when using a screen reader. All stories and results appear as text.</p>
   <!-- EDIT SAVING HELP HERE. Keep this paragraph's id and the button above. -->
   <p id="save-progress-help-text" hidden>Save progress starts on. Your character, choices, meters, dice results, and position stay in this browser for seven days after your last game action. Nothing is sent to your instructor. Uncheck Save progress to remove the saved copy.</p>
   <p id="storage-status" class="adventure-sr-only" role="status" aria-live="polite">Progress is saved in this browser when browser storage is available.</p>
@@ -128,7 +127,7 @@ for (sound_name in names(adventure_sounds)) {
 
 :::
 
-<noscript><p class="section-card adventure-panel">Interactive play needs JavaScript. The editable story material is available below as a reading version. You can also return to the book using the link above.</p></noscript>
+<noscript><p class="section-card adventure-panel">Interactive play needs JavaScript. You can read the story below. You can also return to the book using the link above.</p></noscript>
 
 ::: {#adventure-source}
 
@@ -144,33 +143,15 @@ for (sound_name in names(adventure_sounds)) {
 
 {{< include characters/_rogue.qmd >}}
 
-{{< include vignettes/_01-tenacity-1.qmd >}}
-
-{{< include vignettes/_02-tenacity-2.qmd >}}
-
-{{< include vignettes/_03-transparency-1.qmd >}}
-
-{{< include vignettes/_04-transparency-2.qmd >}}
-
-{{< include vignettes/_05-courage-1.qmd >}}
-
-{{< include vignettes/_06-courage-2.qmd >}}
-
-{{< include vignettes/_07-autonomy-1.qmd >}}
-
-{{< include vignettes/_08-autonomy-2.qmd >}}
-
-{{< include vignettes/_09-open-mindedness-1.qmd >}}
-
-{{< include vignettes/_10-open-mindedness-2.qmd >}}
-
-{{< include vignettes/_11-curiosity-1.qmd >}}
-
-{{< include vignettes/_12-curiosity-2.qmd >}}
-
-{{< include vignettes/_13-thoroughness-1.qmd >}}
-
-{{< include vignettes/_14-thoroughness-2.qmd >}}
+```{r}
+#| label: active-vignettes
+#| results: asis
+for (scene in adventure_config$vignettes) {
+  path <- sprintf("vignettes/_%02d-%s.qmd", scene$sceneNumber, scene$id)
+  lines <- readLines(path, encoding = "UTF-8", warn = FALSE)
+  cat(knitr::knit_child(text = lines, quiet = TRUE), "\n\n")
+}
+```
 
 {{< include _conclusion.qmd >}}
 

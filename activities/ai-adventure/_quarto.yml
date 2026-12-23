@@ -9,8 +9,12 @@ project:
     - epilogues.js
     - game.css
     - images/**/*.png
-    - audio/**/*.ogg
-    - audio/narration/[0-9][0-9]-*/*.mp3
+    - audio/selection.ogg
+    - audio/dice-roll.ogg
+    - audio/narration/[0-9][0-9]-*/scene.mp3
+    - audio/narration/[0-9][0-9]-*/outcome-[a-d]*.mp3
+    - audio/narration/[0-9][0-9]-*/rolls/[a-d]-*.mp3
+    - audio/narration/characters/*/0[1-6]-*.mp3
     - audio/characters/*.mp3
     - audio/characters/KENNEY-LICENSE.txt
     - audio/characters/sources.json

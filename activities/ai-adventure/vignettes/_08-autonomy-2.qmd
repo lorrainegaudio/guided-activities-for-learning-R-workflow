@@ -2,19 +2,15 @@
 
 :::: {.vignette-story}
 
-**Scene 8: Which brackets?**
-
-You’re at home working on the Chapter 8 Practice Space. Your data have loaded successfully, but now you need to extract the `year` column as a vector.
-
-Single brackets, double brackets, and dollar signs are starting to blur together. Which one belongs here?
-
-You haven’t compared the chapter’s worked examples yet. You want to finish this task before taking a break.
-
-What do you do?
+```{=html}
+<p>You’re at home working on Task 6 of the Chapter 8 Practice Space. Your data loaded successfully, and now you need to extract the <code>year</code> column as a vector.</p>
+<p>The task uses double brackets, but single brackets, double brackets, and dollar signs are starting to blur together. “Why double brackets here?”</p>
+<p>Your family is reading around the table while you work. You’ve planned a bike ride together on the Greenbelt this afternoon, and you’d like to finish before you head out.</p>
+<p>What do you do?</p>
+```
 
 ::::
 
-<!-- Scene illustration: add the approved PNG at the path in images/image-slots.yml. -->
 :::: {.vignette-image}
 
 `r adventure_image("scene-08-autonomy-2")`
@@ -25,55 +21,67 @@ What do you do?
 
 ::: {.choice-label}
 
-Email your instructor for the next step.
+```{=html}
+<p>Email your instructor and go for the bike ride.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-You want to finish the task before your break. After another try with the brackets, you send your instructor an email.
-
-> “I’ve been stuck on the `year` question. I keep trying different brackets and I’m getting frustrated. Can you tell me what to do next?”
-
-Your instructor knows which task you’re on. She needs to see what happened when you ran the code before she can point you to the right example.
-
-> “I can help. Can you send me the line you ran, what R gave you, and what you expected to get?”
+```{=html}
+<p>Excited to get a little sunshine, you send your instructor a quick email. “I’m stuck. I’m getting confused.” You close your laptop and tell your family you’re ready for the bike ride.</p>
+<p>While you’re out, your instructor replies, “Can you tell me more about what you’re working on, including the code you ran and what R returned?”</p>
+<p>You look back at your first email. You were so excited to get out of the house that it hadn’t occurred to you that she can’t see what you’re working on. You’ll need to send her more details before she can help.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You still need to run the comparison and explain what the brackets return.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The roll determines whether you need to use part of your break to get back to the task.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-The exchange is between you and your instructor.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-A vague email takes another exchange before your instructor can give specific guidance.
+```{=html}
+<p>Your first email requires another exchange before she can help.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-The exchange is between you and your instructor.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-The exchange is between you and your instructor.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
@@ -81,47 +89,59 @@ The exchange is between you and your instructor.
 
 ::: {.choice-outcome}
 
-The years are right there on the screen. You check the time and start typing, “Which brackets am I supposed to use?” Before you send it, you add what you tried and what came back.
-
-> I tried `values_transport["year"]`. I can see the years, and R still shows them in a little table. The task asks for a vector. How can I tell what I got?
-
-She points you to Names Indexing. “Try one pair of brackets and then two, using the same column. Run `class()` on both results and see what changes.”
+```{=html}
+<p>You’re looking forward to getting outside, but first you try the extraction with single brackets, too. You include both results in an email to your instructor.</p>
+<p>“Task 6 uses <code>values_transport[["year"]]</code>. I tried <code>values_transport["year"]</code> too. They show the same years, but the output looks different. How can I check what the difference is?”</p>
+<p>You close your laptop and join your family for the ride. While you’re out, your instructor replies, “Take a look at Methods A and B in Names Indexing. Try <code>class()</code> on both results and compare them.”</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You still need to run the comparison and explain what the brackets return.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The roll determines whether you need to use part of your break to get back to the task.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-The exchange is between you and your instructor.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Showing what you ran, what it returned, and what you wanted lets her suggest a check right away.
+```{=html}
+<p>Your first email gives her enough information to suggest a check.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-The exchange is between you and your instructor.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-The exchange is between you and your instructor.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
@@ -131,13 +151,17 @@ The exchange is between you and your instructor.
 
 ::: {.roll-narrative}
 
-Your study block ends before you finish the exchange. You use part of your break to rerun the line, copy the result, and send the details your instructor asked for. Her next reply gives you a comparison to try.
+```{=html}
+<p>As you ride, you keep thinking about the unfinished assignment. “Can we turn around at the next bridge? I’d like to get this homework done.” Back home, you finish the email exchange and complete Task 6, saving her suggested bracket comparison to try later.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-Sending the missing details takes part of your planned break. An additional one-point decrease.
+```{=html}
+<p>The email exchange shortens your bike ride.</p>
+```
 
 :::
 
@@ -147,33 +171,9 @@ Sending the missing details takes part of your planned break. An additional one-
 
 ::: {.roll-narrative}
 
-You have time to send the missing details. Your instructor replies while you’re still studying and points you to the two examples to compare.
-
-:::
-
-::::
-
-:::: {.dice-outcome-source data-result="tinkerer-next-step-after-study"}
-
-::: {.roll-narrative}
-
-You’ve closed the notebook for your break when her reply comes in. Now you have something you can test. Before going to bed, you reopen the notebook to set up the two lines side by side. This shouldn't take too long, right?
-
-:::
-
-::: {.effect-rationale data-meter="personalLife"}
-
-Reopening the notebook after your study block bites into your bedtime routine. An additional one-point decrease.
-
-:::
-
-::::
-
-:::: {.dice-outcome-source data-result="tinkerer-next-step-during-study"}
-
-::: {.roll-narrative}
-
-Her reply comes while you are still working. You set up the two lines side by side. You are able to finish your practice space before closing your laptop for the day.
+```{=html}
+<p>You put your phone away. The notebook can wait until you get home. You finish the ride together, then follow up on your instructor’s message and complete Task 6. You save her suggested comparison for later.</p>
+```
 
 :::
 
@@ -185,53 +185,67 @@ Her reply comes while you are still working. You set up the two lines side by si
 
 ::: {.choice-label}
 
-Ask the AI tutor which code to use.
+```{=html}
+<p>Ask the AI tutor to complete the code.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-You give the tutor the task. It supplies the extraction code and a short explanation. You run the code, see the year values, and move on.
-
-You cite the assistance, but you do not compare the alternative methods or investigate why this one returns a vector. You have completed the line without working out how you would choose a method for a different task.
-
-You finish quickly and take your planned break.
+```{=html}
+<p>You’d rather be out on the Greenbelt than working out the difference between brackets. You paste Task 6 into the AI tutor. “Can you fill in the blanks for the extraction and the two checks?” It supplies the three lines of code and a short explanation.</p>
+<p>You run the code. The years appear, and the checks produce results. You add a Cite memo. The extraction works, so you move on without testing why the tutor’s method works.</p>
+<p>You’re making good time. At this rate, you’ll have time to ride a little farther than you’d planned.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You obtain working code without resolving how to choose between the indexing methods yourself. No change to the learner meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-Finishing the line quickly leaves time for your planned break. A one-point increase in the personal life meter.
+```{=html}
+<p>Finishing quickly leaves extra time for the bike ride.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-The exchange does not directly involve your classmates. No change to the colleagues meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your instructor is not involved in this exchange. No change to the instructor meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-The working line has not yet been accompanied by demonstrated understanding of the method choice. No change to the university meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-You identify the assistance you used, but do not develop a checked explanation of the different outputs. No change to the society meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
@@ -239,13 +253,17 @@ You identify the assistance you used, but do not develop a checked explanation o
 
 ::: {.roll-narrative}
 
-A later task needs a smaller data frame rather than a column vector. You are still unsure how to choose between the methods, so you return to the tutor for another explanation. The extra troubleshooting takes time from another personal break you had planned.
+```{=html}
+<p>Task 7 asks you to correct some incorrect year values. “Wait, why is there only one pair of brackets on this line?” You turn back to the tutor for help with the replacement code. By the time you finish, there’s time for the ride you originally planned, but not the longer route.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-This later time cost offsets the earlier time benefit. An additional one-point decrease in the personal life meter.
+```{=html}
+<p>The extra troubleshooting uses the time you saved.</p>
+```
 
 :::
 
@@ -255,13 +273,17 @@ This later time cost offsets the earlier time benefit. An additional one-point d
 
 ::: {.roll-narrative}
 
-No further difficulty interrupts this study session. You keep the break already described, although the unanswered question about choosing a method remains.
+```{=html}
+<p>The remaining tasks go smoothly. You head out with your family and have time to take the longer route.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-No new troubleshooting takes time from the break already gained. No additional change to the personal life meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
@@ -273,62 +295,70 @@ No new troubleshooting takes time from the break already gained. No additional c
 
 ::: {.choice-label}
 
-Compare the textbook examples.
+```{=html}
+<p>Compare the textbook examples.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-You return to the Names Indexing section. The examples compare selecting a column as a one-column data frame with extracting its values as a vector.
-
-You try both approaches with your own data:
-
-```r
-values_transport["year"]
-values_transport[["year"]]
+```{=html}
+<p>You want to be able to recognize which brackets to use next time. You open Names Indexing in the textbook and scroll to Methods A and B under Data Frame. Both examples select <code>Band_Color</code> from <code>field_sightings</code>, but one output is a table and the other prints the values on their own.</p>
+<p>You adapt both examples to the <code>year</code> column in your Practice Space and run them in your R Notebook.</p>
+<p><code>values_transport["year"]<br>values_transport[["year"]]</code></p>
+<p>Both show the same years. You use <code>class()</code> to check each result. Single brackets keep the one-column data frame; double brackets extract the values as a vector. “Oh, that’s why the task uses double brackets!”</p>
+<p>You create <code>year_vector</code> and run <code>table(year_vector)</code> and <code>unique(year_vector)</code>. In your notebook, you type comments about the results and note which textbook example helped you. You finish in time for the bike ride.</p>
+<p>As you’re getting ready to leave, your phone buzzes. “I saved <code>"year"</code> in an object called <code>column_name</code>. Why doesn’t <code>values_transport&#36;column_name</code> give me the years?”</p>
 ```
-
-You inspect the outputs and compare their object types. Then you return to the Practice Space, choose the extraction method, and use the resulting vector with `table()` and `unique()`.
-
-Your notes explain what you selected, what R returned, and why that result fits the task. You finish the exercise in time for your planned break.
-
-Just as you’re about to step away, a classmate sends you a message. “I saved `"year"` in an object called `column_name`. Why doesn’t `values_transport$column_name` give me the years?”
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-Comparing the two results helps you choose double brackets when you need the column’s values as a vector. A one-point increase.
+```{=html}
+<p>You can explain which brackets give you a vector.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-You finish the exercise when you planned to take a break. No fixed change.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your classmate has asked a question. The roll determines how far you get together. No fixed change.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No change.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-You’ve checked your own work in the Practice Space. No change.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-You record what you tested and why the output fits the task, so someone reading your notes could check your reasoning. A one-point increase.
+```{=html}
+<p>Your notes let another reader repeat the comparison.</p>
+```
 
 :::
 
@@ -336,7 +366,9 @@ You record what you tested and why the output fits the task, so someone reading 
 
 ::: {.roll-narrative}
 
-You send them the worked example on using a stored column name. They’ll try it on their own, and you take your break.
+```{=html}
+<p>You send a link to the textbook’s <code>&#36;</code> Operator example on stored column names. “Try this one. I’ll check back when I get home from our ride.”</p>
+```
 
 :::
 
@@ -346,25 +378,33 @@ You send them the worked example on using a stored column name. They’ll try it
 
 ::: {.roll-narrative}
 
-You open the next textbook example together. You predict that `values_transport[[column_name]]` will use the column name stored in `column_name`. Your classmate runs it first with `"year"`, then stores a different column name and checks again. Both times, they get the values from the column they named. By the time they can repeat the check on their own, you’ve used part of your break.
+```{=html}
+<p>“I think the dollar sign is looking for a column literally called <code>column_name</code>. Want to check?” You call your classmate and look at the <code>&#36;</code> Operator example under Extraction together. Your classmate tries <code>values_transport[[column_name]]</code>, gets the years, then stores a different column name and tries again. “Oh! I can change which column I get without changing that line.” By the time you put your helmet on, there’s only time for a shorter ride.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You test how double brackets work when the column name is stored in an object and apply the idea to a second column. An additional one-point increase.
+```{=html}
+<p>You verify how double brackets use a stored column name.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-Working through the new example together takes part of your break. An additional one-point decrease.
+```{=html}
+<p>Helping your classmate shortens the bike ride.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your classmate can now check their own indexing and carry on with the exercise. An additional one-point increase.
+```{=html}
+<p>Your classmate can now repeat the check independently.</p>
+```
 
 :::
 
@@ -376,59 +416,69 @@ Your classmate can now check their own indexing and carry on with the exercise. 
 
 ::: {.choice-label}
 
-Meet with your instructor on Zoom.
+```{=html}
+<p>Meet with your instructor on Zoom.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-You book an appointment and return to the task during the meeting.
-
-Your instructor asks which examples you have tried. You explain that you went straight to the Practice Space. She opens the relevant section and guides you through comparing the outputs.
-
-You run the examples, extract the column, and explain the difference with her prompting. You document what you learned.
-
-Before ending, she suggests a routine for your next question:
-
-> “Find the closest worked example, try it, and check the result. Then we can focus our meeting on whatever remains confusing.”
-
-The appointment uses time you had planned for yourself. Your instructor has helped you understand this task and asks you to prepare an attempted solution before requesting another walkthrough.
+```{=html}
+<p>You book a Zoom appointment and open your Practice Space when the meeting begins. “I can run Task 6, but I don’t understand why it uses double brackets. Can you show me?”</p>
+<p>“Which examples have you tried?” your instructor asks. You haven’t compared the output from single and double brackets yet.</p>
+<p>She opens Methods A and B in Names Indexing and shows you how to adapt them to the <code>year</code> column. You use <code>class()</code> to compare both outputs and work out why Task 6 uses double brackets. You create <code>year_vector</code>, run the required checks, and record the comparison in your memo.</p>
+<p>“Next time, try the guided activity examples first,” she says. “If you are still unsure, bring the code you ran, what you expected, what R returned, and the question you still have. Then we can focus on what’s confusing you.”</p>
+<p>“Before we finish, let’s try another column. I want to make sure you can do this on your own,” she says. One more example turns into two. She is obviously passionate about this topic. Someone calls from the hallway, “The bikes are ready!” Your instructor glances at the clock. “Oh! I’m five minutes late for my next appointment.” You thank her and join your family for a shorter ride.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You run the examples and explain which result fits the task.
+```{=html}
+<p>You compare the examples and learn which brackets return a vector.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The walkthrough uses time set aside for a personal break.
+```{=html}
+<p>The meeting runs long, shortening your bike ride.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-This is a one-to-one meeting with the instructor.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-In the ordinary walkthrough, the instructor has to introduce the worked examples and establish what the student should try before asking for another walkthrough.
+```{=html}
+<p>Your lack of preparation makes the meeting run long.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-You complete a checked extraction and explain how you chose it.
+```{=html}
+<p>Your notebook demonstrates a checked column extraction.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-Your notes give an accurate account of what R returned and how you checked it.
+```{=html}
+<p>Your memo accurately records what you tried and checked.</p>
+```
 
 :::
 
@@ -436,51 +486,63 @@ Your notes give an accurate account of what R returned and how you checked it.
 
 ::: {.choice-outcome}
 
-You try the two worked examples before the call and book a short Zoom meeting during the time you’ve set aside for coursework. Both outputs show the same years. You bring the AI explanation you tried and tell your instructor where you’re still stuck.
-
-> “AI helps me when I’m stuck. The explanation makes sense while I’m reading it, but when I come back to the assignment, I have to ask again. Can I show you what I tried?”
-
-Your instructor looks at your notes. “Try asking it to quiz you. Make a prediction first, then run the code in R and see what comes back.”
-
-> “Quiz me on `values_transport["year"]` and `values_transport[["year"]]`. Ask me to predict what each one returns and wait for my answer. Then give me feedback and ask me how I’d check it in R.”
-
-You make a prediction, run both examples, and explain which one gives you the vector you need. You record what you predicted, what R returned, and how the AI quiz helped. You save the prompt to use again. The call fits inside your study time, and you still take your planned break.
+```{=html}
+<p>You book a short Zoom meeting during your study time. Before the call, you adapt the two worked examples in Names Indexing to the <code>year</code> column. You bring the results and the AI tutor’s explanation to the meeting.</p>
+<p>“I can follow the tutor’s explanation about why Task 6 uses double brackets,” you start. “But later I have to ask again. Can I show you what I tried?”</p>
+<p>Your instructor looks at your notes. “Have you tried asking the tutor to turn those into practice questions?”</p>
+<p>“Like flashcards!” you say. “I could ask it to show me a line of R code and guess what it returns.”</p>
+<p>“Exactly. Ask it to wait for your prediction, then check the answer in R.”</p>
+<p>You open the tutor. “I’ve included my notes and worked examples on single brackets, double brackets, and the dollar sign in R. Create an interactive HTML quiz from them. Show me one expression at a time. Have me predict whether it returns a data frame or a vector, prompt me to check in R, then let me reveal the answer and explanation.”</p>
+<p>You try the quiz with another column and use <code>class()</code> to check your predictions. This time, you can explain why Task 6 uses double brackets without rereading the tutor’s explanation. You create <code>year_vector</code>, run the required checks, and record what you predicted, what R returned, and how the quiz helped. You save the prompt and join your family for the ride.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You run the examples and explain which result fits the task.
+```{=html}
+<p>You learn how to choose the brackets by predicting and checking what R returns.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The Bard meets during planned coursework time and keeps the break.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-This is a one-to-one meeting with the instructor.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-The Bard shows the instructor the work they tried, explains the AI assistance, and uses the instructor’s suggestion to check a prediction.
+```{=html}
+<p>You share what you tried and demonstrate how you used your instructor’s advice.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-You complete a checked extraction and explain how you chose it.
+```{=html}
+<p>Your work demonstrates that you can choose and verify a column extraction.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-Your notes give an accurate account of what R returned and how you checked it.
+```{=html}
+<p>You accurately document your prediction, the result, and the AI assistance.</p>
+```
 
 :::
 
@@ -490,7 +552,9 @@ Your notes give an accurate account of what R returned and how you checked it.
 
 ::: {.roll-narrative}
 
-The walkthrough ends with the preparation expectations already described. No additional changes.
+```{=html}
+<p>The meeting ends, and you keep your notes for the next time you need help.</p>
+```
 
 :::
 
@@ -500,13 +564,18 @@ The walkthrough ends with the preparation expectations already described. No add
 
 ::: {.roll-narrative}
 
-Before your next question, you independently test an example and identify a focused uncertainty. You show your instructor what you tried and what you expected. She recognizes the preparation and can focus her guidance on the remaining question.
+```{=html}
+<p>When you get stuck on another assignment, you try a worked example before emailing your instructor. This time you include the code, what R returned, and where you’re still confused.</p>
+<p>“Thanks for showing me what you tried,” she replies. She addresses your question without having to walk you through the whole exercise.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your later preparation addresses the concern raised during the walkthrough.
+```{=html}
+<p>Your later question shows that you followed her advice.</p>
+```
 
 :::
 
@@ -516,7 +585,9 @@ Your later preparation addresses the concern raised during the walkthrough.
 
 ::: {.roll-narrative}
 
-The next assignment gives you no occasion to show the instructor the quiz routine again. No additional changes.
+```{=html}
+<p>The next assignment doesn’t call for the quiz routine. You keep your prompt saved for when you need it again.</p>
+```
 
 :::
 
@@ -526,28 +597,22 @@ The next assignment gives you no occasion to show the instructor the quiz routin
 
 ::: {.roll-narrative}
 
-A later assignment asks you to choose between two similar R expressions. You use the saved prompt, predict what the code will return, and run it in R. Your instructor sees your prediction and the output in your submitted notes. She can see that you used the routine independently.
+```{=html}
+<p>On a later assignment, two similar R expressions leave you wondering which to use. You pull up your saved quiz prompt, make a prediction, and check it in R. In your memo, you record your prediction and what R returned. Your instructor notices that you’ve used her suggestion on your own.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-The later work gives your instructor new evidence that you can check your understanding on your own.
+```{=html}
+<p>Your later work shows you can check your understanding independently.</p>
+```
 
 :::
 
 ::::
 
 :::::
-
-:::: {.virtue-reflection}
-
-**Module focus: Autonomy.**
-
-Autonomy includes judging what support a situation needs. A worked example may give you enough to investigate, compare results, and choose your next step. When uncertainty remains, those attempts help you ask a more useful question.
-
-What could you check before asking someone else to choose the method for you?
-
-::::
 
 ::::::

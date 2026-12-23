@@ -1,6 +1,6 @@
 # Human-Centered AI Adventure
 
-This folder contains the editable Quarto game inside the OER book. The activity has fourteen scenes, two for each of the seven virtue modules. Authored scenes and unfinished placeholders share the same gameplay structure. The public feedback version is available at https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/activities/ai-adventure/.
+[Play the spring release](https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/activities/ai-adventure/). This folder contains the editable Quarto game inside the OER book. Ten of the fourteen scenes are active. See [the spring release notes](DEVELOPMENT.md) for scene links, editing guidance and verified route results.
 
 Each scene offers four routes with fixed score changes, rationales, and a six-sided dice event. Starting scores and effects are authored in `settings.yml`. These are fictional game-design settings, not measurements of real people or institutions.
 
@@ -37,8 +37,8 @@ For the already-rendered local copy, open `.quarto/adventure-preview/activities/
 | `_stakeholders.qmd` | Six stakeholder tiles, image slots, short summaries, and longer popover descriptions |
 | `characters/` | Four character descriptions, portrait slots, and six starting-score explanations per character |
 | `_starting-point.qmd` | Shared introduction to the starting-score summary |
-| `vignettes/` | Fourteen stories, four choices per story, outcomes, rationales, and module reflections |
-| `_conclusion.qmd` | Closing explanation and reflection prompts |
+| `vignettes/` | Ten active stories and four inactive stories, choices, outcomes and rationales |
+| `_conclusion.qmd` | Closing explanation and the shared DEAL reflection |
 | `_references.qmd` | Full references in the shared collapsible Sources and references section |
 | `templates/_vignette.qmd` | A copyable outline for a future vignette |
 | `settings.yml` | Meter definitions, character starting points, sequence, fixed score changes, and dice for every choice |
@@ -47,9 +47,10 @@ For the already-rendered local copy, open `.quarto/adventure-preview/activities/
 | `game.css` | Styling confined to the activity |
 | `images/image-slots.yml` | Stakeholder, character, and fourteen scene-image paths, alt text, credits, prompts, and approval dates |
 | `images/README.md` | Image destinations and the one-at-a-time illustration workflow |
+| `_narration-helpers.R` | Permanent scene numbers, starting-story filenames, and discovery of installed narration |
 | `_image-helpers.R` | Loads approved image files during rendering; keeps placeholders for missing files |
 
-Edit ordinary paragraphs inside the QMD markers. Keep the surrounding fenced-div lines and their `data-` attributes in place. They tell the game which paragraph belongs to which character, choice, or stakeholder. Included QMD files do not have their own YAML front matter.
+In the spring QMD files, edit the prose inside the paragraph tags. Preserve the raw HTML fences, especially around the R examples. Keep the surrounding fenced-div lines and their `data-` attributes in place. They tell the game which paragraph belongs to which character, choice, or stakeholder. Included QMD files do not have their own YAML front matter.
 
 ## Edit the opening page and image placeholders
 
@@ -77,16 +78,18 @@ Stakeholder help is available by hover, keyboard focus, and tap or click. Escape
 
 ## Edit a vignette
 
+Choose a scene by its original number. `activeScenes` in `settings.yml` controls the order of play. The number in the filename never changes. In Scene 09, the four displayed choices use the permanent IDs c, b, a and d in that order.
+
 1. Open its QMD in `vignettes/`.
 2. Replace the short situation in `.vignette-story`.
 3. Replace the four `.choice-label` paragraphs. Keep at least one route that does not use AI.
 4. Write what happens in each `.choice-outcome`.
 5. In `settings.yml`, find the same vignette id and set the effects for each choice.
 6. Explain each effect in that choice's `.effect-rationale` for the corresponding meter. Explain unchanged meters when their lack of change is meaningful.
-7. Add the intellectual virtue connection in `.virtue-reflection`. It appears after the decision.
+7. Match each chance event to its `data-result` and check any character-specific text. See [Editing dice outcomes](#editing-dice-outcomes).
 8. Preview and play the affected route. Check every displayed change against its explanation.
 
-Vignette ids and choice ids must match between the QMD and settings. Keep ids stable while revising the prose. Use a new `contentVersion` when changes would make an old saved run incompatible.
+Vignette ids and choice ids must match between the QMD and settings. Keep ids stable while revising the prose. Change both `contentVersion` and `storageKey` when a new sequence, score or result ID would make a saved run incompatible.
 
 ## Set character starting scores
 
@@ -102,7 +105,7 @@ Scores are stored from 0 to 20 and displayed as percentages. For example, 6/20 d
 
 The six meters are Learner, Personal Life, Colleagues, Course Instructor, University, and Society. Do not infer R competence from AI experience or reduce trust solely because a character prefers privacy.
 
-Fixed choice effects occur once when the choice is committed. Every choice now includes one dice event, whose effects occur once after the roll. A roll affects only the scripted event it represents. In the first scene, the missed practice occurs regardless of whether the follow-up conversation occurs.
+Fixed choice effects occur once when the choice is committed. Every choice now includes one dice event, whose effects occur once after the roll. A roll affects only the scripted event it represents.
 
 A choice with `dice` defines the number of sides and an outcome for every possible face. Each outcome has an id, label, faces, and effects. Its prose lives inside that choice's matching `.dice-outcome-source`. Every nonzero dice effect needs its own rationale there. The prototype odds are fictional design choices, not estimates of real detection.
 
@@ -124,15 +127,9 @@ The interface should use native buttons, visible keyboard focus, text labels alo
 
 Before assigning the completed game, test keyboard-only play, screen-reader reading and announcements, text zoom, a narrow screen, storage blocked, and refresh before and after a dice event. Automated checks can help find issues but do not replace a screen-reader and learner review. This template is not a certification of WCAG conformance or an accessibility audit of the whole book.
 
-## What remains to author
+## Next media review
 
-- Confirm character wording and any differences in their starting points.
-- Write fourteen course-specific situations and their four choices.
-- Agree on the stakeholder effects and explain every change.
-- Tailor each choice's chance event and justify its fictional odds.
-- Develop ending descriptions from actual accumulated story events.
-- Check possible paths before treating score thresholds as meaningful.
-- Review accessibility and the final publishing configuration before making the activity live.
+Before replacing recordings or illustrations, compare the existing inventory with the ten active QMDs, including the starting-character variants in Scene 08. Preserve the original scene numbers and the files for inactive scenes.
 
 ## Citations and references
 
@@ -156,24 +153,11 @@ A choice with a chance event first shows **Decision recorded** and a separate **
 Choice effects still commit once when the choice is made. Dice effects commit once when rolled. Saving and refreshing preserve pending or completed rolls; this display change does not change the scoring, odds, or forward-only progression. Score limits are applied separately at each step, and the combined table explains any limits reached.
 
 
-## Editing the all-choice dice template
+## Editing dice outcomes
 
-Every choice in all fourteen vignettes now has one six-sided die and two possible outcomes. The four previously authored dice events keep their original odds, effects, identifiers, and explanations. Newly added events provisionally use faces 1-3 and 4-6, which give each outcome an equal chance. These are game-design settings rather than research estimates.
-
-For vignettes 1-5, new event narratives extend the existing story. Society is preferred where the fixed choice already affects that meter; other events vary Learner, Personal Life, or Colleagues where the story gives them a role. New events leave the other fixed-zero relationships unchanged. The one exception is vignette 5, choice C: all six fixed changes were zero, so Learner varies by 0 or -1 after the next example. Fixed choice effects and existing authored dice remain unchanged.
-
-Vignettes 6-14 and `templates/_vignette.qmd` repeat the same editable example: the fixed effects stay zero, and the die adds either Society -1 or Society +1. Their bracketed narratives and temporary scoring are placeholders to replace with the actual situations. They demonstrate the mechanic; they are not completed stakeholder evaluations.
-
-To edit a roll:
-
-1. In `settings.yml`, find the vignette, choice, and its `dice:` block. Change `label`, `faces`, and `effects` as needed. Together, the two face lists must cover 1-6 exactly once.
-2. In the matching vignette QMD, find the two `.dice-outcome-source` sections inside that choice. Keep each `data-result` matched to its outcome `id` in settings.
-3. Edit `.roll-narrative` to explain what happened. Edit the `.effect-rationale` for every relationship affected by that outcome, including a zero outcome when it explains why no additional movement occurs.
-4. A dice effect is additional to the fixed choice effect. A fixed Society +1 followed by a dice Society +1 gives a total of +2, subject to the meter limit. A dice value of 0 keeps the fixed change.
-5. Render the game's `index.qmd`, refresh the preview, and test both outcomes. The player sees one combined table after the roll.
-
-This expansion changes `contentVersion` to `prototype-2-all-choice-dice`. Older saved runs are incompatible because choices that previously continued directly now require a roll. Begin a new run after refreshing the rebuilt game. Future wording-only edits do not require a version change; incompatible mechanics or scoring edits do.
-
+1. Find the vignette, choice and `dice` block in `settings.yml`. For each starting character, each face from 1 to 6 must select one outcome. A `facesByCharacter` entry replaces the default face list for that character on that result.
+2. In the matching QMD, give every result its own `.dice-outcome-source` with a matching `data-result`. Edit the story in `.roll-narrative` and explain each change in its `.effect-rationale`.
+3. Test the result after rendering. A fixed Society +1 followed by Society +1 on the die gives +2 in total, subject to the meter limits. The game applies limits separately at each step.
 
 ## Scene image placeholders
 
@@ -196,9 +180,11 @@ The question-mark button beside **Sound** uses the same hover, keyboard-focus, t
 
 ## Optional narration
 
-The same **Sound** checkbox controls effects and recorded storytelling, including native Play/Pause and **Replay narration** controls. Sound starts enabled. When enabled, each recorded scene and selected outcome starts automatically at 1.25× speed. The player retains Pause, Replay, and speed controls. Rolling the die does not restart the same outcome recording. If the browser blocks automatic playback, the player offers manual Play. Scene 1 has five approved recordings. Vignette 2 has five quicker review recordings available in the feedback version for pacing review. Later scenes show players as their named recordings are installed and the game is rendered. Turning Sound off, moving screens, hiding the tab, or leaving stops playback; missing audio does not prevent gameplay.
+The spring release keeps `narrationEnabled: false` in `settings.yml` so older narration stays off. Selection and dice effects remain available. Once the recordings match the spring text and narration is enabled, **Sound** controls both narration and effects. Recorded passages start at **1×**. Use the audio player to pause, change speed or press Play if the browser blocks autoplay. **Replay narration** restarts only that passage. The die sound plays before the chance story. Players can act immediately, even during playback. Moving on, turning off Sound or leaving the tab stops audio and cancels anything waiting to play.
 
-Installed recordings and their public provenance record are under `audio/narration/`. See `audio/README.md` for file names, the source-text checks, and the separation between final website assets and private production material. Story QMDs remain authoritative. Render the game's `index.qmd` and refresh after approved audio or playback changes. Narration does not alter saved decisions, score changes, or dice odds.
+The original scene numbers stay with their QMDs if you remove or reorder scenes. Keep the existing folder and choice IDs. A missing recording leaves that passage readable. A missing character-specific outcome never plays the shared recording in its place.
+
+Keep `narrateStartingStories: false` in `settings.yml` for character jingles. After approval, set it to `true` to play each character’s starting stories in relationship order. See [the audio guide](audio/README.md) for exact file names, held recordings and how to test changes. Render the game and refresh after installing approved audio. Audio changes leave saved decisions, scores and dice odds intact.
 
 
 ## Publishing updates
@@ -218,10 +204,10 @@ With saving enabled, a valid journey is restored. A fresh journey is saved autom
 
 Clickable game cards use an orange stripe, orange action text, and the existing hover lift and keyboard focus. Primary buttons, Return to book, and Replay narration use orange action styling. The entire pending chance-event card is one native roll button, with no nested button. After rolling, it becomes a blue informational card containing the result and an orange Continue button. Native media controls retain the browser's appearance.
 
-## Phase 1 epilogues
+## Epilogues
 
 Four approved ending fragments live in `endings/`. Matching numbers, tie order, and sample score sets live in `endings.yml`. See `endings/README.md` for editing and source approval details.
 
 Render the homepage and game with `quarto render index.qmd --profile adventure-preview --to html` from the OER project root. Keep the usual book preview running on port 4157. Open `http://127.0.0.1:4157/activities/ai-adventure/?preview=epilogues` to preview all four passages, a mixed profile, and an exact tie through the real conclusion renderer. The preview is local-only and does not access saved-game or preference storage. `Return to game` leaves sample mode.
 
-The conclusion selects one epilogue from the six final scores only. Its six meters lead with change from the chosen starting baseline, followed by start/final values. Real journeys retain decision history. Numerical matching targets, equal weights, tie order, and samples are provisional. Phase 1 does not change scene scoring or establish playstyle reliability.
+The conclusion selects one epilogue from the six final scores only. Its six meters lead with change from the chosen starting baseline, followed by start/final values. Real journeys retain decision history. See [the current spring results](DEVELOPMENT.md#numerical-review) for the route checks and tie order.

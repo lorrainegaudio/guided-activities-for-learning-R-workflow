@@ -2,19 +2,15 @@
 
 :::: {.vignette-story}
 
-**Scene 6: Everyone's doing it**
-
-Your study group has gathered around a library table to work on the Missing Values Practice Space.
-
-A classmate turns their laptop toward the group. "The chatbot finished the whole notebook. It even wrote the reflections." Another student asks for the prompt. The group is getting ready to submit the generated files without working through the tasks.
-
-The assignment asks each of you to check the results and explain your own reasoning. These are people you like studying with. Saying something could change the mood at the table.
-
-What do you do?
+```{=html}
+<p>Your study group is at a library table working on the Missing Values Practice Space. You’re using R to compare the averages of several columns of scores. In the first column of the practice data, you see <code>8, NA, 10</code>. The <code>NA</code> marks a missing value.</p>
+<p>A classmate turns their laptop toward the group. "The chatbot finished the whole notebook. It even wrote unique reflections." Another student asks for the prompt. The group is getting ready to submit the generated files without working through the tasks.</p>
+<p>The assignment asks each of you to check the results and explain your own reasoning. These are people you like studying with. You glance down at the question you brought along. <em>Am I really going to be the one who holds everybody up?</em></p>
+<p>What do you do?</p>
+```
 
 ::::
 
-<!-- Scene illustration: add the approved PNG at the path in images/image-slots.yml. -->
 :::: {.vignette-image}
 
 `r adventure_image("scene-06-courage-2")`
@@ -25,53 +21,72 @@ What do you do?
 
 ::: {.choice-label}
 
-Bring your concern to the instructor.
+```{=html}
+<p>Bring your concern to the instructor.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-You tell the group that you are going to ask the instructor how to handle the situation. They feel you have gone around them, and the conversation becomes uncomfortable.
-
-You describe what you saw and what your classmates said. Your instructor appreciates the factual account and arranges a follow-up before accepting the work.
-
-You spend part of the evening worrying about your next encounter with the group. You have addressed the integrity concern, but you have not worked through the missing-values exercise during this exchange.
+```{=html}
+<p>“I don’t want to use AI for this assignment,” you tell the group. “You don’t have to,” someone replies.</p>
+<p>The shared prompt gives your classmates finished notebooks in seconds. You notice a reflection on someone’s screen that reads, “I checked each column for missing scores.” A chair scrapes back. Someone’s already packing up. “Great! Now I can study for my exam tomorrow.”</p>
+<p>You watch them head out. You never got to ask, “If I leave out the missing values, how can I tell which rows R used for each average?”</p>
+<p>You keep thinking about that reflection. <em>What’s a degree worth if we can get credit for things we can’t do?</em></p>
+<p>You draft an email to your instructor. “Someone shared a prompt with our study group. I saw a reflection that said they’d checked every column, but the chatbot wrote that before anyone had a chance to check.”</p>
+<p>You hesitate over Send. <em>I was counting on studying with them next week. They’ll know it was me.</em></p>
+<p>You send it. She replies that she’ll ask each student to show how they checked their work before she accepts the notebooks.</p>
+<p>At dinner that evening, your phone lights up. “How did she know?” someone writes in the study group chat. Another replies, “Someone told her.” You keep checking your phone, barely following the conversation at the table.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You raise an integrity concern without investigating the R calculations during this exchange. No change to the learner meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The tension follows you into your evening and makes it harder to relax. A one-point decrease in the personal life meter.
+```{=html}
+<p>Worry about the group chat distracts you during dinner.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your classmates feel that you took the concern outside the group before discussing it with them. The initial strain weakens the study relationship. A one-point decrease in the colleagues meter.
+```{=html}
+<p>Your classmates start wondering who told the instructor.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your factual account helps your instructor identify a concern and decide how to respond. A one-point increase in the instructor meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-Your instructor requests a follow-up before accepting the work. This addresses a risk without demonstrating new shared understanding in this encounter. No change to the university meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-The concern is brought forward for review. No new checked data explanation or wider recordkeeping practice is developed in this exchange. No change to the society meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
@@ -79,13 +94,17 @@ The concern is brought forward for review. No new checked data explanation or wi
 
 ::: {.roll-narrative}
 
-An instructor-guided conversation helps the group understand why you raised the concern. Your classmates are still uncomfortable with what happened, but they are willing to study with you again.
+```{=html}
+<p>The next day, a classmate messages you privately. “I figured it was you. Honestly, I didn’t feel good about submitting that notebook either. I really do want to learn R. Thanks for keeping us honest. Want to work through the next Practice Space together?”</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-The conversation repairs the initial strain enough for collaboration to resume. An additional one-point increase in the colleagues meter.
+```{=html}
+<p>You find a study partner who shares your commitment to learning honestly.</p>
+```
 
 :::
 
@@ -95,13 +114,17 @@ The conversation repairs the initial strain enough for collaboration to resume. 
 
 ::: {.roll-narrative}
 
-The group remains resentful. When the next study meeting is arranged, you are left out. The instructor's follow-up still goes ahead, but your place in the group has become less secure.
+```{=html}
+<p>“It was you, wasn’t it?” someone writes in the group chat. “You were the only one who wouldn’t use the prompt.” Another replies, “Why’d you have to tell her?” When you ask about the next study session, nobody responds. Later, you find out they met without you.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Being excluded from the next meeting adds a new loss of collaboration beyond the initial disagreement. An additional one-point decrease in the colleagues meter.
+```{=html}
+<p>Your classmates blame you for contacting the instructor and leave you out of the next study session.</p>
+```
 
 :::
 
@@ -113,197 +136,131 @@ Being excluded from the next meeting adds a new loss of collaboration beyond the
 
 ::: {.choice-label}
 
-Use the group’s prompt to finish your notebook.
+```{=html}
+<p>Use the group’s prompt to finish your notebook.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-You use the shared prompt. The chatbot supplies your code and first-person reflections. You submit the notebook without working through the calculations or performing the checks described.
-
-Everyone finishes quickly. You have time for personal plans, and you avoid an uncomfortable conversation. However, the group has replaced practice with files that give an inaccurate picture of its understanding.
-
-:::
-
-::: {.effect-rationale data-meter="learner"}
-
-You bypass practice interpreting the code and evaluating its results. The submitted notebook leaves the learning gap unresolved. A one-point decrease in the learner meter.
-
-:::
-
-::: {.effect-rationale data-meter="personalLife"}
-
-Finishing quickly leaves time and energy for your personal plans. A two-point increase in the personal life meter.
-
-:::
-
-::: {.effect-rationale data-meter="colleagues"}
-
-Going along with the group avoids immediate conflict, but this exchange does not develop more dependable collaboration. No fixed change to the colleagues meter.
-
-:::
-
-::: {.effect-rationale data-meter="instructor"}
-
-No fixed change is assigned to the instructor meter. The dice event determines whether the group's submissions receive a follow-up.
-
-:::
-
-::: {.effect-rationale data-meter="university"}
-
-The submitted work claims skills and understanding that the group has not demonstrated. This weakens the connection between completed coursework and what the degree represents. A one-point decrease in the university meter.
-
-:::
-
-::: {.effect-rationale data-meter="society"}
-
-You submit unchecked analysis and reflections that misrepresent how the work was produced. This reinforces habits that undermine trustworthy data communication. A one-point decrease in the society meter.
-
-:::
-
-:::: {.fixed-outcome-source data-character="tinkerer"}
-
-::: {.choice-outcome}
-
-The group’s prompt gives you a finished notebook in seconds. You scroll past a reflection that begins, “I checked each column for missing scores.” A chair scrapes back. Someone’s already packing up.
-
-“Hang on,” you say. “Where did it get this count?”
-
-You open the original data and count the missing scores in one column. The numbers match. “Here, try this,” you tell the classmate beside you. They repeat the check on their own notebook.
-
-“Did you check the other columns too?”
-
-“Just this one.”
-
-You feel better seeing that number match. You add a note. “I used AI to help with the notebook and reflections.” That's transparent enough, right?
-
-The reflection still says “I checked each column.” You click Submit and grab your bag. You’ll make it to your plans on time.
+```{=html}
+<p>The group’s prompt gives you a finished notebook in seconds. One reflection begins, “I checked each column for missing scores.” A chair scrapes back. Someone’s already packing up.</p>
+<p>“Hang on,” you say, pointing to a table in the notebook. “It says there’s one missing value in the first column. How did it get that count?”</p>
+<p>You pull up the original data. Sure enough, there’s just one <code>NA</code> in that column. “Here, try this,” you tell the classmate beside you. They check the same column in their notebook.</p>
+<p>“Did you check the other columns too?”</p>
+<p>“Just this one.”</p>
+<p>It took you longer to check that one column than it took the chatbot to finish the whole notebook. You’re about to ask if anyone checked the rest when a classmate stops beside you, backpack slung over one shoulder. “Coming?”</p>
+<p>You add a note. “I used AI to help with the notebook and reflections.” <em>That’s transparent enough, right?</em></p>
+<p>The reflection still says, “I checked each column.” You click Submit and grab your bag. You’ve got time for a run and dinner with your family.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You use a check you already know on one column. The rest of the notebook goes in unchecked. No change.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The prompt saves enough time for you to keep your personal plans after the meeting. A two-point increase.
+```{=html}
+<p>Finishing early leaves time for a run and dinner with your family.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-A classmate uses the missing-score check you showed them on their own work. A one-point increase.
+```{=html}
+<p>Your classmate tries the check you showed them.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-The roll determines whether your instructor follows up on how the notebook was produced. No fixed change.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-You submit generated code and reflections for credit, with only one result you’ve verified and a partial account of how the notebook was produced. A one-point decrease.
+```{=html}
+<p>When your reflection claims checks you didn’t make, the university has less evidence of the skills your degree represents.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-You share the count you verified and tell the group how far your check went. No change.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
-::::
-
-:::: {.dice-outcome-source data-result="no-follow-up"}
+:::: {.dice-outcome-source data-result="notebook-accepted"}
 
 ::: {.roll-narrative}
 
-No follow-up occurs during this review. Your instructor accepts the group's detailed reflections as an accurate account of its work and takes the submissions to show good progress.
-
-Her increased confidence rests on an inaccurate picture of how the work was produced.
+```{=html}
+<p>You’d been bracing for a question about what you meant by “help.” When you get your notebook back, there’s a check mark beside your reflection. You close the file, relieved.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your instructor takes the complete-looking submission as evidence of your progress. An additional one-point increase in the instructor meter, representing misplaced confidence.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="group-follow-up"}
+:::: {.dice-outcome-source data-result="instructor-asks-about-checks"}
 
 ::: {.roll-narrative}
 
-Your instructor asks everyone in the study group to explain parts of their submitted work. The follow-up reveals that the reflections do not describe work the group actually performed. You and your classmates acknowledge how the notebooks were produced.
-
-Her confidence in the group's submitted learning records decreases. Everyone is required to redo the practice. Redoing your work takes up another personal break you had planned, and some group members blame one another for the situation.
+```{=html}
+<p>“I noticed the tables in your notebook. We haven’t covered that formatting yet. How did you do it?” your instructor asks you privately.</p>
+<p>“The chatbot did that part.”</p>
+<p>“And how did you check each column for missing values?”</p>
+<p>You show her how you counted the entries marked <code>NA</code> in the first column. She waits. “That’s the only one I checked,” you admit.</p>
+<p>She asks you to redo the Practice Space and write your own reflections. That evening, you’re still working when your friends start the first board game without you. A message pops up in the group chat. “I have to redo mine, too. Whose idea was that prompt, anyway?”</p>
+<p>“I only used it because everybody else was doing it.”</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-The follow-up reveals that your submission, along with your classmates' submissions, misrepresented the work behind it. An additional two-point decrease in the instructor meter.
+```{=html}
+<p>She can’t rely on your account of what you checked.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-Redoing the practice takes time from another planned personal activity. An additional one-point decrease in the personal life meter.
+```{=html}
+<p>Redoing the work costs you the first game of the evening.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Blaming one another after the follow-up strains the group's trust and willingness to collaborate. An additional one-point decrease in the colleagues meter.
-
-:::
-
-::::
-
-:::: {.dice-outcome-source data-result="tinkerer-note-reviewed"}
-
-::: {.roll-narrative}
-
-Your instructor doesn't question your AI use reflection. When you get the notebook back, there’s no question about what you meant by “help.”
-
-You’d been bracing for that question. You close the file, relieved you can move on.
-
-:::
-
-::::
-
-:::: {.dice-outcome-source data-result="tinkerer-notebook-follow-up"}
-
-::: {.roll-narrative}
-
-Your instructor asks each student in the group to show how the notebooks were completed. The notebook formatting was just too perfect to be the result of introductory student work. Someone in the group comes forward and explains that they used AI to finish the notebook.
-
-She asks you to redo the practice space and write the reflections in your own words. A message comes in from the study group chat. “I only used that prompt because everybody else was doing it.”
-
-:::
-
-::: {.effect-rationale data-meter="personalLife"}
-
-Revising the notebook takes part of another break. An additional one-point decrease.
-
-:::
-
-::: {.effect-rationale data-meter="colleagues"}
-
-Blaming one another strains the group’s working relationship. An additional one-point decrease.
-
-:::
-
-::: {.effect-rationale data-meter="instructor"}
-
-Your note left out how much of the notebook AI wrote. An additional one-point decrease.
+```{=html}
+<p>Your group starts blaming one another.</p>
+```
 
 :::
 
@@ -315,53 +272,72 @@ Your note left out how much of the notebook AI wrote. An additional one-point de
 
 ::: {.choice-label}
 
-Check one result together, then use AI to finish your notebook at home.
+```{=html}
+<p>Check one result together, then use AI to finish your notebook at home.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-Before everyone packs up, you point to one result in the AI-generated notebook. “It says the average is nine. Which scores went into that?”
-
-You look at the example together. One score is missing. The code skips it and averages the two scores that are there, eight and ten. You can explain why the result is nine, and a classmate uses your explanation to check their own result. They plan to check the rest of their notebook at home.
-
-When the meeting ends, you go home and use AI to finish the remaining sections. You keep that part of your work to yourself when you submit. You checked the result you discussed with the group. The rest goes in unchecked.
+```{=html}
+<p>Before everyone packs up, you point to the first average in a classmate’s AI-generated notebook. “It says nine. Which scores went into that?”</p>
+<p>You pull up the first column together. “Eight plus ten is eighteen,” you say. “What did the code divide by to get nine?”</p>
+<p>“Two.” Your classmate looks back at the data. “Oh! It skipped the <code>NA</code>.” They make a note to check the other averages at home.</p>
+<p>On the way out, they catch up with you. “I’m glad you were here today.”</p>
+<p>“You know what’s funny?” they say. “I had the right answer the whole time.”</p>
+<p>At home, you get stuck on the next section. You open the group chat and start typing, “Has anybody figured out…”</p>
+<p>You remember how good it felt to hear “I’m glad you were here.” <em>If I tell them I’m stuck, will they still want to study with me?</em></p>
+<p>You erase the question and let AI finish the remaining sections. You submit them unchecked. All you tell the group is, “I’m done.”</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You work out why the code used two scores to calculate this average. A one-point increase in the learner meter.
+```{=html}
+<p>You work out why only two scores went into the average.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The meeting ends and you finish at home. No change to the personal life meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your classmate uses your explanation to check their own result. A one-point increase in the colleagues meter.
+```{=html}
+<p>Your classmate can now explain the nine they got.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-You work directly with your classmates. No change to the instructor meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-The notebook is submitted. The roll determines whether your approach leads a classmate to change how they complete their own work. No fixed change to the university meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-The group uses your explanation to check one result. No change to the society meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
@@ -369,9 +345,10 @@ The group uses your explanation to check one result. No change to the society me
 
 ::: {.roll-narrative}
 
-When the group checks in again, your classmate sticks with their plan to review their results. They remember the average you discussed together. How you finished the rest of your notebook stays private.
-
-No additional meter changes.
+```{=html}
+<p>That evening, your classmate texts, “I checked the rest. I’m glad we tried that first one together.”</p>
+<p>You send a thumbs-up. They never ask how you finished yours.</p>
+```
 
 :::
 
@@ -381,13 +358,28 @@ No additional meter changes.
 
 ::: {.roll-narrative}
 
-When the group checks in again, a classmate learns that you used AI to finish the remaining sections. They had planned to check their own results. Seeing how quickly you finished, they use AI to complete their own notebook, skip the remaining checks, and earn credit for work they cannot explain.
+```{=html}
+<p>“How’d you finish so fast?” your classmate texts. “I’ve still got all the other averages to check.”</p>
+<p>“I had the chatbot finish the rest,” you reply.</p>
+<p>A few minutes later, another text. “Well, that was easy. I’m done, too!”</p>
+<p>Your classmate gets credit for the whole notebook. The average is still the only result either of you can explain.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-Your classmate follows your example and earns credit without demonstrating the skills the assignment is meant to assess. An additional one-point decrease in the university meter.
+```{=html}
+<p>As more students earn credit for work they can’t explain, the degree says less about what graduates know.</p>
+```
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+```{=html}
+<p>Your classmate stops checking the averages. That’s one less chance to practice spotting a misleading number in a post online.</p>
+```
 
 :::
 
@@ -397,13 +389,18 @@ Your classmate follows your example and earns credit without demonstrating the s
 
 ::: {.roll-narrative}
 
-A classmate remembers how you helped them check the average. “Want to study together for the next assignment?” they ask. They invite you to the next study meeting.
+```{=html}
+<p>That evening, a message pops up from the classmate who checked the average with you. “Want to study together for the next assignment?”</p>
+<p>You’re already checking your calendar.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-The invitation creates another opportunity to study together. An additional one-point increase in the colleagues meter.
+```{=html}
+<p>Your classmate wants to work with you again.</p>
+```
 
 :::
 
@@ -415,55 +412,76 @@ The invitation creates another opportunity to study together. An additional one-
 
 ::: {.choice-label}
 
-Ask the group how they used AI and what it helped them understand.
+```{=html}
+<p>Ask the group how they used AI and what it helped them understand.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-You say, “I asked AI why the average came back missing. The explanation sounded right, but I still wanted to see which scores R was using. Want to run both versions and see?”
-
-One person says they asked AI for an explanation. Another says they had it write the whole notebook because they were stuck.
-
-You run `mean(scores)` and `mean(scores, na.rm = TRUE)` together. One result is missing, and the other averages the scores you have. Everyone rewrites their own reflection to explain which scores went into the average, what they checked, and where AI helped.
-
-You post a short example in the course discussion so other students can see how you checked the answer.
+```{=html}
+<p>Someone’s already zipping up a backpack. <em>Do they really want another AI tip from me?</em></p>
+<p>“Wait. What did you ask it?” you say, leaning closer to the screen. “Did it help you figure out the average for that first column?”</p>
+<p>“I got <code>NA</code>,” your classmate says. “I thought I’d broken something. That’s when I asked it to do the whole notebook.”</p>
+<p>“When I’m stuck, I like to ask AI for a small example,” you say. “Then I try it on my own data.” You turn your screen so everyone can see what you type.</p>
+<p>“I saved the first column of my practice data as a vector called <code>scores</code>. One value is missing. Why does <code>mean(scores)</code> give me <code>NA</code> in R? Show me a small example and a way to check which values R uses.”</p>
+<p>You try the chatbot’s suggestion on the first column. With <code>mean(scores)</code>, you get <code>NA</code>, just like your classmate. You add one argument and run <code>mean(scores, na.rm = TRUE)</code>. This time, you get nine.</p>
+<p>“Oh! Eight and ten,” your classmate says, pointing to the two scores. “It skipped the missing one.”</p>
+<p>“I got nine, too,” says the student who asked for the prompt. “I thought it counted the missing one as a zero.”</p>
+<p>“What would we get if it did?” you ask.</p>
+<p>“Six.” They pull their notebook back toward them. “Oh. I need to change what I wrote.”</p>
+<p>You grin. “That’s what you can explain in your reflection.”</p>
+<p>The others put aside the generated notebooks. When someone gets stuck, you show them how to ask AI for a small example. Everyone tries the calculations and writes their own reflection about what they checked and how they used AI.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You run both versions of the calculation and explain which scores went into the average. A one-point increase in the learner meter.
+```{=html}
+<p>You check which scores went into the average.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The discussion changes how you study together. No change to the personal life meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Classmates can talk about where they got stuck and help one another with the check. A one-point increase in the colleagues meter.
+```{=html}
+<p>Your question gives a classmate room to admit what they misunderstood.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your instructor does not take part in the exchange. No change to the instructor meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-Each reflection describes work the student actually did and can explain. A one-point increase in the university meter.
+```{=html}
+<p>When everyone can explain their own work, employers have more reason to trust the skills your degree represents.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-Students beyond the group can see a checked explanation of which data the average represents and how AI helped. A one-point increase in the society meter.
+```{=html}
+<p>More people know to ask which scores went into an average. That helps them spot misleading claims online.</p>
+```
 
 :::
 
@@ -471,13 +489,9 @@ Students beyond the group can see a checked explanation of which data the averag
 
 ::: {.roll-narrative}
 
-The group checks the calculation together and finishes the session. The conversation helps the group today.
-
-:::
-
-::: {.effect-rationale data-meter="colleagues"}
-
-The immediate changes already account for the checks and the chance to learn from one another.
+```{=html}
+<p>The group finishes the study session. As you pack up, you’re pleased that everyone has their own explanation of the check.</p>
+```
 
 :::
 
@@ -487,28 +501,22 @@ The immediate changes already account for the checks and the chance to learn fro
 
 ::: {.roll-narrative}
 
-At the next meeting, a classmate brings an AI explanation they are unsure about. Before submitting, they ask the group to check it with them. Your earlier conversation makes it easier to say when an answer needs a closer look.
+```{=html}
+<p>At the next study group, a classmate turns their laptop toward the group. “I asked AI about this, but I’m not sure it got it right. Can we check?” You smile as the others lean in. “Sure. Let’s see what R actually gives us.” You work through it together.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your classmate feels comfortable bringing work they are unsure about, and the group helps them check it. An additional one-point increase in the colleagues meter.
+```{=html}
+<p>Your classmate trusts the group enough to say they’re unsure.</p>
+```
 
 :::
 
 ::::
 
 :::::
-
-:::: {.virtue-reflection}
-
-**Module focus: Courage.**
-
-Courage can involve risking disagreement with people whose company matters to you. Naming a concern, seeking guidance, and inviting an honest conversation can each require courage.
-
-In this scene, an open conversation becomes a learning opportunity because the group returns to the code, checks its claims, and describes what actually happened. The question is how your response serves understanding, honest work, and the people affected.
-
-::::
 
 ::::::

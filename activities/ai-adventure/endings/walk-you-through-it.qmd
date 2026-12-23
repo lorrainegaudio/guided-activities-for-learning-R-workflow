@@ -1,12 +1,32 @@
-<!-- Approved passage from Design Story Arc; approval turn d872ac2b-c666-460c-9613-237fec253c36. -->
 :::: {.epilogue-source data-epilogue="walk-you-through-it"}
 
 ::: {.epilogue-title}
-I can walk you through it
+
+```{=html}
+<p>I can walk you through it</p>
+```
+
 :::
 
 ::: {.epilogue-passage}
-You continue through the **Data Analytics with R Certificate**. Learning the tools takes time, and sometimes an evening you’d set aside for yourself goes into getting an analysis to run. By your capstone, a community partner is ready to share a chart that appears to show water quality improving. You check the records in R and find that fewer sites were sampled in the second year. You compare the sites sampled in both years and walk your partner through what changed. They publish the revised chart, and readers can see which sites the comparison represents.
+
+```{=html}
+<p>By the time you reach the capstone for the Data Analytics with R Certificate, your friends have heard “Go ahead and order without me” more often than you’d like.</p>
+<p>Just as you’re closing your laptop, your community partner sends a chart. “Look how much the nitrate levels dropped. Finally, some good news about water quality! Could you check this before we publish?”</p>
+<p>A second message comes through. “I had AI make a separate graph for every site we sampled this year. All 36 are in the folder if you need them.”</p>
+<p>You open the sampling records in R. Fewer sites were sampled this year. You run down the shorter list a second time.</p>
+<p>You call her. “What happened to the site by the footbridge?”</p>
+<p>“We couldn’t get down there this year.” She pauses. “That’s usually one of our worst readings.”</p>
+<p>You could have spent the whole evening checking all 36 graphs. You’d never have come across the one by the footbridge.</p>
+<p>You use R to compare only the sites sampled both years. For those sites, the average nitrate level barely changed.</p>
+<p>“I already told the volunteers we had good news,” she says. “What am I going to tell them now?”</p>
+<p>“Have you got the map handy? I can walk you through it.”</p>
+<p>Together, you mark the sites you can compare. The next morning she publishes the revised chart with the map beside it.</p>
+<p>That evening she texts, “First question was about the footbridge. I knew just where to point.”</p>
+<p>Then your group chat lights up. “Should we save you a seat?”</p>
+<p>You send a photo of the table by the window. “I saved you three.”</p>
+```
+
 :::
 
 ::::

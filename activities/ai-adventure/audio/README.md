@@ -14,7 +14,7 @@ Sources:
 
 Both packs identify these assets as Creative Commons Zero (CC0). The original pack license texts are retained as `interface-LICENSE.txt` and `casino-LICENSE.txt`. The samples are unchanged Ogg Vorbis files selected from the packs. A short media credit appears in the game's collapsed Sources and references section.
 
-Playback uses a gentle initial level of 35% of each source file's volume. The device's volume controls still apply. The game never waits for a clip to finish, and only one clip plays at a time. Unchecking Sound, leaving the page, or hiding its tab stops playback. Missing, unsupported, or blocked audio does not prevent a choice or dice result from being recorded. All results remain available as text. Sound preferences are separate from saved progress. The current tab remembers explicit checkbox choices until it closes.
+Effects and jingles use a gentle initial level of 35% of each source file's volume. The device's volume controls still apply. The game never waits for a clip to finish, and only one clip plays at a time. Unchecking Sound, leaving the page, or hiding its tab stops playback. Missing, unsupported, or blocked audio does not prevent a choice or dice result from being recorded. All results remain available as text. Sound preferences are separate from saved progress. The current tab remembers explicit checkbox choices until it closes.
 
 To try another clip, replace the corresponding genuine `.ogg` file, update this source record and licenses if needed, render the game's `index.qmd`, and refresh. The renderer adds a content hash to help the browser load the replacement. Other formats require updating the two paths in `index.qmd` and the resource rule in `_quarto.yml`. Keep unapproved candidates outside the final game files.
 
@@ -35,13 +35,42 @@ Character cues play at 35% volume, do not loop, and never delay navigation. Star
 
 ## Narration recordings
 
-The same **Sound** checkbox enables native Play/Pause controls and a **Replay narration** button beside recorded passages. Turning Sound off stops effects and narration together. When Sound is on, new recorded scenes and selected outcomes start automatically at 1.25× speed. Turning Sound on during a recorded passage starts its narration too. The native player lets the learner pause or change speed; Replay starts the passage again at the current chosen speed. Rolling the die does not automatically repeat the same outcome. If automatic playback is blocked, a short message offers manual Play.
+The **Sound** checkbox covers narration, clicks, the die and character cues. Each recorded passage starts at **1×**. The native player supports Play, Pause and speed changes where the browser offers them. **Replay narration** starts that passage again at the selected speed. If autoplay is blocked, use Play. The game displays results immediately and never waits for audio to finish. Advancing, turning off Sound or hiding the tab stops playback and cancels queued clips.
 
-Five approved MP3s are installed under `narration/01-tenacity-1/`: `scene.mp3` and `outcome-a.mp3` through `outcome-d.mp3`. The player maps these files to the authored scene and choice IDs. Only the story and selected choice outcome are narrated; the score table, rationales, and dice results remain text. Vignette 2 now has the same five filenames under `narration/02-tenacity-2/`, copied from the Sound Partner’s quicker review takes for gameplay testing in the feedback version. Their separate pacing approval remains pending in the provenance record. These files are already paced at about 175 words per minute, before the game’s default 1.25× playback. Later scenes do not yet have recordings.
+### Where approved MP3s go
 
-Narration stops on screen changes, when Sound is turned off, and when the tab is hidden or left. Unavailable recordings do not block play. The public provenance record is `narration/narration.yml`; credit also appears in Sources and references. The activity resource list copies narration MP3s only from the numbered vignette folders; character cues have their own explicit resource rule. It excludes `_drafts`, `_sources`, manifests, generation scripts, and private production material. Keep generator scripts, credentials, draft recordings, and private production records outside the activity.
+All paths below are relative to `audio/narration/`. Use lowercase IDs from `settings.yml`. Keep the number and ID from the original QMD filename, even if the scene leaves the active list and returns later. The permanent mapping is in `_narration-helpers.R`. A choice keeps its authored ID when its position changes.
 
-The QMD passages remain the source of truth. If their wording changes, check the source-text hashes recorded in the public narration record and replace the affected recording before approving the revised passage. Render `index.qmd`, refresh the preview, and test both the scene and matching choice outcome after installing audio. No background music is included.
+| Passage | Example file | Record only |
+| --- | --- | --- |
+| Scene | `01-tenacity-1/scene.mp3` | The scene story in `.vignette-story` |
+| Shared immediate outcome | `01-tenacity-1/outcome-c.mp3` | The choice’s own `.choice-outcome` |
+| Character-specific immediate outcome | `06-courage-2/outcome-b-tinkerer.mp3` | The `.choice-outcome` inside the selected `.fixed-outcome-source` |
+| Chance story | `01-tenacity-1/rolls/c-shortcut-spreads.mp3` | The resolved result’s `.roll-narrative` |
+| Opening tile | `characters/bard/01-learner.mp3` | That character’s `.starting-rationale` for this meter |
 
+Immediate files use `outcome-<choice-id>.mp3` or `outcome-<choice-id>-<character-id>.mp3`. If the character has a different passage and its audio is missing, that passage stays text-only.
 
-To add later recordings, use the established numbered folder and the filenames `scene.mp3`, `outcome-a.mp3`, `outcome-b.mp3`, `outcome-c.mp3`, and `outcome-d.mp3`. Rendering discovers existing files for every configured vignette, while missing files simply leave that passage text-only. Keep approval and source-text hashes accurate in `narration/narration.yml`; do not mark audition recordings approved before review.
+Chance files use `rolls/<choice-id>-<result-id>.mp3`. The result ID matches the QMD’s `data-result`. In 1C the Rogue’s 2 and other characters’ 4–6 all use `c-shortcut-spreads.mp3`. The Rogue’s 4 uses `c-finished-script.mp3`. Omit headings, the face, result label, scores, tables, `.effect-rationale` and reflection. Rolling stops the immediate outcome, plays the die once, then starts the chance story once. A failed or blocked cue is skipped. A stalled cue has a two-second limit before narration proceeds. Restoring the result screen does not roll again.
+
+### Character openings
+
+Keep the existing jingles in `audio/characters/`. With `narrateStartingStories: false` in `settings.yml` they remain active. After approval, set it to `true` and render again. The game will suppress the jingle and play the installed parts in order, highlighting the current tile. Each tile has its own replay. **Skip opening narration** stops the sequence, and **Begin adventure** moves on immediately. Missing parts are skipped. With no recordings, the screen stays readable without audio controls.
+
+Use `audio/narration/characters/<character-id>/` for each of `paladin`, `tinkerer`, `bard` and `rogue`. Exclude headings, percentages and later meter explanations.
+
+| Meter ID | Filename |
+| --- | --- |
+| `learner` | `01-learner.mp3` |
+| `personalLife` | `02-personal-life.mp3` |
+| `colleagues` | `03-colleagues.mp3` |
+| `instructor` | `04-course-instructor.mp3` |
+| `university` | `05-university.mp3` |
+| `society` | `06-society.mp3` |
+
+### Installing and verifying a replacement
+
+1. Confirm the final QMD wording, passage boundaries and approval with Lorraine. Keep drafts, WAVs, scripts and private production records outside the activity. Only put finished game MP3s at these paths.
+2. Archive the previous take outside the game. Retain provider, voice, source and audio hashes, terms and actual approval status in `narration/narration.yml`. Update the credit in `_references.qmd` when the active narrator changes.
+3. The original Google Gemini Sulafat files are preserved. The playable set includes Scenes 1 and 2 plus 1A, 1D, 2A and 2C. Scene 2 retains its pacing-review status. The old 1B, 1C, 2B and 2D takes predate the current text. Remove the individual `narration: false` flag in `settings.yml` only after replacing and reviewing that take. This hold does not affect the choice’s chance stories.
+4. For future Kokoro Heart (`af_heart`) clips, use original speed at both recording and playback. From the OER project root run `quarto render index.qmd --profile adventure-preview --to html`, then refresh the [local preview](http://127.0.0.1:4157/activities/ai-adventure/). The render discovers files and versions their URLs by content. Check the spoken passage against the displayed text with Sound on, then check quiet play with Sound off.

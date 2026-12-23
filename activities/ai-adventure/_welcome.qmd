@@ -1,15 +1,17 @@
 ::::::: {#welcome-source}
 
-You are beginning a course in R and RStudio. Along the way, your character will encounter problems, competing responsibilities, and decisions about when and how to use AI.
-
-**The people connected to your choices**
-
-Hover over a stakeholder name, focus it with the keyboard, or tap it to read more. Press Escape to close the description.
+```{=html}
+<p>You’re beginning a course in R and RStudio. Along the way, you’ll encounter problems, competing responsibilities, and decisions about when and how to use AI.</p>
+<p><strong>Who’s affected by your choices?</strong></p>
+<p>Sometimes it’s the classmate sitting beside you or the friend who’s waiting for you after class. Sometimes it’s someone you’ll never meet who relies on the information you share.</p>
+<p>Hover over a name, use the Tab key to reach it, or tap it to read more. Press Escape to close the description.</p>
+```
 
 {{< include _stakeholders.qmd >}}
 
-**Choose your character**
-
-Start by choosing a character. Your character will encounter challenges. You will chose how to respond to these challenges and discover how your decisions affect others around you.
+```{=html}
+<p><strong>Choose your character</strong></p>
+<p>Each character brings different experiences, habits, and relationships into the course. Choose whose story you’d like to explore. You’ll decide what they do next.</p>
+```
 
 :::::::

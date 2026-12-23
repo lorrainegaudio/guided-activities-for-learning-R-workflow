@@ -2,23 +2,18 @@
 
 :::: {.vignette-story}
 
-**Scene 14: The story your graph tells**
-
-You’re at home reviewing your final wildfire report. "Of the 10,000 simulated seasons, 2,227 (22.27%) had at least 50 fast-growing ignitions. An ignition counts as fast-growing if it spreads ten kilometres or more in eight hours."
-
-You’ve made a histogram with `ggplot2` and posted your draft on the course discussion board for peer review. A classmate replies under your post:
-
-“Your result says 22.27%, but your graph starts at 50. Where are the other seasons?”
-
-The code runs, and the figure looks finished. But can you explain whether it communicates the results accurately?
-
-The course is nearly over, and you’re looking forward to a trip with friends during break. You’d like to finish and start packing.
-
-What do you do?
+```{=html}
+<p>Back home, you’ve got one figure left to make for your wildfire report. You pull up the simulation results.</p>
+<p>Of the 10,000 simulated seasons, 2,227 (22.27%) had at least 50 fast-growing ignitions. In this model, “fast-growing” means spreading ten kilometres or more in eight hours.</p>
+<p>You use ggplot2 to make a histogram of the number of fast-growing ignitions per season and post your draft on the discussion board for peer review. You’re pulling your suitcase out from under the bed when a classmate replies.</p>
+<p>“Your result says 22.27%, but your graph starts at 50. Where are the other seasons?”</p>
+<p>The code ran. The graph looks finished. You’d love to start packing for your trip with friends, but you take another look.</p>
+<p><em>Could someone tell what that 22.27% means just by looking at your graph?</em></p>
+<p>What do you do?</p>
+```
 
 ::::
 
-<!-- Scene illustration: add the approved PNG at the path in images/image-slots.yml. -->
 :::: {.vignette-image}
 
 `r adventure_image("scene-14-thoroughness-2")`
@@ -29,107 +24,122 @@ What do you do?
 
 ::: {.choice-label}
 
-Ask the AI tutor to identify the problem and make the correction.
+```{=html}
+<p>Ask the AI tutor to make the correction.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-You provide your plotting code and your classmate’s question.
-
-> “Identify the problem and give me the corrected code and explanation.”
-
-You replace the plotting code and caption with the AI’s response. The report renders. You take that as a sign the problem is solved and submit without checking the figure or reading the caption. You post the revision in the peer-review thread.
-
-You close your laptop and start packing. Your classmates can now open the revised report.
+```{=html}
+<p><em>I don’t understand what they are talking about</em>. <em>I’ll just have AI answer. All I need to know is what to ask.</em></p>
+<p>You give the AI tutor your graph, the code that made it, the sentence about the 10,000 simulated seasons, and your classmate’s question.</p>
+<p>You type the prompt, “Here’s the graph my classmate is asking about. What’s wrong with it? Give me the corrected plotting code and a caption I can use in my report.”</p>
+<p>You paste both into the report. The file renders without an error. You post the revision on the public discussion board.</p>
+<p>You start packing while many of your classmates open your file and question the graph’s caption you skipped reviewing.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You miss a chance to check what the graph shows and explain the correction yourself. No change to the learner meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-Handing over the correction leaves more time and attention for packing and preparing for the trip. A one-point increase in the personal life meter.
+```{=html}
+<p>You have time to pack for your trip.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Posting the revision gives your classmates a chance to read it. The roll determines what happens when they open it. No fixed change to the colleagues meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No direct exchange changes your relationship with your instructor in this outcome. No change to the instructor meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-The report is ready for peer review. Its evaluation for course credit is outside this outcome. No change to the university meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-Posting the revision gives classmates access to the figure. The roll determines if someone relies on a misleading result. No fixed change to the society meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
-:::: {.dice-outcome-source data-result="unchecked-correction-incomplete"}
+:::: {.dice-outcome-source data-result="classmate-loses-confidence"}
 
 ::: {.roll-narrative}
 
-The returned code changes the figure’s appearance. The graph still starts at 50, leaving 7,773 simulated seasons out of view. A classmate shares the figure with their study group, and someone takes it to mean that reaching 50 fast-growing ignitions was typical. When the group checks the original counts, the classmate has to correct what they shared and becomes less confident relying on your work.
+```{=html}
+<p>You’re folding a sweatshirt into your suitcase when your phone buzzes.</p>
+<p>“Hey, I shared your graph with my study group, and everyone is calling it “AI slop”. Your caption says ALL 10,000 seasons had at least 50 fast-growing ignitions. What happened to the 22.27%?”</p>
+<p>You open the report and read the caption for the first time.</p>
+<p>“I don’t know. I asked the AI tutor to fix it. I just pasted what it gave me.”</p>
+<p>“Wait. You had AI write it and didn’t check it? I didn’t know you used AI”</p>
+<p>Another message follows. “Everyone has been using your files to help them check theirs.”</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your classmate has to correct an explanation they shared and becomes less confident in your work. An additional one-point decrease in the colleagues meter.
+```{=html}
+<p>Your classmate questions whether they can trust you to check the work you put your name on.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-The incomplete figure gives the study group a misleading impression of how often the simulated seasons reached 50. An additional two-point decrease in the society meter.
+```{=html}
+<p>When students treat unchecked AI output as reliable, they skip the practice they need to spot misinformation and produce trustworthy research.</p>
+```
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="unchecked-correction-caught"}
+:::: {.dice-outcome-source data-result="one-more-question"}
 
 ::: {.roll-narrative}
 
-The graph still starts at 50. The classmate who asked about the missing seasons opens the revision and flags the incomplete display before anyone uses it to explain the results.
-
-:::
-
-::: {.effect-rationale data-meter="society"}
-
-The reviewer catches the problem before anyone relies on the figure. No additional meter changes.
-
-:::
-
-::::
-
-:::: {.dice-outcome-source data-result="unchecked-correction-accurate"}
-
-::: {.roll-narrative}
-
-The correction restores the full distribution, labels the axes accurately, and identifies the results as simulations under the activity’s assumptions. Your classmate can now see the seasons with fewer than 50 fast-growing ignitions. You still haven’t inspected the revision or worked out why it answers their question.
-
-:::
-
-::: {.effect-rationale data-meter="society"}
-
-The revised figure shows the full set of simulated seasons. No additional meter changes.
+```{=html}
+<p>Your phone buzzes while you’re packing.</p>
+<p>“I can see all 10,000 seasons now,” your classmate writes. “But your caption says they ALL had at least 50 fast-growing ignitions. Wasn’t it 22.27% of them?”</p>
+<p>You read the caption for the first time. Your stomach sinks.</p>
+<p><em>They caught a mistake in my graph. They caught one in my caption, too.</em></p>
+<p>You send the comment to the AI tutor, paste in the new caption, and revise your original discussion post.</p>
+<p>Someone replies, “If we changed the cutoff to 40 instead of 50, would we still divide by 10,000?”</p>
+<p>You start typing. “Yeah, because…”</p>
+<p>You wait for the rest of the sentence to come to you.</p>
+<p><em>I’m about to turn in my final report, and I can’t explain my own graph without the tutor. </em></p>
+<p>For a moment, it bothers you.</p>
+<p>You delete “Yeah, because…” and open the AI tutor again.</p>
+```
 
 :::
 
@@ -141,95 +151,131 @@ The revised figure shows the full set of simulated seasons. No additional meter 
 
 ::: {.choice-label}
 
-With AI's help, put two versions of the graph side by side.
+```{=html}
+<p>Ask the AI tutor a how-to question.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-You wince when you read the comment. You thought the report was ready. You ask the AI tutor how to put a histogram of all the seasons next to the one you posted, using the same scale.
-
-You run both plots and count the seasons in each. Your original graph shows 2,227. The full one shows all 10,000. Now you can see the 7,773 seasons your classmate went looking for.
-
-You put the full histogram in your report, mark the cutoff at 50, and check that the caption says what 22.27% counts. Then you post the revised graph.
-
-> Thanks for catching that. The tutor helped me set up the comparison. I checked both plots against the simulation. My first graph showed only the seasons that reached the cutoff. This one shows all 10,000.
-
-Your classmate replies. “What if the cutoff were 40? Would you still divide by 10,000?”
-
-You open a practice copy to try it.
+```{=html}
+<p>You wince when you read the comment. You thought the report was ready.</p>
+<p><em>Did I graph the filtered data?</em></p>
+<p>You deftly type code for a second histogram in ggplot2 using all 10,000 seasons and the same scale. You render, scroll up, then down, then up again.</p>
+<p><em>If I could just see them side by side…</em></p>
+<p>“How do I put two plots side by side in Quarto?” you ask the AI tutor. “Show me a simple example and explain how it works.”</p>
+<p>The tutor explains how columns work. You put your plots in one R chunk, type <code>#| layout-ncol: 2</code> at the top, and render again.</p>
+<p>You check the counts. Your original graph shows 2,227 seasons. The full one shows all 10,000. There are the 7,773 your classmate went looking for.</p>
+<p>You submit your report with the full histogram, the line at 50, and a revised caption. You post both plots in your reply to the discussion board.</p>
+<p>“Thanks for catching that! I only graphed the 22.27% of seasons with at least 50 fast-growing ignitions.”</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-Comparing the two views shows you exactly which seasons the filter left out and what the percentage counts. A one-point increase.
+```{=html}
+<p>You learn a new way to compare graphs and see what your filter left out.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The roll determines whether the follow-up test takes time from packing. No fixed change.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-You act on your classmate’s feedback and show them what changed. A one-point increase.
+```{=html}
+<p>You take your classmate’s question seriously and show them what changed.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your reply is part of peer review. No change.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-The figure is ready for submission. No change.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-The revised figure shows all the simulated seasons so readers can see what the 22.27% refers to. A one-point increase.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
-:::: {.dice-outcome-source data-result="cutoff-test-needs-more-work"}
+:::: {.dice-outcome-source data-result="thread-goes-quiet"}
 
 ::: {.roll-narrative}
 
-The line on the full graph moves to 40. You look over at the second graph. The filter is still set to 50. After tinkering with the code for a bit, you set the practice copy aside and submit the report you checked at 50. When you reach for your bag, you’ve already used some of the time you meant to spend packing.
-
-:::
-
-::: {.effect-rationale data-meter="personalLife"}
-
-You have less time to pack because the follow-up took longer than planned. An additional one-point decrease.
+```{=html}
+<p>Your classmate gives your reply a thumbs-up. By the time you zip up your suitcase, it’s still the only reaction to your post.</p>
+```
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="cutoff-comparison-works-again"}
+:::: {.dice-outcome-source data-result="fall-study-partner"}
 
 ::: {.roll-narrative}
 
-You change the cutoff to 40 in one place and check both views. You show your classmate that changing the cutoff can change which seasons qualify. The full set still has 10,000 seasons, so the percentage is still out of 10,000. You submit the report you checked at 50 and pack as planned.
+```{=html}
+<p>“Oh, there they are! Wait, how’d you get those side by side? That’s so cool!”</p>
+<p>“We didn’t cover it in class, so I asked the AI tutor for an example,” you reply.</p>
+<p>“Hey, what if the cutoff were 40? Would we still divide by 10,000?”</p>
+<p>“Let’s try it,” you type. “Take a season with 45 fast-growing ignitions. Which count changes?”</p>
+<p>In a practice copy, you move the line and change the filter to 40, then post the comparison.</p>
+<p>“Oh! That season was on the full graph all along. Now it counts toward the percentage, too. We still divide by 10,000.”</p>
+<p>Two more classmates go back to check which seasons their graphs include.</p>
+<p>You’re tempted to try 60. <em>That one can wait.</em></p>
+<p>Your classmate messages you privately. “Are you taking another R class?”</p>
+<p>“Yeah, DATA-R 322, Principles of Data Science, in the fall. I’m going for the Data Analytics with R Certificate.”</p>
+<p>“Let’s take it together! Do we have to wait till fall to hang out, though?”</p>
+<p>“Want to run the Greenbelt when I get back?”</p>
+<p>“I’m in.”</p>
+```
 
 :::
 
-::: {.effect-rationale data-meter="learner"}
+::: {.effect-rationale data-meter="personalLife"}
 
-Testing a second cutoff helps you distinguish the seasons that qualify from the total used to calculate the percentage. An additional one-point increase.
+```{=html}
+<p>You make plans with a new friend outside of class.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-You answer your classmate’s new question with a comparison they can follow. An additional one-point increase.
+```{=html}
+<p>Your classmate wants to keep solving problems with you next fall.</p>
+```
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+```{=html}
+<p>You inspire classmates to question what their graphs leave out, building the data literacy our communities need to challenge misinformation online.</p>
+```
 
 :::
 
@@ -241,139 +287,126 @@ You answer your classmate’s new question with a comparison they can follow. An
 
 ::: {.choice-label}
 
-Use the AI tutor to investigate, then check and explain the correction.
+```{=html}
+<p>Use the AI tutor in a novel way.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-You provide your plotting code and ask the AI tutor:
-
-> “Help me understand my classmate’s concern. Ask me questions about what my graph includes, what it leaves out, and how that compares with my calculated result.”
-
-You compare the plotted range with the complete simulation results. The figure leaves out 7,773 seasons with fewer than 50 fast-growing ignitions.
-
-You revise the plotting code yourself. You check that the figure shows the complete distribution, that the axes identify what is counted, and that the caption describes simulations under the activity’s assumptions. The 2,227 seasons reaching the threshold now appear in the context of all 10,000 simulated seasons.
-
-You reply to your classmate in the peer-review thread and post the revised graph.
-
-> “I used the AI tutor to think through your question. Then I checked the counts myself in R. There were 10,000 simulated seasons, and 2,227 reached 50 fast-growing ignitions. My first graph left out every season below 50. Here’s the check I ran so you can try it on your figure.”
-
-Working through the question takes some of the time you had set aside for packing. You submit and prepare for the trip with less unhurried time than you had planned.
+```{=html}
+<p><em>I know what I meant to show. What would somebody else think I was showing them?</em></p>
+<p>You upload your graph and caption to the AI tutor.</p>
+<p>“Imagine you’re reading this graph and caption without seeing the rest of my report. What conclusions would you draw? Tell me what you see in the graph that supports each conclusion.”</p>
+<p>You read the AI response, which includes, “From the graph alone, it looks like every simulated season had at least 50 fast-growing ignitions. That’s where the histogram begins.”</p>
+<p><em>Oh. Well, that’s definitely not what I meant.</em></p>
+<p>You check the data you passed to <code>ggplot()</code> in R. Only 2,227 rows. You’d filtered out the other 7,773 seasons before making the graph.</p>
+<p>You revise the code, verify that all 10,000 seasons are represented, mark the cutoff at 50, then rewrite your caption.</p>
+<p>“Thanks for catching that!” you reply, posting the corrected graph to the discussion board. “I asked the AI tutor to interpret my graph without reading my report. Then I checked its interpretation against the data in R. Here’s the prompt I used.”</p>
+<p>“That is an interesting way of using the AI tutor,” your classmate replies. “I’m putting this use-case idea in our study group’s notes.”</p>
+<p>You glance at your suitcase. Still empty.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You identify the misleading display, connect it to the complete results, and explain why the correction is appropriate. A one-point increase in the learner meter.
+```{=html}
+<p>You discover how your graph can communicate something you never intended.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-Investigating and explaining the correction takes time you had planned to use for packing and preparing for the trip. A one-point decrease in the personal life meter.
+```{=html}
+<p>Checking and explaining the correction takes time that you had set aside for packing.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-You respond constructively to your classmate’s feedback and share an explanation they can follow. A one-point increase in the colleagues meter.
+```{=html}
+<p>You welcome your classmate’s feedback and share a useful learning strategy.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No direct exchange changes your relationship with your instructor in this outcome. No change to the instructor meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-You demonstrate your own statistical understanding while using AI to investigate and evaluate a problem. A one-point increase in the university meter.
+```{=html}
+<p>Sharing practices that help students verify their own work builds trust in the skills your degree represents.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-You practice identifying misleading communication, correct the figure, and explain the reasoning to another person. A two-point increase in the society meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
-:::: {.dice-outcome-source data-result="checked-correction-stays-in-exchange"}
+:::: {.dice-outcome-source data-result="classmate-checks-understanding"}
 
 ::: {.roll-narrative}
 
-Your classmate understands the correction. They keep the check in this exchange.
-
-:::
-
-::: {.effect-rationale data-meter="society"}
-
-The immediate changes already account for your response and what your classmate learned.
+```{=html}
+<p>“So a season with 40 fast-growing ignitions still belongs on the graph?” your classmate asks.</p>
+<p>“Exactly! It just doesn’t count toward the 2,227.”</p>
+<p>“Got it. Thanks!”</p>
+<p>You submit your report and finally start packing.</p>
+```
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="checked-correction-helps-others"}
+:::: {.dice-outcome-source data-result="classmates-share-checks"}
 
 ::: {.roll-narrative}
 
-Your classmate tries your check on a second graph. They help another student see which results the graph leaves out, then reply in the peer-review thread to tell you how the check worked.
+```{=html}
+<p>Another classmate posts their graph.</p>
+<p>“My study partner and I tried your prompt! The AI tutor thought the bars counted fires.”</p>
+<p><em>Each bar tells you how many simulated seasons had that range of fast-growing ignitions.</em></p>
+<p>You start typing an explanation on how to edit the figure labels when another message appears.</p>
+<p>“We checked the data in R. Each row represents a season, so we changed the vertical axis label from ‘Count’ to ‘Number of simulated seasons.’”</p>
+<p>You glance at your own vertical axis.</p>
+<p><em>Count.</em></p>
+<p>You laugh.</p>
+<p>“Would you post your before-and-after graphs so we can all compare? I’m changing mine, too!”</p>
+<p>A few more classmates join in, comparing what the AI tutor thought their graphs communicated with what their data actually showed.</p>
+<p><em>Look at us. We’ve gotten pretty good at checking the AI tutor’s work. And each other’s.</em></p>
+<p>You make one last change to your graph and submit your report. You really need to start packing.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your classmate puts your check to work and follows up with you. A one-point increase in the colleagues meter.
+```{=html}
+<p>Your classmates become collaborators who help you improve your own work.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-The check helps another reader catch a misleading figure and see what the data support. A one-point increase in the society meter.
-
-:::
-
-::::
-
-:::: {.dice-outcome-source data-result="checked-correction-stays-in-exchange-bard"}
-
-::: {.roll-narrative}
-
-In the reply you already posted, you added a quick example. “Imagine a season with 40 fast-growing ignitions. It belongs in the graph, even though it doesn’t count toward the 2,227.”
-
-Your classmate understands the correction. They keep the check in this exchange.
-
-:::
-
-::: {.effect-rationale data-meter="society"}
-
-The immediate changes already account for your response and what your classmate learned.
-
-:::
-
-::::
-
-:::: {.dice-outcome-source data-result="checked-correction-helps-others-bard"}
-
-::: {.roll-narrative}
-
-In the reply you already posted, you added a quick example. “Imagine a season with 40 fast-growing ignitions. It belongs in the graph, even though it doesn’t count toward the 2,227.”
-
-Your classmate tries your check on a second graph. They help another student see which results the graph leaves out, then reply in the peer-review thread to tell you how the check worked.
-
-:::
-
-::: {.effect-rationale data-meter="colleagues"}
-
-Your classmate puts your check to work and follows up with you. A one-point increase in the colleagues meter.
-
-:::
-
-::: {.effect-rationale data-meter="society"}
-
-The check helps another reader catch a misleading figure and see what the data support. A one-point increase in the society meter.
+```{=html}
+<p>Your classmates teach one another to question AI interpretations and verify claims against data, spreading the data literacy our communities need to combat misinformation online.</p>
+```
 
 :::
 
@@ -385,67 +418,102 @@ The check helps another reader catch a misleading figure and see what the data s
 
 ::: {.choice-label}
 
-Check the full figure against your results before submitting.
+```{=html}
+<p>Answer the questions without AI.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-You go back to the full table in R and count how many simulated seasons reached the threshold. There are 2,227 out of 10,000. Your graph starts at 50, so the other 7,773 seasons are missing from the display.
-
-You revise the graph to show all the seasons and check the caption against the count in R. The caption now explains that 22.27% is the share of simulated seasons with at least 50 fast-growing ignitions.
-
-You reply on the discussion board with the corrected graph. “Thanks for catching that. My first graph only showed the seasons that hit 50. I checked the full table in R and added the other seasons back to the figure. The caption now says what the percentage counts.” You submit once the graph, the caption, and your result agree.
+```{=html}
+<p>When you check a quotation, you go back to the original. You do the same with the graph.</p>
+<p>By now, you know where to look.</p>
+<p>In RStudio, you check how many simulated seasons had fewer than 50 fast-growing ignitions.</p>
+<p><code>sum(counts_fast_mix &lt; 50)</code></p>
+<p>7,773.</p>
+<p>You scroll back to the filter in your plotting code.</p>
+<p><em>Oh. I made a graph of just the 22.27%.</em></p>
+<p>You remove the filter, mark the cutoff at 50 and run the chunk. All 10,000 seasons are there. You revise your caption.</p>
+<p>“In 22.27% of simulated seasons, at least 50 ignitions spread ten kilometres or more in eight hours.”</p>
+<p>You post the revised graph on the discussion board. “Thanks for catching that! I left out 7,773 seasons. They belong on the graph even though they fell below the cutoff.”</p>
+<p>“I’d only checked my labels,” your classmate replies. “I just had everyone in my study group check which seasons went into their graphs. Two of us had filtered out those seasons, too!”</p>
+<p>Your instructor joins the conversation. “I’m glad you left the original graph up. Now everyone can see what that filter did.”</p>
+<p>Your suitcase is open on the bed. You attach the HTML file to your assignment.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You apply the checks you’ve already practiced to verify the figure. No change to the learner meter.
+```{=html}
+<p>You discover how filtering data before plotting can misrepresent your results.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The roll determines whether finishing the check takes time away from packing. No fixed change to the personal life meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-You take your classmate’s question seriously and reply with the corrected graph and a clear explanation. A one-point increase in the colleagues meter.
+```{=html}
+<p>You take your classmate’s concern seriously and show them how you investigated it.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your reply is part of the peer-review exchange. No change to the instructor meter.
+```{=html}
+<p>Your instructor sees you verify and explain your work independently.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-The figure is ready for submission. Course assessment is outside this outcome. No change to the university meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-Readers of your revised report can see the full distribution and what the percentage counts. A one-point increase in the society meter.
+```{=html}
+<p>Checking for missing data together builds the data literacy your classmates need to challenge misleading graphs online.</p>
+```
 
 :::
 
-:::: {.dice-outcome-source data-result="render-still-shows-earlier-figure"}
+:::: {.dice-outcome-source data-result="old-html-submitted"}
 
 ::: {.roll-narrative}
 
-The corrected graph looks right in RStudio, but the rendered report still shows the earlier figure. You render again and open the report to verify the update before submitting. The extra check uses some of the time you had set aside to pack.
+```{=html}
+<p>You click Submit. As you reach for your suitcase, you hesitate.</p>
+<p><em>Wait. Did I render that?</em></p>
+<p>You turn your computer back on, log back in to Canvas, and open the HTML file you just submitted. The graph still starts at 50. You submitted the old file.</p>
+<p><em>Oh, for crying out loud. I ran the chunk. I forgot to render a new version of the report.</em></p>
+<p>You render the report, open the new HTML file, and verify the graph and caption. This time, everything matches. You resubmit the corrected file.</p>
+<p>Your phone buzzes. “All packed?”</p>
+<p>You look at your empty suitcase.</p>
+<p>“I’ve got it open.”</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-Verifying the revised figure in the actual report costs some packing time. A one-point decrease in the personal life meter.
+```{=html}
+<p>Correcting your submission cuts into your packing time.</p>
+```
 
 :::
 
@@ -455,28 +523,28 @@ Verifying the revised figure in the actual report costs some packing time. A one
 
 ::: {.roll-narrative}
 
-The rendered graph matches your count and caption. You finish the check, submit, and pack as planned.
+```{=html}
+<p><em>One last thing.</em></p>
+<p>You open the HTML file before you click Submit. The report looks good. It looks professional.</p>
+<p>You scroll back to the top of your report. Right underneath the title is your name.</p>
+<p><em>Am I comfortable putting my name on this report?</em></p>
+<p>You smile and click Submit.</p>
+<p>You close your laptop and start packing. As you tuck your running shoes into your suitcase, you think back to the beginning of the semester.</p>
+<p><em>I remember how long it used to take me to figure out one line of R. Now I could walk somebody through that entire report.</em></p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-You finish within the time you planned for the report. No change to the personal life meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::::
 
 :::::
-
-:::: {.virtue-reflection}
-
-Thoroughness means developing enough understanding to judge whether your work supports the message it communicates.
-
-Could you explain what the graph includes, what it leaves out, and why its interpretation fits the results? Once those questions are resolved, further checking needs a purpose too.
-
-These habits matter beyond an assignment. They help people recognize misleading information, avoid creating it, and communicate data responsibly.
-
-::::
 
 ::::::

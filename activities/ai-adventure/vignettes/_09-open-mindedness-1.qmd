@@ -2,21 +2,20 @@
 
 :::: {.vignette-story}
 
-**Scene 9: One condition at a time**
-
-You’re studying with a classmate. A multi-condition filter combines weight, horsepower, and cylinder requirements. You understand the conditions separately, but lose track when they are combined. What do the parentheses make apply together?
-
-The activity asks you to compare your reasoning with an AI explanation. If you use the AI tutor, identify that assistance in your notes.
-
-Your classmate suggests the course AI tutor. “Let’s ask it to explain one condition at a time.”
-
-Your running group meets at the park in forty minutes. You need to leave in twenty to get there before everyone heads out.
-
-What do you do?
+```{=html}
+<p>Afternoon sunlight spills across your table at the library. Your running shoes are sticking out of your backpack, and your classmate leans over the table, asking to see your screen.</p>
+<p>You’re working through an R filter that selects cars based on their weight, horsepower, and number of cylinders.</p>
+<p>“What about this one?” your classmate asks. “It’s got six cylinders and the horsepower’s in range, but it’s over the weight limit.”</p>
+<p>“It gets through,” you say. “See? It says ‘or six cylinders.’”</p>
+<p>“I don’t think so. I think that means four or six cylinders. They still have to meet the weight limit.”</p>
+<p>You read the line again. You were pretty sure you understood it a minute ago.</p>
+<p><em>How do the parentheses change which cars the filter keeps?</em></p>
+<p>You glance at the clock behind your classmate. You’ve got twenty minutes before you need to leave for your group run.</p>
+<p>What do you do?</p>
+```
 
 ::::
 
-<!-- Scene illustration: add the approved PNG at the path in images/image-slots.yml. -->
 :::: {.vignette-image}
 
 `r adventure_image("scene-09-open-mindedness-1")`
@@ -27,89 +26,107 @@ What do you do?
 
 ::: {.choice-label}
 
-Ask the AI tutor and trust its first explanation.
+```{=html}
+<p>Ask the AI tutor for the answer.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-You ask the course AI tutor about the filter and go with its first answer. You share the explanation with your classmate and identify the tutor in your notes. You close your notebook in time to meet your running group.
+```{=html}
+<p>You turn your attention back to your laptop.</p>
+<p><em>I could settle this in about ten seconds.</em></p>
+<p>You quickly paste the filter into the AI tutor and ask whether the six-cylinder car qualifies. It doesn’t. Your classmate was right.</p>
+<p>“Oh, I see it now,” you say. “The weight limit applies to both.”</p>
+<p>“What changed your mind?”</p>
+<p>You hide your AI chat and turn your screen. “I just had to look at it again.”</p>
+<p>You add the explanation to your notes without mentioning the tutor. There’s still plenty of time to meet your running group.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You accept the first answer and leave the grouping untested. No change to the learner meter.
+```{=html}
+<p>You accept the answer without finding out where your reasoning went wrong.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-You finish in time to join your running group. A one-point increase in the personal life meter.
-
-:::
-
-:::: {.dice-outcome-source data-result="correct-explanation"}
-
-::: {.roll-narrative}
-
-You give the tutor the full filter and ask which cars it keeps. It explains that the weight limit and the horsepower range apply to both four-cylinder and six-cylinder cars. You share that explanation with your classmate. It correctly describes the filter. You still haven’t tested the grouping yourself.
-
-The exchange ends with the explanation you shared. No additional meter changes.
-
-:::
-
-::::
-
-:::: {.dice-outcome-source data-result="correct-explanation-reused"}
-
-::: {.roll-narrative}
-
-You give the tutor the full filter and ask which cars it keeps. It explains that the weight limit and the horsepower range apply to both four-cylinder and six-cylinder cars. You share that explanation with your classmate. It correctly describes the filter. You still haven’t tested the grouping yourself.
-
-At the next study session, your classmate shows you how the explanation helped them check a similar filter. They used a six-cylinder car over the weight limit to check that the filter leaves it out. They bring their results to you so you can compare them together.
+```{=html}
+<p>You finish in time for your group run.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your classmate’s successful check gives you a useful example to work through together. An additional one-point increase in the colleagues meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
-::::
+::: {.effect-rationale data-meter="instructor"}
 
-:::: {.dice-outcome-source data-result="mistaken-explanation-reused"}
-
-::: {.roll-narrative}
-
-You ask what `&`, `|`, and `%in%` mean one at a time. The tutor explains the operators. You put those pieces together and tell your classmate that any six-cylinder car gets through. In the actual filter, a six-cylinder car also has to meet the weight and horsepower requirements.
-
-Later, your classmate applies your interpretation to another filter and includes cars that fail the weight requirement. They spend time tracing the extra rows and rebuilding the selection. The mix-up makes them less confident in relying on your explanations during study sessions.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
-::: {.effect-rationale data-meter="colleagues"}
+::: {.effect-rationale data-meter="university"}
 
-Your classmate has to rework the filter after relying on your explanation. An additional one-point decrease in the colleagues meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-The mistaken explanation changes which rows another person includes in their analysis. An additional one-point decrease in the society meter.
+```{=html}
+<p>No change.</p>
+```
+
+:::
+
+:::: {.dice-outcome-source data-result="classmate-asks-again"}
+
+::: {.roll-narrative}
+
+```{=html}
+<p>“So what happens if we take those parentheses out?”</p>
+<p>“Shouldn’t make any difference,” you say.</p>
+<p>Your classmate tries it. The six-cylinder car appears.</p>
+<p>“Wait. How did you figure it out the first time?”</p>
+<p>You hesitate. “I asked the AI tutor.”</p>
+<p>“Why didn’t you just say that? We could have worked through it together.”</p>
+```
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+```{=html}
+<p>Hiding your uncertainty makes it harder for your classmate to trust your explanations.</p>
+```
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="mistaken-explanation-stays-local"}
+:::: {.dice-outcome-source data-result="explanation-accepted"}
 
 ::: {.roll-narrative}
 
-You ask what `&`, `|`, and `%in%` mean one at a time. The tutor explains the operators. You put those pieces together and tell your classmate that any six-cylinder car gets through. In the actual filter, a six-cylinder car also has to meet the weight and horsepower requirements.
-
-The mistaken explanation stays in the original conversation and notes. No additional meter changes.
+```{=html}
+<p>“Okay, that makes sense,” your classmate says, turning back to their notebook.</p>
+<p>You zip up your backpack and head for the park. Nobody asks about the parentheses again.</p>
+```
 
 :::
 
@@ -121,83 +138,117 @@ The mistaken explanation stays in the original conversation and notes. No additi
 
 ::: {.choice-label}
 
-“Let’s figure it out without AI.”
+```{=html}
+<p>“Let’s figure it out without AI.”</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-You suggest returning to the textbook together. You and your classmate work through the examples, test the conditions in R, and eventually explain the grouping correctly. Your notes clearly describe the filter and the resources you used.
-
-It takes longer than you expected. You text your running group to head out without you.
-
-You have developed your R understanding, but you leave the activity’s AI-comparison portion unfinished.
+```{=html}
+<p>“We could ask the AI tutor to give us an example,” your classmate suggests.</p>
+<p>“I’d rather work through it ourselves.”</p>
+<p>You find the car example in the textbook. You try a six-cylinder car with 150 horsepower weighing 3,200 pounds. R leaves it out. You change only the weight to 2,800 pounds and run the filter again. There it is.</p>
+<p>“You were right,” you admit. “I thought having six cylinders was enough.”</p>
+<p>“Imagine calculating the average weight of light cars and accidentally including all those heavier ones,” your classmate says.</p>
+<p>In your memo, you show your instructor what you predicted, what you changed and what convinced you otherwise.</p>
+<p>Your classmate is still looking at the filter. “You know what I’ve been doing with the AI tutor lately?”</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You work through the textbook examples and test the conditions until you can explain the grouping. A one-point increase in the learner meter.
+```{=html}
+<p>Changing just the weight helps you see why your first prediction was wrong.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The longer study session prevents you from joining your running group at the planned time. A one-point decrease in the personal life meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-You and your classmate investigate the problem together and contribute to one another’s understanding. A one-point increase in the colleagues meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your instructor is not directly involved in this exchange. No change to the instructor meter.
+```{=html}
+<p>Your instructor writes, “That 3,200-pound car was a good test. I can see what changed your mind.”</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-The activity includes learning to evaluate an AI explanation. You develop R understanding but leave that part of the intended learning unfinished. A one-point decrease in the university meter.
+```{=html}
+<p>Employers have more reason to trust your degree when you can independently test and correct your reasoning.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-You check the filter and keep clear notes about the logic and the resources you used. A one-point increase in the society meter.
+```{=html}
+<p>Questioning which observations went into an average helps you spot misleading statistics online.</p>
+```
 
 :::
 
-:::: {.dice-outcome-source data-result="no-later-run"}
+:::: {.dice-outcome-source data-result="difference-of-opinion"}
 
 ::: {.roll-narrative}
 
-By the time you finish studying, your running friends have moved on to other commitments. The missed group run remains the time cost already described.
+```{=html}
+<p>“I’ve been asking it to make up examples so I can—”</p>
+<p>“Honestly, I don’t think we should be using AI for this stuff. If we’re going to study together, I’d rather we didn’t use it.”</p>
+<p>Your classmate turns back to their screen.</p>
+<p>“I wasn’t asking you to use it. I was going to show you how I’ve been practicing.”</p>
+<p>The two of you finish the assignment quietly.</p>
+```
 
 :::
 
-::: {.effect-rationale data-meter="personalLife"}
+::: {.effect-rationale data-meter="colleagues"}
 
-No later opportunity changes the earlier loss of running-group time. No additional change to the personal life meter.
+```{=html}
+<p>Dismissing your classmate’s approach makes them less comfortable sharing how they learn.</p>
+```
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="shorter-run-later"}
+:::: {.dice-outcome-source data-result="different-way-to-practice"}
 
 ::: {.roll-narrative}
 
-A running friend texts after the group finishes. They have time to meet you for a shorter run later. You missed the original outing, but still get some exercise and time together.
+```{=html}
+<p>“I ask it to make up examples and quiz me. It doesn’t tell me the answer until I’ve made a prediction.”</p>
+<p>“Oh. I thought you were asking it to solve the problem.”</p>
+<p>“Want to try one?”</p>
+<p>“I’ll stick with the textbook. But let’s each find a car we think will trip the other person up.”</p>
+<p>Your classmate grins. “You’re on.”</p>
+```
 
 :::
 
-::: {.effect-rationale data-meter="personalLife"}
+::: {.effect-rationale data-meter="colleagues"}
 
-The later run restores an opportunity for exercise and connection, offsetting the initial decrease. An additional one-point increase in the personal life meter.
+```{=html}
+<p>Taking your classmate’s approach seriously helps you find a way to learn together.</p>
+```
 
 :::
 
@@ -209,85 +260,118 @@ The later run restores an opportunity for exercise and connection, offsetting th
 
 ::: {.choice-label}
 
-Explain to the AI tutor exactly where you’re confused.
+```{=html}
+<p>Ask the AI tutor to help you test your interpretation.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-You include the actual expression and tell the tutor:
-
-> “I understand what each condition does separately. I’m confused about how combining them and adding parentheses changes the meaning. Walk me through the grouping without completing my assignment.”
-
-The tutor’s explanation gives you something specific to investigate. You and your classmate translate it into your own words, try a small comparison in R, and check the textbook. You discover which conditions apply together and record what helped you understand, including the assistance you used.
-
-You finish in time to join your running group.
+```{=html}
+<p>“Oh, I’ve got a great way to figure this out!”</p>
+<p>You open the course AI tutor and paste in the filter.</p>
+<p>“My classmate and I disagree about whether a six-cylinder car has to meet the weight requirement. Give us two six-cylinder cars that differ only in weight, one above the limit and one below. Keep the horsepower in range. Ask us to predict which cars the filter keeps. Wait for our predictions before explaining.”</p>
+<p>You predict that both cars will get through. Your classmate predicts that only the lighter one will.</p>
+<p>You run the examples in R. Only the lighter car makes it through.</p>
+<p>“Well, I was absolutely convinced I was right,” you laugh.</p>
+<p>“Good thing we checked before we told anyone that all six-cylinder cars qualify,” your classmate says.</p>
+<p>You document the experiment and acknowledge the tutor’s assistance in your memo. You’ve still got a few minutes before you need to leave for your run.</p>
+<p>“Can we try the next one without the tutor?” your classmate asks. “I’ve got an idea.”</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You ask a focused question, investigate the explanation, and demonstrate how the combined conditions work. A two-point increase in the learner meter.
+```{=html}
+<p>You test your prediction and revise it when R gives you a different result.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The focused exchange helps you finish in time to join your running group. A one-point increase in the personal life meter.
+```{=html}
+<p>You finish in time to meet your running group.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-You and your classmate work through the explanation and compare your understanding. A one-point increase in the colleagues meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your instructor is not directly involved in this exchange. No change to the instructor meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-You develop and demonstrate both R understanding and the ability to evaluate AI assistance. A one-point increase in the university meter.
+```{=html}
+<p>Verifying AI-assisted work demonstrates a skill employers can expect your degree to represent.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-You check an AI-assisted explanation against R output and the textbook, then document what the evidence supports. A one-point increase in the society meter.
+```{=html}
+<p>Testing an AI-assisted explanation helps you catch errors before sharing misleading claims online.</p>
+```
 
 :::
 
-:::: {.dice-outcome-source data-result="shared-understanding"}
+:::: {.dice-outcome-source data-result="another-prompt"}
 
 ::: {.roll-narrative}
 
-You and your classmate leave with the shared understanding already described. No later exchange adds a new change to the relationship in this event.
+```{=html}
+<p>“Wait, I know an even better way to ask it.”</p>
+<p>You’re halfway through typing another prompt when you notice your classmate has turned back to their own screen.</p>
+<p>“What was your idea?” you ask.</p>
+<p>“Never mind. I’ll try it myself.”</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-The collaboration benefit is included in the fixed choice effects. No additional change to the colleagues meter.
+```{=html}
+<p>Your enthusiasm for AI leaves little room for your classmate’s ideas.</p>
+```
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="classmate-applies-explanation"}
+:::: {.dice-outcome-source data-result="classmate-takes-lead"}
 
 ::: {.roll-narrative}
 
-At a later study session, your classmate shows you another combined filter they worked through using your shared explanation. They explain the grouping and show how they checked it. Your earlier exchange has become a useful foundation for studying together.
+```{=html}
+<p>You push your laptop aside. “Okay, what are you thinking?”</p>
+<p>“What if we keep the car the same and change the code instead?”</p>
+<p>Your classmate removes the parentheses around the cylinder tests and runs the filter. The heavier car appears.</p>
+<p>“Oh! That’s even better. We should put both experiments in our notes.”</p>
+<p>Your classmate pulls their chair closer.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-A later successful exchange strengthens your confidence in one another as study partners. An additional one-point increase in the colleagues meter.
+```{=html}
+<p>Listening to your classmate gives you both a new way to investigate the problem.</p>
+```
 
 :::
 
@@ -299,102 +383,124 @@ A later successful exchange strengthens your confidence in one another as study 
 
 ::: {.choice-label}
 
-Investigate the sources linked by the AI tutor.
+```{=html}
+<p>Investigate the sources linked by the AI tutor.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-You paste the filter into the AI tutor. “I understand the conditions one at a time. What do the parentheses make apply together? Can you link me to the part of the R documentation that explains it?”
-
-The tutor points you to [Operator Syntax and Precedence](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Syntax.html){target="_blank" rel="noopener noreferrer" aria-label="R documentation: Operator Syntax and Precedence (opens in a new tab)"} and [Logical Operators](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Logic.html){target="_blank" rel="noopener noreferrer" aria-label="R documentation: Logical Operators (opens in a new tab)"}. The explanation sounds right. You open the links anyway. When the wording gets dense, your classmate pulls up the textbook example.
-
-“Let’s see which cars get through,” you type in a memo above your code chunk. You write the two cylinder tests with `|` and try them with and without parentheses around them. Without the parentheses, a six-cylinder car that’s too heavy slips in. You put them back and run it again. This time, the car drops out.
-
-You jot down what the tutor pointed you to and which car made the difference. Then your phone lights up. Your running group is about to leave. “Go ahead,” you text. “I’m still at the library.”
+```{=html}
+<p>You paste the filter into the AI tutor.</p>
+<p>“Which conditions do the parentheses group together? Can you link me to the R documentation that explains why?”</p>
+<p>The tutor agrees with your classmate. You open <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/Syntax.html" target="_blank" rel="noopener noreferrer" aria-label="Operator Syntax and Precedence (opens in a new tab)">the documentation</a> anyway.</p>
+<p>While you’re reading about the order in which R evaluates <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/Logic.html" target="_blank" rel="noopener noreferrer" aria-label="Logical Operators (opens in a new tab)">logical operators</a>, your classmate finds the textbook example. You try the heavier six-cylinder car. R leaves it out.</p>
+<p>“Wait a minute. I think I can make that car get through.”</p>
+<p>You remove the parentheses around the cylinder tests and run the filter again. There it is.</p>
+<p>“Oh! That’s the filter I thought I was reading.”</p>
+<p>You put the parentheses back. The car disappears.</p>
+<p>“I almost didn’t say anything,” your classmate admits. “You sounded so sure.”</p>
+<p>“I was. I’m glad you did.”</p>
+<p>You save both versions in your notebook and explain what changed, citing the tutor, textbook and R documentation. Then you add a note to yourself. “If you’re reporting an average for light cars, check the heaviest car you kept.”</p>
+<p>Your phone lights up. Your running group is heading out. “Go ahead,” you text. “I’m still at the library.”</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You investigate the sources behind an AI explanation, test how they apply, and explain the combined conditions yourself. A two-point increase in the learner meter.
+```{=html}
+<p>Comparing the two filters shows you why your first interpretation seemed right.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The source investigation runs past the time you needed to leave for your group run. A one-point decrease in the personal life meter.
+```{=html}
+<p>You miss the group run.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-You and your classmate interpret the documentation and check the explanation together. A one-point increase in the colleagues meter.
+```{=html}
+<p>Taking your classmate’s objection seriously makes it easier to speak up next time.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your instructor is not directly involved in this exchange. No change to the instructor meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-You demonstrate R understanding and the ability to investigate the sources behind AI assistance. A one-point increase in the university meter.
+```{=html}
+<p>Investigating conflicting explanations helps ensure your degree represents genuine problem-solving skills.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-You examine the sources behind an AI claim, check its application, and document the evidence and assistance used. A one-point increase in the society meter.
+```{=html}
+<p>Understanding how filters change results helps you challenge misleading claims about data online.</p>
+```
 
 :::
 
-:::: {.dice-outcome-source data-result="checked-explanation"}
+:::: {.dice-outcome-source data-result="comparison-saved"}
 
 ::: {.roll-narrative}
 
-Before you close the notebook, you skim your memo once more. It's clear. You explained the two filters, the car that slipped through, and the sources that helped you work out why.
+```{=html}
+<p>Before closing your notebook, you leave the two versions side by side. You want to remember why your first interpretation seemed so convincing.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-The understanding developed through the source investigation is included in the fixed choice effects. No additional change to the learner meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="independent-transfer"}
+:::: {.dice-outcome-source data-result="blue-band-wrong-site"}
 
 ::: {.roll-narrative}
 
-The next day, you’re working with bird-banding records. You need birds from one site with either a red or a blue band. One row catches your eye. Blue band, wrong site. You think of the six-cylinder car that slipped through.
-
-You reopen the R documentation, put parentheses around the two color tests, and run the filter. You look for that bird in the results. It stays out, just as you expected.
+```{=html}
+<p>The next day, you’re working with bird-banding records. You need birds from one site with either a red or a blue band.</p>
+<p>One row catches your eye. Blue band, wrong site.</p>
+<p>You think of the six-cylinder car that slipped through.</p>
+<p>You put parentheses around the two color tests and run the filter again. The bird disappears.</p>
+<p><em>What if I take them back out?</em></p>
+<p>There it is.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-Applying the source-based investigation independently in a new situation demonstrates additional learning. An additional one-point increase in the learner meter.
+```{=html}
+<p>You independently recognize and test the same problem in a different dataset.</p>
+```
 
 :::
 
 ::::
 
 :::::
-
-:::: {.virtue-reflection}
-
-**Module focus: Open-mindedness.**
-
-Giving a learning method fair consideration includes examining what it contributes. A clear-sounding AI answer may address only part of your question. You can ask a focused follow-up, investigate its sources, and compare the explanation with evidence before deciding what to accept.
-
-What did you learn about the subject, and what did you learn about using AI to understand it?
-
-::::
 
 ::::::

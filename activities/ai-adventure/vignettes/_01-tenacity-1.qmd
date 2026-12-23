@@ -2,15 +2,14 @@
 
 :::: {.vignette-story}
 
-**Scene 1: It worked yesterday**
-
-Yesterday, your calculations worked in RStudio. Today, the .R file contains only a few lines. Several objects appear in the Environment, but you cannot find the commands that created them. You have reopened the same file twice and searched the course folder without finding anything new.
-
-A classmate is waiting to compare scripts. You also promised to leave in fifteen minutes to spend time with someone outside class. Your goal is to produce a saved script that you can reopen, run, and explain.
+```{=html}
+<p>Yesterday, your calculations worked in RStudio. Today, the .R file contains only a few lines. Several objects appear in the Environment, but you cannot find the commands that created them. You search the course folder again. Same file. Same few lines. You’re about to open it for the third time when you stop. What are you expecting to find that you didn’t see the first two times?</p>
+<p>“Ready to compare scripts?” Your classmate smiles across the library table. Yesterday you couldn’t wait to show them how you got your answer. Now you’re glad they can’t see your screen.</p>
+<p>You glance at the clock behind them. Fifteen minutes to save a script you can run and explain. Then you’re off to meet your friend at the Friendship Bridge for the group run.</p>
+```
 
 ::::
 
-<!-- Scene illustration: add the approved PNG at the path in images/image-slots.yml. -->
 :::: {.vignette-image}
 
 `r adventure_image("scene-01-tenacity-1")`
@@ -21,53 +20,69 @@ A classmate is waiting to compare scripts. You also promised to leave in fifteen
 
 ::: {.choice-label}
 
-Ask the AI course tutor for help.
+```{=html}
+<p>Ask the AI course tutor for help.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-You retrace the steps you took yesterday in your prompt. You discover that several calculations were entered directly in the Console, learning the difference between code typed in the Source pane and code typed in the Console pane. The bot helps you locate a saved `.Rhistory` file containing yesterday's Console commands. You learn that this file can preserve a record of commands entered during an R session.
-
-You copy the recovered commands into your `.R` script, run them, and save the file. You write a memo explaining what happened and how the tutor helped.
-
-Troubleshooting takes longer than fifteen minutes. Your classmate leaves before you can compare scripts, and you keep the person waiting for you.
+```{=html}
+<p>You open the AI course tutor. “Yesterday my calculations worked. Today I can see the objects in the Environment, but my <code>.R</code> file only has a few lines. How can I recover the commands I ran? I clicked save when I closed RStudio. What did it save?”</p>
+<p>The tutor explains that running code in the Console doesn’t save it in your script in the Source pane. It helps you locate a saved <code>.Rhistory</code> file. There are yesterday’s commands! You copy them into your R script, run it, and check the results against yesterday’s calculations. You save the script with a memo for your instructor explaining what happened, how the AI tutor helped, and what you checked. “Wait till you see this!” As you type, you tell your classmate how the AI tutor helped you find <code>.Rhistory</code> and how you checked the answers.</p>
+<p>“You used AI?” Your classmate closes their laptop. “I don’t feel right using it for coursework. I thought we’d figure this out together.” You’d been so sure they’d want to see.</p>
+<p>You hurry to the Friendship Bridge. “Sorry I’m late.”</p>
+<p>Your friend checks their watch, obviously annoyed. “I guess we’ve still got time for the short loop.”</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You gain a deeper understanding of the difference between code typed in the Source pane and code typed in the Console pane. You also learn how the saved `.Rhistory` file can help recover commands. A two-point increase in the learner meter.
+```{=html}
+<p>You learn the difference between Console commands and saved code and how to recover commands.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-Troubleshooting with AI takes longer than expected. You keep the person waiting for you and have less time together. A one-point decrease in the personal life meter.
+```{=html}
+<p>You and your friend have to cut your run short.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your classmate waits to compare scripts, but the troubleshooting takes up the time you had planned to work together. A one-point decrease in the colleagues meter.
+```{=html}
+<p>Your classmate is uneasy about studying together if it means using AI.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-You troubleshoot using the university's AI tool and write a clear memo about the situation and how you handled it. This gives your instructor a useful account of your progress. A one-point increase in the instructor meter.
+```{=html}
+<p>Your memo reassures her that you checked the tutor’s advice yourself.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-Your understanding of RStudio and your developing ability to use the university's AI tool for troubleshooting support the skills your degree is meant to represent. A one-point increase in the university meter.
+```{=html}
+<p>Employers have more reason to trust the skills your degree represents when you investigate AI output.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-You keep an honest record of the problem, the help you used, and the checks you performed. This practices the transparent documentation that research communities depend on. A one-point increase in the society meter.
+```{=html}
+<p>Discussing AI-assisted work with your peers helps others learn how to spot misleading information.</p>
+```
 
 :::
 
@@ -75,13 +90,17 @@ You keep an honest record of the problem, the help you used, and the checks you 
 
 ::: {.roll-narrative}
 
-At your next work session, the commands you recovered are ready in your saved script. You continue your coursework without needing another workflow check.
+```{=html}
+<p>The next time you open your R script in RStudio, your commands are right where you saved them. You pick up where you left off.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-Your saved script preserves the work you recovered. The learning from that recovery is included in the original choice. No additional change to the learner meter.
+```{=html}
+<p>No point change.</p>
+```
 
 :::
 
@@ -91,13 +110,17 @@ Your saved script preserves the work you recovered. The learning from that recov
 
 ::: {.roll-narrative}
 
-When you next open RStudio, the Environment is empty. For a moment, you wonder whether your work has disappeared again. You run your recovered script, recreate the objects, and check the calculations. This extra test helps you connect a saved script with rebuilding your work in a new session.
+```{=html}
+<p>When you next open RStudio, the Environment is empty. “Oh no, not again.” You open the script you saved and run it. The objects reappear, and the calculations match. “Oh! Running my script puts those objects back in the Environment.”</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-Recreating the objects from your saved script helps you understand how to rebuild your work in a new session. An additional one-point increase in the learner meter.
+```{=html}
+<p>You learn how to recreate your objects from a saved script in a new session.</p>
+```
 
 :::
 
@@ -109,93 +132,112 @@ Recreating the objects from your saved script helps you understand how to rebuil
 
 ::: {.choice-label}
 
-Get the missing code and memos from your classmate.
+```{=html}
+<p>Try to recover yesterday’s commands on your own.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-“I got it working yesterday,” you tell your classmate. “The results are still there. I just can’t find the lines that made them.” You check the time. “Could you send me your script? I promised I’d be somewhere in fifteen minutes.”
-
-“Sure,” they say. “The memos are in there too.”
-
-Your shoulders drop when the file comes through. You remember working through the calculations yesterday. Copying the missing pieces feels like putting back what you lost.
-
-A few classmates see the exchange. You paste the code and memos into your .R file and save it. There’s time to run the script from the top or get out the door on time. You click Submit. You make it to your plans right when you said you would.
-
-Later, your instructor emails you. “Your memo says you restarted R and ran the script from the top. I found the same memo in another submission. Can you walk me through what you did?”
-
-A message from your classmate comes in a few minutes later. “She asked me about mine too. I was trying to help. Next time, can we just compare what we did?”
-
-You remember how relieved you felt when the file came through. You open your submission and read the memo again. To your instructor, it looks like a record of a check you did yourself.
+```{=html}
+<p>“I can’t find my work from yesterday,” you tell your classmate.</p>
+<p>“I clicked Save when I closed RStudio,” you think out loud. “So what did I save?” You start clicking around. On the History tab beside Environment, you spot a button for loading a history file. “What’s that?” You try opening <code>.Rhistory</code> from your course folder. “There they are!”</p>
+<p>You type <code>2 + 3</code> in the Console. The command appears in History. Your script hasn’t changed.</p>
+<p>“Hey, look where I found yesterday’s work!” Your classmate scoots closer. “Wait, can you show me how you did that?” You show them how to copy a command from History into an R script. As you piece yours back together, you spot two versions of the same calculation.</p>
+<p>You run both lines and save the answers under different names. “I’ve got two answers. Which one did we get yesterday?”</p>
+<p>“Hang on. I took a picture of the board.” Your classmate zooms in.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-The copied script gives you a file to submit. You’re still where you started in figuring out how to reconstruct the code yourself. No change to the learner meter.
+```{=html}
+<p>You try a new approach and discover where RStudio keeps the commands you run.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-You close your laptop in time to meet the person you promised to see. A one-point increase in the personal life meter.
+```{=html}
+<p>No fixed change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your classmate wanted to help. They’d been expecting to compare approaches, and you leave with a copy of theirs. They wonder what they can count on you to bring next time. Other classmates see the exchange. A one-point decrease in the colleagues meter.
+```{=html}
+<p>You show your classmate how to recover a command.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your instructor sees the same memo under two names. She has to ask both of you whose work it describes. A one-point decrease in the instructor meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-Classmates see one person’s work go into another person’s submission. Each file will be counted as evidence of what a different student can do. A one-point decrease in the university meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-A reader would take “I restarted R” as your account of a check you performed. The sentence came from your classmate’s account. A one-point decrease in the society meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
-:::: {.dice-outcome-source data-result="copied-again"}
+:::: {.dice-outcome-source data-result="one-more-look"}
 
 ::: {.roll-narrative}
 
-Later, one of the students who saw you copy decides to copy too. Your choice to copy the missing code and memos has influenced another student to do the same. This leads to an increase in practices of misleading documentation and copying without acknowledgment. 
+```{=html}
+<p>“Oh, you’ve got to be kidding.” The photo ends at the equals sign.</p>
+<p>You’re still matching the numbers on the board to the ones you typed when your phone buzzes. “Are you on your way?”</p>
+<p>“Sorry, I’m running late.” You save both lines and leave yourself a note about the last number you still need to check.</p>
+```
 
 :::
 
-::: {.effect-rationale data-meter="society"}
+::: {.effect-rationale data-meter="personalLife"}
 
-Another student’s submission now claims they ran a check they skipped. Anyone reading it has one more account of the work that they can’t rely on. An additional one-point decrease in the society meter.
+```{=html}
+<p>Tracking down the difference took longer than you expected. Your friend is waiting at the Friendship Bridge.</p>
+```
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="no-further-use"}
+:::: {.dice-outcome-source data-result="tell-them-apart"}
 
 ::: {.roll-narrative}
 
-At the next study session, one of the students who saw you copy gets stuck on a script. But they choose not the handle the situation the same way you did. “Can you show me how you checked yours?” they ask your classmate.
-
-Your classmate turns their laptop so they can look together. You are not invited to join their review. 
+```{=html}
+<p>“There!” One answer matches the total on the board. The other is ten times as large.</p>
+<p>You follow the numbers across the photo. “Look at that. I typed an extra zero.” You fix the line, run the script from the top and check the total again. It matches.</p>
+<p>You save the script and reach the Friendship Bridge just as your friend finishes tying their shoes.</p>
+```
 
 :::
 
-::: {.effect-rationale data-meter="society"}
+::: {.effect-rationale data-meter="learner"}
 
-Your classmate’s memo appear in your submission as a record of your own work. But the students who saw the exchange are not influenced by your actions. No additional change to the society meter.
+```{=html}
+<p>You traced the difference to a mistyped number and reran the calculation to check your explanation.</p>
+```
 
 :::
 
@@ -207,53 +249,70 @@ Your classmate’s memo appear in your submission as a record of your own work. 
 
 ::: {.choice-label}
 
-Use an AI-generated solution.
+```{=html}
+<p>Use an AI-generated solution.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-You did the calculations yesterday. With fifteen minutes left, you want a script you can turn in before you have to leave.
-
-You give AI the assignment instructions and save the returned script. It includes prepared memos explaining the calculations. You leave those explanations in place without working through them, changing them to reflect your own understanding, or acknowledging that AI wrote them.
-
-You compare the script to your classmate’s. They are impressed. You submit the assignment on time and leave for your personal commitment with minutes to spare. The file is complete. You still don’t know what happened to yesterday’s commands.
+```{=html}
+<p>“I lost my code,” you tell your classmate. The History tab catches your eye. Could yesterday’s commands be in there? What if you spend all fifteen minutes looking and still have nothing to show them?</p>
+<p>You give AI the assignment instructions and save the script it returns. You skim the memos. They sound convincing. You leave them in without checking the explanations or saying who wrote them.</p>
+<p>“I thought you lost your code!” Your classmate leans over to compare scripts. “You got all that back already?”</p>
+<p>The answers match. You catch yourself grinning. Maybe they’ll want to sit with you again next time.</p>
+<p>You submit and text your friend. “Race you to the Friendship Bridge! I might even beat you there.”</p>
+<p>You close RStudio without ever opening History.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You practiced the calculations yesterday and miss a chance to learn how to recover and save your commands. No change to the Learner meter.
+```{=html}
+<p>You trust the memos because the answers match. You leave your hunch about History untested.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-Finishing the script in time lets you keep your personal commitment. A one-point increase in the Personal Life meter.
+```{=html}
+<p>You keep your promise and have time for the full run with your friend.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-You compare scripts with your classmate. What they see affects what happens next.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-The exchange takes place between classmates. No change to the Course Instructor meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-This choice has no immediate University effect. The roll determines whether your classmate also earns credit for work they cannot explain.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No one relies on, repeats, or acts on misleading data communication in this exchange. No change to the Society meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
@@ -261,13 +320,18 @@ No one relies on, repeats, or acts on misleading data communication in this exch
 
 ::: {.roll-narrative}
 
-Your classmate sees how the code and memos were made. “I thought we were comparing our own scripts,” they say. They become less willing to count on you as a study partner.
+```{=html}
+<p>As you close the chat, your classmate spots the script. “Wait. AI wrote the memos, too? Why didn’t you say so?”</p>
+<p>“I thought we were comparing our own work.” Next time, they’d rather study with someone else.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Seeing how the script and memos were made makes your classmate less willing to rely on you as a study partner. A one-point decrease in the Colleagues meter.
+```{=html}
+<p>Your classmate feels misled because you let them think you wrote the script and memos.</p>
+```
 
 :::
 
@@ -277,13 +341,26 @@ Seeing how the script and memos were made makes your classmate less willing to r
 
 ::: {.roll-narrative}
 
-Your classmate tries the shortcut on their own assignment and earns credit for work they cannot explain. Now there is a second submission that received credit without demonstrating the expected skill.
+```{=html}
+<p>As you close the chat, your classmate spots the script. “Wait. AI wrote the memos, too? How’d you get it to do that?”</p>
+<p>You show them the prompt. “Oh, that’s going to save me so much time.” They try it and submit the result. Neither of you checks the explanations or mentions the AI help.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-A second student earns course credit without demonstrating the expected skill. A one-point decrease in the University meter.
+```{=html}
+<p>When both of you submit AI’s explanations as your own, the university has less evidence of the skills your degree represents.</p>
+```
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+```{=html}
+<p>Your classmate picks up the habit of passing along explanations without checking them. That makes misleading claims harder to spot online.</p>
+```
 
 :::
 
@@ -293,13 +370,9 @@ A second student earns course credit without demonstrating the expected skill. A
 
 ::: {.roll-narrative}
 
-Your classmate sees the finished script and leaves impressed. They have no reason to reconsider working with you or try the shortcut themselves.
-
-:::
-
-::: {.effect-rationale data-meter="colleagues"}
-
-Your classmate sees only the finished script. Their willingness to work with you stays the same. No additional change.
+```{=html}
+<p>“Same time tomorrow?” your classmate asks, sliding their laptop into their bag. “Yeah,” you say, relieved. All they saw was the finished script.</p>
+```
 
 :::
 
@@ -311,55 +384,72 @@ Your classmate sees only the finished script. Their willingness to work with you
 
 ::: {.choice-label}
 
-Rebuild your script with your classmate.
+```{=html}
+<p>Rebuild your script with your classmate.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-You explain the problem and ask your classmate to help reconstruct yesterday's work. Another peer overhears and suggests checking the saved `.Rhistory` file.
-
-You use the recovered commands to rebuild your calculations and write fresh memos explaining them. You add a memo about what happened and acknowledge the help you received.
-
-You save the script, reopen it, and run the commands from top to bottom. Before leaving, you also help check one of your classmate's calculations.
-
-The exchange takes longer than fifteen minutes. You message the person waiting for you, but you still arrive late and have less time together.
+```{=html}
+<p>“I could’ve sworn I clicked Save,” you say. “I typed everything in the Console.” Your classmate pulls their chair around. “I’ve done that, too. Did you check your <code>.Rhistory</code> file?”</p>
+<p>“What’s that?” you ask. Your classmate tells you to click the History tab beside Environment. There’s a button for loading a history file. You open <code>.Rhistory</code> from your course folder. “There they are!” You let out a breath. Your classmate shows you how to copy the commands into your script. Together, you work out which lines to keep. You type a memo explaining how you recovered the commands and who helped.</p>
+<p>Your phone buzzes. “Are you almost here?”</p>
+<p>You type, “I’m leaving now.” Then you look at the script you haven’t tested yet.</p>
+<p>You erase the message. “I’m going to be a little late. I’m sorry.”</p>
+<p>You save the script, reopen it, and run it from the top. Your classmate reads off the answers while you check yours. They match. You add that check to your memo, save, and submit. “Thanks for sticking around.”</p>
+<p>Your friend is stretching by the Friendship Bridge. “You waited!”</p>
+<p>“Of course I did.” The rest of the running group is long gone. You turn back a mile early so your friend can get home on time.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-Reconstructing, running, saving, and reopening your script helps you understand how to preserve your work. Explaining the steps gives you a chance to check your understanding. A one-point increase in the learner meter.
+```{=html}
+<p>You can reopen the script, reproduce the results, and explain the steps.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-You communicate the delay, but the person waiting for you still loses some of the time you planned to spend together. A one-point decrease in the personal life meter.
+```{=html}
+<p>Your friend waits for you, but you have less time to run and miss joining the running group.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-You work through the problem together and contribute to checking your classmate's script. This reciprocal exchange strengthens your relationship as study partners. A one-point increase in the colleagues meter.
+```{=html}
+<p>You help each other check your work.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your memo explains the difficulty, the help you received, and what you learned. This gives your instructor a clearer picture of your progress and where further guidance might help. A one-point increase in the instructor meter.
+```{=html}
+<p>She’s glad to see you reran the script yourself after getting help.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-Your submitted script and explanations represent skills you have practiced and can demonstrate. This contributes to the shared confidence that coursework develops the knowledge a degree represents. A one-point increase in the university meter.
+```{=html}
+<p>Your degree carries more weight when employers can count on you to check and explain a result.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-Your memos accurately describe your work, the help you received, and how you checked the result. This practices transparent recordkeeping. A one-point increase in the society meter.
+```{=html}
+<p>Tracing a number back to its source helps you both challenge misleading claims online.</p>
+```
 
 :::
 
@@ -367,13 +457,17 @@ Your memos accurately describe your work, the help you received, and how you che
 
 ::: {.roll-narrative}
 
-At your next study session, you and your classmate compare work as usual. The reciprocal help described above remains part of the relationship; no additional exchange changes it this time.
+```{=html}
+<p>When you get to the library, your classmate waves you over to your usual table.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Working together already strengthened the relationship in your choice. This event adds no further change to the colleagues meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
@@ -383,28 +477,25 @@ Working together already strengthened the relationship in your choice. This even
 
 ::: {.roll-narrative}
 
-At your next study session, your classmate remembers how you checked the recovered script and asks to try that check on their own work. You each run the other's script and catch a missing step together.
+```{=html}
+<p>The next day, your classmate is working on a Practice Space at home. Tired and frustrated after reading the same line four times, they email you the error and the lines around it.</p>
+<p>“Both calculations worked until I added my notes. Why is R trying to run my memo?”</p>
+<p>On your lunch break, you send them a link to the textbook example on comments. “See the <code>#</code> at the start of each line? Try that with your memo and run the script again.”</p>
+<p>A minute later, your phone buzzes. “It skipped right over my notes! Both calculations worked. Thanks!”</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-The earlier exchange leads to another reciprocal check of your work. An additional one-point increase in the colleagues meter.
+```{=html}
+<p>Your classmate trusts you with a question and gets unstuck with your help.</p>
+```
 
 :::
 
 ::::
 
 :::::
-
-:::: {.virtue-reflection}
-
-**Module focus: Tenacity.**
-
-Tenacity is purposeful persistence in the pursuit of understanding. Here, your goal was a script you could reopen, run, and explain. Once searching the same places stopped helping, another approach moved you forward.
-
-An AI tutor, a classmate, or a course example can help you investigate. A complete file can still leave the original confusion unresolved. Your next step also affected people around you.
-
-::::
 
 ::::::

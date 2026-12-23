@@ -2,17 +2,14 @@
 
 :::: {.vignette-story}
 
-**Scene 3: Vectors, notes, and a Mad Lib**
-
-It’s Monday morning, and you are in the library working on homework before class. The Chapter 3 Practice Space is due today, and you want to be prepared for the vector Mad Lib activity with your classmates.
-
-This chapter introduces vectors and a new place to keep your work: an R Notebook. The file ends in `.Rmd`, and it contains more than code.
-
-You are a little short on time, and the Practice Space looks easy enough. You could jump straight to the exercises and try to finish before class. Or you could work through the guided activity first.
+```{=html}
+<p>It’s Monday morning, and you’re in the library working on the Chapter 3 Practice Space, due today. You want to be ready for the vector Mad Lib you’ll do with a partner in class.</p>
+<p>This chapter introduces vectors and a new place to keep your work: an R Notebook. The file ends in <code>.Rmd</code>, and it contains more than code.</p>
+<p>You have plans after class, so you’d like to finish your homework before class starts. The Practice Space looks easy enough. You could jump straight to the exercises or work through the guided activity first.</p>
+```
 
 ::::
 
-<!-- Scene illustration: add the approved PNG at the path in images/image-slots.yml. -->
 :::: {.vignette-image}
 
 `r adventure_image("scene-03-transparency-1")`
@@ -23,55 +20,69 @@ You are a little short on time, and the Practice Space looks easy enough. You co
 
 ::: {.choice-label}
 
-Go straight to the Practice Space, skipping the guided activity.
+```{=html}
+<p>Skip the guided activity and work through the Practice Space, asking AI only when you get stuck.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-You build the sales vectors in the Console. At the growth exercise, you ask the AI tutor how R knows which numbers go together. Its example helps you write and run the calculation with your own numbers. To record the help, you save “The AI tutor helped me understand vectors” in an object called `memo`. You submit the `.RData` file, just as you did on an earlier assignment.
-
-In class, you open the Mad Lib `.Rmd` template but start typing in the Console. Your partner points to a code chunk in the notebook. “Put your vector here, then click Run.” You try it and watch your words appear in the story. A little embarrassed, you explain that you skipped the guided activity and missed learning about using a R notebook. 
-
-After class, your Practice Space comes back Not Ready. “Please submit your notebook with runnable code chunks,” your instructor writes. “I appreciate the memo object but it lacks detail. In a memo outside a code chunk, please explain exactly what AI helped you check and reflect on when you learned.”
-
-You’d planned to get your run in. Instead, you set your jacket back on the chair and open an R notebook.
+```{=html}
+<p>You build the sales vectors in the Console. At the growth exercise, you ask the AI tutor how R knows which numbers go together. Its example helps you write and run the calculation with your own numbers. You save “The AI tutor helped me understand vectors” in an object called memo and submit the .RData file.</p>
+<p>In class, you open the Mad Lib .Rmd template and start typing in the Console. Your partner points to a code chunk in the notebook. “Put your vector here, then click Run.” Your words appear in the story.</p>
+<p>“Oh.” You feel your face get warm. “I skipped the guided activity. I’ve been doing everything down here.”</p>
+<p>After class, your Practice Space comes back Not Ready. “Please submit your notebook with runnable code chunks,” your instructor writes. “Under the calculation, tell me what the tutor explained and how you checked it.”</p>
+<p>You’d planned to get your run in. Instead, you set your jacket back on the chair and open an R notebook.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You learn to run code in a notebook chunk and put your memo underneath it. A one-point increase.
+```{=html}
+<p>You learn where to put code you can run again and where to write your memo. A one-point increase.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-You spend the time you’d set aside for a run revising your notebook. A one-point decrease.
+```{=html}
+<p>You spend the time you’d set aside for a run revising your notebook. A one-point decrease.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your partner shows you where to run your code. You tell them what you missed, and the two of you can keep building the Mad Lib together. A one-point increase.
+```{=html}
+<p>You tell your partner where you got stuck. They show you where to run the code, and you keep building the Mad Lib together. A one-point increase.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your instructor gives you feedback you can use to revise. No fixed change.
+```{=html}
+<p>Your instructor tells you what to include when you resubmit. No fixed change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No change.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
@@ -79,11 +90,11 @@ No change.
 
 ::: {.roll-narrative}
 
-The sales calculation runs in your revised notebook. Under the chunk, you’ve written, “The AI tutor helped me understand vectors. It worked.”
-
-You earn "Not Ready" again. Your instructor leaves a question. “What did the tutor explain, and how did you check it with your own numbers?”
-
-You remember checking the first pair of sales figures. Oops! You’d left that part out of the memo.
+```{=html}
+<p>The sales calculation runs. Under the chunk you’ve written, “The AI tutor helped me understand vectors. It worked.”</p>
+<p>Not Ready again. Your instructor asks, “What did the tutor explain, and how did you check it with your own numbers?”</p>
+<p>You remember checking the first pair of sales figures. You’d left that part out of the memo.</p>
+```
 
 :::
 
@@ -93,15 +104,18 @@ You remember checking the first pair of sales figures. Oops! You’d left that p
 
 ::: {.roll-narrative}
 
-You run the sales calculation in a chunk and write underneath it. “The AI tutor showed me that R pairs the numbers by position. My first sales figures went from 10 to 14, so I expected the first difference to be 4. That’s what R returned.”
-
-Your instructor can follow the check from the numbers to the result. She marks the notebook Complete.
+```{=html}
+<p>You run the sales calculation in a chunk and write underneath it. “The AI tutor showed me that R pairs the numbers by position. My first sales figures went from 10 to 14, so I expected the first difference to be 4. That’s what R returned.”</p>
+<p>Your instructor can follow the check from the numbers to the result. She marks the notebook Complete.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your instructor can follow the check you made and see how you used her feedback. An additional one-point increase.
+```{=html}
+<p>Your instructor can follow the check you made and see how you used her feedback. An additional one-point increase.</p>
+```
 
 :::
 
@@ -113,55 +127,69 @@ Your instructor can follow the check you made and see how you used her feedback.
 
 ::: {.choice-label}
 
-Work through the guided activity before completing the Practice Space.
+```{=html}
+<p>Work through the guided activity before completing the Practice Space.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-You want to be ready for the Mad Lib and still get to the gym with your workout buddy before class. You create your first R Notebook and follow the examples. You learn how to put R commands inside code chunks and write your memos as regular paragraphs between them.
-
-As you build vectors, you run checks and explain what the outputs show. When you have a question, you try a small example in R to see what happens.
-
-The guided activity takes about 45 minutes, and you complete the Practice Space in about 15. That cuts into the workout you planned. You text your gym buddy that you’ll be late. Your submission earns Complete on the first try.
-
-During the Mad Lib, you and your partner come up with funny words for your vectors. You both contribute to the story and use your notebook to check that the words you expected show up in the output.
+```{=html}
+<p>You work through the guided activity in the library. You learn to put R code in runnable chunks and write your memos as paragraphs underneath them.</p>
+<p>In the Practice Space, you subtract two sales vectors and check the first difference by hand. You explain the result in a memo. By the time class starts, you still have one exercise left.</p>
+<p>In class, you open the Mad Lib template with your partner. “Where do we put the code so it runs?” they ask. You point to a code chunk and show them where to click Run. You each add a word to the vector and read the resulting story together.</p>
+<p>As your instructor comes by, she asks how the Mad Lib is going. You show her your memos. “Good. I can follow your check,” she says.</p>
+<p>After class, you finish the last exercise. You text your gym buddy, “Start without me. I’m running late.”</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You build vectors, check the output, and explain what happened in your own words. A one-point increase.
+```{=html}
+<p>You check how R pairs the sales figures and explain the result.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The guided work takes up part of the time you planned to spend at the gym. A one-point decrease.
+```{=html}
+<p>Finishing the Practice Space after class cuts into your workout.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-You come prepared for the Mad Lib and both partners can contribute. A one-point increase.
+```{=html}
+<p>You show your partner how to run code in the notebook and build the Mad Lib together.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your instructor can see from your notebook what you learned from the guided activity and how you checked your work. A one-point increase.
+```{=html}
+<p>Your instructor sees how you checked your calculation.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-Your submission demonstrates skills the course is designed to teach. When students consistently demonstrate those skills, the university can stand behind what its degree represents. A one-point increase.
+```{=html}
+<p>Your notebook shows you can calculate and interpret a change in sales.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-You and your partner check what you say about the story against what R actually produced. Checking a claim against its source is a habit that helps people spot misleading results. A one-point increase.
+```{=html}
+<p>You check a reported difference against the original figures.</p>
+```
 
 :::
 
@@ -169,7 +197,9 @@ You and your partner check what you say about the story against what R actually 
 
 ::: {.roll-narrative}
 
-You close your notebook when the Practice Space is ready and head to the gym. You and your gym buddy still have time for a shorter workout before class.
+```{=html}
+<p>You submit your notebook and head to the gym. There’s still time for a shorter workout with your friend.</p>
+```
 
 :::
 
@@ -179,19 +209,26 @@ You close your notebook when the Practice Space is ready and head to the gym. Yo
 
 ::: {.roll-narrative}
 
-Before closing your notebook, you spot a way to try the idea with a new example. You reorder the words in a vector, predict which word will appear, and rerun the chunk to check. You use the rest of the time you’d set aside for the gym, so you text your buddy that you’ll miss the workout.
+```{=html}
+<p>Before submitting, you wonder what would happen if you switched the first two entries in one of your sales vectors. You predict the new differences and run the test in a practice chunk. The results match your prediction. You submit, then look at the time. You text your friend, “I’m sorry I missed our workout today.”</p>
+<p>You look at the two sets of differences. R did the subtraction correctly both times. You draw little lines between the figures on your scratch paper. Which ones were supposed to go together?</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You apply what you learned to a new example and test your own prediction. An additional one-point increase.
+```{=html}
+<p>You predict and verify how changing the order of a vector affects the calculation.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The extra check takes the time you had left for the shortened workout. An additional one-point decrease.
+```{=html}
+<p>The extra check takes the rest of your workout time.</p>
+```
 
 :::
 
@@ -203,55 +240,68 @@ The extra check takes the time you had left for the shortened workout. An additi
 
 ::: {.choice-label}
 
-Skip the guided activity and ask AI to review your Practice Space before submission.
+```{=html}
+<p>Skip the guided activity and ask AI to review your entire notebook against the assignment instructions.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-After completing the Practice Space, you upload the `.Rmd` file into your favorite chatbot along with the assignment instructions. It explains that your R commands belong inside code chunks. Since you've never heard of a code chunk, you ask the chatbot to show you how to create one. You acknowledge AI assistance in your submission, describing how you used it to check your work and learn about code chunks.
-
-The chatbot misses that the assignment asks for explanatory memos as paragraphs outside the code chunks. Several of your explanations are also too brief. Your submission receives Not Ready, with feedback asking you to move the memos and explain the outputs and checks more clearly.
-
-During the Mad Lib, you realize that you do not completely understand the difference between several vector types. You and your partner work through the confusion together, both contributing to the story. You finish moments before class ends.
-
-After class, you move your explanatory memos outside the code chunks and write them as paragraphs. You run the code again, strengthen your explanations of the results, and add a memo describing what the chatbot helped with, what it missed, and what you corrected after instructor feedback. Your resubmission earns Complete on the second try.
+```{=html}
+<p>You finish the vector calculations in the Console, then put your code into the <code>.Rmd</code> file. Before submitting, you upload the notebook and assignment instructions to your favorite chatbot. “I’m working on the vector Practice Space for my introductory R course. Does my notebook meet these instructions? Point out anything I need to fix.”</p>
+<p>It tells you that R commands belong in runnable code chunks. “What’s a code chunk?” you ask. You follow its instructions, move the code into chunks, and write your memos as R comments inside them. You note how AI helped you before submitting.</p>
+<p>In the next class session, you work through a Mad Lib activity with a classmate. You type <em>dragon</em> without quotes. When you run the code chunk, R says it can’t find the object. Your partner shows you why words need quotes and numbers don’t. You show them how to run a code chunk. Together, you finish the story just before class ends.</p>
+<p>After class, your Practice Space comes back Not Ready. “Write your memos as paragraphs outside the code chunks. Explain what your outputs mean outside the code chunks and without the &#96;#&#96; sign,” your instructor writes. “Oh, the chatbot missed telling me that!” During your study time, you move the memos, rerun the code, and explain your results and checks. This time, Complete.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You practice creating vectors, revise your notebook, and check and explain the outputs. A two-point increase in the learner meter.
+```{=html}
+<p>You learn about vectors, code chunks, and how to explain and check your results.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-Focused clarification helps you complete the work in the revision phase. No change in the personal life meter.
+```{=html}
+<p>No point change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-You and your partner help one another through the activity and both contribute to the finished story. A one-point increase in the colleagues meter.
+```{=html}
+<p>You and your partner help each other complete the Mad Lib.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your original practice and clear resource acknowledgement help your instructor understand how the work was produced. A one-point increase in the instructor meter.
+```{=html}
+<p>Your revised memos show your instructor what you learned and how AI helped.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-Your submission demonstrates learning developed through responsible use of an available resource. A one-point increase in the university meter.
+```{=html}
+<p>Your notebook demonstrates the skills you developed and checked.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-You record your process, checks, and resource use accurately. This practices the transparent documentation research communities depend on. A one-point increase in the society meter.
+```{=html}
+<p>You accurately document your process, checks, and AI assistance.</p>
+```
 
 :::
 
@@ -259,13 +309,17 @@ You record your process, checks, and resource use accurately. This practices the
 
 ::: {.roll-narrative}
 
-You finish the corrected notebook and keep the account of AI help and instructor feedback with your work. No additional person uses that account in this event.
+```{=html}
+<p>You keep the revised notebook in your course folder. Your memos are there to consult when you work on the next notebook.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-The accurate documentation is already reflected in your choice effects. No additional change to the society meter.
+```{=html}
+<p>No point change.</p>
+```
 
 :::
 
@@ -275,13 +329,17 @@ The accurate documentation is already reflected in your choice effects. No addit
 
 ::: {.roll-narrative}
 
-A classmate asks why the AI review missed the memo formatting. Your revised notebook shows the original difficulty, what the chatbot helped with, and what instructor feedback still corrected. They use the example to plan a check of their own notebook.
+```{=html}
+<p>A classmate asks whether the AI review caught everything. “Nope. Look what it missed!” You show them your revised notebook and explain what the instructor caught that the chatbot didn’t. Your classmate opens their own notebook and learns to not include the &#96;#&#96; when memos are outside the chunks.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-A visible account of assistance and correction helps another learner avoid treating an AI review as a guarantee. An additional one-point increase in the society meter.
+```{=html}
+<p>Your example helps a classmate recognize the limits of an AI.</p>
+```
 
 :::
 
@@ -293,29 +351,35 @@ A visible account of assistance and correction helps another learner avoid treat
 
 ::: {.choice-label}
 
-Have AI create a completed notebook you can download and submit.
+```{=html}
+<p>Have AI create a completed notebook you can download and submit.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-You give AI the assignment instructions and ask it to create the `.Rmd` file. It supplies completed vectors and polished memos explaining the results.
-
-You download the notebook and submit it unchanged, without doing the practice or acknowledging how the file was produced. Finishing quickly gives you time for a workout with your gym buddy and to organize your room when you get home.
-
-During the Mad Lib, your partner asks you to add “pickle” and “dragon” to the list of nouns in the notebook. You have ideas for the story, but you can’t find where to put the words. Your partner takes the keyboard so you can keep going.
+```{=html}
+<p>You give AI the assignment instructions and ask it to create the <code>.Rmd</code> file. It supplies completed vectors and polished memos explaining the results.</p>
+<p>You download the notebook and submit it unchanged, without doing the practice or acknowledging how the file was produced. Finishing quickly gives you time for a workout with your gym buddy and to organize your room when you get home.</p>
+<p>During the Mad Lib, your partner asks you to add “pickle” and “dragon” to the list of nouns in the notebook. You have ideas for the story, but you can’t find where to put the words. Your partner takes the keyboard so you can keep going.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You bypass the practice of creating vectors, checking output, and explaining your understanding. The gap shows up when you need to edit the Mad Lib notebook. A one-point decrease in the learner meter.
+```{=html}
+<p>You bypass the practice of creating vectors, checking output, and explaining your understanding. The gap shows up when you need to edit the Mad Lib notebook. A one-point decrease in the learner meter.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The shortcut gives you time for a workout with your gym buddy and to organize your room. A two-point increase in the personal life meter.
+```{=html}
+<p>The shortcut gives you time for a workout with your gym buddy and to organize your room. A two-point increase in the personal life meter.</p>
+```
 
 :::
 
@@ -323,13 +387,17 @@ The shortcut gives you time for a workout with your gym buddy and to organize yo
 
 ::: {.roll-narrative}
 
-You read the story aloud while your partner handles the code. You catch a line where the old word is still showing. Your partner updates the vector and reruns the code. You read the line again and confirm the new word appears. Your partner appreciates the check. How you completed the Practice Space stays private.
+```{=html}
+<p>You read the story aloud while your partner handles the code. You catch a line where the old word is still showing. Your partner updates the vector and reruns the code. You read the line again and confirm the new word appears. Your partner appreciates the check. How you completed the Practice Space stays private.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-You help your partner find a mismatch and check the corrected story. A one-point increase in the colleagues meter.
+```{=html}
+<p>You help your partner find a mismatch and check the corrected story. A one-point increase in the colleagues meter.</p>
+```
 
 :::
 
@@ -339,13 +407,17 @@ You help your partner find a mismatch and check the corrected story. A one-point
 
 ::: {.roll-narrative}
 
-Your partner adds the words to the vector, checks the output, and writes the note explaining the change. You finish the Mad Lib together, with your partner doing most of the work. They leave the activity less confident that they can count on you as a study partner. The origin of your submitted notebook stays private.
+```{=html}
+<p>Your partner adds the words to the vector, checks the output, and writes the note explaining the change. You finish the Mad Lib together, with your partner doing most of the work. They leave the activity less confident that they can count on you as a study partner. The origin of your submitted notebook stays private.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your partner takes on most of the work and is less confident about depending on you in a future activity. A one-point decrease in the colleagues meter.
+```{=html}
+<p>Your partner takes on most of the work and is less confident about depending on you in a future activity. A one-point decrease in the colleagues meter.</p>
+```
 
 :::
 
@@ -355,46 +427,40 @@ Your partner takes on most of the work and is less confident about depending on 
 
 ::: {.roll-narrative}
 
-Your partner asks how you completed your Practice Space if you’re having trouble finding the code chunk. You tell them that AI created the notebook and wrote the explanations.
-
-After the Mad Lib, your partner tells the instructor how you completed the notebook. The instructor asks to see you after class and gives you a chance to explain. She asks you to redo the practice and write your own notes so she can see what you understand.
-
-Redoing the work takes some of the time you had saved. Your partner chooses someone else for the next activity. Your instructor is less confident that your submitted notes show your own understanding.
+```{=html}
+<p>Your partner asks how you completed your Practice Space if you’re having trouble finding the code chunk. You tell them that AI created the notebook and wrote the explanations.</p>
+<p>After the Mad Lib, your partner tells the instructor how you completed the notebook. The instructor asks to see you after class and gives you a chance to explain. She asks you to redo the practice and write your own notes so she can see what you understand.</p>
+<p>Redoing the work takes some of the time you had saved. Your partner chooses someone else for the next activity. Your instructor is less confident that your submitted notes show your own understanding.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-Meeting with the instructor and redoing the practice take time you had saved for yourself. An additional one-point decrease in the personal life meter.
+```{=html}
+<p>Meeting with the instructor and redoing the practice take time you had saved for yourself. An additional one-point decrease in the personal life meter.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your partner chooses to work with someone else for the next activity. A one-point decrease in the colleagues meter.
+```{=html}
+<p>Your partner chooses to work with someone else for the next activity. A one-point decrease in the colleagues meter.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-The follow-up reveals that someone else wrote the explanations the instructor received as your work. Her confidence in those records decreases. A one-point decrease in the instructor meter.
+```{=html}
+<p>The follow-up reveals that someone else wrote the explanations the instructor received as your work. Her confidence in those records decreases. A one-point decrease in the instructor meter.</p>
+```
 
 :::
 
 ::::
 
 :::::
-
-:::: {.virtue-reflection}
-
-**Module focus: Transparency.**
-
-Transparency keeps the relevant parts of your process visible. In an R Notebook, code chunks show what you asked R to do, outputs show what R returned, and memos explain your decisions, checks, questions, and resource use.
-
-These records help your future self, your partner, and your instructor understand how the work was produced.
-
-Inadequate research recordkeeping is among the questionable practices identified by Martinson and colleagues ([Martinson et al., 2005](https://doi.org/10.1038/435737a){target="_blank" rel="noopener noreferrer" aria-label="Martinson and colleagues, 2005 (opens in a new tab)"}). Keeping an honest, useful notebook is part of practicing the research culture this course asks you to contribute to.
-
-::::
 
 ::::::

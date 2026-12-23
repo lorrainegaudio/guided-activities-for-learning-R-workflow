@@ -1,8 +1,8 @@
-# PHASE 1: provisional matching numbers, not calibrated outcomes or revised scene scoring.
+# V2 target bands and tie order. Match on the six final scores only.
 # All ranges below are inclusive raw points (currently 0–20); one point = 5 percentage points.
 # This is the one editable source for target ranges, weights, tie order, and preview samples.
 # scoreMin/scoreMax are supplied from settings.yml during rendering; do not duplicate them here.
-rulesVersion: "phase-1-provisional-1"
+rulesVersion: "v2-spring-1"
 weights:
   learner: 1
   personalLife: 1
@@ -23,7 +23,7 @@ profiles:
       society: [0, 6]
   # Approved LATER Bard revision: high Learner, Instructor, University, and Society.
   - id: "bring-the-check"
-    tieOrder: 2
+    tieOrder: 3
     targets:
       learner: [14, 20]
       personalLife: [7, 13]
@@ -33,7 +33,7 @@ profiles:
       society: [14, 20]
   # Approved Paladin qualitative profile.
   - id: "walk-you-through-it"
-    tieOrder: 3
+    tieOrder: 2
     targets:
       learner: [14, 20]
       personalLife: [0, 6]
@@ -47,7 +47,7 @@ profiles:
     targets:
       learner: [10, 17]
       personalLife: [7, 13]
-      colleagues: [12, 15]
+      colleagues: [12, 17]
       instructor: [10, 13]
       university: [7, 13]
       society: [7, 13]
@@ -78,7 +78,7 @@ samples:
     expectedEndingId: "another-file"
     finalScores: {learner: 11, personalLife: 15, colleagues: 12, instructor: 14, university: 13, society: 8}
   - id: "tie"
-    label: "Exact tie: Which number / Another file"
-    baselineCharacter: "rogue"
-    expectedEndingId: "which-number"
-    finalScores: {learner: 11, personalLife: 12, colleagues: 20, instructor: 8, university: 7, society: 8}
+    label: "Exact tie: Walk you through it / Bring the check"
+    baselineCharacter: "bard"
+    expectedEndingId: "walk-you-through-it"
+    finalScores: {learner: 13, personalLife: 7, colleagues: 14, instructor: 13, university: 15, society: 15}

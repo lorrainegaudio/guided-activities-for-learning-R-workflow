@@ -1,15 +1,16 @@
-# Editable game settings. Story wording lives in the included QMD files.
-# All starting values, score changes, and dice odds below are prototype test values.
+# Editable game settings. Story wording lives in the vignette QMD files.
+# Spring V2 uses the reviewed prototype 48 scores.
 # Scores use points from 0 to 20; one point is five percentage points.
 # Keep every choice id and vignette id matched to its QMD data attributes.
 # Every nonzero effect needs a matching effect-rationale in the QMD.
-# Every choice has a D6 event. New events use provisional 1-3 / 4-6 odds.
-# Existing authored odds are preserved. All fourteen vignettes now use authored D6 events.
-# If you change the story or scoring incompatibly, update contentVersion.
+# All choices use one D6. Each face selects one outcome per starting character.
+# Update contentVersion and storageKey when changing the sequence, scoring or outcome IDs.
+# Permanent scene numbers in play order. The other four entries stay available below.
+activeScenes: [1, 3, 4, 5, 6, 8, 9, 11, 13, 14]
 
-contentVersion: "prototype-46-scene-7d"
-# This playtest uses a fresh save slot. Earlier browser saves stay under their original keys.
-storageKey: "oer-r-ai-adventure-prototype-v1-scene-7d"
+contentVersion: "spring-v2-text-49"
+# Earlier browser saves stay under their original keys.
+storageKey: "oer-r-ai-adventure-spring-v2-49"
 storageDays: 7
 minScore: 0
 maxScore: 20
@@ -19,6 +20,10 @@ meterColors:
   amberFrom: 35
   greenFrom: 70
 bookHref: "../../index.html"
+# Older audio stays on disk. Enable narration only after reviewing the recordings against this script.
+narrationEnabled: false
+# Use the six starting stories instead of the jingle once those recordings are ready.
+narrateStartingStories: false
 meters:
   - id: "learner"
     label: "Learner"
@@ -104,31 +109,33 @@ vignettes:
               effects:
                 learner: 1
       - id: "b"
+        # The existing recording predates the revised passage. Remove this flag after replacing it.
+        narration: false
         effects:
-          learner: 0
-          personalLife: 1
-          colleagues: -1
-          instructor: -1
-          university: -1
-          society: -1
+          learner: 1
+          personalLife: 0
+          colleagues: 1
+          instructor: 0
+          university: 0
+          society: 0
         dice:
           sides: 6
           outcomes:
-            - id: "copied-again"
-              label: "The copied explanation travels further"
+            - id: "one-more-look"
+              label: "Just out of the picture"
               faces: [1, 2, 3]
               effects:
-                society: -1
-            - id: "no-further-use"
-              label: "Your submitted memos are not shared again"
+                personalLife: -1
+            - id: "tell-them-apart"
+              label: "An extra zero"
               faces: [4, 5, 6]
               effects:
-                society: 0
+                learner: 1
       - id: "c"
         # The existing recording predates the revised passage. Remove this flag after replacing it.
         narration: false
         effects:
-          learner: 0
+          learner: -1
           personalLife: 1
           colleagues: 0
           instructor: 0
@@ -150,6 +157,7 @@ vignettes:
               facesByCharacter: {rogue: [2]}
               effects:
                 university: -1
+                society: -1
             - id: "finished-script"
               label: "Your classmate sees only the finished script"
               faces: []
@@ -172,7 +180,7 @@ vignettes:
               effects:
                 colleagues: 0
             - id: "shared-check"
-              label: "You catch a missing step together"
+              label: "Your classmate turns to you for help"
               faces: [4, 5, 6]
               effects:
                 colleagues: 1
@@ -394,7 +402,7 @@ vignettes:
           sides: 6
           outcomes:
             - id: "study-friend"
-              label: "A friendly connection and study partner"
+              label: "A regular study lunch"
               faces:
                 - 1
                 - 2
@@ -404,7 +412,7 @@ vignettes:
                 personalLife: 0
                 colleagues: 0
             - id: "lifelong-friend"
-              label: "The beginning of a lifelong friendship"
+              label: "An invitation to game night"
               faces:
                 - 5
                 - 6
@@ -415,35 +423,37 @@ vignettes:
         effects:
           learner: -1
           personalLife: 2
-          colleagues: -1
+          colleagues: 0
           instructor: 0
-          university: 0
+          university: -1
           society: 0
         dice:
           sides: 6
           outcomes:
-            - id: "unchecked-record-reused"
-              label: "Your partner uses the unchecked claim"
+            - id: "unchecked-answer-spreads"
+              label: "An unchecked answer spreads"
               faces: [1, 2, 3]
               facesByCharacter: {rogue: [1]}
               effects:
+                colleagues: -1
                 society: -1
-            - id: "unchecked-record-stays-local"
-              label: "The reflection stays private"
+            - id: "time-for-a-run"
+              label: "You have time for a run"
               faces: [4, 5, 6]
               facesByCharacter: {rogue: [2, 3, 4, 5, 6]}
-              effects: {}
+              effects:
+                personalLife: 1
       - id: "c"
         effects:
-          learner: 0
+          learner: 1
           personalLife: 1
           colleagues: 0
           instructor: 1
           university: 0
           society: 0
         dice:
-          # The Tinkerer is more likely to spot which detail another person needs because they’re used to looking for the small difference that changes a result.
           sides: 6
+          # The Tinkerer is more likely to spot which detail another person needs because they’re used to looking for the small difference that changes a result.
           outcomes:
             - id: "partner-asks-about-cutoff"
               label: "Your partner asks about the cutoff"
@@ -458,7 +468,7 @@ vignettes:
                 colleagues: 1
       - id: "d"
         effects:
-          learner: 2
+          learner: 1
           personalLife: 2
           colleagues: 0
           instructor: 0
@@ -467,15 +477,17 @@ vignettes:
         dice:
           sides: 6
           outcomes:
-            - id: "checked-record-stays-local"
-              label: "A useful record for your own work"
+            - id: "record-for-later"
+              label: "A record you can use again"
               faces: [1, 2, 3]
-              effects:
-                society: 0
-            - id: "checked-record-helps-reader"
-              label: "Your record helps another reader follow the work"
+              facesByCharacter: {bard: [1, 2]}
+              effects: {}
+            - id: "partner-tries-check"
+              label: "Your partner tries the check"
               faces: [4, 5, 6]
+              facesByCharacter: {bard: [3, 4, 5, 6]}
               effects:
+                instructor: 1
                 society: 1
   - id: "courage-1"
     title: "Is it just me?"
@@ -483,25 +495,24 @@ vignettes:
     choices:
       - id: "a"
         effects:
-          learner: 1
+          learner: 0
           personalLife: 0
-          colleagues: 0
+          colleagues: 1
           instructor: 0
           university: 0
           society: 0
         dice:
           sides: 6
           outcomes:
-            - id: "explanation-stays-familiar"
-              label: "The explanation stays with this example"
+            - id: "compliment-with-question"
+              label: "The compliment comes with a question"
               faces: [1, 2, 3]
-              effects:
-                learner: 0
-            - id: "recognize-yaml-pattern"
-              label: "A familiar error appears again"
+              effects: {}
+            - id: "classmate-recommends-you"
+              label: "A classmate recommends you"
               faces: [4, 5, 6]
               effects:
-                learner: 1
+                colleagues: 1
       - id: "b"
         effects:
           learner: 2
@@ -516,11 +527,12 @@ vignettes:
             - id: "discussion-moves-on"
               label: "The class continues with the lesson"
               faces: [1, 2, 3]
-              effects:
-                colleagues: 0
+              facesByCharacter: {bard: [1, 2]}
+              effects: {}
             - id: "question-starts-study-connection"
               label: "Your question opens a study connection"
               faces: [4, 5, 6]
+              facesByCharacter: {bard: [3, 4, 5, 6]}
               effects:
                 colleagues: 1
       - id: "c"
@@ -537,17 +549,18 @@ vignettes:
             - id: "confusion-carries-forward"
               label: "The confusion carries into the next example"
               faces: [1, 2, 3]
+              facesByCharacter: {tinkerer: [1, 2]}
               effects:
                 learner: -1
             - id: "question-does-not-block-next-step"
               label: "The question does not block the next step"
               faces: [4, 5, 6]
-              effects:
-                learner: 0
+              facesByCharacter: {tinkerer: [3, 4, 5, 6]}
+              effects: {}
       - id: "d"
         effects:
           learner: 0
-          personalLife: 1
+          personalLife: -1
           colleagues: 0
           instructor: 0
           university: 0
@@ -555,16 +568,18 @@ vignettes:
         dice:
           sides: 6
           outcomes:
-            - id: "unexpected-interruption"
-              label: "A household task uses your break"
+            - id: "question-in-drafts"
+              label: "The email stays in your drafts"
               faces: [1, 2, 3]
               effects:
-                personalLife: -1
-            - id: "uninterrupted-morning"
-              label: "No unexpected demands"
+                learner: -1
+            - id: "question-sent"
+              label: "You send the question"
               faces: [4, 5, 6]
               effects:
-                personalLife: 0
+                learner: 1
+                personalLife: -1
+                instructor: 1
   - id: "courage-2"
     title: "Everyone's doing it"
     module: "Courage"
@@ -574,14 +589,14 @@ vignettes:
           learner: 0
           personalLife: -1
           colleagues: -1
-          instructor: 1
+          instructor: 0
           university: 0
           society: 0
         dice:
           sides: 6
           outcomes:
             - id: "guided-reset"
-              label: "The group is willing to study together again"
+              label: "A classmate reaches out privately"
               faces: [1, 2, 3]
               effects:
                 colleagues: 1
@@ -592,51 +607,28 @@ vignettes:
                 colleagues: -1
       - id: "b"
         effects:
-          learner: -1
+          learner: 0
           personalLife: 2
-          colleagues: 0
+          colleagues: 1
           instructor: 0
           university: -1
-          society: -1
-        fixedByCharacter:
-          tinkerer:
-            effects:
-              learner: 0
-              personalLife: 2
-              colleagues: 1
-              instructor: 0
-              university: -1
-              society: 0
+          society: 0
         dice:
           sides: 6
           outcomes:
-            - id: "no-follow-up"
-              label: "The submissions appear to show good progress"
-              faces: [1, 2, 3]
-              facesByCharacter: {tinkerer: []}
-              effects:
-                instructor: 1
-            - id: "group-follow-up"
-              label: "The instructor asks the whole group to explain"
-              faces: [4, 5, 6]
-              facesByCharacter: {tinkerer: []}
-              effects:
-                instructor: -2
-                personalLife: -1
-                colleagues: -1
-            - id: "tinkerer-note-reviewed"
-              label: "The instructor reviews your note"
-              faces: []
-              facesByCharacter: {tinkerer: [1, 2, 3]}
+            - id: "notebook-accepted"
+              label: "Your instructor accepts the notebook"
+              faces: [1, 2, 3, 4]
+              facesByCharacter: {tinkerer: [1, 2, 3, 4, 5]}
               effects: {}
-            - id: "tinkerer-notebook-follow-up"
-              label: "The instructor asks how the notebook was produced"
-              faces: []
-              facesByCharacter: {tinkerer: [4, 5, 6]}
+            - id: "instructor-asks-about-checks"
+              label: "Your instructor asks about the checks"
+              faces: [5, 6]
+              facesByCharacter: {tinkerer: [6]}
               effects:
-                instructor: -1
                 personalLife: -1
                 colleagues: -1
+                instructor: -1
       - id: "c"
         effects:
           learner: 1
@@ -660,6 +652,7 @@ vignettes:
               facesByCharacter: {rogue: []}
               effects:
                 university: -1
+                society: -1
             - id: "invited-to-study-again"
               label: "You are invited to study together again"
               faces: [4, 5, 6]
@@ -803,25 +796,14 @@ vignettes:
           sides: 6
           outcomes:
             - id: "next-step-after-study"
-              label: "You get a usable next step after your study block"
+              label: "The email exchange cuts your ride short"
               faces: [1, 2, 3]
-              facesByCharacter: {tinkerer: []}
-              effects:
-                personalLife: -1
-            - id: "next-step-during-study"
-              label: "You get a usable next step during your study block"
-              faces: [4, 5, 6]
-              facesByCharacter: {tinkerer: []}
-              effects: {}
-            - id: "tinkerer-next-step-after-study"
-              label: "You get a usable next step after your study block"
-              faces: []
               facesByCharacter: {tinkerer: [1]}
               effects:
                 personalLife: -1
-            - id: "tinkerer-next-step-during-study"
-              label: "You get a usable next step during your study block"
-              faces: []
+            - id: "next-step-during-study"
+              label: "You finish your ride as planned"
+              faces: [4, 5, 6]
               facesByCharacter: {tinkerer: [2, 3, 4, 5, 6]}
               effects: {}
       - id: "b"
@@ -836,7 +818,7 @@ vignettes:
           sides: 6
           outcomes:
             - id: "different-output-needed"
-              label: "A later task needs a different output structure"
+              label: "Task 7 brings up the brackets again"
               faces: [1, 2, 3]
               effects:
                 personalLife: -1
@@ -890,23 +872,23 @@ vignettes:
           sides: 6
           outcomes:
             - id: "meeting-as-described"
-              label: "The meeting goes as described"
+              label: "Chance event"
               faces: [1, 2, 3]
               facesByCharacter: {bard: []}
               effects: {}
             - id: "prepared-follow-up"
-              label: "Your next question shows independent preparation"
+              label: "Chance event"
               faces: [4, 5, 6]
               facesByCharacter: {bard: []}
               effects:
                 instructor: 1
             - id: "bard-meeting-no-follow-up"
-              label: "There is no later follow-up"
+              label: "Chance event"
               faces: []
               facesByCharacter: {bard: [1]}
               effects: {}
             - id: "bard-prediction-follow-up"
-              label: "Your instructor sees your prediction and R output"
+              label: "Chance event"
               faces: []
               facesByCharacter: {bard: [2, 3, 4, 5, 6]}
               effects:
@@ -917,7 +899,7 @@ vignettes:
     choices:
       - id: "c"
         effects:
-          learner: 0
+          learner: -1
           personalLife: 1
           colleagues: 0
           instructor: 0
@@ -926,89 +908,80 @@ vignettes:
         dice:
           sides: 6
           outcomes:
-            - id: "correct-explanation"
-              label: "You get the right explanation"
-              faces: []
-              facesByCharacter: {rogue: [1, 2, 3]}
-              effects: {}
-            - id: "correct-explanation-reused"
-              label: "Your explanation helps with another filter"
-              faces: []
-              facesByCharacter: {rogue: [4, 5, 6]}
-              effects:
-                colleagues: 1
-            - id: "mistaken-explanation-reused"
-              label: "Your classmate relies on the mistaken explanation"
+            - id: "classmate-asks-again"
+              label: "Your classmate asks another question"
               faces: [1, 2, 3]
-              facesByCharacter: {rogue: []}
+              facesByCharacter: {rogue: [1]}
               effects:
                 colleagues: -1
-                society: -1
-            - id: "mistaken-explanation-stays-local"
-              label: "The mistake stays in the study conversation"
+            - id: "explanation-accepted"
+              label: "The explanation is accepted"
               faces: [4, 5, 6]
-              facesByCharacter: {rogue: []}
+              facesByCharacter: {rogue: [2, 3, 4, 5, 6]}
               effects: {}
       - id: "b"
+        effects:
+          learner: 1
+          personalLife: 0
+          colleagues: 0
+          instructor: 1
+          university: 1
+          society: 1
+        dice:
+          sides: 6
+          outcomes:
+            - id: "difference-of-opinion"
+              label: "A difference of opinion"
+              faces: [1, 2, 3]
+              facesByCharacter: {paladin: [1]}
+              effects:
+                colleagues: -1
+            - id: "different-way-to-practice"
+              label: "A different way to practice"
+              faces: [4, 5, 6]
+              facesByCharacter: {paladin: [2, 3, 4, 5, 6]}
+              effects:
+                colleagues: 1
+      - id: "a"
+        effects:
+          learner: 1
+          personalLife: 1
+          colleagues: 0
+          instructor: 0
+          university: 1
+          society: 1
+        dice:
+          sides: 6
+          outcomes:
+            - id: "another-prompt"
+              label: "Another great prompt"
+              faces: [1, 2, 3]
+              facesByCharacter: {bard: [1]}
+              effects:
+                colleagues: -1
+            - id: "classmate-takes-lead"
+              label: "Your classmate takes the lead"
+              faces: [4, 5, 6]
+              facesByCharacter: {bard: [2, 3, 4, 5, 6]}
+              effects:
+                colleagues: 1
+      - id: "d"
         effects:
           learner: 1
           personalLife: -1
           colleagues: 1
           instructor: 0
-          university: -1
-          society: 1
-        dice:
-          sides: 6
-          outcomes:
-            - id: "no-later-run"
-              label: "Your running friends are unavailable afterward"
-              faces: [1, 2, 3]
-              effects:
-                personalLife: 0
-            - id: "shorter-run-later"
-              label: "A friend offers to meet for a shorter run"
-              faces: [4, 5, 6]
-              effects:
-                personalLife: 1
-      - id: "a"
-        effects:
-          learner: 2
-          personalLife: 1
-          colleagues: 1
-          instructor: 0
           university: 1
           society: 1
         dice:
           sides: 6
           outcomes:
-            - id: "shared-understanding"
-              label: "The benefits remain as described"
+            - id: "comparison-saved"
+              label: "You save the comparison"
               faces: [1, 2, 3]
-              effects:
-                colleagues: 0
-            - id: "classmate-applies-explanation"
-              label: "Your classmate later uses the explanation"
-              faces: [4, 5, 6]
-              effects:
-                colleagues: 1
-      - id: "d"
-        effects:
-          learner: 2
-          personalLife: -1
-          colleagues: 1
-          instructor: 0
-          university: 1
-          society: 1
-        dice:
-          sides: 6
-          outcomes:
-            - id: "checked-explanation"
-              label: "The learning benefits remain as described"
-              faces: [1, 2, 3]
-              effects:
-                learner: 0
-            - id: "independent-transfer"
-              label: "You independently investigate a later filter"
+              effects: {}
+            - id: "blue-band-wrong-site"
+              label: "Blue band, wrong site"
               faces: [4, 5, 6]
               effects:
                 learner: 1
@@ -1132,13 +1105,13 @@ vignettes:
           sides: 6
           outcomes:
             - id: "ideas-keep-you-up"
-              label: "One idea after another keeps you up"
+              label: "Just one more thing"
               faces: [1, 2, 3]
               facesByCharacter: {tinkerer: [1]}
               effects:
                 personalLife: -1
             - id: "one-working-sentence-enough"
-              label: "One working sentence is enough for tonight"
+              label: "Save that idea"
               faces: [4, 5, 6]
               facesByCharacter: {tinkerer: [2, 3, 4, 5, 6]}
               effects: {}
@@ -1152,77 +1125,67 @@ vignettes:
           society: 0
         dice:
           sides: 6
-          # Rogue gets Complete on every face. For other starts the face selects the revision.
           outcomes:
+            - id: "not-ready"
+              label: "Not Ready"
+              faces: [1, 2, 3]
+              facesByCharacter: {rogue: [1]}
+              effects:
+                learner: 1
+                personalLife: -1
             - id: "complete-first-submission"
-              label: "Complete on the first submission"
-              faces: []
-              facesByCharacter: {rogue: [1, 2, 3, 4, 5, 6]}
+              label: "Complete"
+              faces: [4, 5, 6]
+              facesByCharacter: {rogue: [2, 3, 4, 5, 6]}
               effects:
                 personalLife: 1
-            - id: "not-ready-several-sentences"
-              label: "Not Ready, with several sentences to fix"
-              faces: [1, 2, 3, 4]
-              facesByCharacter: {rogue: []}
-              effects:
-                learner: 1
-                personalLife: -1
-            - id: "not-ready-one-sentence"
-              label: "Not Ready, with one sentence to fix"
-              faces: [5, 6]
-              facesByCharacter: {rogue: []}
-              effects:
-                learner: 1
-                personalLife: -1
       - id: "c"
         effects:
-          learner: 0
-          personalLife: 1
+          learner: 1
+          personalLife: 0
           colleagues: 0
           instructor: 0
-          university: 1
-          society: 1
+          university: 0
+          society: 0
         dice:
           sides: 6
           outcomes:
-            - id: "different-inline-problem"
-              label: "A later report presents a different inline problem"
+            - id: "wrong-occasion"
+              label: "The wrong occasion"
               faces: [1, 2]
               effects:
-                personalLife: -1
-            - id: "no-additional-follow-up-cost"
-              label: "No later problem adds a new time cost"
+                personalLife: -2
+            - id: "question-for-another-day"
+              label: "A question for another day"
               faces: [3, 4, 5, 6]
               effects:
-                personalLife: 0
+                personalLife: 1
+                university: 1
+                society: 1
       - id: "d"
         effects:
           learner: 2
           personalLife: 0
-          colleagues: 0
+          colleagues: 1
           instructor: 1
           university: 1
           society: 1
         dice:
           sides: 6
           outcomes:
-            - id: "version-mismatch-caught"
-              label: "Later guidance needs a version check"
-              faces: [1, 2]
+            - id: "hoping-to-impress"
+              label: "You were hoping to impress them"
+              faces: [1, 2, 3]
+              facesByCharacter: {bard: [1]}
               effects:
-                personalLife: -1
-            - id: "no-additional-checking-cost"
-              label: "No later mismatch adds a new time cost"
-              faces: [3, 4, 5, 6]
-              facesByCharacter: {bard: []}
+                colleagues: -1
+            - id: "one-more-round"
+              label: "One more round!"
+              faces: [4, 5, 6]
+              facesByCharacter: {bard: [2, 3, 4, 5, 6]}
               effects:
-                personalLife: 0
-            - id: "bard-reuses-saved-inline-example"
-              label: "The Bard reuses the saved example"
-              faces: []
-              facesByCharacter: {bard: [3, 4, 5, 6]}
-              effects:
-                personalLife: 1
+                colleagues: 1
+                society: 1
   - id: "curiosity-2"
     title: "Ready to trade"
     module: "Curiosity"
@@ -1380,44 +1343,42 @@ vignettes:
           sides: 6
           outcomes:
             - id: "classmate-stays-wary"
-              label: "Your classmate is still wary"
+              label: "A classmate questions your use of AI"
               faces: [1, 2]
               facesByCharacter: {bard: [1]}
               effects:
                 colleagues: -1
             - id: "classmate-checks-simulation"
-              label: "Your classmate checks the simulation with you"
+              label: "A classmate checks the result with you"
               faces: [3, 4, 5, 6]
               facesByCharacter: {bard: [2, 3, 4, 5, 6]}
               effects:
                 colleagues: 1
+                society: 1
       - id: "d"
-        effects: &scene13d_effects
-          learner: 0
+        effects:
+          learner: 1
           personalLife: 0
-          colleagues: 1
+          colleagues: 0
           instructor: 0
           university: 0
           society: 1
-        fixedByCharacter:
-          tinkerer:
-            effects: *scene13d_effects
         dice:
           sides: 6
           outcomes:
-            - id: "checked-answer-afterward"
-              label: "You send the checked answer afterward"
+            - id: "experiment-interferes"
+              label: "Your experiment interferes with your classmate’s work"
               faces: [1, 2, 3]
               facesByCharacter: {tinkerer: [1]}
               effects:
                 personalLife: -1
-            - id: "mix-up-caught-together"
-              label: "You catch the mix-up while everyone is still there"
+                colleagues: -1
+            - id: "experiment-answers-question"
+              label: "Your experiment answers the question"
               faces: [4, 5, 6]
               facesByCharacter: {tinkerer: [2, 3, 4, 5, 6]}
               effects:
                 personalLife: 1
-                colleagues: 1
                 society: 1
   - id: "thoroughness-2"
     title: "The story your graph tells"
@@ -1434,19 +1395,17 @@ vignettes:
         dice:
           sides: 6
           outcomes:
-            - id: "unchecked-correction-incomplete"
-              label: "A classmate shares the incomplete figure"
+            - id: "classmate-loses-confidence"
+              label: "Your classmate loses confidence in your work"
               faces: [1, 2]
+              facesByCharacter: {rogue: [1, 2, 3, 4, 5]}
               effects:
                 colleagues: -1
                 society: -2
-            - id: "unchecked-correction-caught"
-              label: "The reviewer catches the incomplete figure"
-              faces: [3]
-              effects: {}
-            - id: "unchecked-correction-accurate"
-              label: "The correction is accurate"
-              faces: [4, 5, 6]
+            - id: "one-more-question"
+              label: "Your classmate has one more question"
+              faces: [3, 4, 5, 6]
+              facesByCharacter: {rogue: [6]}
               effects: {}
       - id: "b"
         effects:
@@ -1455,24 +1414,23 @@ vignettes:
           colleagues: 1
           instructor: 0
           university: 0
-          society: 1
+          society: 0
         dice:
           sides: 6
-          # The Tinkerer’s practice with small experiments makes it more likely they’ll set up the comparison so they can change one thing and run it again.
           outcomes:
-            - id: "cutoff-test-needs-more-work"
-              label: "The test needs more work"
+            - id: "thread-goes-quiet"
+              label: "The thread goes quiet"
               faces: [1, 2, 3]
               facesByCharacter: {tinkerer: [1]}
-              effects:
-                personalLife: -1
-            - id: "cutoff-comparison-works-again"
-              label: "The comparison works again"
+              effects: {}
+            - id: "fall-study-partner"
+              label: "You find a study partner for the fall"
               faces: [4, 5, 6]
               facesByCharacter: {tinkerer: [2, 3, 4, 5, 6]}
               effects:
-                learner: 1
+                personalLife: 1
                 colleagues: 1
+                society: 1
       - id: "c"
         effects:
           learner: 1
@@ -1480,47 +1438,35 @@ vignettes:
           colleagues: 1
           instructor: 0
           university: 1
-          society: 2
+          society: 0
         dice:
           sides: 6
           outcomes:
-            - id: "checked-correction-stays-in-exchange"
-              label: "The checked explanation helps your original reader"
+            - id: "classmate-checks-understanding"
+              label: "Your classmate checks their understanding"
               faces: [1, 2, 3, 4]
-              facesByCharacter: {bard: []}
+              facesByCharacter: {bard: [1]}
               effects: {}
-            - id: "checked-correction-helps-others"
-              label: "The explanation helps another student evaluate a figure"
+            - id: "classmates-share-checks"
+              label: "Classmates share how they use AI to check their figures"
               faces: [5, 6]
-              facesByCharacter: {bard: []}
+              facesByCharacter: {bard: [2, 3, 4, 5, 6]}
               effects:
                 colleagues: 1
-                society: 1
-            - id: "checked-correction-stays-in-exchange-bard"
-              label: "The checked explanation helps your original reader"
-              faces: []
-              facesByCharacter: {bard: [1, 2]}
-              effects: {}
-            - id: "checked-correction-helps-others-bard"
-              label: "The explanation helps another student evaluate a figure"
-              faces: []
-              facesByCharacter: {bard: [3, 4, 5, 6]}
-              effects:
-                colleagues: 1
-                society: 1
+                society: 2
       - id: "d"
         effects:
-          learner: 0
+          learner: 1
           personalLife: 0
           colleagues: 1
-          instructor: 0
+          instructor: 1
           university: 0
           society: 1
         dice:
           sides: 6
           outcomes:
-            - id: "render-still-shows-earlier-figure"
-              label: "One more check takes some packing time"
+            - id: "old-html-submitted"
+              label: "You submit the old HTML file"
               faces: [1, 2, 3]
               facesByCharacter: {paladin: [1]}
               effects:

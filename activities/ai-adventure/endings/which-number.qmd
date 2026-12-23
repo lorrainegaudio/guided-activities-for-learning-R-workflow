@@ -1,12 +1,33 @@
-<!-- Approved passage from Design Story Arc; approval turn d872ac2b-c666-460c-9613-237fec253c36. -->
 :::: {.epilogue-source data-epilogue="which-number"}
 
 ::: {.epilogue-title}
-Which number should we trust?
+
+```{=html}
+<p>Which number should we trust?</p>
+```
+
 :::
 
 ::: {.epilogue-passage}
-A former classmate recommends you for a research assistant job at an Idaho wildfire lab. You write a public brief about a new wildfire simulation, and your headline makes a percentage about **simulated seasons** sound like a percentage about **individual fires**. A local preparedness group shares a screenshot. Your supervisor spots the mix-up, and the lab withdraws the brief and posts a correction. At a community meeting, someone holds up the screenshot and asks, “Which number should we trust?”
+
+```{=html}
+<p>A former classmate texts you about a research assistant job at an Idaho wildfire lab. “They asked if I knew someone who could explain the numbers. I told them you were the person I always wanted to sit next to.”</p>
+<p>You read that last part twice.</p>
+<p>At the interview, the lab director opens a folder full of simulation results. “We can run these faster than we can make sense of them. People call us wanting to know what all this means for their town. Where would you start?”</p>
+<p>“I’d ask them what they’re worried about,” you say.</p>
+<p>You get the job. A few weeks in, you’re writing a public brief about a new wildfire simulation. You ask AI to shorten your headline. One suggestion fits perfectly.</p>
+<p>One in five simulated fires spread at least ten kilometres in eight hours.</p>
+<p>You check the table. Twenty percent. The numbers match. You send the brief and leave in time to meet your friends.</p>
+<p>A local preparedness group shares a screenshot. Then your supervisor calls.</p>
+<p>“Read me the heading above that twenty percent.”</p>
+<p>“Percentage of simulated seasons with at least fifty fast-growing fires.”</p>
+<p>You read it again, more quietly this time. “Seasons.”</p>
+<p>The lab withdraws the brief and posts a correction. Of the individual fires in the simulation, one in ten spread that far.</p>
+<p>You open the original report. Both numbers were there the day you wrote the headline.</p>
+<p>At the next community meeting, a woman in the front row holds up her phone. You recognize the headline before she starts reading.</p>
+<p>“I sent this to everybody on our road. Now your website says one in ten. Which number should we trust?”</p>
+```
+
 :::
 
 ::::

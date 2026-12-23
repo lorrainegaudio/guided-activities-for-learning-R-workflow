@@ -2,19 +2,16 @@
 
 :::: {.vignette-story}
 
-**Scene 13: What does that number mean?**
-
-You’re in the university quad with a few classmates, comparing results from the wildfire simulation. The course is nearly over, and you’re ready for the upcoming break.
-
-Someone points to the probability estimate in a report. “So that’s the percentage of fires that spread at least ten kilometres?”
-
-You’re not sure that is what the number means. You recognize the steps in the activity, but explaining how those steps produce this result is harder.
-
-What do you do?
+```{=html}
+<p>You’re in the university quad with a few classmates, comparing results for your wildfire reports. Your laptop battery is dead, but you’re not worried because you've done most of the work, so you lean in to a classmate’s laptop. You’ll finish the activity when you get home.</p>
+<p>For one simulated season, you counted how many ignitions spread at least ten kilometres in eight hours. Then you simulated 10,000 seasons.</p>
+<p>Someone points to the 22.27% on the screen. “So that’s the percentage of fires that spread that far?”</p>
+<p>You almost nod. <em>Wait. Where did that cutoff of 50 fast-growing ignitions come in?</em></p>
+<p>What do you do?</p>
+```
 
 ::::
 
-<!-- Scene illustration: add the approved PNG at the path in images/image-slots.yml. -->
 :::: {.vignette-image}
 
 `r adventure_image("scene-13-thoroughness-1")`
@@ -25,51 +22,69 @@ What do you do?
 
 ::: {.choice-label}
 
-Go with your classmate’s interpretation.
+```{=html}
+<p>Go with your classmate’s interpretation.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-“Yeah, about 22 percent of the fires spread that far,” you say. The number matches the one in your report, so you assume your classmate’s explanation is right. One classmate writes “percent of fires” in their notes. The conversation moves on.
-
-The simulation counted seasons. Of the 10,000 simulated seasons, 2,227 had at least 50 fast-growing ignitions. The percentage describes how often a simulated season reached that threshold.
+```{=html}
+<p>Your classmate looks to you for a second opinion. You like that they asked. You glance at their report. Same number you got earlier.</p>
+<p>You could scroll back to the calculation. <em>We both got 22.27%. How far off could we be?</em></p>
+<p>“Yeah, about 22 percent of the fires spread that far,” you say.</p>
+<p>“Okay, good. That’s what I thought.” They write “percent of fires” in their notes, and the conversation moves on.</p>
+<p>Neither of you goes back far enough to see what R actually counted. Of the 10,000 simulated seasons, 2,227 had at least 50 fast-growing ignitions. That’s where the 22.27% came from.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You treat a matching number as confirmation of what the number counts and adopt a mistaken interpretation. A one-point decrease in the learner meter.
+```{=html}
+<p>You take matching numbers as proof that you know what they mean.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The conversation does not change a personal commitment or the time available for break. No change to the personal life meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your classmate takes your explanation at face value during the conversation. The die determines whether they later have to correct a draft and reconsider your advice. No fixed change to the colleagues meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No direct exchange changes your relationship with your instructor in this outcome. No change to the instructor meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-This conversation takes place while you compare results. It does not change how the coursework is assessed. No change to the university meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-Your classmate relies on the misleading explanation when taking notes. A one-point decrease in the society meter.
+```{=html}
+<p>Your classmate takes your word for it and records a misleading claim.</p>
+```
 
 :::
 
@@ -77,19 +92,25 @@ Your classmate relies on the misleading explanation when taking notes. A one-poi
 
 ::: {.roll-narrative}
 
-Your classmate uses the explanation in their report draft. A reviewer catches the mix-up. Your classmate has to rewrite the passage and is less willing to take your interpretation at face value next time.
+```{=html}
+<p>“I used what we talked about in my report,” your classmate texts. “Now Sarah’s also written ‘fires’ in her report, too. I just learned that it’s supposed to say seasons.”</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your classmate has to correct a draft that relied on your explanation. They become less confident in your interpretation. An additional one-point decrease in the colleagues meter.
+```{=html}
+<p>Your classmate is a little less willing to rely on your advice.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-The inaccurate claim reaches a report draft and its reviewer. An additional one-point decrease in the society meter.
+```{=html}
+<p>A second reader repeats the mistake in another report.</p>
+```
 
 :::
 
@@ -99,7 +120,9 @@ The inaccurate claim reaches a report draft and its reviewer. An additional one-
 
 ::: {.roll-narrative}
 
-The mistaken explanation stays in the original conversation and your classmate’s notes. No one uses it in a report draft. No additional meter changes.
+```{=html}
+<p>Your classmate leaves “percent of fires” in their notes. The error never makes it beyond that.</p>
+```
 
 :::
 
@@ -111,57 +134,74 @@ The mistaken explanation stays in the original conversation and your classmate�
 
 ::: {.choice-label}
 
-Work through one simulated season together.
+```{=html}
+<p>Work through one simulated season together.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-“Let’s work out what we counted.”
-
-You open the course activity and trace one simulated season with your classmates: 450 ignitions, a simulated spread distance for each, and a count of those spreading at least ten kilometres in eight hours.
-
-Then you look at the repetitions. Each of the 10,000 simulated seasons produces another count. The probability estimate is the proportion of those seasons with at least 50 qualifying ignitions.
-
-You take turns explaining the steps and comparing your explanations with the activity. Together, you identify the assumptions about where ignitions occur and how far they spread. The estimate describes what happens under those assumptions; it is not a validated forecast of an actual wildfire season.
-
-By the end, several members of the group can explain what the percentage means and how the simulation produced it.
+```{=html}
+<p>“Let's go back to Task 7,” you suggest.</p>
+<p>You open the assignment together. In the first simulated season, 39 of the 450 ignitions spread at least ten kilometres in eight hours.</p>
+<p>“Thirty-nine out of 450,” your classmate says. “Okay, that tells us what fraction of the ignitions spread that far in one season.”</p>
+<p>You scroll down to Task 9 and examine the calculation together. This time, each value in the vector represents the number of fast-growing ignitions in one simulated season.</p>
+<p>“Oh! We're counting seasons now, not ignitions.”</p>
+<p>A classmate starts typing a comment in their notebook. “So, seasons with more than 50 fast-growing ignitions?”</p>
+<p>“At least 50,” you say. “Let’s check that we included seasons with exactly 50.”</p>
+<p>You work together to write R code that creates a frequency table.</p>
+<p><code>table(counts_fast_mix)</code></p>
+<p>You locate 50 in the table and check the condition in your classmate’s RStudio together to make sure those seasons are included.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You connect the individual simulation steps to the final probability estimate and practice explaining the connection. A one-point increase in the learner meter.
+```{=html}
+<p>You verify what each percentage counts and whether the code includes the correct seasons.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The conversation does not change a personal commitment or the time available for break. No change to the personal life meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-You contribute to a shared explanation and give classmates room to work through their questions with one another. A one-point increase in the colleagues meter.
+```{=html}
+<p>You give each other time to work out the answer.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No direct exchange changes your relationship with your instructor in this outcome. No change to the instructor meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-Several students develop and demonstrate the statistical understanding their coursework is meant to represent. The shared learning earns a two-point increase in the university meter.
+```{=html}
+<p>Your group can defend the results behind the grade. That gives employers reason to trust the degree.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-Several members of the group become better able to explain a statistical result, its units, and its assumptions. The benefit extends beyond your own understanding. A two-point increase in the society meter.
+```{=html}
+<p>Your group learns to check statistical claims, reducing the risk of creating or spreading misinformation online.</p>
+```
 
 :::
 
@@ -169,13 +209,17 @@ Several members of the group become better able to explain a statistical result,
 
 ::: {.roll-narrative}
 
-One classmate wanted a quick answer and leaves before the group finishes. The remaining classmates develop their explanation together, but the classmate who leaves feels frustrated by how long the discussion took.
+```{=html}
+<p>You’ve checked both calculations, but you worry you might still have missed something. What if you get it wrong? “Can we go through them again?” you ask. One classmate sighs, closing their laptop. “We’ve checked them. If you find anything else, let us know.” The others start packing up.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-One classmate’s impatience strains the interaction, while the learning and other classmates’ contributions remain. An additional one-point decrease in the colleagues meter.
+```{=html}
+<p>Fear of making a mistake drives you to keep checking, frustrating your classmates.</p>
+```
 
 :::
 
@@ -185,13 +229,17 @@ One classmate’s impatience strains the interaction, while the learning and oth
 
 ::: {.roll-narrative}
 
-Your classmates stay with the discussion and help explain the result. The benefit to this group is already included in the fixed effects. No additional opportunity to share the explanation occurs in this event.
+```{=html}
+<p>By the time you compare notes, everyone can explain the difference in their own words.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-The group’s improved understanding is included in the fixed choice effects. No additional change to the society meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
@@ -201,13 +249,17 @@ The group’s improved understanding is included in the fixed choice effects. No
 
 ::: {.roll-narrative}
 
-Later, one of your classmates works with other students who have the same question. They use the activity to walk those students through one season and the repeated counts, including the model’s assumptions. More students can now distinguish the probability about seasons from a percentage of individual fires.
+```{=html}
+<p>Later, your classmate texts you. “Two people in my other study group wrote ‘percent of fires.’ I asked them what the 10,000 stood for. They figured it out! Now they’re asking everyone else the same question.”</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-The checked explanation helps additional students interpret and communicate the statistical result responsibly. An additional one-point increase in the society meter.
+```{=html}
+<p>A second group learns how to check a claim and passes the question along.</p>
+```
 
 :::
 
@@ -219,55 +271,77 @@ The checked explanation helps additional students interpret and communicate the 
 
 ::: {.choice-label}
 
-Ask an AI app to help you work out what the percentage means.
+```{=html}
+<p>Ask an AI app to guide you through troubleshooting.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-You pull out your phone and open your favorite AI app.
-
-> “We simulated 10,000 wildfire seasons. In 2,227 of them, at least 50 ignitions spread ten kilometres or more in eight hours. A classmate thinks 22.27% is the percentage of individual fires that spread that far. Help me explain what the percentage counts. Then ask me one question to check my understanding.”
-
-You compare the app’s answer with the course activity. You tell the group, “I used the app to help me put it into words, then I checked the counts. The 22.27% is the share of simulated seasons that reached the threshold.”
-
-One classmate corrects their notes. Another asks, “How do we know the app got that right?” You offer to show them where you checked.
+```{=html}
+<p>Your classmate opens their notebook in RStudio. With their permission, you take a photo of the lines of R code that produced the count and the percentage and upload it to an AI app on your phone.</p>
+<p>“We got 2,227 out of 10,000, or 22.27%, in our wildfire simulation. A classmate thinks that’s the percentage of fires that spread at least ten kilometres. Ask me one question at a time so I can understand how to check that claim in R. Let me try each step and don’t give me any hints unless I ask.”</p>
+<p>“Look back at the code that creates counts_fast_mix. What does each value in that vector count?”</p>
+<p>You ask your classmate to pull up Task 9 in the assignment. “Oh! Each value counts the fast-growing ignitions in one simulated season,” you type.</p>
+<p>“How could you check how many seasons you simulated?” the app asks.</p>
+<p>“We can use length(), right?” Your classmate types into RStudio:</p>
+<p><code>length(counts_fast_mix)</code></p>
+<p>10,000. You send the result back to the app.</p>
+<p>“How would you check how many of those seasons reached the cutoff of 50?”</p>
+<p>“Remember how we used sum() to count TRUE values?” another classmate suggests. Together you try:</p>
+<p><code>sum(counts_fast_mix &gt;= 50)</code></p>
+<p>“There it is. 2,227!” you say. “So 22.27% of the simulated seasons had at least 50 fast-growing ignitions.”</p>
+<p>One classmate crosses out “percent of fires” in their notes and adds the two checks you just ran.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You verify that 2,227 counts the simulated seasons that reached the threshold and 10,000 counts all the simulated seasons. You explain the percentage in your own words. A one-point increase in the learner meter.
+```{=html}
+<p>You check what the percentage counts and explain it yourself.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The exchange takes place during time you already set aside for the group. No change to the personal life meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-You offer to share the evidence behind your explanation. The roll determines how your classmate responds. No fixed change to the colleagues meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your instructor does not take part in the discussion. No change to the instructor meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-The group is comparing results outside the assessment of your coursework. No change to the university meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-Your checked explanation helps a classmate correct a misleading interpretation in their notes. A one-point increase in the society meter.
+```{=html}
+<p>Your classmate learns to check what a percentage counts before accepting or sharing it.</p>
+```
 
 :::
 
@@ -275,13 +349,19 @@ Your checked explanation helps a classmate correct a misleading interpretation i
 
 ::: {.roll-narrative}
 
-Your classmate is still wary of relying on an AI-assisted explanation. “I’d like to look through the activity myself first.” They turn back to their notes and step back from the conversation.
+```{=html}
+<p>You show your classmates the AI conversation on your phone. “It gave us questions so we could work through the code ourselves.”</p>
+<p>“We could have figured that out by reading the assignment,” a classmate says. “I feel like we’re getting too used to asking AI every time we’re unsure of something.”</p>
+<p>You point to the calculations you checked together, but your classmate is still uncomfortable. “Can we work through the next question without it?”</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your classmate prefers to check independently and steps back from the exchange. A one-point decrease in the colleagues meter.
+```{=html}
+<p>Your classmate questions whether your AI use supports independent understanding, straining your collaboration.</p>
+```
 
 :::
 
@@ -291,13 +371,29 @@ Your classmate prefers to check independently and steps back from the exchange. 
 
 ::: {.roll-narrative}
 
-Your classmate takes you up on the offer. You open the simulation results together and find the count of 2,227 seasons out of 10,000. After seeing where the count came from, your classmate says, “I’d feel comfortable bringing my next question to you.”
+```{=html}
+<p>“What about the seasons that didn’t reach 50?” your classmate asks.</p>
+<p>“Let’s make a table of the TRUE and FALSE values,” you suggest. Your classmate types:</p>
+<p><code>table(counts_fast_mix &gt;= 50)</code></p>
+<p>“7,773 FALSE and 2,227 TRUE. They add up to 10,000!”</p>
+<p>Another classmate takes a picture of the code and sends it to their other study group. “Look! Here’s another way to check both counts.”</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Looking at the evidence together makes your classmate more comfortable asking you for help. A one-point increase in the colleagues meter.
+```{=html}
+<p>Your classmate enjoys discovering another way to check the result with you.</p>
+```
+
+:::
+
+::: {.effect-rationale data-meter="society"}
+
+```{=html}
+<p>Your classmates share a way to verify what a percentage counts, helping others recognize and prevent misleading claims.</p>
+```
 
 :::
 
@@ -309,160 +405,145 @@ Looking at the evidence together makes your classmate more comfortable asking yo
 
 ::: {.choice-label}
 
-Go straight to what the percentage counts.
+```{=html}
+<p>Test both interpretations with a small experiment in R.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-A classmate is typing “22% of fires” in the group’s notes. “Hang on,” you say. “What did we divide by?”
-
-You open the part of the report that calculates the percentage and share just that calculation with the AI app. “Which table feeds this calculation? Point me to where I can check what one row represents.”
-
-You open the summary in R. Each row is a simulated season. You work out what to tell the group. “It’s 2,227 seasons that had at least 50 fast-growing ignitions, out of 10,000 simulated seasons. That’s what the 22.27% counts.” You jot down “one row = one season” next to the result for when you check your graph.
-
-:::
-
-::: {.effect-rationale data-meter="learner"}
-
-You apply a check you’ve already practiced to identify what the percentage counts. No change.
-
-:::
-
-::: {.effect-rationale data-meter="personalLife"}
-
-The roll determines whether you finish during the conversation or spend part of your break following up. No fixed change.
-
-:::
-
-::: {.effect-rationale data-meter="colleagues"}
-
-You take the group’s question seriously, find the source, and share a result they can check. A one-point increase.
-
-:::
-
-::: {.effect-rationale data-meter="instructor"}
-
-No change.
-
-:::
-
-::: {.effect-rationale data-meter="university"}
-
-The group is comparing results in the quad. No change.
-
-:::
-
-::: {.effect-rationale data-meter="society"}
-
-You give the group an accurate explanation of what the estimate counts. A one-point increase.
-
-:::
-
-:::: {.fixed-outcome-source data-character="tinkerer"}
-
-::: {.choice-outcome}
-
-A classmate types “22% of fires” in the group’s notes. “Hang on,” you say. “What did we divide by?”
-
-Before your group writes “22% of fires,” you want to see what R actually counted. You open your R notebook, find the line that calculates 22.27%, and paste it into the AI app.
-
-> I need to explain what 22.27% means in our wildfire simulation. Here’s the line that calculates it. Which table should I open in R to check what one row represents?
-
-You follow the lead and open the summary. One row is one simulated season. You write down the sentence you want to share. “Out of 10,000 simulated seasons, 2,227 had at least 50 fast-growing ignitions. That’s 22.27%.” You underline “simulated seasons” so you’ll remember what to look for when you check the graph.
+```{=html}
+<p>A classmate types “22% of fires” in the group’s notes.</p>
+<p>“Hang on. What did we divide by?”</p>
+<p>“Ten thousand. Wait, where did we get ten thousand fires?”</p>
+<p>“Can I try something?” you ask. Your classmate slides the laptop toward you.</p>
+<p>You imagine three simulated seasons, each with 100 ignitions. Of those, 20, 50 and 60 were fast-growing, respectively. You try two calculations in the R Console:</p>
+<p><code>mean(c(20, 50, 60) &gt;= 50)</code></p>
+<p><code>sum(c(20, 50, 60)) / 300</code></p>
+<p>“Interesting! About 67% of the seasons reached the cutoff, but only 43% of the ignitions were fast-growing.”</p>
+<p>You return to Task 9 and recognize the first kind of calculation. “So 22.27% is the percentage of seasons with at least 50 fast-growing ignitions,” your classmate says, replacing “fires” with “simulated seasons” in the group’s notes.</p>
+<p>You’ve arranged to take the long way across campus with a friend after the study group.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You apply a check you’ve already practiced to identify what the percentage counts. No change.
+```{=html}
+<p>You test both interpretations and discover what the percentage actually measures.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The roll determines whether you finish during the conversation or spend part of your break following up. No fixed change.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-You take the group’s question seriously, find the source, and share a result they can check. A one-point increase.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-No change.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-The group is comparing results in the quad. No change.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-You give the group an accurate explanation of what the estimate counts. A one-point increase.
+```{=html}
+<p>Your classmate learns to distinguish two different statistical claims before repeating one.</p>
+```
 
 :::
 
-::::
-
-:::: {.dice-outcome-source data-result="checked-answer-afterward"}
+:::: {.dice-outcome-source data-result="experiment-interferes"}
 
 ::: {.roll-narrative}
 
-You look up from your notebook. The others have already packed up to go. You email them the sentence you wrote and point them to the table where they can check the counts.
+```{=html}
+<p>You try another set of numbers, forgetting that you’ve saved them under the name counts_fast_mix.</p>
+<p>Your classmate reruns the original calculation. “Wait! What happened to my results?”</p>
+<p>You realize you’ve overwritten their simulation results in the R Environment. Together, you reload the saved simulation results and check that 2,227 of the 10,000 seasons still meet the cutoff.</p>
+<p>By the time you meet your friend, there’s only time for the short walk across campus.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-Writing the follow-up takes time you’d set aside for a break. An additional one-point decrease.
-
-:::
-
-::::
-
-:::: {.dice-outcome-source data-result="mix-up-caught-together"}
-
-::: {.roll-narrative}
-
-You turn your screen so everyone can see the summary. “One row, one season.” “Wait,” your classmate says, “I wrote ‘fires’ in my draft, too.” They open the draft and change the sentence to say “simulated seasons had at least 50 fast-growing ignitions.” You look at the corrected sentence together. There’s still time to take the long way across campus with a friend and catch up before you head home.
-
-:::
-
-::: {.effect-rationale data-meter="personalLife"}
-
-Finishing the check in the quad gives you time to walk and catch up with your friend. An additional one-point increase.
+```{=html}
+<p>Correcting your mistake takes additional time.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Checking the sentence together gives your classmate a chance to use your help on their own report. An additional one-point increase.
+```{=html}
+<p>Your experimentation disrupts your classmate’s work.</p>
+```
+
+:::
+
+::::
+
+:::: {.dice-outcome-source data-result="experiment-answers-question"}
+
+::: {.roll-narrative}
+
+```{=html}
+<p>Another classmate copies your example into their notes. “I’m going to try that next time I’m confused about what a calculation is counting.”</p>
+<p>Satisfied, you return the laptop and meet your friend for your walk across campus.</p>
+```
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+```{=html}
+<p>You have time to catch up with your friend.</p>
+```
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-Your classmate corrects the inaccurate sentence before sharing the draft. An additional one-point increase.
+```{=html}
+<p>Your classmates develop a strategy for checking statistical interpretations and recognizing misleading claims.</p>
+```
 
 :::
 
 ::::
 
 :::::
-
-:::: {.virtue-reflection}
-
-Thoroughness means following an explanation far enough to understand how the parts fit together. A probability estimate can be calculated correctly and still be misunderstood.
-
-Could you explain what was simulated, what was counted, and what the final number represents? Working through those connections can help other people understand the result too.
-
-::::
 
 ::::::

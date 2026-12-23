@@ -8,43 +8,70 @@
 
 ::: {.character-description}
 
-You were an early adopter of AI and have used a variety of tools on all kinds of projects. You have several paid AI accounts. They’re expensive, but you think they’re worth it. You enjoy sending agents off to tackle tedious tasks, and you’re often the person others turn to for AI tips. You’re happy to share what you’ve discovered and suggest tools for their projects.
+```{=html}
+<p>Last semester, a classmate told you how long they’d spent getting a graph to look right. You sent them an AI prompt you’d been using. Later that day, they messaged you. “Hey, that worked! Want to see?”</p>
+<p>You started experimenting with AI before most classmates and now pay for several tools. You enjoy finding faster ways to get things done. It feels especially good when someone else uses one of your ideas.</p>
+```
 
 :::
 
 ::: {.starting-rationale data-meter="learner"}
 
-You’ve done a little vibe-coding using R. While you can’t really read or write R, you know how to navigate RStudio. AI gave you the R code to create a few graphs for a course project last semester.
+```{=html}
+<p>A few days before your first R class, you run into a classmate from last semester. They ask how you made one of your graphs. You pull up the graph and your old AI conversation in seconds.</p>
+<p>“Thanks. What does that tall bar count?”</p>
+<p>You scroll back through the code. You can see the graph but can’t find the answer. “Let me find that for you.” You’re looking forward to learning more R this semester.</p>
+```
 
 :::
 
 ::: {.starting-rationale data-meter="personalLife"}
 
-Your routines and AI-supported workflow leave room for friends, responsibilities, and interests outside class.
+```{=html}
+<p>Your running shoes are by the door. You told the group you’d meet them. You have a little time, so you upload your syllabi to your AI tool and ask it to schedule study time around your other commitments. You check the dates against the syllabi before saving your schedule.</p>
+<p>One task is installing R and RStudio Desktop. You install R, but nothing happens when you click the link for RStudio Desktop.</p>
+<p>“I’ve installed R. I’m in Safari and the RStudio Desktop download isn’t starting. What should I check?” you ask the AI tool.</p>
+<p>It suggests checking Safari’s download settings. You change the site’s permission to Ask, click again, and allow the download. A few minutes later, RStudio is open.</p>
+<p>Your phone buzzes. Time to meet your running group. You text, “On my way!” and grab your shoes. You’ve even got your study schedule ready for the week.</p>
+```
 
 :::
 
 ::: {.starting-rationale data-meter="colleagues"}
 
-Your enthusiasm for AI sometimes comes across as advice others didn’t ask for. Some classmates are unsure what to make of your AI-assisted work.
+```{=html}
+<p>On the first day of class, you already have RStudio open. The student beside you has finished installing R, but the RStudio download won’t start.</p>
+<p>“That happened to me yesterday!” you say. You show them how the AI tool helped you find the download setting. They change it, and the download starts.</p>
+<p>You start telling them about another AI tool. “Thanks. I think I’m going to try the rest on my own,” they say. Another student asks which tool helped with the download, and you happily send them a link.</p>
+```
 
 :::
 
 ::: {.starting-rationale data-meter="instructor"}
 
-The course is just beginning. Your relationship with your instructor will develop through your work, questions, and communication.
+```{=html}
+<p>The instructor stops beside your table. “Everything working?”</p>
+<p>“Yeah! AI helped me fix a Safari setting yesterday. I just showed them how to do it, too.”</p>
+<p>She checks the download has started and mentions the course’s AI tutor. “When you use AI in your assignments, keep notes about what it helped you understand and how you checked it.”</p>
+<p>You’ve already got a few ideas for things to try.</p>
+```
 
 :::
 
 ::: {.starting-rationale data-meter="university"}
 
-You share an investment in your education with other students, graduates, and the university. There is an established degree reputation associated with your university. What you and your cohort's AI use practices can strengthen or weaken that shared confidence.
+```{=html}
+<p>As you leave class, you’re excited about what’s possible in RStudio. With AI, things you never thought you could do now seem within reach. “Imagine me, programming!” You grin thinking of the jobs you could apply for with a Data Analytics with R Certificate accompanying your bachelor's degree.</p>
+<p>You picture yourself at a job interview, showing off a whole portfolio of graphs. Then you picture the person across the desk pointing to the tallest bar.</p>
+```
 
 :::
 
 ::: {.starting-rationale data-meter="society"}
 
-The story begins in a community struggling to navigate misinformation online and uncertainty about research integrity. When you and your peers develop data literacy skills, you strengthen society’s ability to combat problematic data science communication. Responsible data use and an ability to explain research help others make sense of the evidence.
+```{=html}
+<p>Your phone buzzes. A classmate from last semester asks if they can share the bar graph you made with AI. “Of course!” you reply, sending them the image. Later, you see your graph in a post with a caption describing what the tallest bar means. Thrilled to see your work being shared, you repost it.</p>
+```
 
 :::
 

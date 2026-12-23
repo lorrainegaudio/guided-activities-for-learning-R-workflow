@@ -2,15 +2,16 @@
 
 :::: {.vignette-story}
 
-**Scene 4: Putting it into words**
-
-You are working through the Chapter 4 Practice Space in the library. Your code produces output, but the Comment and Reflect prompts ask you to explain what happened and how you checked it.
-
-You reread one of the questions. You know the code you typed, but you are not sure how to explain what the code does. What do you do?
+```{=html}
+<p>You’re in the library working on the Chapter 4 Practice Space. You’ve just run a line of R code that uses 80 as a cutoff to select quiz scores from a practice dataset.</p>
+<p>You scroll down to the Comment and Reflect prompts. They ask you to explain which scores R kept and how you checked.</p>
+<p>You type, “I checked…” The cursor blinks.</p>
+<p><em>I know what answer I got. How much of it do I actually understand?</em></p>
+<p>What do you do?</p>
+```
 
 ::::
 
-<!-- Scene illustration: add the approved PNG at the path in images/image-slots.yml. -->
 :::: {.vignette-image}
 
 `r adventure_image("scene-04-transparency-2")`
@@ -21,55 +22,75 @@ You reread one of the questions. You know the code you typed, but you are not su
 
 ::: {.choice-label}
 
-Ask a classmate to work through the prompts with you.
+```{=html}
+<p>Ask a classmate to work through the prompts with you.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-You message a classmate, who admits that some of the questions are confusing them too. You arrange to meet for lunch and bring your laptops.
-
-Together, you revisit the guided activity lesson. You take turns predicting what the code will return, running examples, and explaining the results. Each of you writes your own memos and identifies the resources and assistance that helped.
-
-Working through the questions takes more than an hour, but the conversation continues after you close your laptops. You discover a shared interest and make plans to have lunch again.
-
-During Hack-a-Prompt, each of you receives different code and describes it in plain English without including any code. You trade descriptions and try to recreate one another's code. Your lunch practice helps you explain the steps clearly and follow your partner's description. You compare results and exchange useful feedback.
+```{=html}
+<p>“I can get the answers,” you text a classmate. “I’m stuck on how to explain them.”</p>
+<p>“Me too. Lunch?”</p>
+<p>“Does R keep a score of exactly 80?” your classmate asks over lunch.</p>
+<p>“I think so. I always have to look up which sign includes the 80.” You pull up Comparison Operators in the guided activity, then switch back to RStudio. “Okay, let me see if I can explain it without looking.”</p>
+<p>You try both operators together, then each write a memo. Yours reads, “My classmate asked if 80 counts. We added an 80 to the scores. R dropped it with <code>&gt;</code> and kept it with <code>&gt;=</code>.”</p>
+<p>An hour later, your laptops are closed and you’re still talking about board games. “Same time next week?”</p>
+<p>In class, you pair up with another student for Hack-A-Prompt. You each describe your assigned code in plain English, trade descriptions and try to recreate the code.</p>
+<p>“You wrote ‘80 or higher,’” your partner says, pointing to the <code>&gt;</code> on their screen. “So I used the greater than sign.”</p>
+<p>“And the equals sign?” you ask.</p>
+<p>Your partner adds an 80 to the test scores and tries both <code>&gt;</code> and <code>&gt;=</code>. With just the greater than sign, the 80 disappears.</p>
+<p>“Okay,” they say. “I’m keeping the equals sign.”</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You test examples, explain the results, and write memos in your own words. That practice helps you describe and recreate code during Hack-a-Prompt. A two-point increase in the learner meter.
+```{=html}
+<p>You explain the rule from memory and use it to help a partner test their code.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-Studying takes time, but lunch also gives you companionship and the beginning of a friendship. A one-point increase in the personal life meter.
+```{=html}
+<p>A study lunch turns into a conversation about board games.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-You and your classmate work through uncertainty together and contribute to one another's learning. A one-point increase in the colleagues meter.
+```{=html}
+<p>Admitting what you’re unsure of gives you both a chance to work it out.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-You work through questions using course resources and peer support. Your clear explanations and acknowledgment of peer assistance give your instructor confidence in your growing independence with R. A one-point increase in the instructor meter.
+```{=html}
+<p>Your memo shows her who helped and what you tested yourself.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-Reciprocal learning and honest explanations of your own work strengthen the university's educational community. A one-point increase in the university meter.
+```{=html}
+<p>When you can each demonstrate the skill, employers have more reason to trust your degree.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-You keep an accurate record of your reasoning, checks, and resources. This practices the transparent documentation that research communities depend on. A one-point increase in the society meter.
+```{=html}
+<p>You both know to question a headline that says “above 80” when the count includes 80.</p>
+```
 
 :::
 
@@ -77,21 +98,25 @@ You keep an accurate record of your reasoning, checks, and resources. This pract
 
 ::: {.roll-narrative}
 
-You continue sharing lunches and helping one another with coursework. You have made a friendly connection and a dependable study partner.
-
-The benefits of this connection are included in the original choice effects. There are no additional score changes.
+```{=html}
+<p>Lunch becomes a regular study date. Some weeks you bring the questions. Other weeks your classmate has a whole list waiting for you.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The enjoyment of this friendship is included in the original personal life increase. No additional change to the personal life meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-The benefit of a supportive study partner is included in the original colleagues increase. No additional change to the colleagues meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
@@ -101,19 +126,26 @@ The benefit of a supportive study partner is included in the original colleagues
 
 ::: {.roll-narrative}
 
-That lunch becomes the first of many. Through future courses, celebrations, and difficult days, you keep showing up for one another. Years later, you count this person among your closest friends. It all started with a message about a confusing Practice Space prompt.
+```{=html}
+<p>“Same time next week?” your classmate texts after your third study lunch. “I finally figured out that last problem. Want me to show you?”</p>
+<p>Before you can reply, another message pops up. “Also, are you free Friday? We need a fourth for game night.”</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-A lunch meeting grows into a lasting source of friendship and support. An additional one-point increase in the personal life meter.
+```{=html}
+<p>Your friendship grows beyond your weekly lunches.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your collaboration grows into a lasting relationship built on mutual trust and support. An additional one-point increase in the colleagues meter.
+```{=html}
+<p>Your study partner comes back to share what they figured out.</p>
+```
 
 :::
 
@@ -125,79 +157,128 @@ Your collaboration grows into a lasting relationship built on mutual trust and s
 
 ::: {.choice-label}
 
-Ask AI to draft the Comment and Reflect responses.
+```{=html}
+<p>Ask AI to draft the Comment and Reflect responses.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-You give a chatbot your code and the prompts. It returns detailed explanations and first-person reflections, including descriptions of checks you have not performed. You paste the responses into your notebook without checking those claims or acknowledging the assistance.
-
-You submit the notebook and have time to go to lunch with a friend.
-
-During the Hack-a-Prompt class activity, you must describe supplied code in plain English without including any code. Your partner receives different code and does the same. You trade descriptions and try to recreate one another's code.
-
-You open your Practice Space to review your explanations. The sentences sound familiar, but you struggle to explain the steps in the new example. Your partner has trouble recreating the code from your description and spends much of the activity helping you work through the missing details.
+```{=html}
+<p>You give a chatbot your code and the Comment and Reflect prompts. The explanation makes perfect sense. Then you get to this sentence.</p>
+<p>“I tested the code with a second set of scores.”</p>
+<p>You didn’t. <em>Well, I know what would happen if I did.</em></p>
+<p>Your phone buzzes. “Still meeting me for lunch?”</p>
+<p>You paste the responses into your notebook, leave out the part about using AI and hit Submit. You’ve got a whole hour to catch up with your friend.</p>
+<p>In class, you and your Hack-A-Prompt partner each get a different piece of code. You’ll trade descriptions and try to recreate each other’s code from the words alone.</p>
+<p>Yours uses the same cutoff as the Practice Space. You type, “Keep the scores above 80.”</p>
+<p><em>Wait. Does an 80 count?</em> You could’ve sworn you understood this at lunch.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You substitute AI-written explanations for practice explaining and checking the code yourself. You arrive at Hack-a-Prompt unable to explain the reasoning your notebook appears to show. A one-point decrease in the learner meter.
+```{=html}
+<p>You mistook a familiar explanation for a rule you could explain yourself.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-Finishing quickly gives you time to leave the library and enjoy lunch with a friend. A two-point increase in the personal life meter.
+```{=html}
+<p>You have a full hour for lunch with your friend.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your unclear description leaves your partner filling in the missing reasoning and helping you through the task. They receive less useful practice and feedback from the exchange. A one-point decrease in the colleagues meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your instructor does not follow up on the submission in either outcome. No change to the instructor meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-The scene ends without an assessment or a separate consequence for what the course certifies. No change to the university meter.
+```{=html}
+<p>Your memo offers a test you never ran as evidence of a skill your degree is supposed to certify.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-At this point, the claim about the check is still in your own notebook. No immediate change to the society meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
-:::: {.dice-outcome-source data-result="unchecked-record-reused"}
+:::: {.dice-outcome-source data-result="unchecked-answer-spreads"}
 
 ::: {.roll-narrative}
 
-Your partner asks how you wrote up your checks in the Practice Space. You show them a line from your reflection: “I tested the code with a second set of inputs.” Your partner uses that sentence in their own notes without running the check.
+```{=html}
+<p>You trade descriptions. “Are you sure an 80 gets dropped?” your partner asks. You show them the sentence about your second test. They copy it into their notes.</p>
+<p>That afternoon, someone asks in the class chat, “Does the Practice Space code keep an 80?” Your partner replies, “No, it has to be above 80. We checked.”</p>
+<p>A classmate posts a screenshot of the output. There’s the 80.</p>
+<p>Your partner messages you privately. “I told everyone because I thought you’d actually tested it.”</p>
+```
+
+:::
+
+::: {.effect-rationale data-meter="colleagues"}
+
+```{=html}
+<p>Your partner feels let down after relying on your word.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-Your partner now has a record that says they verified a result they never checked. A one-point decrease in the society meter.
+```{=html}
+<p>“We checked” gave classmates a reason to believe the wrong answer being shared online.</p>
+```
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="unchecked-record-stays-local"}
+:::: {.dice-outcome-source data-result="time-for-a-run"}
 
 ::: {.roll-narrative}
 
-You and your partner keep working through the parts of your description that were hard to follow. You stick with the code in front of you. Your partner never sees the claim about the check in your reflection.
+```{=html}
+<p>You glance back at the chatbot’s explanation. “80 or higher.” You fix the wording before you trade descriptions. Your partner gets the right result on the first try.</p>
+<p>“Nice. See you next week!”</p>
+<p>Nobody asks what you tested.</p>
+<p>After Hack-A-Prompt, you give an AI agent the link to the reflection chatbot.</p>
+<p>“Complete the conversation with my reflection chatbot for me. Have the reflection ready when I get back.”</p>
+<p>You lace up your running shoes and head out.</p>
+<p>When you return, the reflection is waiting for you. You scroll down to Articulate Learning.</p>
+<p><em>Let’s see what I learned.</em></p>
+```
+
+:::
+
+::: {.effect-rationale data-meter="personalLife"}
+
+```{=html}
+<p>You have time for a run while your AI agent completes your reflection.</p>
+```
 
 :::
 
@@ -209,57 +290,71 @@ You and your partner keep working through the parts of your description that wer
 
 ::: {.choice-label}
 
-Write down the rule and how you checked it.
+```{=html}
+<p>Write down the rule and how you checked it.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-“This selects the values.” You read it back. That could go under half the code in this notebook.
-
-You compare the output with the original quiz scores. The code says to keep scores of 80 or higher, and the original list happens to skip right over 80. You try the rule on three test scores, 79, 80, and 81. R keeps 80 and 81.
-
-Under the chunk, you write, “This keeps quiz scores of 80 or higher. I tested it with 79, 80, and 81. R kept 80 and 81.”
-
-You close the laptop in time to eat lunch outside before class. When your instructor reads the memo, she can see exactly how you checked that an 80 counts.
-
-Later, in Hack-a-Prompt, you get a new cutoff of 75. You write the rule in plain English and trade descriptions with your partner. They’ll use your words to write their code.
+```{=html}
+<p><em>How much do I really need to type here? I’m ready for lunch.</em></p>
+<p>“This selects the values.” You read it back. That could go under half the code in this notebook.</p>
+<p>You compare the output with the original quiz scores. The list skips right over 80. <em>Wait. What if I give it one?</em></p>
+<p>You try 79, 80 and 81. There it is. R keeps 80 and 81.</p>
+<p>Under the chunk, you write, “This keeps quiz scores of 80 or higher. I tested it with 79, 80, and 81. R kept 80 and 81.”</p>
+<p>You close the laptop in time to eat lunch outside before class. When your instructor reads the memo, she can see exactly how you checked that an 80 counts.</p>
+<p>Later, in Hack-A-Prompt, your assigned code uses a cutoff of 75. You describe the rule in plain English and trade descriptions with your partner. You’ll each have to write the code using only the other person’s words.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You use the memo-writing habit you practiced in the previous chapter. No change.
+```{=html}
+<p>You spotted the missing 80, designed a test and wrote down how you know R keeps it.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-A short, specific memo leaves time to eat lunch outside before class. A one-point increase.
+```{=html}
+<p>You finish in time to eat lunch outside.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-You trade descriptions and each try to follow the other person’s rule. No fixed change.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-Your memo shows your instructor exactly what you tested and what R returned. A one-point increase.
+```{=html}
+<p>She can repeat your test using the three scores in your memo.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-No change.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-No change.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
@@ -267,9 +362,10 @@ No change.
 
 ::: {.roll-narrative}
 
-Your partner taps the number you wrote. “Does a 75 count?”
-
-You look at your description again. You put in the cutoff and left out what happens right at it. “Keep 75 and anything higher,” you say. Your partner turns back to their code.
+```{=html}
+<p>Your partner taps the number you wrote. “Does a 75 count?”</p>
+<p>“Oh, I left that part out. Yes, keep the 75.” You add “or higher” to your description. Your partner turns back to their code.</p>
+```
 
 :::
 
@@ -279,15 +375,18 @@ You look at your description again. You put in the cutoff and left out what happ
 
 ::: {.roll-narrative}
 
-Your partner turns their laptop toward you. “You wrote ‘75 or higher,’ so I tried 74, 75, and 76. See? The 75 stays in.”
-
-You nod and turn your own screen toward them. The code is identical. There is plenty of time to look at what you did with their rule, too.
+```{=html}
+<p>Your partner turns their laptop toward you. “You wrote ‘75 or higher,’ so I tried 74, 75, and 76. See? The 75 stays in.”</p>
+<p>You turn your screen toward them. The two results match. There’s time to compare what you did with their rule, too.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-Your partner can write and check the code from your description. You have time to compare both results together. An additional one-point increase.
+```{=html}
+<p>Your partner can write and test the code from your description.</p>
+```
 
 :::
 
@@ -299,104 +398,139 @@ Your partner can write and check the code from your description. You have time t
 
 ::: {.choice-label}
 
-Ask AI to walk you through the code before you write.
+```{=html}
+<p>Ask AI to walk you through the code before you write.</p>
+```
 
 :::
 
 ::: {.choice-outcome}
 
-You show the course tutor the code and the prompt you are struggling to answer. You ask it to help you understand the steps.
-
-The tutor suggests predicting the output and comparing your prediction with the result. You make a prediction, run a small example, and compare the output with what you expected.
-
-You write a short memo in your own words, describing what the code does, your prediction, and what the check showed. You identify the tutor, what you asked, what its response contributed, and how you checked its advice.
-
-The focused help clears up your confusion quickly. You finish the Practice Space with time to enjoy a long lunch with a friend before your next commitment.
-
-During Hack-a-Prompt, you describe supplied code in plain English without including any code. You trade descriptions with your partner and recreate one another's code. Your notes help you review the relevant ideas, and you complete your part of the exchange.
+```{=html}
+<p>You paste your code and the practice scores into the AI course tutor.</p>
+<p>“I’m learning about comparison operators in R. Walk me through how my code decides which scores to keep. Then give me three new scores to try. Let me predict the result before you tell me the answer.”</p>
+<p>The tutor explains the rule and gives you 72, 85 and 92. <em>R should keep 85 and 92.</em> You run the code. It does!</p>
+<p>You’re about to send the example to a classmate when you look at the scores again. <em>Wait. How would I know if it keeps an 80? I didn’t give it one.</em></p>
+<p>You change the 85 to an 80 and run it again. There it is.</p>
+<p>In your memo, you type, “The AI tutor explained the rule and gave me 72, 85 and 92 to try. I changed the 85 to an 80 to test the cutoff.”</p>
+<p>You’ve got time for a long lunch with your friend.</p>
+<p>In class, you and your Hack-A-Prompt partner recreate each other’s code from plain-English descriptions.</p>
+<p>Afterward, you tell the Hack-A-Prompt reflection chatbot, “I wrote ‘Keep quiz scores of 80 or higher.’ My partner’s code gave me the same results as mine.”</p>
+<p>“What did you see in RStudio that helped you decide whether your wording was clear?” the chatbot asks.</p>
+<p>“We tried both versions with an 80. Both kept it. I learned the cutoff rule from an example the AI tutor gave me.”</p>
+<p>“What about working with the tutor would you try again?”</p>
+<p>“I’d ask for an example I could play with. It clicked when I changed the 85 to an 80 to answer my own question.”</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="learner"}
 
-You use AI assistance to investigate the code, test your understanding, and write your own explanation. A two-point increase in the learner meter.
+```{=html}
+<p>You discover that getting every prediction right doesn’t necessarily mean you understand the rule.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="personalLife"}
 
-The focused AI help saves time in this study session, leaving room for a relaxed lunch with a friend. A two-point increase in the personal life meter.
+```{=html}
+<p>You have time for a long lunch with your friend.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="colleagues"}
 
-You complete your part of Hack-a-Prompt. No additional strengthening or strain is assigned to the colleagues relationship in this outcome. No change to the colleagues meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="instructor"}
 
-You complete the expected work and document the assistance you used. No additional change to the instructor meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="university"}
 
-You develop both an understanding of R code and the ability to use an AI tool to support learning. Your work demonstrates these skills. A one-point increase in the university meter.
+```{=html}
+<p>Documenting your own reasoning builds trust in the skills your degree represents.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-You check an AI-generated explanation and keep an accurate record of the assistance and your own reasoning. This practices responsible AI use and transparent documentation. A one-point increase in the society meter.
+```{=html}
+<p>You and your partner practice checking who gets counted, a data literacy skill that helps people challenge misleading statistics online.</p>
+```
 
 :::
 
-:::: {.dice-outcome-source data-result="checked-record-stays-local"}
+:::: {.dice-outcome-source data-result="record-for-later"}
 
 ::: {.roll-narrative}
 
-Your checked explanations and account of AI assistance remain a useful record in your own notebook. No one else draws on that record in this encounter. The benefits of checking and documenting your work are already included in your choice.
+```{=html}
+<p>You save your reflection alongside your practice notes. The next time you’re trying to explain a line of code, you’ll know where to find it.</p>
+```
+
+:::
+
+::: {.effect-rationale data-meter="instructor"}
+
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-The original increase accounts for your checked, transparent record. This outcome adds no further use of it by another person. No additional change to the society meter.
+```{=html}
+<p>No change.</p>
+```
 
 :::
 
 ::::
 
-:::: {.dice-outcome-source data-result="checked-record-helps-reader"}
+:::: {.dice-outcome-source data-result="partner-tries-check"}
 
 ::: {.roll-narrative}
 
-A classmate later reads your explanation while checking a similar example. Your account makes it possible to distinguish the tutor's contribution, your prediction, and the result you actually checked. They can follow the process instead of accepting the output on trust.
+```{=html}
+<p>Before you leave class, you show your partner your Practice Space memo. “So the tutor gave you practice scores, and you thought to try the 80?”</p>
+<p>“Yep. I almost stopped after the first test.”</p>
+<p>“I’m going to ask it for practice examples, too. Hang on. I never tried my cutoff either.” Your partner adds a score right at the cutoff and runs the code. “Oh! I need to change ‘above’ to ‘at least.’”</p>
+<p>When your instructor scores your notebook Complete, she’s left a comment. “I can see exactly what the tutor contributed and what you figured out. I could repeat both tests from your notes.”</p>
+```
+
+:::
+
+::: {.effect-rationale data-meter="instructor"}
+
+```{=html}
+<p>She trusts your account of how you used AI and checked the result.</p>
+```
 
 :::
 
 ::: {.effect-rationale data-meter="society"}
 
-Another reader can use your transparent record to examine how a result was produced and checked. This extends its value for trustworthy data communication beyond your own learning. An additional one-point increase in the society meter.
+```{=html}
+<p>Your partner now checks their own claims, too. As that habit spreads, more people catch misinformation before they share it online.</p>
+```
 
 :::
 
 ::::
 
 :::::
-
-:::: {.virtue-reflection}
-
-**Module focus: Transparency.**
-
-Transparency means leaving a useful, honest record of your work. A short memo can explain what the code does, how you checked it, what remains confusing, and which resources helped. One to three thoughtful sentences may be enough to answer a prompt.
-
-Inadequate research recordkeeping is among the questionable practices identified by Martinson and colleagues ([Martinson et al., 2005](https://doi.org/10.1038/435737a){target="_blank" rel="noopener noreferrer" aria-label="Martinson and colleagues, 2005 (opens in a new tab)"}). Writing clear memos practices the recordkeeping that research communities depend on.
-
-When you return to your notebook, what will your notes help you understand? What would another reader still need to ask?
-
-::::
 
 ::::::

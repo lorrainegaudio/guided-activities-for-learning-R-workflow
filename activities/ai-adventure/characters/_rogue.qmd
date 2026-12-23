@@ -8,43 +8,68 @@
 
 ::: {.character-description}
 
-AI has a place in your toolkit, but you’d rather keep that part of your process private. You’re happy to show people what you’ve made, though you’re less comfortable discussing how you used AI. You worry that classmates might judge your AI-use choices or think less of your work if they knew AI was use at all.
+```{=html}
+<p>“I’m glad you’re in this class. Want to be partners again?” a classmate texts you when they find out you’ve registered for Introduction to R Programming.</p>
+<p>You remember working with them on last semester’s psychology presentation about sleep and memory. You asked AI to turn your notes into slides and had your part ready that evening. Your classmates were impressed. You liked being the person who came through for the group.</p>
+```
 
 :::
 
 ::: {.starting-rationale data-meter="learner"}
 
-You’re comfortable using technology, but AI has completely generated all coding tasks. When looking at code, you can’t tell the difference between R and Python.
+```{=html}
+<p>You’re comfortable with technology and have asked AI to write bits of code for you before. You’ve never taken a programming class. When a friend asks whether you’ve used R before, you pause. You can’t remember whether the code AI gave you was R or Python.</p>
+<p>You figure you’ll get the hang of it once class starts.</p>
+```
 
 :::
 
 ::: {.starting-rationale data-meter="personalLife"}
 
-AI has helped you reclaim time, and you’ve invested that time in the people and activities you care about.
+```{=html}
+<p>Your running shoes are by the door. You told the group you’d meet them. A notification says your R syllabus is available.</p>
+<p>You’ll find out what you need for the course when you get to class. You text your friend, “I’m heading out now. See you there!” and grab your shoes.</p>
+```
 
 :::
 
 ::: {.starting-rationale data-meter="colleagues"}
 
-You get along with classmates, though some are uncertain about how you produce your work.
+```{=html}
+<p>On the first day of class, your instructor walks everyone through installing R and RStudio Desktop. You finish installing R, but when you click the RStudio Desktop download link, nothing happens.</p>
+<p>In another tab, you ask AI what to try. You’re reading its suggestions when the student beside you leans over. You don’t know what they think about people who use AI. You close the AI tab and turn back to the download page.</p>
+<p>“Mine started right away,” they say. You click again, and they pull their chair closer to see what might have gone wrong.</p>
+```
 
 :::
 
 ::: {.starting-rationale data-meter="instructor"}
 
-The course is just beginning. Your relationship with your instructor will develop through your work, questions, and communication.
+```{=html}
+<p>The instructor stops beside your table. “Show me what happens when you click it.”</p>
+<p>You try again. She points you to Safari’s download settings. “There it is. Safari’s set to block downloads from this site. Try changing that to Ask.”</p>
+<p>This time, Safari asks for permission. You click Allow, and the download starts. “Thanks,” you say to both of them. You’re relieved to be back on track.</p>
+<p>With RStudio open and classmates still installing it, you read the syllabus. You’d like to make a good impression. The AI section says you’re expected to tell your instructor when and how you use AI in your coursework.</p>
+<p>You remember two classmates discussing AI use for assignments in psychology last semester. “If you have to ask ChatGPT to do everything, why are you even taking the class?” one said. You’d thought of the presentation you’d made with AI and felt your face get warm. Some classmates recognized the AI-generated slides and took your ideas less seriously.</p>
+<p>You look back at the syllabus. What will your instructor think of your work if you tell her how much you use AI? Will your classmates still want to work with you?</p>
+```
 
 :::
 
 ::: {.starting-rationale data-meter="university"}
 
-You share an investment in your education with other students, graduates, and the university. There is an established degree reputation associated with your university. What you and your cohort's AI use practices can strengthen or weaken that shared confidence.
+```{=html}
+<p>As you walk out with your classmate, you picture your degree on your résumé alongside a few projects you’re proud to show people. You’re pretty good at getting AI to help you finish things. Maybe that will give you an edge when you apply for jobs. If you can deliver good work on time, will employers really mind how much help you had?</p>
+<p>You think about what tuition costs. If a chatbot can put a whole report together before you’ve finished your coffee, what exactly are you paying to learn?</p>
+```
 
 :::
 
 ::: {.starting-rationale data-meter="society"}
 
-The story begins in a community struggling to navigate misinformation online and uncertainty about research integrity. When you and your peers develop data literacy skills, you strengthen society’s ability to combat problematic data science communication. Responsible data use and an ability to explain research help others make sense of the evidence.
+```{=html}
+<p>A friend sends you a post from a mining company claiming that five years of monitoring show no impact on local wells. The graph shows a nearly flat line. “Looks like the water’s fine,” you reply. You share the post in your group chat. A friend thanks you for passing it along.</p>
+```
 
 :::
 
