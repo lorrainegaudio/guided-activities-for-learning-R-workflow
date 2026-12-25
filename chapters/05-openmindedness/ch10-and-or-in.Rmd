@@ -1209,7 +1209,12 @@ shortlist[ _______________ , ___________]
 
 🪞 Reflect: Give one example of when each would be the clearest choice.
 
- 
+---
+
+Answer this prompt after you check your report in [Task 10](#task-10).
+
+🪞 Reflect: After clearing the Environment and running your code from top to bottom, did anything fail or change? What did that tell you about whether your work is reproducible? Before sharing or submitting, what evidence showed you that your HTML report included your code, output, and explanations? How much time did you spend completing the Practice Space?
+
 ### Task 10 {#task-10}
 
 📄 **Final Report Check**
@@ -1230,8 +1235,8 @@ Save your source file (`.Rmd` or `.qmd`). **Knit** the R Notebook or **Render** 
 - Your source file ends in `.Rmd` or `.qmd`.
 - The report ends in `.nb.html` or `.html`.
 
-Open the HTML file in a browser and check the report itself. The HTML report, not the source file or a local browser address, is the file to submit when your instructor asks for it.
+Open the HTML file in a browser and check the report itself.
 
----
+🎯 For your Task 10 memo, answer the [final reflection in Task 9](#task-9) in your source file. Save, knit or render again, and reopen the HTML report to check that your reflection appears.
 
-🪞 Reflect: After clearing the Environment and running your code from top to bottom, did anything fail or change? What did that tell you about whether your work is reproducible? Before sharing or submitting, what evidence showed you that your HTML report included your code, output, and explanations? How much time did you spend completing the Practice Space?
+The HTML report, not the source file or a local browser address, is the file to submit when your instructor asks for it.
