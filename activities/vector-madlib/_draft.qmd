@@ -1,0 +1,10 @@
+---
+title: "🤪 Vector MadLib"
+draft: true
+---
+
+## The Research Project That Got Weird
+
+How many different stories can you tell with the same set of vectors? You’ll choose values, check how R stores them, and run a story twice. As you read the two versions, look for what stayed the same and what changed.
+
+<!-- Next draft: align the independent directions and the Rmd with the research story, keep the existing checks and Transparency reflection, then add the student download after the overview. -->

@@ -1,0 +1,167 @@
+---
+title: "Wildfire"
+subtitle: "Part B: Probability Calculations"
+author: "YOUR NAME"
+date: today
+format: 
+  html:
+    embed-resources: true
+---
+
+## Introduction
+
+Use a supplied lognormal model to explore the 8-hour straight-line spread distance of a new ignition in a High-hazard area. Part B uses model inputs rather than observed fire distances.
+
+## Probability Calculations
+
+Keep the Part B guide open as you work. Replace `YOUR NAME` in the YAML header with your name. No dataset or additional R packages are needed.
+
+For all tasks, use the **High** row of Table 1: **Mean log = 1.907** and **SD log = 0.280**. Use these values for `meanlog` and `sdlog` in R.
+
+Use the supplied 🎯 goals and ✅ checks. Write one or two sentences outside the code chunks where you see 🗣 **Add Comments**. Save and render after you complete the code blanks.
+
+Each group of underscores in an R chunk marks one blank. If two blanks appear side by side, fill them separately. Run the supplied chunks too, even when they have no blanks.
+
+### Task 1 {#task-1}
+
+**Find a right-tail probability**
+
+🎯 Use `plnorm()` to find the probability of at least 10 km of spread in 8 hours under the High model. Store the result as **`p_high_exact`**.
+
+Use `lower.tail = FALSE` for the upper tail.
+
+```{r wf-b-1-code}
+# ⚡ Code
+p_high_exact <- ____(10, ____ = 1.907, ____ = 0.280, ____ = FALSE)
+```
+
+✅ **Quick check:** Display `p_high_exact` as a proportion and convert it to a percentage.
+
+```{r wf-b-1-check}
+# ✅ Quick check
+p_high_exact
+p_high_exact * 100
+```
+
+🗣 **Add Comments:** Give your probability as a decimal and a percentage. What event does it describe under the High model?
+
+Your comment: ____________________________
+
+### Task 2 {#task-2}
+
+**Find the 95th percentile distance**
+
+🎯 Use `qlnorm()` to find the 95th percentile distance in kilometers under the High model. Store the result as **`q95_high`**.
+
+Use `p = 0.95` and the same High model parameters.
+
+```{r wf-b-2-code}
+# ⚡ Code
+q95_high <- qlnorm(____, meanlog = ____, sdlog = ____)
+```
+
+✅ **Quick check:** Display `q95_high`. Check that you have a positive distance in kilometers.
+
+```{r wf-b-2-check}
+# ✅ Quick check
+q95_high
+```
+
+🗣 **Add Comments:** Report the cutoff in kilometers. What does it mean for the proportion of modeled distances at or below the cutoff and above it?
+
+Your comment: ____________________________
+
+### Task 3 {#task-3}
+
+**Compare two density heights**
+
+🎯 Use `dlnorm()` to find the density at 3 km and 10 km under the High model. Store the results as **`d_3`** and **`d_10`**.
+
+```{r wf-b-3-code}
+# ⚡ Code
+d_3  <- ____(3,  ____ = ____, ____ = ____)
+d_10 <- ____(10, ____ = ____, ____ = ____)
+```
+
+✅ **Quick check:** Display `d_3` and `d_10` and compare their heights.
+
+```{r wf-b-3-check}
+# ✅ Quick check
+d_3
+d_10
+```
+
+🗣 **Add Comments:** Which density is higher? What does that suggest about two small intervals of the same width around 3 km and 10 km?
+
+Your comment: ____________________________
+
+### Task 4 {#task-4}
+
+**Simulate one season**
+
+🎯 Simulate 450 independent 8-hour distances under the High model. Use the same simulated distances to count fast-growing ignitions and make a histogram.
+
+Each draw represents one ignition in the simulated season. Treat **10 km or more in 8 hours** as the cutoff for calling an ignition fast-growing in this activity.
+
+#### Task 4.1 {#task-4-1}
+
+**Generate and inspect the distances**
+
+🎯 Use `set.seed(2025)`, then use `rlnorm()` with the High model inputs. Store the 450 distances as **`High_Lognorm`**.
+
+```{r wf-b-4-1-code}
+# ⚡ Code
+set.seed(2025)
+High_Lognorm <- ____(____ = 450, ____ = 1.907, ____ = 0.280)
+```
+
+✅ **Quick check:** Use the summary to inspect the center and range. Confirm that the vector has 450 distances.
+
+```{r wf-b-4-1-check}
+# ✅ Quick check
+summary(High_Lognorm)
+length(High_Lognorm)
+```
+
+#### Task 4.2 {#task-4-2}
+
+**Count fast-growing ignitions**
+
+🎯 Use `sum()` to count the distances in `High_Lognorm` that are **10 km or more**. Store the count as **`fast_growing_count`**.
+
+```{r wf-b-4-2-code}
+# ⚡ Code
+fast_growing_count <- ____(High_Lognorm ____ 10)
+```
+
+✅ **Quick check:** Display `fast_growing_count`. It should be a whole number from 0 to 450.
+
+```{r wf-b-4-2-check}
+# ✅ Quick check
+fast_growing_count
+# Optional: compare the simulated proportion with p_high_exact
+```
+
+🗣 **Add Comments:** How many of the 450 ignitions were fast-growing in this simulated season? Explain why another simulation with a different seed could give a different count.
+
+Your comment: ____________________________
+
+#### Task 4.3 {#task-4-3}
+
+**Make a histogram of simulated distances**
+
+🎯 Use `hist()` to plot `High_Lognorm`. The axis labels are supplied. Inspect the default bins. You may adjust the bin setting in your QMD if another choice makes the shape easier to see.
+
+```{r wf-b-4-3-code}
+#| fig-alt: "Histogram of simulated 8-hour spread distances for 450 ignitions in the High-hazard model."
+# ⚡ Code
+____(High_Lognorm,
+     xlab = "8-hour spread distance (km)",
+     ylab = "Number of ignitions")
+```
+
+✅ **Quick check:** Inspect the plotted range and shape. Compare the plot with your numeric summary from Task 4.1.
+
+🗣 **Add Comments:** Describe the shape of your histogram. How does it add to what you saw in the numeric summary?
+
+Your comment: ____________________________

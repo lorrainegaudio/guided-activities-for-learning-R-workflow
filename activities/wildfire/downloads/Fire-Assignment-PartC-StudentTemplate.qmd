@@ -1,0 +1,253 @@
+---
+title: "Wildfire"
+subtitle: "Part C: Monte Carlo"
+author: "YOUR NAME"
+date: today
+format: 
+  html:
+    embed-resources: true
+---
+
+## Setting Up Your Notes
+
+Keep the Part C guide open beside this student copy. Replace `YOUR NAME` in the YAML header with your name, and keep the rest of the header and the headings below. Use **Table 1 in the guide** for all seven categories, their area shares, and the supplied lognormal parameters. You can use functions included with R for every task.
+
+Each group of underscores in an R chunk marks one blank. If two blanks appear side by side, fill them separately. Run the supplied chunks too, even when they have no blanks. Work in order and inspect the output as you go. Write your responses to the 🗣 **Add Comments** prompts outside the code chunks.
+
+🧶 **Render your notes.** Once you have completed the code blanks, save this document and click **Render** in RStudio. Check that the HTML shows your code, output, histogram, and comments.
+
+## Monte Carlo simulation
+
+**Under this model, what is the probability that a season with 450 new ignitions has at least 50 that spread 10 km or more in 8 hours?**
+
+You will draw a hazard category for each ignition using the area shares in Table 1, then use the category’s lognormal model to draw a distance. Each season gives one count of fast-growing ignitions. Repeat the simulation to estimate how often the count reaches 50.
+
+### Task 1. Create category labels
+
+🎯 **Goal.** Create a vector of the seven hazard category labels.
+
+Run the supplied `labels` vector. Its order matters. The same position in each vector must refer to the same hazard category throughout the simulation.
+
+```{r wf-c-1-code}
+labels <- c("Very Low", "Low", "Moderate", "High",
+            "Very High", "Extreme", "Ultra (Top 1%)")
+```
+
+✅ **Check.** Compare the seven labels with the **Category** column in Table 1, in order.
+
+```{r wf-c-1-check}
+labels
+```
+
+### Task 2. Create category probabilities
+
+🎯 **Goal.** Turn the area shares into probabilities for sampling categories.
+
+The seven values below come from **Area share (%)** in Table 1. Complete the conversion from percentages to proportions. Keep the entries in the same order as `labels`.
+
+```{r wf-c-2-code}
+# ⚡ Check the conversion and simulation values
+prob <- c(25, 25, 25, 15, 5, 4, 1) / ____
+```
+
+✅ **Check.** Do the sampling probabilities add up to 1?
+
+```{r wf-c-2-check}
+sum(prob)   # check that the weights add up to 1
+```
+
+### Task 3. Create lognormal parameter vectors
+
+🎯 **Goal.** Store the two log-scale inputs for each category.
+
+Run the two supplied vectors. For each position, `meanlog` and `sdlog` describe the lognormal model for the category at that position in `labels`.
+
+```{r wf-c-3-code}
+meanlog <- c(0.582, 1.046, 1.451, 1.907, 2.455, 2.866, 3.310)
+sdlog <- c(0.472, 0.325, 0.325, 0.280, 0.246, 0.220, 0.212)
+```
+
+✅ **Check.** Read across each row. Do the category and the two log-scale parameters match Table 1? Multiply the probability by 100 to compare it with **Area share (%)**.
+
+```{r wf-c-3-check}
+data.frame(labels, prob, meanlog, sdlog)
+```
+
+### Task 4. Set the simulation values
+
+🎯 **Goal.** Set the number of ignitions, the number of seasons, and the distance cutoff.
+
+Run the supplied values. Each season has `N` ignitions. You will simulate `S` seasons. An ignition is fast-growing if its spread distance reaches at least `k` kilometers in eight hours. Later, you will count seasons with **at least 50 fast-growing ignitions**.
+
+```{r wf-c-4-code}
+N <- 450    # ignitions per season
+S <- 10000  # simulated seasons
+k <- 10     # distance cutoff in km
+```
+
+✅ **Check.** Do the values represent 450 ignitions per season, 10,000 seasons and a 10 km cutoff?
+
+```{r wf-c-4-check}
+c(N = N, S = S, k = k)
+```
+
+### Task 5. Sample categories for one season
+
+🎯 **Goal.** Draw one category index for each ignition in a simulated season.
+
+Keep the supplied seed and complete the call that draws `N` indices from the positions in `labels`. Store them in `idx`. Use `prob` as the sampling weights. Sampling with replacement allows more than one ignition to land in the same category.
+
+```{r wf-c-5-code}
+# ⚡ Code
+set.seed(2026)
+idx <- ____(____,
+                  size = ____,
+                  replace = ____,
+                  prob = ____)
+```
+
+✅ **Check.** Inspect the first few indices. Complete the table call to count how often each sampled category appears.
+
+```{r wf-c-5-check}
+head(idx)
+table(____)
+```
+
+The sample has `N` indices. Their frequencies can differ from the area shares because each season is a new set of draws.
+
+### Task 6. Draw distances for one season
+
+🎯 **Goal.** Draw a spread distance for each ignition using its category’s lognormal model.
+
+Use `rlnorm()` to draw `N` distances in kilometers. For each ignition, use its category index to select the corresponding entry of `meanlog` and `sdlog`. Store the distances in `d`.
+
+```{r wf-c-6-code}
+# ⚡ Code
+d <- ____(n = ____,
+            meanlog = meanlog[____],
+            sdlog = sdlog[____])
+```
+
+✅ **Check.** Inspect the first few distances and the summary.
+
+```{r wf-c-6-check}
+head(d)
+summary(d)
+```
+
+🗣 **Add Comments.** Look at the first index in `idx`. Which category did it select, and which two values did `rlnorm()` use for that ignition?
+
+_Write your comment here._
+
+### Task 7. Count fast-growing ignitions in one season
+
+🎯 **Goal.** Count the simulated distances that reach the fast-growing cutoff.
+
+Compare each distance in `d` with `k`. Save the resulting `TRUE` and `FALSE` values in `fast_flags_one`. Use `sum()` to count the `TRUE` values and store the result in `fast_count_one`.
+
+```{r wf-c-7-code}
+# ⚡ Code
+fast_flags_one <- d ____ ____
+fast_count_one <- ____(____)
+```
+
+✅ **Check.** Is the count between 0 and `N`? The second line gives the optional proportion.
+
+```{r wf-c-7-check}
+fast_count_one
+mean(fast_flags_one)  # optional proportion
+```
+
+### Task 8. Bundle the one-season simulation
+
+🎯 **Goal.** Group the one-season steps into a block that returns one count.
+
+Inside `{ }`, sample a fresh set of category indices, draw their distances, and count the distances that reach `k`. Use `idx_block` and `d_block` to keep the earlier draws available. R returns the value of the last expression in braces, so make the count the last expression. Store the new count in `fast_count_one`.
+
+```{r wf-c-8-code}
+# ⚡ Code
+fast_count_one <- {
+  idx_block <- ____(____, size = ____,
+                          replace = ____, prob = ____)
+  d_block <- ____(n = ____,
+                    meanlog = meanlog[idx_block],
+                    sdlog = sdlog[idx_block])
+  ____(d_block ____ ____)
+}
+```
+
+✅ **Check.** Did the block return a single count between 0 and `N`?
+
+```{r wf-c-8-check}
+fast_count_one
+```
+
+The count may differ from Task 7 because this block draws a new season.
+
+🗣 **Add Comments.** What does the block return, and why is that the value you need when you repeat the simulation?
+
+_Write your comment here._
+
+### Task 9. Simulate many seasons
+
+🎯 **Goal.** Estimate the average seasonal count and the chance of reaching 50 fast-growing ignitions.
+
+Set the seed just before `replicate()`. Repeat the entire one-season simulation from Task 8 so each season draws its own categories and distances. Some parts of the code are already supplied here. Complete the remaining blanks and store the seasonal counts in `counts_fast_mix`.
+
+Use the mean of the counts to estimate the expected number of fast-growing ignitions per season. Then find the fraction of counts that are at least 50 to estimate the probability that a modeled season reaches that threshold.
+
+```{r wf-c-9-code}
+# ⚡ Code
+set.seed(2026)
+counts_fast_mix <- ____(
+  n = ____,
+  expr = {
+    idx_block <- ____(length(labels), size = ____,
+                            replace = ____, prob = ____)
+    d_block <- ____(n = ____,
+                      meanlog = meanlog[idx_block],
+                      sdlog = sdlog[idx_block])
+    ____(d_block >= ____)
+  }
+)
+```
+
+✅ **Check.** Does `counts_fast_mix` contain `S` counts between 0 and `N`? Find the mean count and complete the last line to estimate the fraction of seasons with at least 50 fast-growing ignitions.
+
+```{r wf-c-9-check}
+length(counts_fast_mix)
+summary(counts_fast_mix)
+mean(counts_fast_mix)
+____(counts_fast_mix ____ 50)
+```
+
+🗣 **Add Comments.** In one or two sentences, explain what the estimated mean and probability tell you about a season under this model.
+
+_Write your comment here._
+
+### Task 10. Plot the seasonal counts
+
+🎯 **Goal.** Use a histogram to see where 50 falls among the simulated counts.
+
+Complete the base R example below. Its bin boundaries fall halfway between whole numbers, so each bar represents one count. The vertical line marks 50 fast-growing ignitions. In your QMD, you may use `ggplot2` instead. If you do, replace the base R plotting code, including `abline(v = 50)`. Use bins that make whole-number counts easy to read, label both axes and mark 50 with a vertical line.
+
+```{r wf-c-10-code}
+#| fig-alt: "Histogram of seasonal fast-growing ignition counts with a vertical line at 50."
+# ⚡ Code
+____(counts_fast_mix,
+     breaks = seq(min(counts_fast_mix) - 0.5,
+                  max(counts_fast_mix) + 0.5, by = 1),
+     xlab = "Fast-growing ignitions per season",
+     ylab = "Number of simulated seasons")
+abline(v = 50)
+```
+
+✅ **Check.** Inspect the histogram. Are the seasonal counts on the horizontal axis and the number of simulated seasons on the vertical axis? Does the line mark 50?
+
+```{r wf-c-10-check}
+# Inspect the axes, the bars for whole-number counts and the line at 50.
+```
+
+🗣 **Add Comments.** Where does 50 fall among the simulated counts? How does the amount of the distribution at or above 50 compare with the probability you estimated in Task 9?
+
+_Write your comment here._

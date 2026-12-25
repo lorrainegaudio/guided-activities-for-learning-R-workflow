@@ -54,6 +54,34 @@ Connect text searches with logical vectors, filtering, and indexing. Distinguish
 
 :::
 
+## Activities
+
+Choose any Wildfire activity. Each guide includes the files and information you need to work independently.
+
+:::: {.section-card-grid .section-nav-grid}
+
+::: {.section-card .section-nav-card}
+### [🔥 Wildfire Part A · Explore and Wrangle](../../activities/wildfire/part-a.html){.section-nav-link .no-external} {.no-anchor}
+
+How is the sampled area distributed across Idaho’s wildfire hazard categories? Use quantiles to define the categories and check what each area share represents.
+:::
+
+::: {.section-card .section-nav-card}
+### [🔥 Wildfire Part B · Probability Calculations](../../activities/wildfire/part-b.html){.section-nav-link .no-external} {.no-anchor}
+
+Under the model for a high-hazard area, how likely is a new ignition to spread at least 10 km in eight hours? Compare a probability calculation with one simulated season.
+:::
+
+::: {.section-card .section-nav-card}
+### [🔥 Wildfire Part C · Monte Carlo Simulation](../../activities/wildfire/part-c.html){.section-nav-link .no-external} {.no-anchor}
+
+If 450 ignitions occur in a season, how often might 50 or more spread at least 10 km in eight hours? Simulate many seasons and interpret the distribution of counts.
+:::
+
+::::
+
+[Browse all activities](../../activities/index.html){.no-external}
+
 ## What to focus on
 
 As you work through Thoroughness, pause to ask:

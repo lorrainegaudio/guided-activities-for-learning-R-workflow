@@ -4,6 +4,11 @@ project:
   post-render:
     - scripts/render-ai-adventure.R
   resources:
+    - "activities/wildfire/downloads/Fire-Assignment-PartA-StudentTemplate.qmd"
+    - "activities/wildfire/downloads/Fire-Assignment-PartB-StudentTemplate.qmd"
+    - "activities/wildfire/downloads/Fire-Assignment-PartC-StudentTemplate.qmd"
+    - "activities/wildfire/data/whp_raw_sample.csv"
+    - "activities/wildfire/data/Table1_WHP_bins_parameters.csv"
     - "chapters/**/downloads/*"
     - "chapters/**/downloads/**/*"
     - "chapters/**/data/*"
@@ -75,6 +80,14 @@ book:
        - chapters/07-thoroughness/ch16-ggplot2.Rmd
        - chapters/07-thoroughness/ch17-string-detect.Rmd
       
+    - part: activities/index.qmd
+      chapters:
+        - href: activities/ai-adventure/
+          text: "Human-Centered AI Adventure"
+        - activities/wildfire/part-a.Rmd
+        - activities/wildfire/part-b.Rmd
+        - activities/wildfire/part-c.Rmd
+
 format:
   html:
     theme:

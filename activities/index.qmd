@@ -1,0 +1,41 @@
+# Activities {.unnumbered}
+
+Choose a question that interests you. Each activity has its own starting point.
+
+## Human-Centered AI Adventure
+
+::: {.section-card-grid .section-nav-grid}
+::: {.section-card .section-nav-card}
+### [Human-Centered AI Adventure](ai-adventure/index.html){.section-nav-link .no-external} {.no-anchor}
+
+Whose work might depend on what you learn in an R class? Make decisions about using AI and follow the consequences for yourself and others.
+:::
+:::
+
+## Wildfire in Idaho
+
+Start with any part. Open the guide to download its student copy and find the data or model inputs you need.
+
+:::: {.section-card-grid .section-nav-grid}
+
+::: {.section-card .section-nav-card}
+### [🔥 Wildfire Part A · Explore and Wrangle](wildfire/part-a.html){.section-nav-link .no-external} {.no-anchor}
+
+How is the sampled area distributed across Idaho’s wildfire hazard categories? Use quantiles to define the categories and check what each area share represents.
+:::
+
+::: {.section-card .section-nav-card}
+### [🔥 Wildfire Part B · Probability Calculations](wildfire/part-b.html){.section-nav-link .no-external} {.no-anchor}
+
+Under the model for a high-hazard area, how likely is a new ignition to spread at least 10 km in eight hours? Compare a probability calculation with one simulated season.
+:::
+
+::: {.section-card .section-nav-card}
+### [🔥 Wildfire Part C · Monte Carlo Simulation](wildfire/part-c.html){.section-nav-link .no-external} {.no-anchor}
+
+If 450 ignitions occur in a season, how often might 50 or more spread at least 10 km in eight hours? Simulate many seasons and interpret the distribution of counts.
+:::
+
+::::
+
+[Explore Thoroughness](../chapters/07-thoroughness/thoroughness.html){.no-external}

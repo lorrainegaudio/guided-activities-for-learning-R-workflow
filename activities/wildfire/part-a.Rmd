@@ -1,0 +1,232 @@
+# 🔥 Wildfire Part A · Explore and Wrangle {.unnumbered}
+
+```{r setup, include=FALSE}
+source("_student-code.R", local = TRUE)
+show_student <- wildfire_blocks("downloads/Fire-Assignment-PartA-StudentTemplate.qmd")
+```
+
+## Overview
+
+In Part A, you will explore a sample of Idaho Wildfire Hazard Potential (WHP) data. Each row represents one sampled cell from a map. You will check the data, use quantiles to group cells by their WHP values, and summarize the sampled area in each group.
+
+**How is the area represented by the sampled cells distributed across WHP categories?**
+
+By the end of Part A, you will be able to:
+
+1. Import a CSV file and check what it contains.
+2. Use sample quantiles to set cut points and create ordered WHP categories.
+3. Calculate and explain the share of sampled area in each category.
+
+## Setting Up Your Notes
+
+::: {.callout-note title="Download the Part A student copy"}
+
+Save both files in the same folder. Open the Quarto document in RStudio and leave the CSV file as you downloaded it.
+
+- [Download the Part A student copy (.qmd)](downloads/Fire-Assignment-PartA-StudentTemplate.qmd){download="Fire-Assignment-PartA-StudentTemplate.qmd"}
+- [Download the Idaho sample (whp_raw_sample.csv)](data/whp_raw_sample.csv){download="whp_raw_sample.csv"}
+
+:::
+
+1. Replace `YOUR NAME` in the header of your student copy. Keep the other settings and the task headings.
+2. Keep this guide open beside RStudio. Complete the code in your student copy one chunk at a time.
+3. Run each completed chunk. Use the checks to decide whether the result makes sense before you move on.
+
+Each group of underscores in an R chunk marks one blank. If two blanks appear side by side, fill them separately. Run the supplied chunks too, even when they have no blanks.
+
+📦 **Packages.** Use `readr` to import the data, `dplyr` to inspect and wrangle it, and `knitr` to display the summary. If a package is missing, install it from the **Packages** pane in RStudio.
+
+🗣 **Add Comments:** Where prompted, explain what you did or what you found in one or two sentences. Write these comments outside the R code chunks.
+
+👀 **Cite:** If a person or resource helped, note what they contributed. If you get stuck, a brief note on what you tried can help you pick up where you left off.
+
+🧶 **Render your notes.** Once you have completed the code blanks, save the Quarto document and click **Render** in RStudio. Open the HTML and check that your code, output, and comments appear together.
+
+### Dataset
+
+The [U.S. Forest Service's Wildfire Hazard Potential (WHP) index](https://research.fs.usda.gov/firelab/products/dataandtools/wildfire-hazard-potential-archived-products) describes the relative potential for wildfires that may be difficult to contain. A raster is a map made up of a grid of cells. Here, each cell with data has a unitless WHP value. Higher values indicate greater hazard potential. WHP does not forecast when or where a fire will occur or measure the risk to a specific community.
+
+The map below shows the Idaho subset of the 2020 WHP raster. The national product has 270 m resolution; this Idaho GeoTIFF uses 240 m × 240 m cells in an Albers Equal Area projection. Cells with valid WHP values cover about 216,315 km² in this raster. Values range from 0 to about 64,186, with a median of about 397 and a long upper tail.
+
+You will work with `whp_raw_sample.csv`, a sample of cells with valid WHP values from this Idaho raster. Each row is a sampled cell. The map and the statistics above describe the Idaho raster; the quantiles you calculate in Task 3 describe the sample.
+
+For more context, read [Boise State's overview of research on Idaho mountain wildfires](https://www.boisestate.edu/coas/2024/12/04/boise-state-experts-provide-perspective-on-idaho-mountain-wildfires/).
+
+**Formal dataset citation**
+
+Dillon, Gregory K.; Gilbertson-Day, Julie W. 2020. Wildfire Hazard Potential for the United States (270-m), version 2020. 3rd Edition. Forest Service Research Data Archive. [https://doi.org/10.2737/RDS-2015-0047-3](https://doi.org/10.2737/RDS-2015-0047-3).
+
+Idaho subset (whp_id.tif) prepared and provided by Matt Williamson, SPASES Lab, Boise State University.
+
+```{r idaho-whp-map, echo=FALSE, out.width='672px', fig.alt='Map of Idaho outlined in red. Dark purple marks lower Wildfire Hazard Potential and yellow marks higher values.', fig.cap='Idaho Wildfire Hazard Potential (WHP), continuous index (unitless) from the USFS WHP v2020 raster, clipped to the Idaho boundary. Colors use a viridis gradient (dark purple = lower WHP; yellow = higher WHP); values span approximately 0–64,186. Raster resolution is 240 m in an Albers Equal Area projection; NoData cells are transparent. Red outline shows the TIGER/Line state boundary reprojected to the raster CRS. Idaho subset prepared by Matt Williamson (SPASES Lab, Boise State University); original dataset: Dillon & Gilbertson-Day (2020), USFS Research Data Archive (DOI: 10.2737/RDS-2015-0047-3).'}
+knitr::include_graphics("images/idaho-wildfire-hazard-potential.png")
+```
+
+## Part A
+
+Explore and wrangle the WHP sample data in the five tasks below.
+
+Run this setup chunk once at the start of each session. It makes the pipe (`%>%`) and the `dplyr` functions available for the tasks below.
+
+```{r show-wf-a-0-code, echo=FALSE, results='asis'}
+show_student("wf-a-0-code")
+```
+
+### Task 1 {#task-1}
+
+**Load and inspect the sample**
+
+🎯 Import `whp_raw_sample.csv` with `readr`. Store it as **`county_raw`** and check what it contains.
+
+```{r show-wf-a-1-code, echo=FALSE, results='asis'}
+show_student("wf-a-1-code")
+```
+
+✅ **Quick check:** Inspect the column names and types, then count the rows. Use the two supplied checks or choose your own structural checks.
+
+```{r show-wf-a-1-check, echo=FALSE, results='asis'}
+show_student("wf-a-1-check")
+```
+
+#### **Column meanings**
+
+**whp** – The Wildfire Hazard Potential value for a single sampled raster cell. This is a unitless, continuous index (higher = greater relative hazard). Values come directly from the WHP GeoTIFF.
+
+**county** – The county name (e.g., “Idaho”, “Twin Falls”) matched to the sampled cell using TIGER/Line county boundaries. Unmatched cells have missing county labels.
+
+**county_fips** – The county’s 3-digit FIPS code from TIGER/Line, stored as text to preserve leading zeros. This code is also missing for unmatched cells. *If you need to join to external datasets that use a 5-digit FIPS code, prepend Idaho's state code 16 (e.g., 049 → 16049).*
+
+**cell_area_km2** – The area represented by one sampled raster cell, in square kilometers. A 240 m × 240 m cell has an area of about 0.0576 km². Adding the values in this column gives the total area represented by the sampled cells.
+
+### Task 2 {#task-2}
+
+**Summarize the data audit**
+
+🎯 Create **`county_summary`** with the row count, the number of missing WHP values, and the minimum and maximum cell areas.
+
+Use the supplied `summarize()` call to check the following features of `county_raw`.
+
+- Total number of rows.
+- Number of missing values in `whp`.
+- Minimum and maximum values of `cell_area_km2`.
+
+```{r show-wf-a-2-code, echo=FALSE, results='asis'}
+show_student("wf-a-2-code")
+```
+
+✅ **Quick check:** Display `county_summary` and check that it has one row with the four audit values.
+
+```{r show-wf-a-2-check, echo=FALSE, results='asis'}
+show_student("wf-a-2-check")
+```
+
+🗣 **Add Comments:** What do the missing-WHP count and the range of cell areas tell you about the data you will use in the next tasks? Use your `county_summary` results.
+
+### Task 3 {#task-3}
+
+**Find the WHP quantile cut points**
+
+🎯 Use `stats::quantile()` to find eight WHP cut points in `county_raw`. Store them as **`e`**.
+
+Use the `whp` column. For `probs`, use 0, 0.25, 0.50, 0.75, 0.90, 0.95, 0.99, and 1.00. Set `na.rm = TRUE` so missing values are ignored.
+
+```{r show-wf-a-3-code, echo=FALSE, results='asis'}
+show_student("wf-a-3-code")
+```
+
+✅ **Quick check:** Print `e` and check that it contains eight values ordered from smallest to largest.
+
+```{r show-wf-a-3-check, echo=FALSE, results='asis'}
+show_student("wf-a-3-check")
+```
+
+💡 **Tip:** Each position in `e` corresponds to a percentile.
+
+- `e[1]` = minimum WHP (0th percentile)
+
+- `e[2]` = 25th percentile
+
+- `e[3]` = 50th percentile (median)
+
+- `e[4]` = 75th percentile
+
+- `e[5]` = 90th percentile
+
+- `e[6]` = 95th percentile
+
+- `e[7]` = 99th percentile
+
+- `e[8]` = maximum WHP (100th percentile)
+
+### Task 4 {#task-4}
+
+**Create ordered WHP categories**
+
+🎯 Starting from `county_raw`, create **`county_cats`** with an ordered **`Category`** column based on `whp` and the cut points in `e`.
+
+The seven categories in this activity use cut points from the sample. They are different from the five WHP classes published by the U.S. Forest Service.
+
+Use `dplyr::mutate()` and `dplyr::case_when()` to assign one label per sampled cell. Include the lower cut point in each category. Exclude the upper cut point except in the last category, which includes the maximum.
+
+✔️ In `filter()`, you used `&` to join two comparisons so both had to be true. The same kind of test works in `case_when()`. In `filter()`, the test helps decide which rows to keep. Here, it helps decide which label each cell gets.
+
+- If a row’s `whp` value is *at least* the minimum WHP AND *less than* the 25th percentile, label it "Very Low".
+
+- If `whp` is *at least* the 25th percentile AND *less than* the 50th percentile (median), label it "Low".
+
+- If `whp` is *at least* the 50th percentile AND *less than* the 75th percentile, label it "Moderate".
+
+- If `whp` is *at least* the 75th percentile AND *less than* the 90th percentile, label it "High".
+
+- If `whp` is *at least* the 90th percentile AND *less than* the 95th percentile, label it "Very High".
+
+- If `whp` is *at least* the 95th percentile AND *less than* the 99th percentile, label it "Extreme".
+
+- If `whp` is *at least* the 99th percentile AND *less than or equal to* the maximum WHP, label it "Ultra (Top 1%)".
+
+- If a value of `whp` does not fall in any of these ranges (e.g., `NA`), `Category` should be `NA`.
+
+Convert `Category` to an **ordered factor** using the category order above, from "Very Low" through "Ultra (Top 1%)".
+
+```{r show-wf-a-4-code, echo=FALSE, results='asis'}
+show_student("wf-a-4-code")
+```
+
+✅ **Quick check:** Inspect the counts by category. You can also check the structure of `Category` to confirm that it is an ordered factor.
+
+```{r show-wf-a-4-check, echo=FALSE, results='asis'}
+show_student("wf-a-4-check")
+```
+
+🗣 **Add Comments:** If a cell's WHP is exactly the 90th percentile, which category does your code assign? Explain which comparison places it there.
+
+### Task 5 {#task-5}
+
+**Summarize sampled area by category**
+
+🎯 Create **`prob_tbl`** to show the cell count, sampled area, and share of sampled area for each WHP category.
+
+✔️ In Task 2, you summarized all the sampled cells together. Here, `group_by(Category)` tells `summarize()` to work on each category separately. Notice what changes: each row of the summary now describes one category.
+
+1. Start with `county_cats` and group by `Category` using `dplyr::group_by()`.
+2. Use `summarize()` to find the total `area_km2` (sum of `cell_area_km2`) and `n_cells` (count using `n()`) for each category. Use `.groups = "drop"` so the result is ungrouped.
+3. Use `dplyr::mutate()` to create `Probability`: divide each category's `area_km2` by `sum(area_km2)`. In this table, `Probability` is the category's share of the total sampled area, expressed as a proportion from 0 to 1.
+4. Use `dplyr::select()` to keep `Category`, `Probability`, `area_km2`, and `n_cells` in that order.
+
+```{r show-wf-a-5-code, echo=FALSE, results='asis'}
+show_student("wf-a-5-code")
+```
+
+✅ **Quick check:** Inspect `prob_tbl` and check that the sampled area shares sum to about 1.
+
+```{r show-wf-a-5-check, echo=FALSE, results='asis'}
+show_student("wf-a-5-check")
+```
+
+🗣 **Add Comments:** Choose one category. What does its `Probability` value tell you, and what total area did you use as the denominator?
+
+```{r confirm-student-blocks, include=FALSE}
+show_student()
+```
+
+[All activities](../index.html){.no-external} · [Thoroughness](../../chapters/07-thoroughness/thoroughness.html){.no-external}

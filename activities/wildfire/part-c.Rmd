@@ -1,0 +1,260 @@
+# 🔥 Wildfire Part C · Monte Carlo Simulation {.unnumbered}
+
+```{r setup, include=FALSE}
+source("_student-code.R", local = TRUE)
+show_student <- wildfire_blocks("downloads/Fire-Assignment-PartC-StudentTemplate.qmd")
+```
+
+## Overview
+
+How far could a new wildfire spread in 8 hours? In Part C, you will use a model that allows ignitions to occur across seven wildfire hazard categories in Idaho. You will simulate one season, then repeat the simulation to see how the number of fast-growing ignitions varies from season to season.
+
+**Under this model, what is the probability that a season with 450 new ignitions has at least 50 that spread 10 km or more in 8 hours?**
+
+By the end of Part C, you will be able to do the following.
+
+1. Sample hazard categories and use them to draw spread distances from different lognormal models.
+2. Use `replicate()` to repeat a one-season simulation and estimate a seasonal probability.
+3. Explain what a histogram shows about variation across the simulated seasons.
+
+## Setting Up Your Notes
+
+::: {.callout-note title="Download the Part C student copy"}
+
+Open the Quarto document in RStudio. All the model inputs are in Table 1 below. The CSV is available if you want a separate copy of the table.
+
+- [Download the Part C student copy (.qmd)](downloads/Fire-Assignment-PartC-StudentTemplate.qmd){download="Fire-Assignment-PartC-StudentTemplate.qmd"}
+- [Download Table 1 (.csv, optional)](data/Table1_WHP_bins_parameters.csv){download="Table1_WHP_bins_parameters.csv"}
+
+:::
+
+1. Replace `YOUR NAME` in the header of your student copy. Keep the other settings and the task headings.
+2. Keep this guide open beside RStudio. Complete the code in your student copy one chunk at a time.
+3. Run each completed chunk. Use the checks to decide whether the result makes sense before you move on.
+
+Each group of underscores in an R chunk marks one blank. If two blanks appear side by side, fill them separately. Run the supplied chunks too, even when they have no blanks.
+
+📦 **Files and packages.** The inputs are in Table 1 below. You can complete Part C with the guide, the student copy, and functions included with R. Task 10 also offers a `ggplot2` option.
+
+🗣 **Add Comments.** Where prompted, explain what you did or found in your own words. Write these comments outside the R code chunks. If a person or resource helped, note what they contributed.
+
+🧶 **Render your notes.** Once you have completed the code blanks, save the Quarto document and click **Render** in RStudio. Open the HTML and check that your code, output, histogram, and comments appear together.
+
+## Monte Carlo simulation
+
+### Model inputs
+
+The [U.S. Forest Service Wildfire Hazard Potential (WHP) index](https://research.fs.usda.gov/firelab/products/dataandtools/wildfire-hazard-potential-archived-products) describes the relative potential for wildfire that may be difficult to contain. The seven categories in Table 1 group values using quantiles of the Idaho WHP raster. The percentages give the shares of the raster area with valid WHP values.
+
+In this model, each ignition location is independently and equally likely per unit of that area. This assumption lets you use area shares as sampling probabilities. The **Mean log** and **SD log** columns supply a model of spread distance for each category. They describe the natural log of distance in kilometers. The area shares come from the raster. The distance parameters and the number of ignitions per season are assumptions for this activity.
+
+```{r model-inputs, echo=FALSE}
+inputs <- read.csv("data/Table1_WHP_bins_parameters.csv", check.names = FALSE)
+display <- data.frame(
+  Category = inputs[["Category"]],
+  "Area share (%)" = inputs[["Probability"]],
+  "Mean log" = formatC(inputs[["Mean log"]], format = "f", digits = 3),
+  "SD log" = formatC(inputs[["SD log"]], format = "f", digits = 3),
+  check.names = FALSE
+)
+knitr::kable(
+  display, format = "html", align = c("l", "r", "r", "r"),
+  caption = "Idaho WHP area shares and supplied lognormal parameters for 8-hour spread distance."
+)
+```
+
+**WHP dataset citation.** Dillon, Gregory K. and Julie W. Gilbertson-Day. 2020. *Wildfire Hazard Potential for the United States (270-m), version 2020*. 3rd edition. Forest Service Research Data Archive. [DOI 10.2737/RDS-2015-0047-3](https://doi.org/10.2737/RDS-2015-0047-3). Idaho subset prepared and provided by Matt Williamson, SPASES Lab, Boise State University.
+
+### How the simulation works
+
+For each of the 450 ignitions in a season, draw a category using its area share. Then draw that ignition’s 8-hour straight-line spread distance from the lognormal model for its category. The distance draws are independent given the categories. Count the ignition as **fast-growing** if its distance is at least 10 km.
+
+If ignition $i$ is in category $j$, its distance $X_i$ in kilometers follows the model
+
+$$
+\log(X_i) \mid C_i = j \sim \mathcal{N}(\mu_j, \sigma_j^2),
+$$
+
+where $C_i$ is its category and $\mu_j$ and $\sigma_j$ are the **Mean log** and **SD log** for that category.
+
+Let $T$ be the number of fast-growing ignitions in **one** season. In a Monte Carlo simulation, you repeat the random draws for $S$ seasons. Use the fraction of simulated seasons with 50 or more fast-growing ignitions to estimate $P(T \geq 50)$ under this model.
+
+### Task 1. Create category labels {#task-1}
+
+🎯 **Goal.** Create a vector of the seven hazard category labels.
+
+Run the supplied `labels` vector. Its order matters. The same position in each vector must refer to the same hazard category throughout the simulation.
+
+```{r show-wf-c-1-code, echo=FALSE, results='asis'}
+show_student("wf-c-1-code")
+```
+
+✅ **Check.** Compare the seven labels with the **Category** column in Table 1, in order.
+
+```{r show-wf-c-1-check, echo=FALSE, results='asis'}
+show_student("wf-c-1-check")
+```
+
+### Task 2. Create category probabilities {#task-2}
+
+🎯 **Goal.** Turn the area shares into probabilities for sampling categories.
+
+The seven values below come from **Area share (%)** in Table 1. Complete the conversion from percentages to proportions. Keep the entries in the same order as `labels`.
+
+```{r show-wf-c-2-code, echo=FALSE, results='asis'}
+show_student("wf-c-2-code")
+```
+
+✅ **Check.** Do the sampling probabilities add up to 1?
+
+```{r show-wf-c-2-check, echo=FALSE, results='asis'}
+show_student("wf-c-2-check")
+```
+
+### Task 3. Create lognormal parameter vectors {#task-3}
+
+🎯 **Goal.** Store the two log-scale inputs for each category.
+
+Run the two supplied vectors. For each position, `meanlog` and `sdlog` describe the lognormal model for the category at that position in `labels`.
+
+```{r show-wf-c-3-code, echo=FALSE, results='asis'}
+show_student("wf-c-3-code")
+```
+
+✅ **Check.** Read across each row. Do the category and the two log-scale parameters match Table 1? Multiply the probability by 100 to compare it with **Area share (%)**.
+
+```{r show-wf-c-3-check, echo=FALSE, results='asis'}
+show_student("wf-c-3-check")
+```
+
+### Task 4. Set the simulation values {#task-4}
+
+🎯 **Goal.** Set the number of ignitions, the number of seasons, and the distance cutoff.
+
+Run the supplied values. Each season has `N` ignitions. You will simulate `S` seasons. An ignition is fast-growing if its spread distance reaches at least `k` kilometers in eight hours. Later, you will count seasons with **at least 50 fast-growing ignitions**.
+
+```{r show-wf-c-4-code, echo=FALSE, results='asis'}
+show_student("wf-c-4-code")
+```
+
+✅ **Check.** Do the values represent 450 ignitions per season, 10,000 seasons and a 10 km cutoff?
+
+```{r show-wf-c-4-check, echo=FALSE, results='asis'}
+show_student("wf-c-4-check")
+```
+
+### Task 5. Sample categories for one season {#task-5}
+
+🎯 **Goal.** Draw one category index for each ignition in a simulated season.
+
+Keep the supplied seed and complete the call that draws `N` indices from the positions in `labels`. Store them in `idx`. Use `prob` as the sampling weights. Sampling with replacement allows more than one ignition to land in the same category.
+
+```{r show-wf-c-5-code, echo=FALSE, results='asis'}
+show_student("wf-c-5-code")
+```
+
+✅ **Check.** Inspect the first few indices. Complete the table call to count how often each sampled category appears.
+
+```{r show-wf-c-5-check, echo=FALSE, results='asis'}
+show_student("wf-c-5-check")
+```
+
+The sample has `N` indices. Their frequencies can differ from the area shares because each season is a new set of draws.
+
+### Task 6. Draw distances for one season {#task-6}
+
+🎯 **Goal.** Draw a spread distance for each ignition using its category’s lognormal model.
+
+Use `rlnorm()` to draw `N` distances in kilometers. For each ignition, use its category index to select the corresponding entry of `meanlog` and `sdlog`. Store the distances in `d`.
+
+```{r show-wf-c-6-code, echo=FALSE, results='asis'}
+show_student("wf-c-6-code")
+```
+
+✅ **Check.** Inspect the first few distances and the summary.
+
+```{r show-wf-c-6-check, echo=FALSE, results='asis'}
+show_student("wf-c-6-check")
+```
+
+🗣 **Add Comments.** Look at the first index in `idx`. Which category did it select, and which two values did `rlnorm()` use for that ignition?
+
+### Task 7. Count fast-growing ignitions in one season {#task-7}
+
+🎯 **Goal.** Count the simulated distances that reach the fast-growing cutoff.
+
+Compare each distance in `d` with `k`. Save the resulting `TRUE` and `FALSE` values in `fast_flags_one`. Use `sum()` to count the `TRUE` values and store the result in `fast_count_one`.
+
+```{r show-wf-c-7-code, echo=FALSE, results='asis'}
+show_student("wf-c-7-code")
+```
+
+✅ **Check.** Is the count between 0 and `N`? The second line gives the optional proportion.
+
+```{r show-wf-c-7-check, echo=FALSE, results='asis'}
+show_student("wf-c-7-check")
+```
+
+### Task 8. Bundle the one-season simulation {#task-8}
+
+🎯 **Goal.** Group the one-season steps into a block that returns one count.
+
+Inside `{ }`, sample a fresh set of category indices, draw their distances, and count the distances that reach `k`. Use `idx_block` and `d_block` to keep the earlier draws available. R returns the value of the last expression in braces, so make the count the last expression. Store the new count in `fast_count_one`.
+
+```{r show-wf-c-8-code, echo=FALSE, results='asis'}
+show_student("wf-c-8-code")
+```
+
+✅ **Check.** Did the block return a single count between 0 and `N`?
+
+```{r show-wf-c-8-check, echo=FALSE, results='asis'}
+show_student("wf-c-8-check")
+```
+
+The count may differ from Task 7 because this block draws a new season.
+
+🗣 **Add Comments.** What does the block return, and why is that the value you need when you repeat the simulation?
+
+### Task 9. Simulate many seasons {#task-9}
+
+🎯 **Goal.** Estimate the average seasonal count and the chance of reaching 50 fast-growing ignitions.
+
+Set the seed just before `replicate()`. Repeat the entire one-season simulation from Task 8 so each season draws its own categories and distances. Some parts of the code are already supplied here. Complete the remaining blanks and store the seasonal counts in `counts_fast_mix`.
+
+Use the mean of the counts to estimate the expected number of fast-growing ignitions per season. Then find the fraction of counts that are at least 50 to estimate the probability that a modeled season reaches that threshold.
+
+```{r show-wf-c-9-code, echo=FALSE, results='asis'}
+show_student("wf-c-9-code")
+```
+
+✅ **Check.** Does `counts_fast_mix` contain `S` counts between 0 and `N`? Find the mean count and complete the last line to estimate the fraction of seasons with at least 50 fast-growing ignitions.
+
+```{r show-wf-c-9-check, echo=FALSE, results='asis'}
+show_student("wf-c-9-check")
+```
+
+🗣 **Add Comments.** In one or two sentences, explain what the estimated mean and probability tell you about a season under this model.
+
+### Task 10. Plot the seasonal counts {#task-10}
+
+🎯 **Goal.** Use a histogram to see where 50 falls among the simulated counts.
+
+Complete the base R example below. Its bin boundaries fall halfway between whole numbers, so each bar represents one count. The vertical line marks 50 fast-growing ignitions. In your QMD, you may use `ggplot2` instead. If you do, replace the base R plotting code, including `abline(v = 50)`. Use bins that make whole-number counts easy to read, label both axes and mark 50 with a vertical line.
+
+```{r show-wf-c-10-code, echo=FALSE, results='asis'}
+show_student("wf-c-10-code")
+```
+
+✅ **Check.** Inspect the histogram. Are the seasonal counts on the horizontal axis and the number of simulated seasons on the vertical axis? Does the line mark 50?
+
+```{r show-wf-c-10-check, echo=FALSE, results='asis'}
+show_student("wf-c-10-check")
+```
+
+🗣 **Add Comments.** Where does 50 fall among the simulated counts? How does the amount of the distribution at or above 50 compare with the probability you estimated in Task 9?
+
+```{r confirm-student-blocks, include=FALSE}
+show_student()
+```
+
+[All activities](../index.html){.no-external} · [Thoroughness](../../chapters/07-thoroughness/thoroughness.html){.no-external}

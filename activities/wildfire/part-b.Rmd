@@ -1,0 +1,342 @@
+# 🔥 Wildfire Part B · Probability Calculations {.unnumbered}
+
+```{r setup, include=FALSE}
+source("_student-code.R", local = TRUE)
+show_student <- wildfire_blocks("downloads/Fire-Assignment-PartB-StudentTemplate.qmd")
+```
+
+## Overview
+
+In Part B, you will use a supplied lognormal model for the 8-hour straight-line spread distance of a new ignition in a High-hazard area. You will calculate probabilities, compare density heights, and simulate one season of ignitions under that model.
+
+**Under this model, how likely is an ignition in a High-hazard area to spread at least 10 km in 8 hours?**
+
+By the end of Part B, you will be able to:
+
+1. Use `plnorm()`, `qlnorm()`, and `dlnorm()` to answer different questions about the same model.
+2. Use `rlnorm()` to simulate distances and count how many reach a threshold.
+3. Explain what a histogram and a simulated count show about one modeled season.
+
+## Setting Up Your Notes
+
+::: {.callout-note title="Download the Part B student copy"}
+
+Open the Quarto document in RStudio. All the model inputs are in Table 1 below. The CSV is available if you want a separate copy of the table.
+
+- [Download the Part B student copy (.qmd)](downloads/Fire-Assignment-PartB-StudentTemplate.qmd){download="Fire-Assignment-PartB-StudentTemplate.qmd"}
+- [Download Table 1 (.csv, optional)](data/Table1_WHP_bins_parameters.csv){download="Table1_WHP_bins_parameters.csv"}
+
+:::
+
+1. Replace `YOUR NAME` in the header of your student copy. Keep the other settings and the task headings.
+2. Keep this guide open beside RStudio. Complete the code in your student copy one chunk at a time.
+3. Run each completed chunk. Use the checks to decide whether the result makes sense before you move on.
+
+Each group of underscores in an R chunk marks one blank. If two blanks appear side by side, fill them separately. Run the supplied chunks too, even when they have no blanks.
+
+📦 **Files and packages.** Part B uses the model values in Table 1 and functions included with R. You do not need a dataset, extra R packages, or work from another Wildfire part.
+
+🗣 **Add Comments:** Where prompted, explain what you did or found in one or two sentences. Write these comments outside the R code chunks. If a person or resource helped, note what they contributed.
+
+🧶 **Render your notes.** Once you have completed the code blanks, save the Quarto document and click **Render** in RStudio. Open the HTML and check that your code, output, histogram, and comments appear together.
+
+## Part B
+
+### Model inputs
+
+The [U.S. Forest Service Wildfire Hazard Potential (WHP) index](https://research.fs.usda.gov/firelab/products/dataandtools/wildfire-hazard-potential-archived-products) describes the relative potential for wildfire that may be difficult to contain. The seven categories in Table 1 are based on quantiles of the Idaho WHP raster. The area shares describe the valid area in that raster. They do not measure where ignitions occur.
+
+The distance models are supplied assumptions for this activity. The raster does not contain measured spread distances. Part B uses only the lognormal model for ignitions in the **High** category.
+
+```{r model-inputs, echo=FALSE}
+inputs <- read.csv("data/Table1_WHP_bins_parameters.csv", check.names = FALSE)
+display <- data.frame(
+  Category = inputs[["Category"]],
+  "Area share (%)" = inputs[["Probability"]],
+  "Mean (km)" = formatC(inputs[["Normal mean (km)"]], format = "f", digits = 1),
+  "SD (km)" = formatC(inputs[["Normal SD (km)"]], format = "f", digits = 1),
+  "Mean log" = formatC(inputs[["Mean log"]], format = "f", digits = 3),
+  "SD log" = formatC(inputs[["SD log"]], format = "f", digits = 3),
+  check.names = FALSE
+)
+knitr::kable(display, format = "html", align = c("l", rep("r", 5)),
+             caption = "Idaho WHP area shares and supplied parameters for 8-hour spread distance.")
+```
+
+
+For all tasks, use the **High** row of Table 1: **Mean log = 1.907** and **SD log = 0.280**. Use these values for `meanlog` and `sdlog` in R.
+
+**WHP dataset citation:** Dillon, Gregory K.; Gilbertson-Day, Julie W. 2020. *Wildfire Hazard Potential for the United States (270-m), version 2020.* 3rd Edition. Forest Service Research Data Archive. [DOI: 10.2737/RDS-2015-0047-3](https://doi.org/10.2737/RDS-2015-0047-3). Idaho subset prepared and provided by Matt Williamson, SPASES Lab, Boise State University.
+
+### How the lognormal model works
+
+Let $X$ be the 8-hour straight-line spread distance in kilometers for a new ignition in a High-hazard area. The lognormal model allows positive distances and assumes that the natural logarithm of distance is normally distributed. The **Mean log** and **SD log** columns describe that log scale. The **Mean (km)** and **SD (km)** columns give approximate model summaries in kilometers. Use the log-scale columns as inputs to the R functions.
+
+- `plnorm()` gives a probability below or above a distance.
+- `qlnorm()` gives a distance cutoff for a chosen probability.
+- `dlnorm()` gives the height of the density curve at a distance. Probabilities come from areas under the curve over intervals.
+- `rlnorm()` generates possible distances from the model.
+
+For help with the arguments, type `?Lognormal` in the R console. See also the [R documentation for the lognormal distribution](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Lognormal.html).
+
+The figure illustrates the original scale and the log scale using a separate example. Its parameters differ from the High values you use in the tasks.
+
+```{r lognormal-illustration, echo=FALSE, fig.width=9, fig.height=6, out.width='100%', fig.alt='Two histograms of the same simulated values. The original distances have a long right tail; the log-transformed values form a roughly symmetric bell shape. Shading in the left panel shows the area below the 80th percentile.', fig.cap='A lognormal example before and after taking natural logs. The shaded area is the probability below the 80th percentile. This figure uses illustrative parameters, not the High model inputs.'}
+# Parameters
+meanlog <- 1.5
+sdlog   <- 0.6
+p_cut   <- 0.80   # chosen percentile
+
+# Simulate data
+set.seed(15)
+x <- rlnorm(3000, meanlog = meanlog, sdlog = sdlog)
+log_x <- log(x)
+
+# Percentile on original scale
+x_p <- qlnorm(p_cut, meanlog = meanlog, sdlog = sdlog)
+
+# Grids for smooth curves
+x_max   <- qlnorm(0.995, meanlog, sdlog)
+x_grid  <- seq(0.001, x_max, length.out = 1000)
+y_grid  <- dlnorm(x_grid, meanlog, sdlog)
+
+x_shade <- seq(0.001, x_p, length.out = 500)
+y_shade <- dlnorm(x_shade, meanlog, sdlog)
+
+# Layout: two plots on top, one caption strip below
+layout(matrix(c(1, 2, 3, 3), nrow = 2, byrow = TRUE),
+       heights = c(4, 1.15))
+
+par(oma = c(0, 0, 2.2, 0),
+    mgp = c(2.4, 0.8, 0),
+    tcl = -0.3,
+    cex.main = 1.05)
+
+# -------------------------
+# Panel 1: Lognormal distribution
+# -------------------------
+par(mar = c(4.2, 4.2, 2.8, 1.2))
+
+hist(x,
+     breaks = 28,
+     probability = TRUE,
+     xlim = c(0, x_max),
+     col = "gray88",
+     border = "white",
+     main = "Lognormal distribution",
+     xlab = "Original scale (X > 0)",
+     ylab = "Density")
+
+# Shaded probability area
+polygon(c(0, x_shade, x_p),
+        c(0, y_shade, 0),
+        col = adjustcolor("goldenrod1", alpha.f = 0.45),
+        border = NA)
+
+# Re-draw histogram lightly so bars remain visible
+hist(x,
+     breaks = 28,
+     probability = TRUE,
+     xlim = c(0, x_max),
+     col = adjustcolor("lightblue3", alpha.f = 0.35),
+     border = "white",
+     add = TRUE)
+
+# Density curve and percentile line
+lines(x_grid, y_grid, col = "navy", lwd = 2)
+abline(v = x_p, col = "firebrick", lwd = 2, lty = 2)
+
+# Small percentile label only
+usr1 <- par("usr")
+text(x_p, usr1[4] * 0.93,
+     labels = paste0(round(100 * p_cut), "th percentile"),
+     pos = 4, cex = 0.82, col = "firebrick")
+
+# -------------------------
+# Panel 2: After taking logs
+# -------------------------
+par(mar = c(4.2, 4.2, 2.8, 1.2))
+
+hist(log_x,
+     breaks = 28,
+     probability = TRUE,
+     col = "gray82",
+     border = "white",
+     main = "After taking logs",
+     xlab = "log(X)",
+     ylab = "Density")
+
+curve(dnorm(x, mean = meanlog, sd = sdlog),
+      add = TRUE, col = "darkgreen", lwd = 2)
+
+# -------------------------
+# Panel 3: Caption / key strip
+# -------------------------
+par(mar = c(0.4, 1, 0.2, 1))
+plot.new()
+plot.window(xlim = c(0, 1), ylim = c(0, 1))
+box(col = "gray85")
+
+# Row 1
+rect(0.04, 0.63, 0.08, 0.78,
+     col = adjustcolor("lightblue3", alpha.f = 0.35), border = NA)
+text(0.10, 0.705, "Bars show the distribution of X",
+     adj = 0, cex = 0.9)
+
+segments(0.39, 0.705, 0.45, 0.705, col = "navy", lwd = 2)
+text(0.47, 0.705, "Height of the curve = concentration (density)",
+     adj = 0, cex = 0.9)
+
+# Row 2
+rect(0.04, 0.20, 0.08, 0.35,
+     col = adjustcolor("goldenrod1", alpha.f = 0.45), border = NA)
+text(0.10, 0.275,
+     labels = paste0("Shaded area = probability = P(X <= percentile) = ", p_cut),
+     adj = 0, cex = 0.9)
+
+segments(0.58, 0.275, 0.64, 0.275, col = "firebrick", lwd = 2, lty = 2)
+text(0.66, 0.275,
+     labels = paste0("Percentile = x-value where area reaches ", p_cut),
+     adj = 0, cex = 0.9)
+
+mtext("A lognormal variable is positive, and its logarithm is normal",
+      outer = TRUE, line = 0.5, cex = 1.05)
+```
+
+#### Optional: the math behind the four tasks
+
+For a continuous distance with density $f$ and cumulative distribution function $F$, the probability of an interval is
+
+$$P(a \leq X \leq b) = \int_a^b f(x)\,dx.$$
+
+The right-tail probability in Task 1 is $P(X \geq 10) = 1 - F(10)$. The 95th percentile $q_{0.95}$ in Task 2 satisfies $F(q_{0.95}) = 0.95$. The values in Task 3, $f(3)$ and $f(10)$, are curve heights, in units of inverse kilometers.
+
+For Task 4, imagine repeating the same model for many seasons of 450 ignitions each. The expected count per season is $450 \times P(X \geq 10)$. One simulated season gives one count, which can differ from that average.
+
+### Task 1 {#task-1}
+
+**Find a right-tail probability**
+
+🎯 Use `plnorm()` to find the probability of at least 10 km of spread in 8 hours under the High model. Store the result as **`p_high_exact`**.
+
+Use the High row of Table 1. With `lower.tail = FALSE`, `plnorm()` returns the probability of a value greater than the cutoff. The chance of exactly 10 km is zero in this continuous model, so the same calculation answers the question about 10 km or more.
+
+```{r show-wf-b-1-code, echo=FALSE, results='asis'}
+show_student("wf-b-1-code")
+```
+
+✅ **Quick check:** Display `p_high_exact` as a proportion and convert it to a percentage.
+
+```{r show-wf-b-1-check, echo=FALSE, results='asis'}
+show_student("wf-b-1-check")
+```
+
+🗣 **Add Comments:** Give your probability as a decimal and a percentage. What event does it describe under the High model?
+
+### Task 2 {#task-2}
+
+**Find the 95th percentile distance**
+
+🎯 Use `qlnorm()` to find the 95th percentile distance in kilometers under the High model. Store the result as **`q95_high`**.
+
+Use `p = 0.95` and the same High model parameters. The result is a distance cutoff, not a probability.
+
+```{r show-wf-b-2-code, echo=FALSE, results='asis'}
+show_student("wf-b-2-code")
+```
+
+✅ **Quick check:** Display `q95_high`. Check that you have a positive distance in kilometers.
+
+```{r show-wf-b-2-check, echo=FALSE, results='asis'}
+show_student("wf-b-2-check")
+```
+
+🗣 **Add Comments:** Report the cutoff in kilometers. What does it mean for the proportion of modeled distances at or below the cutoff and above it?
+
+### Task 3 {#task-3}
+
+**Compare two density heights**
+
+🎯 Use `dlnorm()` to find the density at 3 km and 10 km under the High model. Store the results as **`d_3`** and **`d_10`**.
+
+A density is a curve height, not the probability of an exact distance. Comparing the heights tells you where the model is more concentrated over sufficiently small intervals of the same width.
+
+```{r show-wf-b-3-code, echo=FALSE, results='asis'}
+show_student("wf-b-3-code")
+```
+
+✅ **Quick check:** Display `d_3` and `d_10` and compare their heights.
+
+```{r show-wf-b-3-check, echo=FALSE, results='asis'}
+show_student("wf-b-3-check")
+```
+
+🗣 **Add Comments:** Which density is higher? What does that suggest about two small intervals of the same width around 3 km and 10 km?
+
+### Task 4 {#task-4}
+
+**Simulate one season**
+
+🎯 Simulate 450 independent 8-hour distances under the High model. Use the same simulated distances to count fast-growing ignitions and make a histogram.
+
+Each draw represents one ignition in the simulated season. Treat **10 km or more in 8 hours** as the cutoff for calling an ignition fast-growing in this activity.
+
+#### Task 4.1 {#task-4-1}
+
+**Generate and inspect the distances**
+
+🎯 Use `set.seed(2025)`, then use `rlnorm()` with the High model inputs. Store the 450 distances as **`High_Lognorm`**.
+
+Set the seed before the simulation so you can reproduce the result. Use the High row of Table 1.
+
+```{r show-wf-b-4-1-code, echo=FALSE, results='asis'}
+show_student("wf-b-4-1-code")
+```
+
+✅ **Quick check:** Use the summary to inspect the center and range. Confirm that the vector has 450 distances.
+
+```{r show-wf-b-4-1-check, echo=FALSE, results='asis'}
+show_student("wf-b-4-1-check")
+```
+
+#### Task 4.2 {#task-4-2}
+
+**Count fast-growing ignitions**
+
+🎯 Use `sum()` to count the distances in `High_Lognorm` that are **10 km or more**. Store the count as **`fast_growing_count`**.
+
+Make a logical comparison to mark the distances that meet the cutoff. When you use `sum()` on those results, each `TRUE` contributes one to the count.
+
+```{r show-wf-b-4-2-code, echo=FALSE, results='asis'}
+show_student("wf-b-4-2-code")
+```
+
+✅ **Quick check:** Display `fast_growing_count`. It should be a whole number from 0 to 450.
+
+```{r show-wf-b-4-2-check, echo=FALSE, results='asis'}
+show_student("wf-b-4-2-check")
+```
+
+🗣 **Add Comments:** How many of the 450 ignitions were fast-growing in this simulated season? Explain why another simulation with a different seed could give a different count.
+
+#### Task 4.3 {#task-4-3}
+
+**Make a histogram of simulated distances**
+
+🎯 Use `hist()` to plot `High_Lognorm`. The axis labels are supplied. Inspect the default bins. You may adjust the bin setting in your QMD if another choice makes the shape easier to see.
+
+Use the vector from Task 4.1. There is no need to simulate another set of distances.
+
+```{r show-wf-b-4-3-code, echo=FALSE, results='asis'}
+show_student("wf-b-4-3-code")
+```
+
+✅ **Quick check:** Inspect the plotted range and shape. Compare the plot with your numeric summary from Task 4.1.
+
+🗣 **Add Comments:** Describe the shape of your histogram. How does it add to what you saw in the numeric summary?
+
+```{r confirm-student-blocks, include=FALSE}
+show_student()
+```
+
+[All activities](../index.html){.no-external} · [Thoroughness](../../chapters/07-thoroughness/thoroughness.html){.no-external}
