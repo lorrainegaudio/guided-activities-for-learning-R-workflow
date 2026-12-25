@@ -1,0 +1,51 @@
+---
+toc: false
+anchor-sections: false
+---
+
+# 📖 Review Quest {.unnumbered}
+
+```{r quest-assets, echo=FALSE, results='asis'}
+# Bundle the editable bank and interface into this page, including for local use.
+source("_build.R", local = TRUE)
+quest_assets()
+```
+
+```{=html}
+<div id="rq" data-view="intro">
+  <noscript>Turn on JavaScript in your browser to play Review Quest.</noscript>
+  <div class="rq-banner">
+    <div id="rq-intro">
+      <p class="rq-kicker">Chapters 1–8 <span aria-hidden="true">·</span> <span id="rq-size"></span></p>
+      <p>Read each scenario and choose the R term that best describes it. Use the feedback to check your understanding and decide what to review before the Review Quiz.</p>
+      <button id="rq-start" class="rq-primary" type="button" disabled>Start Review Quest <span aria-hidden="true">→</span></button>
+    </div>
+    <div id="rq-progress" hidden>
+      <div class="rq-stats"><h2 id="rq-heading" tabindex="-1"></h2><span id="rq-total"></span></div>
+      <progress id="rq-meter" aria-label="Topics marked Strong"></progress>
+    </div>
+```
+
+{{< include _trail.qmd >}}
+
+```{=html}
+  </div>
+  <div id="rq-overview">
+    <h2>Your first pass</h2>
+    <p>Try answering the questions in order before you go back. Notice which terms you recognize right away and which ones you need to think through.</p>
+    <p>Each correct answer earns a topic badge, even on a retry. Your readiness bar counts each badge once. It helps you plan your review and doesn’t affect your grade.</p>
+    <p>When you finish, use your topic map to write your independent DEAL reflection. Copy your reflection before you leave. This page doesn’t save or submit your work.</p>
+  </div>
+```
+
+{{< include _play.qmd >}}
+
+{{< include _reflection.qmd >}}
+
+```{=html}
+  <nav class="rq-return" aria-label="Return to the book">
+    <a href="../../chapters/04-autonomy/autonomy.html" class="no-external">Return to Autonomy</a>
+    <a href="../index.html" class="no-external">Browse all activities</a>
+  </nav>
+</div>
+```

@@ -1,0 +1,106 @@
+/* Game controls stay scoped to this activity. Prose inherits the book typography. */
+#rq {
+  --ink:#142f50; --navy:#003795; --ember:#ad3908; --line:#becfdf;
+  --sky:#f1f7fc; --green:#116449; --ui:Arial,Helvetica,sans-serif;
+  color:var(--ink); container-type:inline-size; line-height:1.48;
+}
+#rq [hidden] {display:none!important}
+#rq :is(button,h2,h3,label,.rq-kicker,.rq-key,.rq-note,#rq-total,#rq-badges,.rq-return) {font-family:var(--ui)}
+#rq h2,#rq h3 {border:0; padding:0; margin:1.3rem 0 .5rem; color:var(--ink); letter-spacing:-.015em}
+#rq h2 {font-size:1.32rem}
+#rq h3 {font-size:1.09rem}
+#rq p {margin:0 0 .84rem}
+#rq button {
+  color:var(--navy); font-size:.89rem; font-weight:650; line-height:1.25; background:#fff;
+  border:1px solid var(--line); border-radius:.55rem; min-height:44px; padding:.6rem .9rem;
+  cursor:pointer; transition:background .15s,border-color .15s,box-shadow .15s; touch-action:manipulation;
+}
+#rq button:disabled {cursor:default}
+#rq button:enabled:hover {background:#eaf2fd; border-color:#3568ad; box-shadow:0 2px 5px #193d6720}
+#rq button.rq-primary {background:var(--navy); color:#fff; border-color:var(--navy)}
+#rq button.rq-primary:hover {background:#082b69}
+#rq :focus-visible {outline:3px solid #bf480e; outline-offset:3px}
+#rq :is(button,textarea,[tabindex]) {scroll-margin:5rem 0 1.3rem}
+#rq .rq-banner {
+  display:grid; grid-template-columns:56% 44%; background:var(--sky); isolation:isolate;
+  overflow:hidden; border-radius:.9rem; border:1px solid #c8dce9; align-items:stretch;
+}
+#rq .rq-art {position:relative; overflow:hidden; pointer-events:none; z-index:-1}
+#rq .rq-art svg {height:100%; width:100%; position:absolute; inset:0}
+#rq .rq-art::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--sky),transparent 22%)}
+#rq-intro {align-self:center; padding:clamp(1rem,3.8cqw,2.2rem) .3rem clamp(1rem,3.8cqw,2.2rem) clamp(1rem,4cqw,2.2rem)}
+#rq-intro p:not(.rq-kicker) {font-size:1.07rem; line-height:1.42}
+#rq .rq-kicker {color:#8c310b; text-transform:uppercase; font-size:.74rem; font-weight:700; letter-spacing:.085em}
+#rq-start span {margin-left:.45rem}
+#rq-overview {max-width:72ch}
+#rq[data-view]:not([data-view="intro"]) .rq-banner {grid-template-columns:1fr min(26%,9rem);border-radius:.7rem}
+#rq-progress {padding:.9rem 1rem 1rem; scroll-margin-top:5rem; align-self:center}
+#rq .rq-stats {display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.2rem .5rem}
+#rq #rq-heading {margin:0; font-size:1.2rem}
+#rq-total {font-size:.83rem; font-weight:700; color:var(--green)}
+#rq-meter {width:100%; display:block; height:.55rem; margin-top:.55rem; appearance:none; border:0; border-radius:1rem;background:#d4dfe9;overflow:hidden;accent-color:var(--green)}
+#rq-meter::-webkit-progress-bar {background:#d4dfe9}
+#rq-meter::-webkit-progress-value {background:var(--green);border-radius:1rem}
+#rq-meter::-moz-progress-bar {background:var(--green)}
+#rq .rq-scenario {padding:1.25rem 0 1rem}
+#rq-story {font-size:1.12rem}
+#rq #rq-prompt {margin:.65rem 0 0; line-height:1.4}
+#rq code {color:#173a6e; padding:.09em .22em; background:#eef3f9; border-radius:.25em; white-space:pre-wrap; overflow-wrap:anywhere; font-size:.85em}
+#rq pre {margin:.85rem 0; padding:.7rem 1rem; background:#eef3f9; border-left:.22rem solid #4571b2; border-radius:.3rem}
+#rq pre code {padding:0; font-size:.9rem}
+#rq-options {display:grid; grid-template-columns:1fr 1fr; gap:.65rem}
+#rq-options button {display:flex; align-items:center; padding:.78rem; gap:.75rem; text-align:left; font-size:.95rem; color:var(--ink); overflow-wrap:anywhere}
+#rq-options button b {width:1.84rem; height:1.84rem; flex:none; display:grid; place-items:center; background:#e9f1fb; color:var(--navy); border-radius:50%; font-size:.84rem}
+#rq-options button strong {margin-left:auto; font-size:1.25rem}
+#rq-options button:disabled:not([class]) {color:#536378; background:#fafbfd}
+#rq .rq-strong {color:#0b5a40; background:#edf9f3; border-color:#80bda8}
+#rq .rq-review {color:#883508; background:#fff4e7; border-color:#e5af73}
+#rq-options .rq-strong b {background:var(--green);color:#fff}
+#rq-options .rq-review b {background:var(--ember);color:#fff}
+#rq-feedback,#rq-navigation,#rq-confirm,#rq-manual {padding:1rem; margin-top:1rem; border-radius:.55rem}
+#rq-feedback {border-left:.25rem solid currentColor}
+#rq #rq-feedback h3 {margin:0 0 .25rem; color:inherit}
+#rq #rq-feedback p {margin:0}
+#rq .rq-actions,#rq .rq-tools,#rq .rq-return,#rq .rq-key,#rq-badges {display:flex; flex-wrap:wrap; align-items:center; gap:.6rem}
+#rq .rq-actions {margin:1rem 0 .55rem}
+#rq-back:disabled {color:#657384; background:#f3f6fa; border-color:#dae3eb}
+#rq-forward {margin-left:auto}
+#rq .rq-tools,#rq .rq-return {border-top:1px solid #d8e1ec; justify-content:space-between; padding-top:.55rem; gap:.15rem .4rem}
+#rq .rq-tools button {text-decoration:underline; text-underline-offset:3px; background:none; padding:.2rem; border:0; font-size:.82rem}
+#rq-navigation,#rq-confirm,#rq-manual {background:var(--sky)}
+#rq #rq-navigation h3:first-child {margin-top:0}
+#rq .rq-key,#rq .rq-note {font-size:.82rem}
+#rq-map,#rq-topics {display:grid; gap:.48rem; margin:.75rem 0}
+#rq-map {grid-template-columns:repeat(auto-fit,minmax(3.1rem,1fr))}
+#rq-map button {padding:.45rem .1rem}
+#rq-map small {margin-left:.28rem}
+#rq-map [aria-current] {box-shadow:0 0 0 2px #003795}
+#rq-badges span {border:1px solid #e1c77a; border-radius:2rem; font-size:.8rem; background:#fff8d9; color:#67470c; padding:.28rem .62rem}
+#rq #rq-status {margin:1rem 0}
+#rq-topics {grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr))}
+#rq-topics button {text-align:left; display:grid; gap:.22rem; padding:.72rem .8rem}
+#rq-topics small {font-size:.72rem; font-weight:500}
+#rq-reflection {border-top:1px solid var(--line); margin-top:1.75rem}
+#rq label {display:block;font-weight:700;color:var(--navy); margin:1.25rem 0 .4rem}
+#rq textarea {font:inherit; color:var(--ink); background:#fff; resize:vertical; padding:.65rem .85rem; width:100%;border:1px solid #788ba2;border-radius:.5rem}
+#rq-message:not(:empty) {padding:.8rem; border-left:4px solid var(--navy); background:var(--sky)}
+#rq .rq-return {margin-top:1.6rem; font-size:.86rem; padding-top:1rem}
+#rq .rq-return a {color:var(--navy); text-decoration:underline; text-underline-offset:3px}
+@container (max-width: 600px) {
+  #rq[data-view="intro"] .rq-banner {grid-template-columns:1fr}
+  #rq[data-view="intro"] .rq-art {grid-row:1; height:clamp(145px,41cqw,196px)}
+  #rq[data-view="intro"] .rq-art::after {background:linear-gradient(0deg,var(--sky),transparent 16%)}
+  #rq-intro {padding:.8rem 1rem 1.2rem}
+  #rq-intro p:not(.rq-kicker) {font-size:1rem}
+  #rq-progress {padding:.8rem}
+  #rq #rq-heading {font-size:1.04rem}
+  #rq-options {grid-template-columns:1fr; gap:.45rem}
+  #rq-options button {padding:.55rem .72rem}
+  #rq .rq-actions button {padding:.55rem .6rem; font-size:.82rem}
+  #rq .rq-actions {gap:.4rem}
+  #rq .rq-tools button {font-size:.76rem}
+  #rq-topics {grid-template-columns:1fr 1fr}
+  #rq-topics button {padding:.62rem; font-size:.83rem;overflow-wrap:anywhere}
+}
+#rq textarea[aria-invalid="true"] {border:2px solid var(--ember)}
+#rq[data-view]:not([data-view="intro"]) .rq-art {min-height:5rem}

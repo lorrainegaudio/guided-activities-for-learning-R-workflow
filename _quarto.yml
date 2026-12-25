@@ -4,6 +4,7 @@ project:
   post-render:
     - scripts/render-ai-adventure.R
   resources:
+    - "activities/vector-madlib/downloads/vector-madlib-student.Rmd"
     - "activities/wildfire/downloads/Fire-Assignment-PartA-StudentTemplate.qmd"
     - "activities/wildfire/downloads/Fire-Assignment-PartB-StudentTemplate.qmd"
     - "activities/wildfire/downloads/Fire-Assignment-PartC-StudentTemplate.qmd"
@@ -82,8 +83,12 @@ book:
       
     - part: activities/index.qmd
       chapters:
+        # The game builds separately. The post-render script adds index.html to this route.
         - href: activities/ai-adventure/
-          text: "Human-Centered AI Adventure"
+          text: "🧘 Human-Centered AI Adventure"
+        - activities/vector-madlib/index.Rmd
+        - activities/term-in-context/index.qmd
+        - activities/data-understanding-notebook/index.Rmd
         - activities/wildfire/part-a.Rmd
         - activities/wildfire/part-b.Rmd
         - activities/wildfire/part-c.Rmd

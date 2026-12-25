@@ -1,0 +1,43 @@
+```{=html}
+<section id="rq-play" aria-labelledby="rq-heading" hidden>
+  <div class="rq-scenario">
+    <p id="rq-story"></p>
+    <pre id="rq-sample" hidden><code></code></pre>
+    <h3 id="rq-prompt"></h3>
+  </div>
+  <div id="rq-options" role="group" aria-labelledby="rq-prompt"></div>
+  <section id="rq-feedback" tabindex="-1" aria-label="Answer feedback" hidden>
+    <h3 id="rq-result"></h3>
+    <p id="rq-explanation"></p>
+  </section>
+  <div class="rq-actions">
+    <button type="button" id="rq-back">Back</button>
+    <button type="button" id="rq-retry" hidden>Try again</button>
+    <button type="button" class="rq-primary" id="rq-forward">Next</button>
+  </div>
+  <div class="rq-tools">
+    <button type="button" id="rq-open-map" aria-controls="rq-navigation" aria-expanded="false">Question map &amp; badges</button>
+    <button type="button" id="rq-summary">View summary</button>
+  </div>
+  <div id="rq-navigation" hidden>
+    <h3>Question map</h3>
+    <p class="rq-note">Select a number to revisit a question.</p>
+    <div class="rq-key">
+      <span><b>✓</b> Strong</span><span><b>↻</b> Needs review</span><span>○ Unanswered</span>
+    </div>
+    <div id="rq-map"></div>
+    <h3>Topic badges</h3>
+    <div id="rq-badges"></div>
+  </div>
+</section>
+<section id="rq-final" aria-labelledby="rq-heading" hidden>
+  <p id="rq-status"></p>
+  <div class="rq-actions">
+    <button type="button" id="rq-return">Return to questions</button>
+    <button type="button" id="rq-write" class="rq-primary">Go to reflection ↓</button>
+  </div>
+  <h2>Topic status map</h2>
+  <p>Choose a topic to revisit its question. Topics you haven’t tried yet count toward <strong>Needs review</strong>.</p>
+  <div id="rq-topics"></div>
+</section>
+```

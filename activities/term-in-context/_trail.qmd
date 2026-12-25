@@ -1,0 +1,66 @@
+```{=html}
+    <div class="rq-art" aria-hidden="true">
+      <svg viewBox="0 0 420 340" preserveAspectRatio="xMidYMid slice" width="420" height="340" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="rq-sky" x1="0" x2="0" y1="0" y2="1">
+            <stop stop-color="#c2e3f6"/><stop offset=".55" stop-color="#fff2d1"/><stop offset="1" stop-color="#ffda98"/>
+          </linearGradient>
+          <linearGradient id="rq-ridge" x1="0" x2=".6" y1="0" y2="1">
+            <stop stop-color="#94bbd0"/><stop offset="1" stop-color="#467ba0"/>
+          </linearGradient>
+          <path id="rq-pine" d="M-1 0v-7h-12l8-13h-6l8-12h-5L0-50l8 18H3l8 12H5l8 13H1v7Z"/>
+          <g id="rq-grove">
+            <use href="#rq-pine" transform="translate(0 2) scale(.64)"/>
+            <use href="#rq-pine" transform="translate(12 1) scale(.9)"/>
+            <use href="#rq-pine" transform="translate(23 3) scale(.52)"/>
+            <use href="#rq-pine" transform="translate(31 0) scale(.73)"/>
+          </g>
+        </defs>
+        <path fill="url(#rq-sky)" d="M0 0h420v340H0z"/>
+        <circle cx="263" cy="93" r="63" fill="#fff3d6" opacity=".45"/>
+        <circle cx="263" cy="93" r="45" fill="#ffbd60"/>
+        <g fill="#fff" opacity=".84">
+          <path d="M0 87h87q-4-8-18-7-14-19-31-6Q22 68 16 81H0zM306 55h100q-2-7-18-7-13-21-35-5-13-3-18 7-18-1-29 5Z"/>
+          <path d="M81 110h104q-6-8-19-6-17-20-32-1-9-3-19 3Z"/>
+        </g>
+        <g fill="none" stroke="#274d6c" stroke-width="2" stroke-linecap="round">
+          <path d="M125 57q6-2 10 4 3-7 10-7m8 15q5-1 8 3 2-5 7-6m12-25q5-1 8 3 2-5 7-6"/>
+        </g>
+        <path fill="#bbd3df" d="M0 163l74-43 49 29 25-9 33 14 51-41 29 13 35-11 43 26 81-42v159H0Z"/>
+        <path fill="url(#rq-ridge)" d="M0 213 60 176 86 179 171 97 196 121 225 110 258 152 286 173 318 154 371 89 420 131V252H0Z"/>
+        <path fill="#38648e" d="M171 97 196 121 225 110 258 152 286 173 284 195 233 175 207 140 211 167 188 144 179 150Z M371 89 420 131V213L382 170 368 153Z"/>
+        <path fill="#f5fbff" d="M116 150 171 97 196 121 225 110 253 145 224 127 215 136 207 128 211 145 183 125 174 137 163 121 151 139 145 135Z M334 134 371 89 420 131 386 116 392 127 369 107 353 130 355 119Z"/>
+        <path fill="#427493" d="M0 206Q83 152 186 190T420 149V264H0Z"/>
+        <path fill="#286280" d="M0 227Q113 180 223 216L420 176V274H0Z"/>
+        <path fill="#88c5cd" d="M0 224 150 210 261 222 211 262 0 275Z"/>
+        <path d="M16 230h149m-45 10h69m-79 7h38m-90-11h24" fill="none" stroke="#d6f2ed" stroke-width="2"/>
+        <g fill="#195467">
+          <use href="#rq-grove" transform="translate(86 209) scale(.5)"/>
+          <use href="#rq-grove" transform="translate(110 208) scale(.44)"/>
+          <use href="#rq-grove" transform="translate(371 178) scale(1.1)"/>
+          <use href="#rq-grove" transform="translate(335 186) scale(.66)"/>
+        </g>
+        <path fill="#70a58d" d="M0 274Q150 255 227 210T420 174V340H0Z"/>
+        <path fill="#457e70" d="M0 310Q106 236 254 242T420 210V340H0Z"/>
+        <path fill="#265967" d="M0 284Q82 270 195 308T420 259V340H0Z"/>
+        <path id="rq-trail" d="M135 320C154 293 300 298 284 268S141 258 213 226S319 219 303 183" fill="none" stroke="#fff2cc" stroke-width="12" stroke-linecap="round"/>
+        <use href="#rq-trail" stroke="#86572c" stroke-dasharray="1 9" stroke-width="2.7" stroke-linecap="round"/>
+        <path id="rq-traveled" d="M135 320C154 293 300 298 284 268S141 258 213 226S319 219 303 183" pathLength="100" fill="none" stroke="#e15b1e" stroke-width="5" stroke-dasharray="0 100" stroke-linecap="round"/>
+        <g fill="#123d50">
+          <use href="#rq-grove" transform="translate(45 289) scale(1.52)"/>
+          <use href="#rq-pine" transform="translate(119 297) scale(1.15)"/>
+          <use href="#rq-grove" transform="translate(357 278) scale(1.97)"/>
+          <use href="#rq-pine" transform="translate(332 286) scale(1.3)"/>
+          <path d="M181 340Q300 327 341 272L420 247V340Z"/>
+        </g>
+        <g fill="#ffe09b"><circle cx="245" cy="310" r="2"/><circle cx="255" cy="304" r="2"/><circle cx="302" cy="272" r="2"/><circle cx="222" cy="272" r="2"/><circle cx="236" cy="268" r="2"/><circle cx="161" cy="282" r="2"/></g>
+        <path d="M303 183v-57" stroke="#14354d" stroke-width="4" stroke-linecap="round"/>
+        <path d="M305 127h46l-11 12 11 12h-46Z" fill="#dc490c"/>
+        <circle cx="303" cy="183" r="5" stroke="white" stroke-width="3" fill="#ba4109"/>
+        <g id="rq-marker" transform="translate(135 320)">
+          <circle r="11" fill="#be3f08" stroke="#fff" stroke-width="3"/>
+          <path fill="#fff" d="M0-7 2-2 7-2 3 1 4 6 0 3-4 6-3 1-7-2-2-2Z"/>
+        </g>
+      </svg>
+    </div>
+```

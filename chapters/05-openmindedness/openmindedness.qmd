@@ -67,6 +67,20 @@ Use pipes, `select()`, and `filter()` to build readable data workflows. Compare 
 
 :::
 
+## Activities
+
+:::: {.section-card-grid .section-nav-grid}
+
+::: {.section-card .section-nav-card}
+### [📝 Data Understanding Notebook](../../activities/data-understanding-notebook/index.html){.section-nav-link .no-external} {.no-anchor}
+
+How do penguin body measurements differ across groups? Build a Quarto report that lets a reader follow your question, check your R code and see how you interpreted the results.
+:::
+
+::::
+
+[Browse all activities](../../activities/index.html){.no-external}
+
 ## What to focus on
 
 As you work through Open-mindedness, pause to ask:

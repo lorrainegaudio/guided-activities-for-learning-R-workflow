@@ -1,0 +1,32 @@
+```{=html}
+<section id="rq-reflection" aria-labelledby="rq-deal" hidden>
+  <h2 id="rq-deal" tabindex="-1">Independent DEAL reflection</h2>
+  <p><strong>Complete this reflection without AI.</strong> Use your own thinking, the topic status map, and the feedback from this activity. Do not use AI to generate, organize, revise, or summarize your response.</p>
+  <p>Write all three parts before the Review Quiz. Copy your response and save it before you refresh or close this page. The game does not save or submit your writing.</p>
+  <label for="rq-describe">Describe</label>
+  <p id="rq-d">What did your readiness results and topic status map show? Name at least one specific topic that felt strong and one that still needs review. If every topic is marked Strong, identify two topics that confirmed your readiness.</p>
+  <textarea id="rq-describe" rows="4" aria-describedby="rq-d" autocomplete="off"></textarea>
+  <label for="rq-examine">Examine</label>
+  <p id="rq-e">Choose one question, term, or piece of feedback that revealed something important about your understanding. What did it help you distinguish, correct, or understand more clearly, and why did that matter?</p>
+  <textarea id="rq-examine" rows="4" aria-describedby="rq-e" autocomplete="off"></textarea>
+  <label for="rq-articulate">Articulate Learning</label>
+  <p id="rq-a">What will you do before the Review Quiz? Name the topic or topics you will review, the resource or practice strategy you will use, and how you will check whether you are ready.</p>
+  <textarea id="rq-articulate" rows="4" aria-describedby="rq-a" autocomplete="off"></textarea>
+  <div class="rq-actions">
+    <button type="button" id="rq-copy" class="rq-primary">Copy independent reflection</button>
+    <button type="button" id="rq-restart">Start over</button>
+  </div>
+  <p id="rq-message" role="status"></p>
+  <div id="rq-manual" hidden>
+    <label for="rq-combined">Your complete reflection</label>
+    <textarea id="rq-combined" rows="7" readonly aria-describedby="rq-message"></textarea>
+  </div>
+  <div id="rq-confirm" hidden>
+    <p>Start a new round? This clears your badges and answers. Your reflection stays on this page.</p>
+    <div class="rq-actions">
+      <button type="button" id="rq-reset">Start new round</button>
+      <button type="button" id="rq-cancel">Keep this round</button>
+    </div>
+  </div>
+</section>
+```

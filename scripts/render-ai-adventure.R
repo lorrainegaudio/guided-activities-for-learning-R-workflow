@@ -2,7 +2,21 @@
 # Quarto runs this script from the book project directory.
 output_files <- strsplit(Sys.getenv("QUARTO_PROJECT_OUTPUT_FILES"), "\n", fixed = TRUE)[[1]]
 render_all <- identical(Sys.getenv("QUARTO_PROJECT_RENDER_ALL"), "1")
-if (!render_all && !any(basename(output_files) == "index.html")) quit(status = 0)
+
+# The book accepts the existing activity folder as a sidebar entry. Explicitly
+# name its generated file so local previews also open the game, including from
+# previous/next links. Run on partial renders as well as complete book builds.
+for (page in output_files[endsWith(output_files, ".html")]) {
+  html <- rawToChar(readBin(page, "raw", n = file.size(page)))
+  fixed <- gsub('href="((?:\\.\\.?/)*activities/ai-adventure/)"',
+                'href="\\1index.html"', html, perl = TRUE, useBytes = TRUE)
+  if (!identical(charToRaw(html), charToRaw(fixed))) writeBin(charToRaw(fixed), page)
+}
+
+# A nested activity index is not the book home page.
+home <- file.path(Sys.getenv("QUARTO_PROJECT_OUTPUT_DIR", "_book"), "index.html")
+if (!render_all && !any(normalizePath(output_files, mustWork = FALSE) ==
+                        normalizePath(home, mustWork = FALSE))) quit(status = 0)
 if (identical(Sys.getenv("AI_ADVENTURE_CHILD_RENDER"), "1")) {
   stop("The activity build unexpectedly re-entered the book post-render script.")
 }

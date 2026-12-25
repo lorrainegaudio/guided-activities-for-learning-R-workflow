@@ -1,3 +1,12 @@
+---
+toc: true
+toc-depth: 3
+toc-expand: true
+filters:
+  - quarto
+  - ../_guide-toc.lua
+---
+
 # 🔥 Wildfire Part A · Explore and Wrangle {.unnumbered}
 
 ```{r setup, include=FALSE}

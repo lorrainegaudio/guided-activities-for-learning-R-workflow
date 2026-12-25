@@ -1,3 +1,12 @@
+---
+toc: true
+toc-depth: 4
+toc-expand: true
+filters:
+  - quarto
+  - ../_guide-toc.lua
+---
+
 # 🔥 Wildfire Part B · Probability Calculations {.unnumbered}
 
 ```{r setup, include=FALSE}

@@ -2,15 +2,35 @@
 
 Choose a question that interests you. Each activity has its own starting point.
 
-## Human-Centered AI Adventure
+## Decisions and data
 
-::: {.section-card-grid .section-nav-grid}
+:::: {.section-card-grid .section-nav-grid}
+
 ::: {.section-card .section-nav-card}
-### [Human-Centered AI Adventure](ai-adventure/index.html){.section-nav-link .no-external} {.no-anchor}
+### [🧘 Human-Centered AI Adventure](ai-adventure/index.html){.section-nav-link .no-external target="_self"} {.no-anchor}
 
 Whose work might depend on what you learn in an R class? Make decisions about using AI and follow the consequences for yourself and others.
 :::
+
+::: {.section-card .section-nav-card}
+### [🤪 Vector MadLib](vector-madlib/index.html){.section-nav-link .no-external} {.no-anchor}
+
+How did a goose get into your research project? Choose values for your vectors, check how R stored them, and see how the same vectors become two stories.
 :::
+
+::: {.section-card .section-nav-card}
+### [📖 Review Quest](term-in-context/index.html){.section-nav-link .no-external} {.no-anchor}
+
+Match R terms from Chapters 1–8 to scenarios. Use the feedback and your topic map to decide what to review before the Review Quiz.
+:::
+
+::: {.section-card .section-nav-card}
+### [📝 Data Understanding Notebook](data-understanding-notebook/index.html){.section-nav-link .no-external} {.no-anchor}
+
+How do penguin body measurements differ across groups? Build a Quarto report that lets a reader follow your question, check your R code and see how you interpreted the results.
+:::
+
+::::
 
 ## Wildfire in Idaho
 

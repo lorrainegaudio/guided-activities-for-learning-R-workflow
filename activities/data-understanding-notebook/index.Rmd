@@ -1,0 +1,2134 @@
+---
+toc: true
+toc-depth: 3
+toc-expand: true
+filters:
+  - quarto
+  - ../_guide-toc.lua
+html-math-method: mathml
+---
+
+# 📝 Data Understanding Notebook {.unnumbered}
+
+## Overview
+
+**How do penguin body measurements differ by species, sex, and island in the Palmer Archipelago?**
+
+Imagine you’re reading a report about penguins. You find a number in the middle of a paragraph. Which penguins does it describe? Was the measurement in grams or millimeters? Where could you check the calculation?
+
+You’ll build a **Data Understanding Notebook** in Quarto with those questions in mind. You’ll choose variables from `penguins`, describe them with statistics that fit your question, and explain what you see. As you write, let R put the results into your sentences. If you revise a calculation, the number in the sentence can change with it.
+
+🎯 **Plan** what you want to learn about a variable. ✅ **Check** the code, output and words together. 🤔 **Consider** what another reader might understand differently. When something is unclear, revise your report and render it again.
+
+::: {.callout-tip title="One notebook from start to finish"}
+
+Create one file, `data_understanding_notebook.qmd`. Keep adding to it through all eight Practice Spaces. The examples in the readings use other data to show you how a report works. Open a reading when you need it. Use the **penguins** tasks for your own report.
+
+- [Set up your notebook](#setup) and [inspect the data](#practice-1).
+- [Count observations](#practice-2), [find the median](#practice-3) and [compare groups](#practice-4).
+- [Link sections](#practice-5), [format a list](#practice-6), [compare spreads](#practice-7) and [explain your choice](#practice-8).
+- [Read the finished report](#reader-check) and [review terms](#chapter-terms).
+
+:::
+
+You can start here with RStudio. The data come with the `palmerpenguins` package. [Chapter 11’s Quarto introduction](../../chapters/05-openmindedness/ch11-dplyr-subsetting.html#quarto) is available if you’d like another example.
+
+::: {.callout-note collapse="true" title="What you’ll practice"}
+
+By the end of this activity, you’ll be able to
+
+- describe how data were collected and distinguish variables by type,
+- calculate and interpret counts, mode, median, mean, variance and standard deviation,
+- use inline R to put a result into a sentence,
+- explain why a summary fits a variable and a question, and
+- render a structured HTML report that another reader can navigate.
+
+:::
+
+```{r notebook-examples, include=FALSE}
+library(dplyr)
+library(palmerpenguins)
+```
+
+## Set up your notebook {#setup}
+
+### Task 1 · Create your Quarto file {#task-1}
+
+#### Step 1
+
+1. In RStudio, choose **File > New File > Quarto Document**.
+2. Enter `Data Understanding Notebook` for the title and your name for the author.
+3. Select **HTML** and **Knitr**. Uncheck **Use visual markdown editor**.
+4. Select **Create Empty Document**. Work in the **Source** editor so you can see the heading marks, backticks and code fences.
+
+![The New Quarto Document dialog with HTML and Knitr selected, the visual editor unchecked and Create Empty Document at the bottom.](images/source_empty_file.png){width=540 fig-alt="RStudio setup with HTML, Knitr and Create Empty Document selected for a new Quarto file."}
+
+#### Step 2
+
+Put this YAML header at the top of the empty document. If a header is already there, replace it. Keep just one pair of `---` lines.
+
+````{r echo=FALSE, results='asis'}
+cat("```yaml
+---
+title: \"Data Understanding Notebook\"
+subtitle: \"Descriptive Statistics\"
+author: \"YOUR NAME\"
+date: today
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    embed-resources: true
+    html-math-method: mathml
+---
+```")
+````
+
+Change `YOUR NAME` to your actual name.
+
+Here is what these YAML settings do:
+
+* `title` gives the report its main title.
+* `subtitle` adds a smaller title underneath the main title.
+* `author` identifies who created the notebook.
+* `date: today` tells Quarto to use the current date when the document renders.
+* `format:` tells Quarto what kind of report to create.
+* `html:` tells Quarto to create an HTML report.
+* `toc: true` creates a table of contents.
+* `toc-depth: 2` includes level 1 and level 2 headings in the table of contents.
+* `number-sections: true` numbers the report sections.
+* `embed-resources: true` makes the HTML report more self-contained by embedding the styling and support resources that help the report display correctly when it is uploaded, downloaded, or viewed on another computer.
+* `html-math-method: mathml` puts the formulas in the HTML so your browser can display them without downloading a math script.
+
+Pay close attention to the indentation under `format:`. The settings under `html:` must be indented so Quarto knows they belong to the HTML report format.
+
+Save the file as `data_understanding_notebook.qmd` in your course folder.
+
+#### Step 3
+
+Add only the headings you need for this first section.
+
+Copy and paste these headings into your Quarto file below the YAML header:
+
+```markdown
+# Purpose of this notebook
+
+# Load Packages and Data
+```
+
+You will add more sections later as the notebook grows.
+
+✅ **First render.** Click **Render**. Open the HTML and look for your name, both numbered headings and a table of contents. Click a heading in the table. If it doesn’t take you to that section, check the spaces after the `#` symbols in your source file.
+
+### Task 2 · Add a notebook purpose statement {#task-2}
+
+🎯 **Goal:** Start your Data Understanding Notebook with a purpose statement.
+
+In this task, you do not need to write your own purpose statement. Copy the provided paragraph so you can focus on learning where this kind of statement belongs in a Quarto report.
+
+#### Step 1
+
+🎯 Under the heading `# Purpose of this notebook`, copy and paste this paragraph into your Quarto file. _This paragraph is report text. It does not go inside an R code chunk._
+
+```markdown
+This document is an exploratory data analysis notebook used to understand the `penguins` dataset and prepare for later analysis. The dataset contains observations for three penguin species in the Palmer Archipelago, Antarctica. The data were collected by Dr. Kristen Gorman with Palmer Station LTER. My guiding question is **How do penguin body measurements differ by species, sex, and island in the Palmer Archipelago?**
+```
+
+> 🧐 **Notice:**
+
+- `penguins` has backticks on each side of it because it is the name of an R object. The backticks tell Quarto to format it as **inline code** in the final report.
+- The research question uses bold formatting because it is the central question for the notebook.
+- The paragraph explains the dataset, the purpose of the notebook, and the guiding question.
+
+> 🧐 **Notice:** backticks are located on the same key as the tilde `~` on most keyboards. This is usually above the tab key. You use three backticks to start and end an R code chunk. You will use one backtick on each side of inline code.
+
+#### Step 2
+
+🎯 Add a link to the dataset reference page.
+
+Copy and paste this Markdown link under the purpose statement:
+
+```markdown
+[Dataset References](https://allisonhorst.github.io/palmerpenguins/reference/penguins.html)
+```
+
+This creates a clickable hyperlink in your rendered HTML report.
+
+It will look like this:
+
+[Dataset References](https://allisonhorst.github.io/palmerpenguins/reference/penguins.html)
+
+### Task 3 · Load packages and data {#task-3}
+
+Under the heading `# Load Packages and Data`, you will add report text and R code.
+
+This section teaches two parts of a reproducible report:
+
+- regular text that explains what the section does
+- R code chunks that load the packages and data
+
+#### Step 1
+
+🎯 First, add a short goal statement under `# Load Packages and Data`.
+
+Copy and paste this sentence into your Quarto file:
+
+```markdown
+**🎯 Goal:** Load the packages and data needed for the Data Understanding Notebook. I will use the `palmerpenguins` package for the dataset and `dplyr` for data summaries.
+```
+
+_This sentence is report text. It does **not** go inside an R code chunk._
+
+The package names use backticks because they are R package names.
+
+#### Step 2
+
+🎯 Next, add a note with the package reference link.
+
+Copy and paste this sentence under the goal statement:
+
+```markdown
+Package reference: <https://education.rstudio.com/blog/2020/07/palmerpenguins-cran/>
+```
+
+This gives you a citation link you can return to later.
+
+#### Step 3
+
+If a package is missing, run just its `install.packages()` line once in the **Console**. In your report, keep the full chunk below as a record of the setup. The first line inside the chunk, `#| eval: false`, keeps the installation commands from running when you render.
+
+Copy both rows of three backticks when you copy a complete chunk. If you already inserted an empty R chunk, paste only the lines that go inside it.
+
+````markdown
+```{{r}}
+#| eval: false
+# ⚡ Install once if needed
+install.packages("dplyr")
+install.packages("palmerpenguins")
+```
+````
+
+#### Step 4
+
+Add a new chunk to load the packages. The two options keep startup messages and warnings out of this part of the report.
+
+````markdown
+```{{r}}
+#| message: false
+#| warning: false
+# ⚡
+library(dplyr)
+library(palmerpenguins)
+```
+````
+
+#### Step 5
+
+🎯 Add this R code chunk to check that the `palmerpenguins` package data are available.
+
+````markdown
+```{{r}}
+# ✅
+data(package = "palmerpenguins")$results[, "Item"]
+```
+````
+
+✅ Look for `penguins` in the list. Use that dataset throughout the notebook. The package also includes `penguins_raw`, which has different columns.
+
+#### Step 6
+
+🎯 Add a short comment under the code chunks.
+
+```markdown
+🗣 **Comment:** The `palmerpenguins` package provides the dataset for this notebook. The `dplyr` package gives me tools for summarizing and checking the data.
+```
+
+💡 **Tip:** Render your document to HTML to ✅ check how your report looks before moving on. Look for and correct any formatting issues. This also ensures that your report renders without errors before you add more sections.
+
+## Practice Space 1 · Variables and data types {#practice-1}
+
+What would change if you put the observations in a different order? Use the examples to separate the order of observations from the way R stores a variable.
+
+::: {.callout-note collapse="true" title="Reading · When does order matter?"}
+
+1. **Unordered sample**: A sample where the order of the elements does not matter. For example, if we have a population of 5 elements and we take a sample of 3, the set `{1, 2, 3}` **is** the same as `{3, 2, 1}`.
+
+🎯 Create the vector `heights_sample` to store the set values: $5.9ft$, $6.1ft$, $5.8ft$, $6.0ft$, $5.7ft$. This is a sample of heights of *5 individuals* from a population of all individuals in a city.
+
+```markdown
+<!-- Example in Quarto -->
+🎯 Create the vector `heights_sample` to store the set values: $5.9ft$, $6.1ft$, $5.8ft$, $6.0ft$, $5.7ft$. This is a sample of heights of *5 individuals* from a population of all individuals in a city.
+```
+
+```{r}
+# ⚡
+heights_sample <- c(5.9, 6.1, 5.8, 6.0, 5.7) # heights in feet
+```
+
+```markdown
+<!-- Example of inline R code in Quarto -->
+🗣 The sample contains `{{r}} length(heights_sample)` height measurements. The order has no inherent meaning.
+```
+
+_This is what it looks like after rendering:_
+
+🗣 The sample contains 5 height measurements. The order has no inherent meaning.
+
+2. **Ordered sample**: A sample where the order of the elements does matter. Time series data, growth measurements, finishing positions in a race, and data sorted from smallest to largest for calculating quantiles or medians are examples of ordered samples.
+
+🎯 If we take 5 samples of the height of *one* youth as they grow up, we have an ordered sample.
+
+```{r}
+# ⚡
+growth_data <- c(42, 45, 48, 51, 54)  # Heights in inches by age
+```
+
+```markdown
+<!-- Example of inline R code in Quarto -->
+🗣 The ordered sample contains `{{r}} length(growth_data)` height measurements. The first value is `{{r}} growth_data[1]` inches, and the last value is `{{r}} growth_data[5]` inches.
+```
+
+_This is what it looks like after rendering:_
+
+🗣 The ordered sample contains 5 height measurements. The first value is 42 inches, and the last value is 54 inches.
+
+The order of the values matters because they represent measurements taken at different ages. The first value corresponds to the height at the youngest age, and the last value corresponds to the height at the oldest age. The sequences `(42, 45, 48, 51, 54)` and `(45, 54, 48, 42, 51)` tell different stories about growth.
+
+Data that can be divided into categories or groups is called **categorical data**. For example, the colors of cars in a parking lot are categorical data. In R, categorical data is often represented as factors. Factors can be ordered or unordered.
+
+🎯 A list of placements in a race is an ordered sample because the order of the placements matters. The first-place finisher is different from the second-place finisher, and so on.
+
+```{r}
+# ⚡
+race_positions <- c("Kim", "Alex", "Jordan", "Taylor")  # Order indicates ranking
+```
+
+```markdown
+<!-- Example of inline R code in Quarto -->
+🗣 The race data include `{{r}} length(race_positions)` finishers. `{{r}} race_positions[1]` finished first.
+```
+
+_This is what it looks like after rendering:_
+
+🗣 The race data include 4 finishers. Kim finished first.
+
+Reversing this sequence would change who finished first.
+
+:::
+
+Now return to your Quarto file.
+
+In this Practice Space, you will add a new report section called `# Variables and Data Types`. This section connects the reading to the `penguins` dataset.
+
+You will inspect the dataset, report the number of rows and columns, identify the R class of each variable, and explain why variable type matters when choosing descriptive statistics.
+
+🎯 Add this heading to your Quarto file:
+
+```markdown
+# Variables and Data Types
+```
+
+### Task 4 · Create a dataset overview {#task-4}
+
+Under `# Variables and Data Types`, start by checking the structure of the `penguins` dataset.
+
+🎯 **Goal:** Inspect the `penguins` dataset and report the number of rows and columns in the Data Understanding Notebook.
+
+````markdown
+```{{r}}
+# ⚡
+glimpse(penguins)
+colnames(penguins)
+```
+````
+
+✅ **Checks:** Look carefully at the output from `glimpse()`. Find the number of rows, the number of columns, the column names, and the class of each variable.
+
+💡 **Tip:** In the `glimpse()` output, `<fct>` means factor, `<dbl>` means double, and `<int>` means integer.
+
+🎯 Now add an inline R sentence to your report.
+
+Copy and paste this sentence below the code chunk:
+
+```markdown
+🗣 **Comment:** The `penguins` dataset contains `{{r}} nrow(penguins)` rows and `{{r}} ncol(penguins)` columns.
+```
+
+🎯 Render to HTML to see the result.
+
+It should look like this:
+
+🗣 **Comment:** The `penguins` dataset contains 344 rows and 8 columns.
+
+If your sentence still shows the code, check for one backtick on each side of the inline R expression. Keep the sentence outside the chunk.
+
+### Task 5 · State class and variable type {#task-5}
+
+In this task, you will describe the variables in the `penguins` dataset.
+
+You will report:
+
+1. the variable name
+2. the R class of the variable
+3. whether the variable is categorical or numerical
+4. if numerical, whether it is discrete or continuous
+5. whether the order of the values matters
+
+🎯 **Goal:** Use inline R code to describe the R class and data type for each variable in the `penguins` dataset.
+
+| Template | Columns | What to look for |
+|---|---|---|
+| A | `species`, `island`, `sex` | Factors that record categories |
+| B | `bill_length_mm`, `bill_depth_mm` | Measurements stored as doubles |
+| C | `flipper_length_mm`, `body_mass_g` | Measurements recorded in whole units |
+| D | `year` | Years in chronological order |
+
+The `<dbl>` in `glimpse()` describes storage. The R class you’ll see for those columns is `numeric`. Use the appropriate template for each of the eight variables.
+
+Copy the sentence templates below into your report. Replace each `_____` with the correct column name.
+
+```markdown
+Template A: factor / categorical / unordered
+
+🗣 **Comment:** The `_____` column is stored as `{{r}} class(penguins$_____)` in R. This is **categorical** data because it places penguins into groups or categories. These categories have no natural ranking.
+
+Template B: double / numerical / continuous / unordered
+
+🗣 **Comment:** The `_____` column is stored as `{{r}} class(penguins$_____)` in R. This is **numerical** data because it records a measured quantity. It is **continuous** data because measurements can vary across a range of values. The order of the values does not matter unless we sort them for analysis.
+
+Template C: integer / numerical / continuous / unordered
+
+🗣 **Comment:** The `_____` column is stored as `{{r}} class(penguins$_____)` in R. This is **numerical** data because it records a measured quantity. It is **continuous** data because measurements can vary across a range of values. The order of the values does not matter unless we sort them for analysis.
+
+Template D: integer year / numerical / discrete / ordered
+
+🗣 **Comment:** The `_____` column is stored as `{{r}} class(penguins$_____)` in R. The numbers record calendar years. They identify when the observations were made. The values are **discrete**, and their **order matters** because years follow a time sequence.
+```
+
+✅ **Checks:** Render to HTML and confirm that each sentence shows the R class output, such as `factor`, `numeric`, or `integer`, instead of showing the inline R code.
+
+🪞 **Reflection:** Was there anything surprising about the R classes in the `penguins` dataset?
+
+🤔 A flipper length and a year can both be stored as integers. Which of those variables would you use to describe a penguin’s size? How would the meaning of an average change if you used the other column?
+
+## Practice Space 2 · Count-based summaries {#practice-2}
+
+::: {.callout-note collapse="true" title="Reading · Length, frequency tables and mode"}
+
+**Length**
+
+`length()` counts every position in a vector, including any `NA` entries. If you want the number of recorded measurements in a column, count the nonmissing values with `sum(!is.na(x))`, where `x` is the column.
+
+🎯 **Goal:** Count the number of values in the `mpg` column of the `mtcars` dataset.
+
+```{r}
+# ⚡
+n <- length(mtcars$mpg)
+```
+
+```markdown
+<!-- Example of inline R code in Quarto -->
+🗣 **Comment:** The `mpg` column in the `mtcars` dataset contains `{{r}} length(mtcars$mpg)` values.
+```
+
+_This is what it looks like after rendering:_
+
+🗣 **Comment:** The `mpg` column in the `mtcars` dataset contains 32 values.
+
+You can also use `nrow(mtcars)` to get the number of rows in the dataset. This gives the same result as `length(mtcars$mpg)` because each row has one value for `mpg`.
+
+```markdown
+<!-- Example of inline R code in Quarto -->
+🗣 **Comment:** The `mtcars` dataset contains `{{r}} nrow(mtcars)` rows.
+```
+
+_This is what it looks like after rendering:_
+
+🗣 **Comment:** The `mtcars` dataset contains 32 rows.
+
+In Chapter 13, you will work inside `summarize()`. When you are summarizing rows inside groups, you will often use `n()` to count the number of rows in each group.
+
+**Count and Mode**
+
+When you want to know how often each value appears in a column, use the `dplyr` function `count()`.
+
+This is especially useful for categorical variables and discrete variables. A frequency table shows how many times each unique value appears.
+
+The **mode** is the value that appears most often. Once you create a frequency table, the mode is the value with the largest count.
+
+📜 **Syntax:**
+
+```markdown
+data %>%
+  count(variable)
+```
+
+Use `?count` to learn more about the function.
+
+🎯 **Goal:** Use `count()` to create a frequency table for the `cyl` column of the `mtcars` dataset. Then determine the mode.
+
+```{r}
+# ⚡
+cyl_counts <- mtcars %>%
+  count(cyl)
+
+# ✅
+cyl_counts
+```
+
+🗣 **Comment:** In this table, `n` is the number of times each unique value appears in the `cyl` column. Cars with 8 cylinders occur most frequently, so 8 is the mode for `cyl` in the `mtcars` dataset.
+
+*Note:* If no value occurs more than once, then there may be no single useful mode. In some classes, you may hear that every value is a mode. In practice, it is usually better to say there is **no clear mode**.
+
+:::
+
+Now return to your Quarto file.
+
+In this Practice Space, you will add a new report section called `# Count-Based Summaries`. This section connects the reading to the `penguins` dataset.
+
+Before you begin, check the difference between these three counting tools:
+
+- `length()` counts all entries in a column, including missing values.
+- `sum()` adds up numeric values in a column.
+- `count()` counts how often each unique value appears.
+
+For example, with a variable like `cyl`, we usually care about how many cars have 4, 6, or 8 cylinders. That is a `count()` question. We usually do **not** care about the total of all cylinder values added together. That would be a `sum()` question, and it would not be very meaningful here.
+
+A frequency table helps describe categorical or discrete data. The mode identifies the value that appears most often.
+
+Add this heading to your Quarto file:
+
+```markdown
+# Count-Based Summaries
+```
+
+### Task 6 · Choose count-based summary variables {#task-6}
+
+Under `# Count-Based Summaries`, decide which variables in the `penguins` dataset are appropriate for `length()`, `count()`, and mode reporting.
+
+🎯 **Goal:** Identify variables that make sense for count-based summaries and begin writing the Count-Based Summaries section of the Data Understanding Notebook.
+
+#### Step 1
+
+🎯 Review the columns in `penguins`.
+
+Choose:
+
+1. one column you could use with `length()` to report how many values are in the dataset
+2. two columns that make sense to summarize with `count()`
+3. one column where the mode would be meaningful
+
+💡 **Tip:** `count()` and mode are most useful for categorical, factor, and discrete variables.
+
+#### Step 2
+
+🎯 Create one inline R sentence using `length()`.
+
+Copy the sentence pattern below into your report. Replace each `_____` with your chosen column name.
+
+```markdown
+🗣 **Comment:** The `_____` column in the `penguins` dataset has `{{r}} length(penguins$_____)` entries, including any missing values.
+```
+
+Then add one sentence explaining your choice.
+
+```markdown
+<!-- Example in Quarto -->
+🗣 **Comment:** I chose `_____` for `length()` because it is a ______ variable. It makes sense to use `length()` because I want to report how many values are in that column.
+```
+
+#### Step 3
+
+🎯 Create one frequency table using `count()`.
+
+Replace `_____` with one appropriate column name.
+
+````markdown
+```{{r}}
+# ⚡
+penguin_counts <- penguins %>%
+  count(_____)
+```
+````
+
+Print the table so it appears in your HTML report.
+
+````markdown
+```{{r}}
+# ✅
+penguin_counts
+```
+````
+
+#### Step 4
+
+🎯 Identify the mode from your frequency table.
+
+Look at the frequency table and find the value with the largest `n`. That value is the mode.
+
+Then write 2–3 sentences explaining:
+
+- which variable you chose for `count()`
+- why that variable is appropriate for a frequency table
+- what the mode tells you about the dataset
+
+Use this sentence pattern if you need help getting started:
+
+```markdown
+🗣 **Comment:** I chose `_____` for `count()` because it is a ______ variable. It makes sense to use `count()` because I want to know how often each value appears.
+
+🗣 **Comment:** The most common value in the `_____` column is _____. This means _____ appears most often in this dataset.
+```
+
+#### Step 5
+
+🎯 Render your Quarto document to HTML.
+
+✅ **Checks:** Make sure the `# Count-Based Summaries` section includes:
+
+- successful runs of inline R sentences
+- one frequency table using `count()`
+- at least two complete comment sentences
+- one statement identifying the mode
+
+🪞 **Reflection:** What is one variable in `penguins` that would **not** make sense to summarize with `count()` and mode? Explain why.
+
+## Practice Space 3 · Median {#practice-3}
+
+::: {.callout-note collapse="true" title="Reading · Find the center of an ordered set of values"}
+
+The **median** is the middle value of a set of numbers when the values are arranged in order. The median is often useful when the data may contain unusually high or low values.
+
+To find the median:
+
+**Step 1:** Sort the data in ascending order.
+
+**Step 2:** Check the size of the sample, $n$.
+
+**Step 3:** Calculate the median using the formula for an odd or even number of values.
+
+If $n$ is odd, the median is the middle value.
+
+```markdown
+<!-- Example in Quarto -->
+$$
+\text{median} = x_{(\frac{n+1}{2})}
+$$
+```
+
+_This is what it looks like after rendering:_
+
+$$
+\text{median} = x_{(\frac{n+1}{2})}
+$$
+
+> 🧐 **Notice:** In `\frac{n+1}{2}`, the first set of braces, `{n+1}`, becomes the numerator, or top of the fraction. The second set of braces, `{2}`, becomes the denominator, or bottom of the fraction.
+
+If $n$ is even, the median is the average of the two middle values.
+
+```markdown
+<!-- Example in Quarto -->
+$$
+\text{median} = \frac{x_{(\frac{n}{2})} + x_{(\frac{n}{2}+1)}}{2}
+$$
+```
+
+_This is what it looks like after rendering:_
+
+$$
+\text{median} = \frac{x_{(\frac{n}{2})} + x_{(\frac{n}{2}+1)}}{2}
+$$
+
+> 🧐 **Notice:** In this example, `\frac{}{}` appears more than once. The larger fraction has `x_{(\frac{n}{2})} + x_{(\frac{n}{2}+1)}` in the first set of braces, so that expression becomes the numerator. The second set of braces, `{2}`, becomes the denominator. Inside the numerator, smaller fractions such as `\frac{n}{2}` follow the same pattern.
+
+Where $x_{(i)}$ represents the $i$th ordered value in the sample.
+
+🎯 **Goal:** Calculate the median of the `mpg` column in the `mtcars` dataset.
+
+First, check the values.
+
+```{r}
+# ✅
+print(mtcars$mpg)
+```
+
+Sort the values in ascending order.
+
+```{r}
+# ⚡
+sorted_data <- sort(mtcars$mpg)
+
+# ✅
+sorted_data
+```
+
+```markdown
+<!-- Example in Quarto -->
+🗣 **Comment:** The `mpg` column in the `mtcars` dataset has been sorted in ascending order.
+```
+
+_This is what it looks like after rendering:_
+
+🗣 **Comment:** The `mpg` column in the `mtcars` dataset has been sorted in ascending order.
+
+Find the size of the sample.
+
+```{r}
+# ⚡
+length(sorted_data)
+```
+
+```markdown
+<!-- Example in Quarto -->
+🗣 **Comment:** There are `{{r}} length(sorted_data)` values.
+```
+
+_This is what it looks like after rendering:_
+
+🗣 **Comment:** There are 32 values.
+
+Because there are 32 values, we need the median for a dataset with an even number of data points. The two middle values are the 16th and 17th values in the sorted list.
+
+Use bracket indexing to access the 16th and 17th values, then take their average.
+
+```{r}
+# ⚡
+median_value <- (sorted_data[16] + sorted_data[17]) / 2
+
+# ✅
+median_value
+```
+
+R also has a `median()` function that does this calculation directly.
+
+```{r}
+# ⚡
+median(mtcars$mpg)
+```
+
+```markdown
+<!-- Example in Quarto -->
+🗣 **Comment:** The median of the `mpg` column in the `mtcars` dataset is `{{r}} median(mtcars$mpg)`.
+```
+
+_This is what it looks like after rendering:_
+
+🗣 **Comment:** The median of the `mpg` column in the `mtcars` dataset is 19.2.
+
+:::
+
+Start the next section of your report with these headings. You’ll return to the first heading in Task 10 to give it a label.
+
+```markdown
+# Measures of Center for Numerical Data
+
+## Median
+```
+
+### Task 7 · Report the median {#task-7}
+
+Place this task after the **Median** section in your Data Understanding Notebook.
+
+🎯 **Goal:** Choose one numerical measurement from the `penguins` dataset and explain why the median is an appropriate measure of center for that variable.
+
+#### Step 1
+
+🎯 Choose one numerical measurement variable from `penguins`.
+
+Good candidates are:
+
+- `bill_length_mm`
+- `bill_depth_mm`
+- `flipper_length_mm`
+- `body_mass_g`
+
+#### Step 2
+
+🎯 Add a short math-text statement before your code.
+
+Math text is useful in data notebooks because it helps readers understand the method before they see the R calculation. Data analysts often include a formula or short math statement before code when they want the report to explain both the idea and the calculation.
+
+Copy and paste this into your report:
+
+```markdown
+The median is the middle value after sorting, or the average of the two middle values when the count is even. For an odd number of values, the following formula gives the median position.
+
+$$
+\text{median position} = \frac{n+1}{2}
+$$
+```
+
+#### Step 3
+
+🎯 Calculate the median for your chosen variable.
+
+Replace `_____` with the column name you chose.
+
+````markdown
+```{{r}}
+# ⚡
+median(penguins$_____, na.rm = TRUE)
+```
+````
+
+💡 **Tip:** If your variable contains missing values, include `na.rm = TRUE`.
+
+#### Step 4
+
+🎯 Write an inline R sentence that reports the median value.
+
+Replace each `_____` with the column name you chose.
+
+```markdown
+🗣 **Comment:** The median of the `_____` column in the `penguins` dataset is `{{r}} median(penguins$_____, na.rm = TRUE)`.
+```
+
+🎯 Render to HTML to see the result.
+
+✅ **Checks:** Make sure the sentence shows a number, not the inline R code.
+
+#### Step 5
+
+🎯 Write a short reflection.
+
+Use the sentence pattern below to explain why the median makes sense for your chosen variable.
+
+```markdown
+🪞 **Reflection:** I chose the `_____` variable from the `penguins` dataset to describe with the median because it is a numerical measurement variable. The median is useful because it describes the middle value after the data are sorted. This matters because the median is less affected by unusually high or low values than the mean.
+```
+
+## Practice Space 4 · Mean and group comparisons {#practice-4}
+
+::: {.callout-note collapse="true" title="Reading · From a sum to a mean"}
+
+The **mean** is the average of a set of numbers. It is calculated by summing all the values and dividing by the number of values.
+
+**Step 1a** is to count the number of values in the dataset.
+
+**Step 1b** is to sum the values in the dataset.
+
+**Step 2** is to divide the sum by the number of values in the dataset.
+
+**Step 1a**
+
+We calculated the number of values in the `mpg` column of the `mtcars` dataset in the previous section.
+
+```{r}
+# ⚡ length (Step 1a)
+n <- length(mtcars$mpg)
+```
+
+**Step 1b**
+
+**Summation** is the process of adding a sequence of numbers together. Summation is represented by the Greek letter sigma (Σ). It indicates that we are summing a series of values.
+
+```markdown
+<!-- Example in Quarto -->
+$$
+\sum_{i=1}^{n}
+$$
+```
+
+_This is what it looks like after rendering:_
+
+$$
+\sum_{i=1}^{n}
+$$
+
+> 🧐 **Notice:** In `\sum_{i=1}^{n}`, the `_{}`
+places text below the summation symbol, and the `^{}` places text above it. The `\sum` creates the summation symbol.
+
+When you see $\sum_{i=1}^{5} x_i$, this means:
+
+- Start with $i=1$ (the first value in the set of numbers)
+
+- Add the value $x_1$ to your sum
+
+- Increase $i$ by 1
+
+- Repeat until you reach $i=5$ (the fifth value in the set of numbers)
+
+- Then stop
+
+This is adding five values: $x_1$, $x_2$, $x_3$, $x_4$, and $x_5$.
+
+```markdown
+<!-- Example in Quarto -->
+$$
+\sum_{i=1}^{5} x_i = x_1 + x_2 + x_3 + x_4 + x_5
+$$
+```
+
+_This is what it looks like after rendering:_
+
+$$
+\sum_{i=1}^{5} x_i = x_1 + x_2 + x_3 + x_4 + x_5
+$$
+
+> 🧐 **Notice:** In `x_i`, the `_i` creates a subscript. The same pattern is used in `x_1`, `x_2`, `x_3`, `x_4`, and `x_5`.
+
+🎯 Sum the values in the `mpg` column of the `mtcars` dataset. Store the result as `sum_x`.
+
+```{r}
+# ⚡ Sum (Step 1b)
+sum_x <- sum(mtcars$mpg)
+
+# ✅
+sum_x
+```
+
+`sum(mtcars$mpg)` is the total value from adding all the values in the `mpg` column of the `mtcars` dataset.
+
+```markdown
+<!-- Example in Quarto -->
+🗣 **Comment:** The sum of the values in the `mpg` column of the `mtcars` dataset is `{{r}} sum_x`.
+```
+
+_This is what it looks like after rendering:_
+
+🗣 **Comment:** The sum of the values in the `mpg` column of the `mtcars` dataset is 642.9.
+
+You can also use `sum(mtcars$mpg)` directly in the inline code without storing it in a variable.
+
+```markdown
+<!-- Example in Quarto -->
+🗣 **Comment:** The sum of the values in the `mpg` column of the `mtcars` dataset is `{{r}} sum(mtcars$mpg)`.
+```
+
+_This is what it looks like after rendering:_
+
+🗣 **Comment:** The sum of the values in the `mpg` column of the `mtcars` dataset is 642.9.
+
+**Step 2**
+
+Divide the sum of the values by the number of values to get the mean.
+
+The mean calculation can be written mathematically using Quarto math text.
+
+```markdown
+<!-- Example in Quarto -->
+$$
+\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i
+$$
+```
+
+_This is what it looks like after rendering:_
+
+$$
+\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i
+$$
+
+> 🧐 **Notice:** In `\bar{x}`, the `\bar{}` adds a bar over `x`. In `\frac{1}{n}`, the first set of braces, `{1}`, becomes the numerator, and the second set of braces, `{n}`, becomes the denominator. In `\sum_{i=1}^{n}`, the `_{}`
+places text below the summation symbol, and the `^{}` places text above it.
+
+🎯 Calculate the mean of the `mpg` column in the `mtcars` dataset.
+
+```{r}
+# ⚡ Mean (Step 2) Divide Step 1 values
+x_bar <- sum_x / n
+
+# ✅
+x_bar
+```
+
+🗣 **Comment:** We used the `sum_x` and `n` objects created earlier.
+
+🎯 Calculate the mean of the `mpg` column in the `mtcars` dataset using the `mean()` function.
+
+```{r}
+# ⚡
+# OR use mean() function directly
+x_bar <- mean(mtcars$mpg)
+
+# ✅
+x_bar
+```
+
+```markdown
+<!-- Example in Quarto -->
+🗣 **Comment:** The mean of the values in the `mpg` column of the `mtcars` dataset is `{{r}} mean(mtcars$mpg)`.
+```
+
+_This is what it looks like after rendering:_
+
+🗣 **Comment:** The mean of the values in the `mpg` column of the `mtcars` dataset is 20.090625.
+
+:::
+
+Now return to your Quarto file.
+
+In this Practice Space, you will continue building the report section called `# Measures of Center for Numerical Data`.
+
+You will calculate the mean, compare it to the median, and then compare a measure of center across groups. This gives you more practice with inline R code while helping you decide which measure of center is useful for different numerical variables.
+
+You are not expected to write math notation from memory. In this section, your goal is to recognize what the math text is showing and use R to calculate and report the values.
+
+Add this subsection below your median reflection.
+
+```markdown
+## Mean
+```
+
+### Task 8 · Compare mean and median {#task-8}
+
+🎯 **Goal:** Calculate and report the mean for one numerical measurement from the `penguins` dataset, then compare it to the median.
+
+#### Step 1
+
+🎯 Choose one numerical measurement variable.
+
+You may use the same variable you used for median. That is the best choice if you want to compare mean and median clearly.
+
+Good candidates are:
+
+- `bill_length_mm`
+- `bill_depth_mm`
+- `flipper_length_mm`
+- `body_mass_g`
+
+#### Step 2
+
+🎯 Calculate the mean for your chosen variable.
+
+Replace `_____` with the column name you chose.
+
+````markdown
+```{{r}}
+# ⚡
+mean(penguins$_____, na.rm = TRUE)
+```
+````
+
+💡 **Tip:** If your variable contains missing values, include `na.rm = TRUE`.
+
+#### Step 3
+
+🎯 Write one inline R sentence that reports both the median and the mean.
+
+Replace each `_____` with the column name you chose.
+
+```markdown
+🗣 **Comment:** For the `_____` column, the median is `{{r}} median(penguins$_____, na.rm = TRUE)` and the mean is `{{r}} mean(penguins$_____, na.rm = TRUE)`.
+```
+
+🎯 Render to HTML to see the result.
+
+✅ **Checks:** Make sure the sentence shows numbers, not the inline R code.
+
+#### Step 4
+
+🪞 **Reflection:** Write 2–3 sentences comparing the mean and median.
+
+Use this sentence pattern if you need help getting started:
+
+```markdown
+🪞 **Reflection:** I chose the `_____` variable because it is a numerical measurement variable. The mean and median are (close together / noticeably different). This suggests that the center of the data is ______. I would emphasize the (mean / median) because ______.
+```
+
+### Task 9 · Compare center across groups {#task-9}
+
+Place this task under a new heading called `## Measures of Center Compared`.
+
+This task moves from describing one numerical variable to comparing a measure of center across groups.
+
+🎯 **Goal:** Compare the mean or median for one numerical variable across two groups from one categorical variable.
+
+#### Step 1
+
+🎯 Add this heading to your Quarto file:
+
+```markdown
+## Measures of Center Compared
+```
+
+#### Step 2
+
+🎯 Choose one numerical measurement variable and one categorical grouping variable.
+
+Choose one numerical variable:
+
+- `bill_length_mm`
+- `bill_depth_mm`
+- `flipper_length_mm`
+- `body_mass_g`
+
+Choose one grouping variable:
+
+- `species`
+- `island`
+- `sex`
+
+For example, you might compare body mass by sex or bill length by species.
+
+#### Step 3
+
+🎯 Calculate the mean or median for two groups.
+
+Use one of the example structures below. Replace each `_____` with your chosen variable, grouping variable, and group names.
+
+Example using median:
+
+````markdown
+```{{r}}
+# ⚡
+median(penguins$_____[penguins$_____ == "_____"], na.rm = TRUE)
+median(penguins$_____[penguins$_____ == "_____"], na.rm = TRUE)
+```
+````
+
+Example using mean:
+
+````markdown
+```{{r}}
+# ⚡
+mean(penguins$_____[penguins$_____ == "_____"], na.rm = TRUE)
+mean(penguins$_____[penguins$_____ == "_____"], na.rm = TRUE)
+```
+````
+
+💡 **Tip:** Use `unique(penguins$_____)` to check the exact group names before typing them into your code.
+
+#### Step 4
+
+🎯 Write one inline R sentence that reports both group values.
+
+Use the median version or the mean version.
+
+```markdown
+🗣 **Comment:** The median `_____` for `_____` penguins is `{{r}} median(penguins$_____[penguins$_____ == "_____"], na.rm = TRUE)`, while the median `_____` for `_____` penguins is `{{r}} median(penguins$_____[penguins$_____ == "_____"], na.rm = TRUE)`.
+```
+
+```markdown
+🗣 **Comment:** The mean `_____` for `_____` penguins is `{{r}} mean(penguins$_____[penguins$_____ == "_____"], na.rm = TRUE)`, while the mean `_____` for `_____` penguins is `{{r}} mean(penguins$_____[penguins$_____ == "_____"], na.rm = TRUE)`.
+```
+
+🎯 Render to HTML to see the result.
+
+✅ **Checks:** Make sure the sentence shows numbers, not the inline R code.
+
+#### Step 5
+
+🪞 **Reflection:** Write 2–3 sentences interpreting the comparison.
+
+Use this sentence pattern if you need help getting started:
+
+```markdown
+🪞 **Reflection:** I compared `_____` across two groups from the `_____` variable. The group with the larger center was _____. This early comparison suggests that ______. I would want to explore this further because ______.
+```
+
+## Practice Space 5 · Standard deviation and section links {#practice-5}
+
+A measure of center gives you one typical value. How much can measurements differ from it? You’ll use four descriptions of spread and show your reader how each one connects to what you found about the center. You’ll also add callouts and links between sections of the report.
+
+::: {.callout-note collapse="true" title="Reading · Variance and standard deviation"}
+
+**Standard Deviation**
+
+The **standard deviation** is a measure of how spread out the values in a dataset are. It is calculated by taking the square root of the variance.
+
+The **variance** is based on how far each value is from the mean. To calculate the sample variance:
+
+1. Find the difference between each value and the mean.
+2. Square those differences.
+3. Add the squared differences together.
+4. Divide by the number of values minus 1.
+
+This results in the sample variance, which is written as $s^2$. Then we take the square root of the variance to get the standard deviation.
+
+**Variance Formula**
+
+The variance is based on how far each value is from the mean. We can build the formula one piece at a time.
+
+1. 🎯 First, each value is compared to the mean.
+
+```markdown
+<!-- Example in Quarto -->
+$$
+x_i - \bar{x}
+$$
+```
+
+_This is what it looks like after rendering:_
+
+$$
+x_i - \bar{x}
+$$
+
+🗣 This expression means: one data value minus the mean.
+
+> 🧐 **Notice:** In `x_i`, the `_i` creates a subscript. In `\bar{x}`, the `\bar{}` adds a bar over `x`. _$\bar{x}$ is the mean value._
+
+2. 🎯 Next, each difference is squared.
+
+```markdown
+<!-- Example in Quarto -->
+$$
+(x_i - \bar{x})^2
+$$
+```
+
+_This is what it looks like after rendering:_
+
+$$
+(x_i - \bar{x})^2
+$$
+
+🗣 This expression means: square the distance between one data value and the mean.
+
+> 🧐 **Notice:** The parentheses in `(x_i - \bar{x})^2` show that the whole difference is squared. The `^2` creates the superscript 2.
+
+3. 🎯 Next, all of the squared differences are added together.
+
+```markdown
+<!-- Example in Quarto -->
+$$
+\sum_{i=1}^{n} (x_i - \bar{x})^2
+$$
+```
+
+_This is what it looks like after rendering:_
+
+$$
+\sum_{i=1}^{n} (x_i - \bar{x})^2
+$$
+
+🗣 This expression means: add the squared differences for all values in the dataset.
+
+> 🧐 **Notice:** In `\sum_{i=1}^{n}`, the `\sum` creates the summation symbol. The `_{i=1}` places `i=1` below the symbol, and the `^{n}` places `n` above the symbol.
+
+4. 🎯 Finally, divide the sum of squared differences by the number of values minus 1.
+
+```markdown
+<!-- Example in Quarto -->
+$$
+s^2 = \frac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{n - 1}
+$$
+```
+
+_This is what it looks like after rendering:_
+
+$$
+s^2 = \frac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{n - 1}
+$$
+
+🗣 This full formula represents the sample variance. The $s^2$ represents the sample variance, and $n - 1$ is the denominator used for a sample variance calculation.
+
+> 🧐 **Notice:** In `s^2`, the `^2` creates a superscript. In `\frac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{n - 1}`, the first set of braces becomes the numerator, or top of the fraction. The second set of braces becomes the denominator, or bottom of the fraction.
+
+The R code below follows the same structure as the formula. It subtracts the mean from each value, squares those differences, adds them together, and divides by `n - 1`.
+
+🎯 **Goal:** Calculate the variance of the `mpg` column in the `mtcars` dataset.
+
+```{r}
+# ⚡
+x_bar <- mean(mtcars$mpg)
+n <- length(mtcars$mpg)
+
+variance <- sum((mtcars$mpg - x_bar)^2) / (n - 1)
+
+# ✅
+variance
+```
+
+This calculation uses objects in steps:
+
+- `x_bar` stores the mean of the `mpg` column.
+- `n` stores the number of values in the `mpg` column.
+- `mtcars$mpg - x_bar` calculates the difference between each value and the mean.
+- `(mtcars$mpg - x_bar)^2` squares each difference.
+- `sum((mtcars$mpg - x_bar)^2)` adds the squared differences together.
+- `/ (n - 1)` divides by the number of values minus 1.
+
+This results in the sample variance, or $s^2$.
+
+**R also has a built-in function for variance.**
+
+🎯 **Goal:** Calculate the variance of the `mpg` column using `var()`.
+
+```{r}
+# ⚡
+variance <- var(mtcars$mpg)
+
+# ✅
+variance
+```
+
+A Quarto report can use inline R code to place the variance inside a sentence.
+
+```markdown
+<!-- Example in Quarto -->
+🗣 **Comment:** The variance of the values in the `mpg` column of the `mtcars` dataset is `{{r}} round(var(mtcars$mpg), 2)`.
+```
+
+_This is what it looks like after rendering:_
+
+🗣 **Comment:** The variance of the values in the `mpg` column of the `mtcars` dataset is 36.32.
+
+**Standard Deviation Formula**
+
+The standard deviation is found by taking the square root of the variance.
+
+The formula can be written in a Quarto report using block math.
+
+```markdown
+<!-- Example in Quarto -->
+$$
+s = \sqrt{s^2} = \sqrt{\frac{\sum_{i=1}^{n}(x_i - \bar{x})^2}{n - 1}}
+$$
+```
+
+_This is what it looks like after rendering:_
+
+$$
+s = \sqrt{s^2} = \sqrt{\frac{\sum_{i=1}^{n}(x_i - \bar{x})^2}{n - 1}}
+$$
+
+🗣 The $s$ represents the sample standard deviation. The $s^2$ represents the sample variance. Taking the square root changes the variance back into the original unit of measurement.
+
+> 🧐 **Notice:** In `\sqrt{s^2}`, the `\sqrt{}` creates a square root symbol around the content inside the braces.
+
+> 🧐 **Notice:** In this example, the fraction is placed inside `\sqrt{}`. That means the entire fraction appears under the square root symbol after rendering.
+
+🎯 **Goal:** Calculate the standard deviation of the `mpg` column in the `mtcars` dataset.
+
+```{r}
+# ⚡
+std_dev <- sqrt(sum((mtcars$mpg - x_bar)^2) / (n - 1))
+
+# ✅
+std_dev
+```
+
+🗣 This places the variance calculation inside `sqrt()`, which calculates the square root of the variance.
+
+R also has a built-in function for standard deviation.
+
+🎯 **Goal:** Calculate the standard deviation of the `mpg` column using `sd()`.
+
+```{r}
+# ⚡
+std_dev <- sd(mtcars$mpg)
+
+# ✅
+std_dev
+```
+
+A Quarto report can also use inline R code to place the standard deviation inside a sentence.
+
+```markdown
+<!-- Example in Quarto -->
+🗣 **Comment:** The standard deviation of the values in the `mpg` column of the `mtcars` dataset is `{{r}} round(sd(mtcars$mpg), 2)`.
+```
+
+_This is what it looks like after rendering:_
+
+🗣 **Comment:** The standard deviation of the values in the `mpg` column of the `mtcars` dataset is 6.03.
+
+:::
+
+Now return to your Quarto file.
+
+In this Practice Space, you will continue building the report section called `# Measures of Spread`.
+
+You will add a standard deviation subsection, label sections so Quarto can link to them, calculate a standard deviation from the `penguins` dataset, and use a callout note to make an interpretation stand out.
+
+💡 **Tip:** Render to HTML after major edits. Since this activity teaches report formatting, you need to check both your R output and how the report looks after rendering. Correct any errors in R code or formatting before moving on to the next task.
+
+### Task 10 · Check numbering and label your sections {#task-10}
+
+#### Step 1
+
+At the top of the file, check that `number-sections: true` is still indented under `html:`. Keep your original header, including the table of contents and `embed-resources: true`. Render once and look for numbers beside your headings.
+
+#### Step 2
+
+Add a new section after your group comparison. These are the four subsection headings you’ll use as you work through the remaining tasks. Add each heading once. You can come back to fill in the sections as you go.
+
+```markdown
+# Measures of Spread
+
+## Standard Deviation {#sec-sd}
+
+## Range {#sec-range}
+
+## Interquartile Range {#sec-iqr}
+
+## Five-Number Summary {#sec-five}
+```
+
+Each label goes inside curly braces after the heading text. The label starts with `#` and uses a short unique name.
+
+For example:
+
+- `{#sec-sd}` labels the Standard Deviation section.
+- `{#sec-range}` labels the Range section.
+- `{#sec-iqr}` labels the Interquartile Range section.
+- `{#sec-five}` labels the Five-Number Summary section.
+
+#### Step 3
+
+🎯 Add a label to your earlier Measures of Center section.
+
+Find this heading in your report:
+
+```markdown
+# Measures of Center for Numerical Data
+```
+
+Change it to:
+
+```markdown
+# Measures of Center for Numerical Data {#sec-center}
+```
+
+You will use `@sec-center` later to create a link back to that section.
+
+#### Step 4
+
+✅ **Checks:** Render to HTML.
+
+After rendering, check that:
+
+- your section headings are numbered
+- your Measures of Spread headings still appear correctly
+- the labels such as `{#sec-sd}` and `{#sec-center}` do **not** show as regular text in the final HTML report
+
+If the labels show as regular text, check that you typed them at the end of the heading line with curly braces.
+
+### Task 11 · Add the standard deviation formula {#task-11}
+
+🎯 **Goal:** Add a short math-text statement to the Standard Deviation section of your report.
+
+#### Step 1
+
+🎯 Go to this heading in your Quarto file:
+
+```markdown
+## Standard Deviation {#sec-sd}
+```
+
+#### Step 2
+
+🎯 Copy and paste this into your report:
+
+```markdown
+The standard deviation is the square root of the variance.
+
+$$
+s = \sqrt{s^2} = \sqrt{\frac{\sum_{i=1}^{n}(x_i - \bar{x})^2}{n - 1}}
+$$
+```
+
+#### Step 3
+
+✅ **Checks:** Render to HTML.
+
+After rendering, check that:
+
+- the formula appears centered on its own line
+- the square root symbol appears correctly
+- the fraction appears inside the square root
+- the raw `$$` symbols do **not** show in the rendered report
+
+### Task 12 · Report the standard deviation {#task-12}
+
+🎯 **Goal:** Calculate and report the standard deviation for one numerical measurement from the `penguins` dataset.
+
+#### Step 1
+
+🎯 Choose one numerical measurement variable from the `penguins` dataset.
+
+Good candidates are:
+
+- `bill_length_mm`
+- `bill_depth_mm`
+- `flipper_length_mm`
+- `body_mass_g`
+
+Choose a measurement variable, not a categorical variable like `species`, `island`, or `sex`.
+
+#### Step 2
+
+🎯 Calculate the standard deviation for your chosen variable.
+
+Replace `_____` with the column name you chose.
+
+````markdown
+```{{r}}
+# ⚡
+sd(penguins$_____, na.rm = TRUE)
+```
+````
+
+#### Step 3
+
+🎯 Add a sentence that reports the standard deviation using inline R code.
+
+Replace each `_____` with the column name you chose.
+
+```markdown
+🗣 **Comment:** The standard deviation of the `_____` column in the `penguins` dataset is `{{r}} round(sd(penguins$_____, na.rm = TRUE), 2)`.
+```
+
+✅ **Checks:** Render to HTML.
+
+After rendering, check that:
+
+- your sentence shows a number, not raw inline R code
+- the number is rounded to two decimal places
+- the variable name matches the column you chose
+
+#### Step 4
+
+🎯 Add a callout note with your interpretation.
+
+A **callout note** creates a shaded box in your HTML report. It is useful when you want an important interpretation, warning, reminder, or takeaway to stand out from the rest of the text.
+
+In Quarto, a callout note starts with this line:
+
+```markdown
+::: {.callout-note}
+```
+
+The callout note ends with this line:
+
+```markdown
+:::
+```
+
+Everything between those two lines appears inside the shaded note box after rendering.
+
+Copy and paste this into your report. Replace `_____` with the column name you chose.
+
+```markdown
+::: {.callout-note}
+
+🪞 **Reflection:** I chose the `_____` variable because it is a numerical measurement. The standard deviation tells me how spread out the values are around the mean. A larger standard deviation means the values vary more, while a smaller standard deviation means the values are more tightly clustered.
+
+:::
+```
+
+✅ **Checks:** Render to HTML.
+
+After rendering, check that:
+
+- the reflection appears inside a shaded callout box
+- the callout markers `::: {.callout-note}` and `:::` do **not** show as regular text
+- your chosen variable name appears in the reflection
+
+#### Step 5
+
+🎯 Add one sentence that links back to your Measures of Center section.
+
+A **section link** points the reader to another section of your report. Since you labeled the Measures of Center section as `{#sec-center}`, you can link to it by writing `@sec-center`.
+
+Copy and paste this sentence below your standard deviation callout note:
+
+```markdown
+🗣 **Comment:** Compared with the center measures discussed in @sec-center, the standard deviation helps describe how much the values vary around the mean.
+```
+
+✅ **Checks:** Render to HTML.
+
+After rendering, check that:
+
+- `@sec-center` turns into a clickable section link
+- the link points back to the Measures of Center section
+- the raw text `@sec-center` does **not** remain unchanged in the final HTML report
+
+Standard deviation uses every value in the dataset, so it gives a fuller picture of variability than a measure based on only the smallest and largest values. However, standard deviation is affected by unusually high or low values. This means it can be less helpful when a distribution is strongly skewed or contains outliers.
+
+## Practice Space 6 · Range {#practice-6}
+
+The range depends on the two endpoints. How much would one unusually large value change the story you tell about the spread?
+
+::: {.callout-note collapse="true" title="Reading · From two endpoints to one distance"}
+
+The simplest measure of spread to calculate and understand is the **range**. The range is the difference between the largest and smallest values in a dataset.
+
+The range gives you a quick sense of how spread out the data is, but it can be heavily influenced by outliers because it depends only on two values.
+
+The range formula can be written in a Quarto report using block math.
+
+```markdown
+<!-- Example in Quarto -->
+$$
+\text{Range} = x_{(n)} - x_{(1)}
+$$
+```
+
+_This is what it looks like after rendering:_
+
+$$
+\text{Range} = x_{(n)} - x_{(1)}
+$$
+
+🗣 In this formula, $x_{(n)}$ represents the largest value and $x_{(1)}$ represents the smallest value.
+
+> 🧐 **Notice:** In `x_{(n)}` and `x_{(1)}`, the `_{} ` creates a subscript. The parentheses are included inside the subscript to show that the values are ordered from smallest to largest.
+
+In R, you can use the `range()` function to return both the minimum and maximum values.
+
+🎯 **Goal:** Find the minimum and maximum values of the `mpg` column in the `mtcars` dataset.
+
+```{r}
+# ⚡
+mpg_range <- range(mtcars$mpg)
+
+# ✅
+mpg_range
+```
+
+The object `mpg_range` is a vector that contains two values from the `mpg` column:
+
+- the first value is the minimum
+- the second value is the maximum
+
+We can use the bracket operator `[]` to access each value from the `mpg_range` vector.
+
+🎯 **Goal:** Calculate the range by subtracting the minimum from the maximum.
+
+```{r}
+# ⚡
+mpg_range_value <- mpg_range[2] - mpg_range[1]
+
+# ✅
+mpg_range_value
+```
+
+You can also calculate the range directly by using the `max()` and `min()` functions.
+
+🎯 **Goal:** Calculate the range directly.
+
+```{r}
+# ⚡
+max(mtcars$mpg) - min(mtcars$mpg)
+```
+
+🗣 Because range depends only on the minimum and maximum values, one extreme value can make it misleading. It also does not show where most of the data fall. The next section introduces a measure of spread that is less affected by extreme values.
+
+:::
+
+Now return to your Quarto file.
+
+In this Practice Space, you will continue building the report section called `# Measures of Spread`.
+
+You will add to the subsection called `## Range {#sec-range}`. You will calculate the range for one numerical measurement from the `penguins` dataset, report the minimum, maximum, and range in a Markdown list, and write a short interpretation.
+
+Render to HTML after major edits so you can check that your list, inline R code, callout note, and section link display correctly.
+
+### Task 13 · Report the range {#task-13}
+
+🎯 **Goal:** Calculate and report the range for one numerical measurement from the `penguins` dataset.
+
+#### Step 1
+
+🎯 Choose one numerical measurement variable from the `penguins` dataset.
+
+You may use the same numerical variable you used for standard deviation, or you may choose another numerical measurement variable.
+
+Good candidates are:
+
+- `bill_length_mm`
+- `bill_depth_mm`
+- `flipper_length_mm`
+- `body_mass_g`
+
+Choose a measurement variable, not a categorical variable like `species`, `island`, or `sex`.
+
+#### Step 2
+
+🎯 Calculate the minimum and maximum values for your chosen variable.
+
+Replace `_____` with the column name you chose.
+
+````markdown
+```{{r}}
+# ⚡
+penguin_range <- range(penguins$_____, na.rm = TRUE)
+
+# ✅
+penguin_range
+```
+````
+
+#### Step 3
+
+🎯 Calculate the range value.
+
+The `range()` function gives you two values. The first value is the minimum, and the second value is the maximum.
+
+To calculate the range, subtract the first value from the second value.
+
+````markdown
+```{{r}}
+# ⚡
+penguin_range_value <- penguin_range[2] - penguin_range[1]
+
+# ✅
+penguin_range_value
+```
+````
+
+#### Step 4
+
+🎯 Report your results as a short Markdown list.
+
+A Markdown list helps readers scan related results quickly. In this list, you will report the minimum, maximum, and range.
+
+Replace each `_____` with the column name you chose.
+
+```markdown
+- **Minimum**: `{{r}} range(penguins$_____, na.rm = TRUE)[1]`
+- **Maximum**: `{{r}} range(penguins$_____, na.rm = TRUE)[2]`
+- **Range**: `{{r}} diff(range(penguins$_____, na.rm = TRUE))`
+```
+
+✅ **Checks:** Render to HTML.
+
+After rendering, check that:
+
+- the results appear as a bulleted list
+- each list item shows a number, not raw inline R code
+- the minimum, maximum, and range values make sense for the variable you chose
+
+#### Step 5
+
+🎯 Add a callout note that compares range to measures of center.
+
+A section link helps readers move between related parts of your report. Since you labeled the Measures of Center section as `{#sec-center}`, you can link to it by writing `@sec-center`.
+
+Copy and paste this into your report:
+
+```markdown
+::: {.callout-note}
+
+🗣 **Comment:** Compared with the center measures discussed in @sec-center, the range gives a quick description of how far apart the smallest and largest values are.
+
+:::
+```
+
+✅ **Checks:** Render to HTML.
+
+After rendering, check that:
+
+- the sentence appears inside a shaded callout box
+- `@sec-center` turns into a clickable section link
+- the link points back to the Measures of Center section
+- the raw text `@sec-center` does **not** remain unchanged in the final HTML report
+
+If the link does not work, check that your earlier heading looks like this:
+
+```markdown
+# Measures of Center for Numerical Data {#sec-center}
+```
+
+#### Step 6
+
+🎯 Add a short reflection about the range.
+
+The range is easy to calculate, but it only uses two values: the minimum and maximum. Your reflection should explain both why the range is useful and why it can be limited.
+
+Copy and paste this sentence pattern into your report. You may edit it to better match your variable.
+
+```markdown
+🪞 **Reflection:** The range gives a quick description of how far apart the smallest and largest values are. It is easy to calculate and understand, but it only uses two values. Because of that, one extreme value can make the range seem larger than the spread of most of the data.
+```
+
+## Practice Space 7 · Interquartile range {#practice-7}
+
+::: {.callout-note collapse="true" title="Reading · Focus on the middle half of the measurements"}
+
+The **interquartile range** (IQR) describes the spread of the middle 50% of the data. It is often useful because it is less affected by unusually high or low values than the full range.
+
+A **quartile** divides ordered data into four parts.
+
+- $Q_1$ is the first quartile, or 25th percentile.
+- $Q_2$ is the second quartile, or median.
+- $Q_3$ is the third quartile, or 75th percentile.
+
+The IQR is calculated by subtracting the first quartile from the third quartile.
+
+The formula can be written in a Quarto report using block math.
+
+```markdown
+<!-- Example in Quarto -->
+$$
+IQR = Q_3 - Q_1
+$$
+```
+
+_This is what it looks like after rendering:_
+
+$$
+IQR = Q_3 - Q_1
+$$
+
+In this formula, $Q_1$ represents the first quartile and $Q_3$ represents the third quartile.
+
+> 🧐 **Notice:** In `Q_1` and `Q_3`, the `_1` and `_3` create subscripts.
+
+By focusing on the middle 50% of the data, the IQR reduces the influence of extreme values.
+
+🎯 **Goal:** Calculate the interquartile range of the `mpg` column in the `mtcars` dataset.
+
+```{r}
+# ⚡
+iqr_value <- IQR(mtcars$mpg)
+
+# ✅
+iqr_value
+```
+
+A Quarto report can use inline R code to place the IQR inside a sentence.
+
+```markdown
+<!-- Example in Quarto -->
+🗣 **Comment:** The interquartile range of the values in the `mpg` column of the `mtcars` dataset is `{{r}} round(IQR(mtcars$mpg), 2)`.
+```
+
+_This is what it looks like after rendering:_
+
+🗣 **Comment:** The interquartile range of the values in the `mpg` column of the `mtcars` dataset is 7.38.
+
+The IQR gives a narrower view of spread than the full range because it ignores the lowest 25% and highest 25% of values. This makes it useful when a dataset has skew or possible outliers.
+
+:::
+
+Now return to your Quarto file.
+
+In this Practice Space, you will continue building the report section called `# Measures of Spread`.
+
+You will add to the subsection called `## Interquartile Range {#sec-iqr}`. You will calculate the IQR for one numerical measurement from the `penguins` dataset, report the result with inline R code, write a short reflection, and add a section link back to your Range section.
+
+Render to HTML after major edits so you can check that your inline R code and section link display correctly.
+
+### Task 14 · Report the interquartile range {#task-14}
+
+🎯 **Goal:** Calculate and report the interquartile range (IQR) for one numerical measurement from the `penguins` dataset.
+
+#### Step 1
+
+🎯 Choose one numerical measurement variable from the `penguins` dataset.
+
+You may use the same numerical variable you used for standard deviation or range, or you may choose another numerical measurement variable.
+
+Good candidates are:
+
+- `bill_length_mm`
+- `bill_depth_mm`
+- `flipper_length_mm`
+- `body_mass_g`
+
+Choose a measurement variable, not a categorical variable like `species`, `island`, or `sex`.
+
+#### Step 2
+
+🎯 Calculate the interquartile range for your chosen variable.
+
+Replace `_____` with the column name you chose.
+
+````markdown
+```{{r}}
+# ⚡
+iqr_value <- IQR(penguins$_____, na.rm = TRUE)
+
+# ✅
+iqr_value
+```
+````
+
+#### Step 3
+
+🎯 Add a sentence that reports the interquartile range using inline R code.
+
+Replace each `_____` with the column name you chose.
+
+```markdown
+🗣 **Comment:** The interquartile range of the `_____` column in the `penguins` dataset is `{{r}} round(IQR(penguins$_____, na.rm = TRUE), 2)`.
+```
+
+✅ **Checks:** Render to HTML.
+
+After rendering, check that:
+
+- your sentence shows a number, not raw inline R code
+- the number is rounded to two decimal places
+- the variable name matches the column you chose
+
+#### Step 4
+
+🎯 Write a short reflection about the IQR.
+
+The IQR describes the spread of the middle 50% of the data. Your reflection should explain why that is useful when a dataset may have unusually high or low values.
+
+Copy and paste this sentence pattern into your report. You may edit it to better match your variable.
+
+```markdown
+🪞 **Reflection:** The IQR describes the spread of the middle 50% of the data. It is useful because it is less affected by unusually high or low values than the full range. This makes it a strong choice when I want to describe the spread of the typical values in the dataset.
+```
+
+#### Step 5
+
+🎯 Add one comparison sentence that links back to the Range section.
+
+A section link helps readers connect related ideas in your report. Since you labeled the Range section as `{#sec-range}`, you can link to it by writing `@sec-range`.
+
+Copy and paste this sentence below your IQR reflection:
+
+```markdown
+🗣 **Comment:** Compared with the full spread described in @sec-range, the IQR focuses on the middle 50% of the data and is less affected by extreme values.
+```
+
+✅ **Checks:** Render to HTML.
+
+After rendering, check that:
+
+- `@sec-range` turns into a clickable section link
+- the link points back to the Range section
+- the raw text `@sec-range` does **not** remain unchanged in the final HTML report
+
+If the link does not work, check that your Range heading looks like this:
+
+```markdown
+## Range {#sec-range}
+```
+
+## Practice Space 8 · Five-number summary and takeaway {#practice-8}
+
+::: {.callout-note collapse="true" title="Reading · Read the output from summary()"}
+
+A **five-number summary** gives a quick overview of the spread and center of a numeric variable.
+
+The five values are:
+
+- minimum
+- $Q_1$, or first quartile
+- median
+- $Q_3$, or third quartile
+- maximum
+
+These values help you see the low end, the middle 50%, the median, and the high end of the data.
+
+The five-number summary can be written in a Quarto report using a short Markdown list.
+
+```markdown
+<!-- Example in Quarto -->
+- **Minimum**
+- **Q1**
+- **Median**
+- **Q3**
+- **Maximum**
+```
+
+_This is what it looks like after rendering:_
+
+- **Minimum**
+- **Q1**
+- **Median**
+- **Q3**
+- **Maximum**
+
+> 🧐 **Notice:** The `-` creates a bullet point in Markdown. The double asterisks in `**Minimum**` make the word bold after rendering.
+
+In R, the `summary()` function gives a quick overview of a numeric variable. For a numeric variable, `summary()` returns the minimum, $Q_1$, median, mean, $Q_3$, and maximum.
+
+That means `summary()` shows the five-number summary **plus** the mean. When a measurement is missing, look for the additional count of `NA` values.
+
+🎯 **Goal:** Use `summary()` to get a quick overview of all columns in the `mtcars` dataset.
+
+```{r}
+# ⚡
+summary(mtcars)
+```
+
+This summarizes all columns at once. That can be useful for a quick scan, but it may include more output than you need.
+
+🎯 **Goal:** Use `summary()` to get a quick overview of only the `mpg` column.
+
+```{r}
+# ⚡
+summary(mtcars$mpg)
+```
+
+This output is easier to read because it focuses on one numeric variable.
+
+The five-number summary is useful because it connects several measures of spread. The minimum and maximum show the full range, while $Q_1$ and $Q_3$ help describe the middle 50% of the data. The median shows the center of the ordered values.
+
+:::
+
+Now return to your Quarto file.
+
+In this Practice Space, you will finish building the report section called `# Measures of Spread`.
+
+You will add to the subsection called `## Five-Number Summary {#sec-five}`. You will use `summary()` to describe one numerical measurement from the `penguins` dataset, write a short interpretation, and end the Measures of Spread section with a takeaway.
+
+Render to HTML after major edits so you can check that your code output, report text, and final takeaway display correctly.
+
+### Task 15 · Report the five-number summary {#task-15}
+
+🎯 **Goal:** Use the `summary()` function to get a quick overview of one numerical measurement from the `penguins` dataset.
+
+#### Step 1
+
+🎯 Choose one numerical measurement variable from the `penguins` dataset.
+
+You may use the same numerical variable you used in earlier Measures of Spread tasks, or you may choose another numerical measurement variable.
+
+Good candidates are:
+
+- `bill_length_mm`
+- `bill_depth_mm`
+- `flipper_length_mm`
+- `body_mass_g`
+
+Choose a measurement variable, not a categorical variable like `species`, `island`, or `sex`.
+
+#### Step 2
+
+🎯 Use `summary()` to get an overview of your chosen variable.
+
+Replace `_____` with the column name you chose.
+
+````markdown
+```{{r}}
+# ⚡
+summary(penguins$_____)
+```
+````
+
+#### Step 3
+
+🎯 Write a short interpretation of the summary output.
+
+The `summary()` output helps you see the minimum, first quartile, median, mean, third quartile, and maximum. This gives you a quick picture of both center and spread.
+
+Copy and paste this sentence pattern into your report. Replace each `_____` with the correct value or variable name.
+
+```markdown
+🗣 **Comment:** In the `_____` column, the minimum value is _____, the median is _____, and the maximum value is _____. The first and third quartiles show where the middle half of the data falls. This summary gives me a quick picture of both center and spread in this variable.
+```
+
+✅ **Checks:** Render to HTML.
+
+After rendering, check that:
+
+- the `summary()` output appears below your code chunk
+- your interpretation uses values that match the `summary()` output
+- your sentence is written as report text, not as a code comment
+
+### Task 16 · End the Measures of Spread section with a takeaway {#task-16}
+
+🎯 **Goal:** Finish the Measures of Spread section with one short takeaway about which measure of spread was most useful for your chosen variable.
+
+#### Step 1
+
+🎯 Choose the measure of spread that seemed most useful for your variable.
+
+You may choose:
+
+- standard deviation
+- range
+- interquartile range
+- five-number summary
+
+#### Step 2
+
+🎯 Write one short takeaway.
+
+Copy and paste this sentence pattern into your report. Replace each `_____` with your own words.
+
+```markdown
+🪞 **Reflection:** For the `_____` variable, I think the most useful measure of spread is _____. I chose this measure because _____.
+```
+
+#### Step 3
+
+✅ **Checks:** Render to HTML.
+
+After rendering, check that:
+
+- your Measures of Spread section has all four subsections
+- your final takeaway appears after the Five-Number Summary subsection
+- your report text is readable and not only a list of code outputs
+
+## Read the report as someone else would {#reader-check}
+
+Open `data_understanding_notebook.html` beside the `.qmd` you used to create it. Pick one comparison and read it as if you had never seen the data.
+
+- Can you tell which penguins were compared, what was measured and which units the numbers use?
+- Follow the table of contents and a section link. Can you get from the interpretation back to the code and output that support it?
+- Compare a sentence with its calculation. Does the sentence display the result you expected? Do the formula, callouts and list read the way you intended?
+
+🤔 Where might another reader pause? Use that question to guide your revision. If you change the source, save it and render again so the two files agree.
+
+**Data credit.** Dr. Kristen Gorman and Palmer Station LTER collected the data. Allison Horst, Alison Hill and Kristen Gorman made them available through [palmerpenguins](https://allisonhorst.github.io/palmerpenguins/reference/penguins.html).
+
+## Chapter Terms {#chapter-terms}
+
+**Callout Block**: A formatted block in Quarto Markdown that sets off important content, such as a note, tip, warning, or reflection, so it stands out visually in the rendered document. Callout blocks are created with `:::` syntax and a callout class such as `.callout-note`, and in HTML output they appear as styled boxes with distinctive formatting.
+
+**Categorical Data**: Data whose values place observations into groups or categories. The categories may have no natural order (nominal) or may have an order with uneven gaps between categories (ordinal). In R, categorical data are often stored as factors.
+
+**Census**: A complete count or measurement of every member of a population, rather than just a subset.
+
+**Central Tendency**: A measure that represents the center or typical value of a dataset. Common measures of central tendency include the mean, median, and mode.
+
+**Continuous Data**: Numerical data that can take any value within a range, including values between other values. Measurements such as height, weight, and time are typical examples.
+
+**Descriptive statistics**: Numerical summaries that describe the main features of a dataset, such as measures of central tendency (mean, median, mode) and measures of variability (range, variance, standard deviation).
+
+**Discrete Data**: Numerical data that can take only specific, separate values, often counts such as 0, 1, 2, 3, and so on. In practice, discrete data are commonly integer-valued.
+
+**Frequency**: The number of times a value or category appears in a dataset.
+
+**Inline Code**: Code-style text placed within a sentence by surrounding the text with single backticks, such as `penguins`. In Quarto and Markdown, inline code is used to mark object names, function names, file names, or short code expressions so they appear in a monospace code font in the rendered report. This formatting signals to the reader, “treat this as code or a code-related name,” not as ordinary prose.
+
+**Inline R Code**: A short R expression written inside backticks with the prefix `{r}` in this Quarto notebook (for example, <code>&#96;{r} Sys.Date()&#96;</code>) that is evaluated when you knit/render the document and replaced with its result in the output. Inline R is used to insert dynamic values (dates, computed statistics, labels) directly into your narrative text, and it can also be used in YAML fields like <code>date: "&#96;{r} Sys.Date()&#96;"</code> when supported.
+
+**Interquartile Range (IQR)**: The range of the middle 50% of the data, calculated as `Q3 - Q1`. Because it ignores the lowest 25% and highest 25%, it is less sensitive to extreme values than the full range.
+
+**Length**: The number of elements in an object. For a vector, `length(x)` counts its elements. For a list, it counts the components. For a data frame, it counts the columns.
+
+**Mean**: The arithmetic average of a set of numbers, found by adding all values and dividing by the number of values.
+
+**Median**: The middle value in an ordered dataset. If there is an even number of values, the median is the average of the two middle values.
+
+**Mode** (statistic): The value or category with the greatest frequency in a dataset. A dataset can have one mode, more than one mode, or no mode if no value occurs more often than the others.
+
+**Numerical Data**: Data recorded as numbers, where the values have meaningful magnitudes and consistent intervals. Numerical data are also called *quantitative* data.
+
+**Ordered Sample**: A sample in which the order of the selected elements does matter, so `(1, 2, 3)` is different from `(3, 2, 1)`. In counting language, this is the idea behind a *permutation*.
+
+**Ordinal Data**: Categorical data with a meaningful ranking or order, but where the differences between adjacent categories are not necessarily equal or measurable. Examples include Likert-scale responses such as “strongly disagree” to “strongly agree.”
+
+**Parameter**: A numerical summary of a population.
+
+**Percentile**: A value that marks the point at or below which a given percentage of observations fall. For example, the 50th percentile is the median.
+
+**Population**: The entire collection of individuals, cases, or objects you want to study.
+
+**Quartile**: One of the cut points that divides ordered data into four equal parts. The first quartile (`Q1`) is the 25th percentile, the second quartile (`Q2`) is the median, and the third quartile (`Q3`) is the 75th percentile.
+
+**Range**: A simple measure of spread found by subtracting the smallest value from the largest value in a dataset.
+
+**Sample**: A subset of the population that you actually observe or measure.
+
+**Source**: The plain-text editing view for an `.Rmd` or `.qmd` file, where you can see and edit the actual document syntax, including the YAML header, Markdown formatting, code chunk fences, and inline R. Use Source when instructions ask you to type exact code or formatting. In RStudio, you can switch to this view with the Source button at the top-left of the document toolbar.
+
+**Spread**: How much the values in a dataset vary or scatter rather than cluster tightly together. Common measures of spread include range, interquartile range (IQR), variance, and standard deviation.
+
+**Standard Deviation**: A measure of spread equal to the square root of the variance. Because it takes the square root, standard deviation is expressed in the same units as the original data.
+
+**Statistic**: A numerical summary computed from a sample.
+
+**Summation**: The process of adding a sequence of values together. In formulas, summation is written with the capital Greek letter sigma, `Σ`, as a compact way to show a sum.
+
+**Unordered Sample**: A sample in which the order of the selected elements does not matter, so `{1, 2, 3}` represents the same selection as `{3, 2, 1}`. In counting language, this is the idea behind a *combination*.
+
+**Variance**: A measure of spread that describes how far values tend to vary from the mean, based on squared deviations. In introductory statistics, sample variance is commonly calculated using `n - 1` in the denominator.
+
+**Visual**: The formatted editing view for an `.Rmd` or `.qmd` file, where the document appears more like a word processor while still saving as Markdown underneath. Visual is useful for writing narrative text, tables, citations, and formatted content, but it can hide some of the syntax students need to learn. In RStudio, you can toggle between Source and Visual using the buttons at the top-left of the document toolbar.
+
+[All activities](../index.html){.no-external} · [Open-mindedness](../../chapters/05-openmindedness/openmindedness.html){.no-external}
