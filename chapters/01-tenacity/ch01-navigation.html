@@ -410,7 +410,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#save-workspace" id="toc-save-workspace" class="nav-link" data-scroll-target="#save-workspace">Save Workspace</a></li>
   <li><a href="#clean-environment" id="toc-clean-environment" class="nav-link" data-scroll-target="#clean-environment">Clean Environment</a></li>
   <li><a href="#loading-workspace" id="toc-loading-workspace" class="nav-link" data-scroll-target="#loading-workspace">Loading Workspace</a></li>
-  <li><a href="#submit-workspace" id="toc-submit-workspace" class="nav-link" data-scroll-target="#submit-workspace">Submit Workspace</a></li>
+  <li><a href="#submit-workspace" id="toc-submit-workspace" class="nav-link" data-scroll-target="#submit-workspace">Check Your Restored Work</a></li>
   </ul></li>
   <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
   <li><a href="#chapter-terms" id="toc-chapter-terms" class="nav-link" data-scroll-target="#chapter-terms">Chapter Terms</a></li>
@@ -450,7 +450,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>In Chapter 1, you will learn how to navigate the RStudio interface by identifying the four main panes (Source, Console, Environment, and the Output pane that includes Files/Help), and you will practice running basic calculations and functions in the Console so you can see how R evaluates commands and returns results. You will then learn how to store results as objects using the assignment operator (<code>&lt;-</code>), follow R’s object-naming rules, and recognize a few core syntax habits that prevent beginner errors from snowballing into hours of confusion. Finally, you will learn the file-management workflow that makes or breaks this course: organizing a dedicated course folder, explicitly setting and checking your working directory (since that determines where files actually save), saving your workspace as an <code>.RData</code> “snapshot,” cleaning your Environment to include only assignment-relevant objects, loading a saved workspace when needed, and uploading the correct <code>.RData</code> file to Canvas.</p>
+<p>In Chapter 1, you will learn how to navigate the RStudio interface by identifying the four main panes (Source, Console, Environment, and the Output pane that includes Files/Help), and you will practice running basic calculations and functions in the Console so you can see how R evaluates commands and returns results. You will then learn how to store results as objects using the assignment operator (<code>&lt;-</code>), follow R’s object-naming rules, and recognize a few core syntax habits that prevent beginner errors from snowballing into hours of confusion. In the Guided Activity, you’ll set your working directory, save your workspace in your course folder, clear your Environment and restore your work. In the Practice Space, you’ll save and submit a workspace containing your calculations.</p>
 <p>In Chapter One you will learn how to:</p>
 <ul>
 <li><p>🖥 Open RStudio and identify its main panes.</p></li>
@@ -459,7 +459,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>🔍 Follow R’s object-naming rules.</p></li>
 <li><p>📦 Save your workspace (environment).</p></li>
 <li><p>🧹 Remove objects you no longer need.</p></li>
-<li><p>📤 Upload your RData to Canvas</p></li>
+<li><p>📤 Upload your Practice Space <code>.RData</code> file to Canvas.</p></li>
 </ul>
 </section>
 <section id="rstudio-interface" class="level2">
@@ -498,7 +498,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>R performs standard operations like addition (<code>+</code>), subtraction (<code>-</code>), multiplication (<code>*</code>), division (<code>/</code>), exponentiation (<code>^</code> or <code>**</code>), and modulo (<code>%%</code>) with the correct order of operations (<code>PEMDAS</code>).</p>
 <p>🎯 Type mathematical calculations in the Console.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in the Console and press Enter</span></span>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in the Console and press Enter</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Addition</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="dv">2</span> <span class="sc">+</span> <span class="dv">3</span>  <span class="co"># Adds 2 and 3</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -518,7 +518,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="dv">10</span> <span class="sc">%%</span> <span class="dv">3</span> <span class="co"># Remainder of 10 divided by 3</span></span>
 <span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Combined operations</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>(<span class="dv">2</span> <span class="sc">+</span> <span class="dv">3</span>) <span class="sc">*</span> <span class="dv">4</span> <span class="sc">-</span> <span class="dv">5</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> <span class="dv">1</span>) <span class="co"># Mixes several operations</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>(<span class="dv">2</span> <span class="sc">+</span> <span class="dv">3</span>) <span class="sc">*</span> <span class="dv">4</span> <span class="sc">-</span> <span class="dv">5</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> <span class="dv">1</span>) <span class="co"># Mixes several operations</span></span></code></pre></div>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -535,7 +535,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Built-in mathematical functions include <code>sum()</code>, <code>mean()</code>, <code>sd()</code>, and <code>sqrt()</code>. These functions require arguments to specify the data they operate on.</p>
 <p>🎯 Use built-in mathematical functions</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in the Console and press Enter</span></span>
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in the Console and press Enter</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Sum of numbers</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>)  <span class="co"># Adds 4, 5, and 6</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -546,7 +546,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="fu">sd</span>(<span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">15</span>))    <span class="co"># Calculates the standard deviation of square root of a number</span></span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Square root of a number</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="fu">sqrt</span>(<span class="dv">49</span>)            <span class="co"># Calculates the square root of 49</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="fu">sqrt</span>(<span class="dv">49</span>)            <span class="co"># Calculates the square root of 49</span></span></code></pre></div>
 </div>
 <p>🗣 R prints the results of each function call in the console.</p>
 <p>We’ll use functions throughout this course. Before we dive into more details about functions, we need to learn a little bit about the Environment pane.</p>
@@ -555,22 +555,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="global-environment" class="level2">
 <h2 class="anchored" data-anchor-id="global-environment">Global Environment</h2>
 <p>During a session, you can create or load <span class="glossary-term" data-term="Objects">objects</span> into the global environment. These are named containers that store data values (such as numbers, vectors, data tables, or models), which can then be accessed and manipulated later. Objects are also sometimes called <span class="glossary-term" data-term="variables">variables</span>, identifiers, or data structures.</p>
-<p>The <span class="glossary-term" data-term="Environment Pane">Environment pane</span> lists all of the objects that currently exist in your R session and gives a quick preview of their contents.</p>
+<p>The <span class="glossary-term" data-term="Environment Pane">Environment pane</span> gives you a preview of the objects in your R session. Some names can be hidden.</p>
 <section id="naming-and-storing-results" class="level3">
 <h3 class="anchored" data-anchor-id="naming-and-storing-results">Naming and Storing Results</h3>
 <p>An <strong>object name</strong> is the label you use to retrieve something you stored. The <span class="glossary-term" data-term="Assignment Operator">assignment operator</span> <code>&lt;-</code> (or <code>-&gt;</code>) is used to <strong>store</strong> a result in an object (a named container). This is how you give a result a name so you can reuse it later.</p>
 <p>🎯 Use <code>&lt;-</code> to store the result of <code>2 + 2</code> in an object named <code>value</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in the Console and press Enter</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>value <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">+</span> <span class="dv">2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in the Console and press Enter</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>value <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">+</span> <span class="dv">2</span></span></code></pre></div>
 </div>
 <p>🗣 The object name is <code>value</code> and the the object is the number <em>4</em>.</p>
 <p>🧐 NOTICE that nothing printed in the Console when you ran the assignment; the result was saved instead of displayed. The Environment pane helps you track which names currently exist.</p>
 <p>💡 <strong>Tip:</strong> RStudio has a keyboard shortcut for typing the assignment operator <code>&lt;-</code>! On Windows/Linux, press <code>Alt</code> and <code>-</code> at the same time. For macOS, press <code>Option</code> and <code>-</code>. Try it out for yourself!</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Click in the Console to begin typing</span></span>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Click in the Console to begin typing</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Press Alt + -  (Windows/Linux) or Option + - (macOS) to type the assignment operator</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ot">&lt;-</span> </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ot">&lt;-</span> </span></code></pre></div>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -581,8 +581,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>💡 <strong>Tip:</strong> The <code>=</code> symbol has a dual role in R: it acts as an assignment operator (interchangeable with <code>&lt;-</code> in most contexts) and as a special syntactic token for binding named arguments within a function call. For practical programming in RStudio, you should use <code>&lt;-</code> as the conventional assignment operator to avoid confusion with function arguments.</p>
 <p>🎯 Print the stored value by typing the name of the object in the console and pressing Enter.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅  Check the stored value</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>value</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅  Check the stored value</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>value</span></code></pre></div>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -592,8 +592,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>💡 <strong>Tip:</strong> You can also use the <code>print()</code> function to display the value of an object. Type the object name inside of the parenthesis to use this function.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check the stored value using the print() function</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check the stored value using the print() function</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(value)</span></code></pre></div>
 </div>
 </section>
 <section id="object-naming-rules" class="level3">
@@ -604,7 +604,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>You can use backticks (<code>`</code>) to create names that include spaces or special characters, although this is not recommended for everyday use. The backtick is located above the Tab key on most keyboards.</p>
 <p>🛠 Break Things! Try valid and invalid names.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in the Console and press Enter</span></span>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in the Console and press Enter</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Valid names</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>total              <span class="ot">&lt;-</span> <span class="dv">5</span></span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>Sum                <span class="ot">&lt;-</span> <span class="dv">5</span></span>
@@ -618,9 +618,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>_five <span class="ot">&lt;-</span> <span class="dv">5</span>  <span class="co"># cannot start with underscore</span></span>
 <span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="cn">TRUE</span>  <span class="ot">&lt;-</span> <span class="dv">5</span>  <span class="co"># built-in constant; do not use as a name</span></span>
 <span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>.<span class="dv">5</span>number  <span class="ot">&lt;-</span> <span class="dv">5</span>  <span class="co"># starts with . followed by digit (tokenizes like a number)</span></span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>number five <span class="ot">&lt;-</span> <span class="dv">5</span>  <span class="co"># space not allowed without backticks</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>number five <span class="ot">&lt;-</span> <span class="dv">5</span>  <span class="co"># space not allowed without backticks</span></span></code></pre></div>
 </div>
 <p>🗣 R will return error messages for the invalid names (unless you use backticks).</p>
+<p>💡 <strong>AI tip.</strong> If your course guidelines allow AI, try explaining a naming rule. “I think <code>Box</code> and <code>box</code> can hold different values in R. How could I test my explanation?” Try your own example in the Console. Did the response help you predict what R did?</p>
 </section>
 <section id="r-syntax-basics" class="level3">
 <h3 class="anchored" data-anchor-id="r-syntax-basics">R Syntax Basics</h3>
@@ -629,21 +630,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>White space between tokens is generally flexible and ignored by the interpreter for most operations, which offers a high degree of formatting freedom for readability. The whitespace inside a multi-character token can change meaning, because it splits the token.</p>
 <p>🛠 <strong>Break Things!</strong> Test out this by adding extra spaces or removing spaces around the assignment operator <code>&lt;-</code> when creating a new object named <code>total</code> that stores the value <code>5 - 2</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in the Console and press Enter</span></span>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in the Console and press Enter</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>total<span class="ot">&lt;-</span><span class="dv">5-2</span>           <span class="co"># tokens: total, &lt;-, 5, -, 2 (stores 5 minus 2)</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>total   <span class="ot">&lt;-</span>   <span class="dv">5</span>  <span class="sc">-</span>  <span class="dv">2</span> <span class="co"># tokens: total, &lt;-, 5, -, 2 (stores 5 minus 2)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>total   <span class="ot">&lt;-</span>   <span class="dv">5</span>  <span class="sc">-</span>  <span class="dv">2</span> <span class="co"># tokens: total, &lt;-, 5, -, 2 (stores 5 minus 2)</span></span></code></pre></div>
 </div>
 <p>🗣 R tokenizes <code>total</code> (name/identifier), <code>&lt;-</code> (assignment operator), <code>5</code> and <code>2</code> (number), and <code>-</code> (mathematical operator).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in the Console and press Enter</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>total <span class="sc">&lt;</span> <span class="sc">-</span><span class="dv">5</span> <span class="sc">-</span><span class="dv">2</span>        <span class="co"># tokens: total, &lt;, -5, -, 2 (tests if total is less-than negative 7)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in the Console and press Enter</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>total <span class="sc">&lt;</span> <span class="sc">-</span><span class="dv">5</span> <span class="sc">-</span><span class="dv">2</span>        <span class="co"># tokens: total, &lt;, -, 5, -, 2 (tests if total is less-than negative 7)</span></span></code></pre></div>
 </div>
-<p>🗣 R tokenizes th<code>total</code> (name/identifier), <code>&lt;</code> (comparison operator), <code>-5</code> (negative number), and <code>-</code> (mathematical operator), and <code>2</code> (number). This line does not store a value; instead, it tests whether <code>total</code> is less than negative 7, returning <code>TRUE</code> or <code>FALSE</code>.</p>
+<p>🗣 What changed when you put a space between <code>&lt;</code> and <code>-</code>? R now reads them as two tokens. The <code>&lt;</code> asks for a comparison. The first <code>-</code> makes the <code>5</code> negative, and the second <code>-</code> subtracts <code>2</code>. R checks whether <code>total</code> is less than <code>-7</code> and returns <code>TRUE</code> or <code>FALSE</code>. Check the value of <code>total</code>. Did it change?</p>
 <hr>
 <p>🚀 <strong>Explore and Play</strong>: Create more objects by storing different calculations.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Create an object of your choice. </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Create an object of your choice. </span></span></code></pre></div>
 </div>
 <hr>
 </section>
@@ -662,8 +663,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <p>🎯 Check where R will save files right now.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in the Console and press Enter</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">getwd</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in the Console and press Enter</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">getwd</span>()</span></code></pre></div>
 </div>
 <p>🗣 R prints the current working directory path in the Console.</p>
 <p>🧐 NOTICE: There is no “<em>argument</em>” inside the parentheses of <code>getwd()</code>. This is because <code>getwd()</code> does not require any inputs to return the current working directory.</p>
@@ -674,10 +675,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>💡 <strong>Tip:</strong>: I recommend local, non-synced storage for R work when possible (sync tools can cause file-locking / sync churn / path issues). For example, windows users should avoid creating their course folder inside a “OneDrive” folder. And macOS users should avoid creating their course folder inside of “iCloud”.</p>
 <p>🎯 Create a course folder on your computer to use as your working directory for this course.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Outside of RStudio:</span></span>
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Outside of RStudio:</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Open your file explorer (e.g., File Explorer on Windows, Finder on macOS).</span></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Navigate to a location where you want to create the folder (e.g., Documents).</span></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Create a new folder named "DATA-R155". </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Create a new folder named "DATA-R155". </span></span></code></pre></div>
 </div>
 <p>🗣 Remember the location of this folder. You will need it in the next step.</p>
 </section>
@@ -690,7 +691,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p><strong>macOS</strong>: Session → Set Working Directory → Choose Directory…</p></li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Use the menu to navigate to your course folder and select it.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Use the menu to navigate to your course folder and select it.</span></span></code></pre></div>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -711,21 +712,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>🎯 Set the working directory using the UI</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Use either the Session menu or Files pane method described above.</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Set the working directory to the folder you created for this course.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Use either the Session menu or Files pane method described above.</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Set the working directory to the folder you created for this course.</span></span></code></pre></div>
 </div>
 <p>🗣 RStudio sets your working directory to the selected folder. You can confirm this by running <code>getwd()</code> again in the Console.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check the working directory again</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">getwd</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check the working directory again</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">getwd</span>()</span></code></pre></div>
 </div>
 <p>🗣 R prints the updated working directory path in the Console. The printed path should end in your course folder name (e.g., …/DATA-R155).</p>
 </section>
 <section id="save-workspace" class="level3">
 <h3 class="anchored" data-anchor-id="save-workspace">Save Workspace</h3>
-<p>Saving your workspace is a convenient way to preserve all of the objects you have created during your R session. It is one way you can to share your data with other R users as they can easily load them into RStudio.</p>
-<p>Most assignments in this course will require that you submit your R workspace (environment) as an R Data file (<code>.RData</code>). This file contains all of the objects you have created during your session.</p>
-<p>There are two primary functions for saving your workspace. You can choose to use either method.</p>
+<p>A saved workspace is a snapshot of your objects. You can load it later to pick up where you left off.</p>
+<p>Choose <strong>one</strong> of the following methods to save <code>workspace.RData</code> in your course folder. You’ll use this file to practice restoring your work.</p>
 <p>Method A. <strong>Floppy disk icon</strong></p>
 <p>Click the <strong>Save Workspace</strong> icon in the Environment pane. This opens a dialog to choose a file name and location to save your workspace as an <code>.RData</code> file.</p>
 <div class="quarto-figure quarto-figure-center">
@@ -736,54 +736,52 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>🎯 Type “workspace” as the file name.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Click the Save Workspace icon in the Environment pane.</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Name the file "workspace" and click Save.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Click the Save Workspace icon in the Environment pane.</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Name the file "workspace" and click Save.</span></span></code></pre></div>
 </div>
 <p>🗣 R saves your workspace to a file named <code>workspace.RData</code>. Notice that the file extension <code>.RData</code> is automatically added. Ensure you are saving it in your working directory (the course folder you set earlier).</p>
 <p>Method B. <strong><code>save.image()</code></strong></p>
 <p>Use the function <code>save.image()</code> to save the entire workspace (all objects) to a specified file name.</p>
 <p>🎯 Save your entire workspace to a file named <code>workspace.RData</code> in your working directory.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in the Console and press Enter</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">save.image</span>(<span class="at">file =</span> <span class="st">"workspace.RData"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in the Console and press Enter</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">save.image</span>(<span class="at">file =</span> <span class="st">"workspace.RData"</span>)</span></code></pre></div>
 </div>
-<p>Open your file explorer (e.g., File Explorer on Windows, Finder on macOS). Navigate to your course folder (the working directory you set earlier) and verify that <code>workspace.RData</code> is present.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check your course folder and verify `workspace.RData` is in your working directory.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>💡 <strong>Tip:</strong> If <code>workspace.RData</code> is not in your folder, your working directory is wrong. Run <code>getwd()</code> and reset it using the UI.</p>
+<p>🎯 Open your course folder in File Explorer (Windows) or Finder (macOS). Find <code>workspace.RData</code> and check the file extension.</p>
+<p>💡 <strong>Tip:</strong> If you can’t find the file, run <code>getwd()</code> to check your working directory. If you used the Save Workspace icon, check which folder you selected in the dialog.</p>
 </section>
 <section id="clean-environment" class="level3">
 <h3 class="anchored" data-anchor-id="clean-environment">Clean Environment</h3>
-<p>Saving your workspace is a snapshot of your current R session. You will use it to submit assignments. For this course, your Environment must contain <strong>only the objects you created for the current assignment</strong>. Extra objects make it harder to grade, harder to debug, and easier to mix up results.</p>
+<p>Before you remove objects, make sure you’ve saved any work you want to keep. Clearing your Environment leaves your saved file in your course folder.</p>
+<p>For this course, your Environment must contain <strong>only the objects you created for the current assignment</strong>.</p>
 <section id="listing-objects" class="level4">
 <h4 class="anchored" data-anchor-id="listing-objects">Listing Objects</h4>
-<p>🎯 Check the objects in your Environment pane using <code>ls()</code> to list objects</p>
+<p>🎯 Which names from the <a href="#object-naming-rules">naming exercise</a> do you expect to see? Run each line in the Console and compare the lists.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in the Console and press Enter</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ List the visible names</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span>()</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Include hidden names</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span>(<span class="at">all.names =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
 </div>
-<p>🗣 R prints a character vector of the names of all objects currently in your environment.</p>
+<p>🗣 Did <code>.fine.with.dot</code> appear in both lists? By default, <code>ls()</code> hides names that start with a period. The object is still there.</p>
 </section>
 <section id="removing-objects" class="level4">
 <h4 class="anchored" data-anchor-id="removing-objects">Removing Objects</h4>
-<p>If you have extra objects that are not needed, remove them using the <code>rm()</code> function.</p>
-<p>🎯 Remove items using the <code>rm()</code> function.</p>
+<p>🎯 Use <code>rm()</code> to remove one object and then two others. Watch the Environment pane as you run each line.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in the Console and press Enter </span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Remove one object </span></span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span>(total)</span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Remove multiple objects</span></span>
-<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span>(value, total)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Remove one object</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span>(total)</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Remove two other objects from the naming exercise</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span>(value, Sum)</span></code></pre></div>
 </div>
-<p>🗣 R removes the specified objects from your environment.</p>
-<p>Before beginning any new assignment, start with a clean environment.</p>
-<p>🎯 Remove all objects from your environment.</p>
-<p>Method A. <strong>Environment Pane</strong></p>
-<ul>
-<li>Click the 🧹 <strong>broom icon</strong> (Clear All) in the Environment pane to remove all objects.</li>
-</ul>
+</section>
+<section id="clear-all-objects" class="level4">
+<h4 class="anchored" data-anchor-id="clear-all-objects">Clearing All Objects</h4>
+<p>Save any work you want to keep before you clear your Environment. Choose one method, then check the result.</p>
+<p>Method A. <strong>Environment pane</strong></p>
+<p>Click the 🧹 <strong>broom icon</strong> (Clear All) in the Environment pane.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="images/ch01-navigation/clear_environment.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure 9. The RStudio Environment pane with the “Clear All” broom icon circled."><img src="images/ch01-navigation/clear_environment.png" class="img-fluid figure-img" alt="Figure 9. The RStudio Environment pane with the “Clear All” broom icon circled."></a></p>
@@ -791,60 +789,47 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </figure>
 </div>
 <p>Method B. <strong><code>rm()</code> function</strong></p>
-<ul>
-<li>Use <code>ls()</code> inside of <code>rm()</code> to remove all objects.</li>
-</ul>
+<p>Include hidden names in the list of objects to remove.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in the Console and press Enter </span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Remove all objects from the environment</span></span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span>(<span class="at">list =</span> <span class="fu">ls</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in the Console and press Enter</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span>(<span class="at">list =</span> <span class="fu">ls</span>(<span class="at">all.names =</span> <span class="cn">TRUE</span>))</span></code></pre></div>
 </div>
-<p>Confirm with ls()</p>
+<p>🎯 Whichever method you chose, check for names that might still be hidden.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check the objects in your environment again</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check for any remaining objects</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span>(<span class="at">all.names =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
 </div>
-<p>🗣 R prints an empty character vector if all objects were removed successfully.</p>
+<p>🗣 If you see <code>character(0)</code>, the list is empty. If names remain, check that you’ve saved anything you need, then use Method B and check again.</p>
+<p>Here from the Chapter 1 Practice Space? Once you see <code>character(0)</code>, <a href="#task-1">return to Task 1</a>.</p>
 </section>
 </section>
 <section id="loading-workspace" class="level3">
 <h3 class="anchored" data-anchor-id="loading-workspace">Loading Workspace</h3>
-<p>If you quit RStudio or start a new session, your environment will be empty. You can restore your saved workspace using the <code>load()</code> function.</p>
-<p><code>load()</code> restores objects from an .RData file into your current session.</p>
-<p>💡 <strong>Tip:</strong> Loading data into a messy workspace is a common way to create confusion. Objects with the same names will be overwritten.</p>
-<p>🎯 Load the workspace you saved earlier.</p>
+<p>The <code>load()</code> function adds saved objects to your current Environment. It can replace objects with the same names. That’s why you checked for an empty Environment first.</p>
+<p>🎯 Load the file you saved in your course folder. Which objects do you expect to see again?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in the Console and press Enter</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">load</span>(<span class="st">"workspace.RData"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>🗣 R restores all objects from <code>workspace.RData</code> into your current session.</p>
-<p>Verify by checking the Environment pane or using <code>ls()</code>.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check the objects in your environment again</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in the Console and press Enter</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">load</span>(<span class="st">"workspace.RData"</span>)</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ List the restored objects, including hidden names</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span>(<span class="at">all.names =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
 </div>
 <hr>
 </section>
 <section id="submit-workspace" class="level3">
-<h3 class="anchored" data-anchor-id="submit-workspace">Submit Workspace</h3>
-<p>It is common for novice R users to struggle with locating their saved RData file or submit the incorrect file type. To avoid this issue later in the course, let’s practice. Please submit your R workspace as an RData file (<code>.RData</code>).</p>
-<p>Use the file explorer on your computer to locate the <code>workspace.RData</code> file you saved earlier. Verify that the file type is <code>.RData</code>. Upload this file to the assignment submission area on Canvas.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅  In Canvas</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Open the assignment submission page.</span></span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Open your file explorer and navigate to your course folder.</span></span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Select and upload the file named `workspace.RData`.</span></span>
-<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Confirm the file name ends in `.RData` before submitting</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<h3 class="anchored" data-anchor-id="submit-workspace">Check Your Restored Work</h3>
+<p>🎯 Choose an object you remember creating. Type its name in the Console and press <strong>Enter</strong>. Is the value what you expected? If it’s different, check which file you loaded.</p>
+<p>Keep <code>workspace.RData</code> in your course folder. You won’t submit anything from the Guided Activity.</p>
 <hr>
-<p>Saving your workspace is a snapshot for submission. Your next chapter (Scripts) is the long-term skill: saving the instructions (code) that recreate your work. <span class="glossary-term" data-term="Script Editor Pane">Script Editor</span> (Source) is a place for creating, saving, and submitting R files that keep a record of your code and research process.</p>
+<p>A workspace saves your objects. How could you recreate them? In Chapter 2, you’ll use the <span class="glossary-term" data-term="Script Editor Pane">Script Editor</span> to save the instructions that produced them.</p>
 <hr>
 </section>
 </section>
 <section id="summary" class="level2">
 <h2 class="anchored" data-anchor-id="summary">Summary</h2>
-<p>The Console is where R runs commands and shows results. You can perform arithmetic operations directly in the Console or use built-in functions like <code>sum()</code> and <code>mean()</code> to perform calculations. The Environment pane displays the objects you create during your session. You can store results in objects using the assignment operator <code>&lt;-</code>, following R’s object-naming rules. R reads your code as tokens (the smallest meaningful units, like names, numbers, and operators). Spaces usually don’t matter between tokens (<code>x&lt;-1</code> and <code>x &lt;- 1</code> behave the same), but a space can change meaning if it splits or changes tokens. For example, <code>total&lt;-5</code> assigns <code>-5</code> to <code>total</code> when written as <code>total &lt; -5</code> because R now sees the <code>&lt;</code> operator followed by the number <code>-5</code>. Also, a space can’t appear inside an object name because it would split the name into two tokens (number five), which is invalid unless you use backticks like <code>`number five`</code>.</p>
-<p>The Files pane helps you navigate folders so you can find course materials and, when needed, set your working directory—the default folder where R will look for files and where it will save outputs unless you specify a different path. RStudio shows the current working directory at the top of the Console pane, and you can also print it with <code>getwd()</code>; if you “saved it but can’t find it,” the working directory is the first thing to check. For this course, you should create one dedicated course folder (ideally in local, non-synced storage) and then explicitly set it as the working directory using the menu option or the Files pane’s More → Set As Working Directory command—browsing folders in the Files pane alone isn’t enough unless you take that explicit “set” action. After your working directory is correct, you can save your entire workspace as <code>workspace.RData</code> using either the Environment pane’s save option or <code>save.image("workspace.RData")</code>, verify the file exists in your course folder, and keep your workspace clean with <code>ls()</code> and <code>rm()</code> so it only contains objects relevant to the current assignment. When you load an <code>.RData</code> file with <code>load()</code>, it adds objects into your current session and can overwrite objects with the same names, so loading into a messy workspace is a common way to create confusion.</p>
+<p>The Console is where R runs commands and shows results. You can perform arithmetic operations directly in the Console or use built-in functions like <code>sum()</code> and <code>mean()</code> to perform calculations. The Environment pane displays the objects you create during your session. You can store results in objects using the assignment operator <code>&lt;-</code>, following R’s object-naming rules. R reads your code as tokens (the smallest meaningful units, like names, numbers, and operators). Spaces usually don’t matter between tokens (<code>x&lt;-1</code> and <code>x &lt;- 1</code> behave the same), but a space can change meaning if it splits or changes tokens. For example, <code>total&lt;-5</code> assigns <code>5</code> to <code>total</code>. With a space between <code>&lt;</code> and <code>-</code>, <code>total &lt; -5</code> asks whether <code>total</code> is less than <code>-5</code>. The comparison leaves <code>total</code> unchanged. Also, a space can’t appear inside an object name because it would split the name into two tokens (number five), which is invalid unless you use backticks like <code>`number five`</code>.</p>
+<p>Use the Files pane to find your course folder. To set it as your working directory, select <strong>More → Set As Working Directory</strong> or use the Session menu. Check the path with <code>getwd()</code>.</p>
+<p>Use the Environment pane or <code>save.image()</code> to save your workspace. Find the file in your course folder before clearing your Environment. Check for hidden objects with <code>ls(all.names = TRUE)</code>. When you use <code>load()</code>, R restores saved objects and can overwrite objects with the same names.</p>
 </section>
 <section id="chapter-terms" class="level2">
 <h2 class="anchored" data-anchor-id="chapter-terms">Chapter Terms</h2>
@@ -869,39 +854,40 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="practice-space" class="level2">
 <h2 class="anchored" data-anchor-id="practice-space">📝 Practice Space</h2>
-<p>Clear your environment before starting this practice space. When you are done, save your workspace as <code>chapter1_practice.RData</code> and upload it to Canvas as directed.</p>
-<p>🎯 <strong>Step 1: Start clean.</strong><br>
-Click the 🧹 <strong>broom icon</strong> in the Environment pane to clear objects. Then complete Tasks 1-5 below.</p>
+<p><strong>Before You Begin</strong></p>
+<p>You’ll create and submit one file, <code>chapter1_practice.RData</code>. It will contain the objects you make in Tasks 1–3. Complete the Navigation Practice Space quiz separately.</p>
+<p>🎯 <strong>Start clean.</strong> Save any work you want to keep, then <a href="#clear-all-objects">clear your Environment</a>. Run <code>ls(all.names = TRUE)</code> in the Console. When you see <code>character(0)</code>, you’re ready for Task 1.</p>
+<p><code># ⚡ Type this in your Console. Fill in the blanks.</code></p>
 <section id="task-1" class="level3">
 <h3 class="anchored" data-anchor-id="task-1">Task 1</h3>
 <p>🎯 Store the quantity <code>62</code> in an object called <code>items_sold</code></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your Console, filling in the blanks</span></span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>items_sold <span class="ot">&lt;-</span> ___</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>items_sold <span class="ot">&lt;-</span> ___</span></code></pre></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check the stored value</span></span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>______</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check the stored value</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>______</span></code></pre></div>
 </div>
 </section>
 <section id="task-2" class="level3">
 <h3 class="anchored" data-anchor-id="task-2">Task 2</h3>
 <p>🎯 Store the unit price 100 in an object called <code>unit_price</code></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your Console, filling in the blanks</span></span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>unit_price <span class="ot">&lt;-</span> ___</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>unit_price <span class="ot">&lt;-</span> ___</span></code></pre></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check the stored value</span></span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>______</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check the stored value</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>______</span></code></pre></div>
 </div>
 </section>
 <section id="task-3" class="level3">
 <h3 class="anchored" data-anchor-id="task-3">Task 3</h3>
 <p>🎯 Calculate <code>total_revenue</code> by multiplying the stored objects <code>items_sold</code> and <code>unit_price</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your Console, filling in the blanks</span></span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>total_revenue <span class="ot">&lt;-</span> _______ <span class="sc">*</span> _______    </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>total_revenue <span class="ot">&lt;-</span> _______ <span class="sc">*</span> _______    </span></code></pre></div>
 </div>
 </section>
 <section id="task-4" class="level3">
@@ -924,8 +910,20 @@ Click the 🧹 <strong>broom icon</strong> in the Environment pane to clear obje
 </section>
 <section id="task-5" class="level3">
 <h3 class="anchored" data-anchor-id="task-5">Task 5</h3>
-<p>🎯 <strong>Step 2: Save</strong><br>
-Save your workspace (<code>chapter1_practice.RData</code>)</p>
+<p>🎯 <strong>Check, save and submit your workspace.</strong></p>
+<ol type="1">
+<li><p>Check the names and values of the objects you created in Tasks 1–3. Does the total revenue agree with the number of items sold and the price per item?</p></li>
+<li><p>Save your workspace as <code>chapter1_practice.RData</code>. Choose one method.</p>
+<ul>
+<li><p><strong>Icon.</strong> Click the <strong>Save Workspace</strong> icon in the Environment pane. Choose your course folder and name the file <code>chapter1_practice.RData</code>.</p></li>
+<li><p><strong>Console.</strong> Check that your <a href="#set-working-directory">working directory</a> is your course folder. Then type this command in the Console.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">save.image</span>(<span class="at">file =</span> <span class="st">"chapter1_practice.RData"</span>)</span></code></pre></div>
+</div></li>
+</ul></li>
+<li><p>Find the file in your course folder. Check the full name, including <code>.RData</code>, and upload <code>chapter1_practice.RData</code> to the Navigation file assignment in Canvas.</p></li>
+</ol>
+<p>Complete the Navigation Practice Space quiz separately.</p>
 
 
 </section>
@@ -941,68 +939,6 @@ Save your workspace (<code>chapter1_practice.RData</code>)</p>
       icon: icon
     };
     anchorJS.add('.anchored');
-    const isCodeAnnotation = (el) => {
-      for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {                     
-          return true;
-        }
-      }
-      return false;
-    }
-    const onCopySuccess = function(e) {
-      // button target
-      const button = e.trigger;
-      // don't keep focus
-      button.blur();
-      // flash "checked"
-      button.classList.add('code-copy-button-checked');
-      var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
-      let tooltip;
-      if (window.bootstrap) {
-        button.setAttribute("data-bs-toggle", "tooltip");
-        button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button, 
-          { trigger: "manual", 
-            customClass: "code-copy-button-tooltip",
-            offset: [0, -8]});
-        tooltip.show();    
-      }
-      setTimeout(function() {
-        if (tooltip) {
-          tooltip.hide();
-          button.removeAttribute("data-bs-title");
-          button.removeAttribute("data-bs-toggle");
-          button.removeAttribute("data-bs-placement");
-        }
-        button.setAttribute("title", currentTitle);
-        button.classList.remove('code-copy-button-checked');
-      }, 1000);
-      // clear code selection
-      e.clearSelection();
-    }
-    const getTextToCopy = function(trigger) {
-      const outerScaffold = trigger.parentElement.cloneNode(true);
-      const codeEl = outerScaffold.querySelector('code');
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
-        }
-      }
-      return codeEl.innerText;
-    }
-    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-      text: getTextToCopy
-    });
-    clipboard.on('success', onCopySuccess);
-    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-        text: getTextToCopy,
-        container: window.document.getElementById('quarto-embedded-source-code-modal')
-      });
-      clipboardModal.on('success', onCopySuccess);
-    }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp("https:\/\/lorrainegaudio\.github\.io\/guided-activities-for-learning-R-workflow\/");

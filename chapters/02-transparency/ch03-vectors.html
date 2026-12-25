@@ -393,7 +393,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#r-notebooks-part-1" id="toc-r-notebooks-part-1" class="nav-link" data-scroll-target="#r-notebooks-part-1">R Notebooks—Part 1</a>
   <ul class="collapse">
   <li><a href="#r-script-vs-r-notebook" id="toc-r-script-vs-r-notebook" class="nav-link" data-scroll-target="#r-script-vs-r-notebook">R Script vs R Notebook</a></li>
-  <li><a href="#open-a-new-r-notebook" id="toc-open-a-new-r-notebook" class="nav-link" data-scroll-target="#open-a-new-r-notebook">Open a New R Notebook</a></li>
+  <li><a href="#open-a-new-r-notebook" id="toc-open-a-new-r-notebook" class="nav-link" data-scroll-target="#open-a-new-r-notebook">Open Your Chapter 3 Notebook</a></li>
   <li><a href="#the-yaml-header" id="toc-the-yaml-header" class="nav-link" data-scroll-target="#the-yaml-header">The YAML Header</a></li>
   <li><a href="#code-chunks" id="toc-code-chunks" class="nav-link" data-scroll-target="#code-chunks">Code Chunks</a></li>
   <li><a href="#run-code-chunks" id="toc-run-code-chunks" class="nav-link" data-scroll-target="#run-code-chunks">Run Code Chunks</a></li>
@@ -455,7 +455,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Up to this point, you have been writing code in the Console and saving your work in R Scripts. In this chapter, you begin working in an R Notebook (<code>.Rmd</code>). An R Notebook keeps your writing and code together and lets you view the output alongside them. This record helps another person, or your future self, follow, check, and rerun your work.</p>
 <p>You will practice transparency by writing short memos near your code. These memos explain your goal, what the code does, what the output shows, what you checked, and what you are still working to understand. The notebook becomes a record of both your analysis and your learning.</p>
 <p>The coding focus is vectors. You will build numeric vectors, perform vectorized arithmetic, create sequences, and work with exponents. You will then examine how <code>mode()</code>, <code>typeof()</code>, and <code>class()</code> describe R objects. Dates, character vectors, factors, and coercion show how an object’s type and class affect the way R stores, prints, and works with its values.</p>
-<p>By the end of the chapter, you should be able to create and rerun an R Notebook, document your work with short memos, work with several kinds of vectors, and use checks to explain how R is storing and interpreting your objects.</p>
+<p>You’ll use one R Notebook for your Guided Activity notes and a separate notebook for the Practice Space.</p>
 <p>In this chapter, you will learn how to:</p>
 <ul>
 <li><p>📝 Create, rename, and save an R Notebook (<code>.Rmd</code>).</p></li>
@@ -529,11 +529,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 </section>
 <section id="open-a-new-r-notebook" class="level3">
-<h3 class="anchored" data-anchor-id="open-a-new-r-notebook">Open a New R Notebook</h3>
-<p>To open an R Notebook, you will need to install the <code>rmarkdown</code> package and then create a new R Notebook file in RStudio.</p>
+<h3 class="anchored" data-anchor-id="open-a-new-r-notebook">Open Your Chapter 3 Notebook</h3>
+<p>If you already have <code>rmarkdown</code> installed, <a href="#start-your-notes">choose how to start your notes</a>.</p>
 <section id="install-rmarkdown-package" class="level4">
-<h4 class="anchored" data-anchor-id="install-rmarkdown-package">Step 0: Install the rmarkdown package</h4>
-<p>To use R Notebooks, you need the <code>rmarkdown</code> <span class="glossary-term" data-term="Package">package</span> and then create a new R Notebook file in RStudio. A package is an installable bundle of tools—functions, documentation, and sometimes data—that extends what R can do. Most packages are downloaded from CRAN (the main public repository for R packages).</p>
+<h4 class="anchored" data-anchor-id="install-rmarkdown-package">Check for rmarkdown</h4>
+<p>Run <code>packageVersion("rmarkdown")</code> in the Console. If you see a version number, <a href="#start-your-notes">choose how to start your notes</a>.</p>
+<p>If R says it can’t find the <span class="glossary-term" data-term="Package">package</span>, choose one installation method below. A package bundles functions, documentation and sometimes data. Most packages are available from CRAN, the main public repository for R packages.</p>
 <p>Method A. <strong>Packages Tab</strong></p>
 <ol type="1">
 <li><p>In RStudio, go to the <code>Packages</code> tab in the bottom-right pane. It is in the same area as the <code>Files</code> tab.</p></li>
@@ -549,25 +550,45 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>Type the following command and press Enter:</p></li>
 </ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"rmarkdown"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"rmarkdown"</span>)</span></code></pre></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># After installation, confirm that rmarkdown is installed:</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">packageVersion</span>(<span class="st">"rmarkdown"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># After installation, confirm that rmarkdown is installed:</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">packageVersion</span>(<span class="st">"rmarkdown"</span>)</span></code></pre></div>
 </div>
 <blockquote class="blockquote">
 <p>🧐 <strong>Notice:</strong> <code>install.packages()</code> is a setup command. Run it in the Console when the package is not installed. Do not add it to code that runs whenever the notebook runs.</p>
 </blockquote>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("rmarkdown")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="start-your-notes" class="level4">
+<h4 class="anchored" data-anchor-id="start-your-notes">Start Your Notes</h4>
+<p>Choose <strong>one</strong> way to start. You’ll type the code and write your own memos either way. Keep these notes for yourself.</p>
+<p><strong>Use the notes template</strong> for headings, goals and places to insert code chunks, or <a href="#open-an-r-notebook">create a notebook from scratch</a>.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Guided Activity">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Guided Activity
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><a href="downloads/chapter3_notes.Rmd" download="chapter3_notes.Rmd">Download the notes notebook (chapter3_notes.Rmd)</a></p>
+</div>
+</div>
+<ol type="1">
+<li>Download <code>chapter3_notes.Rmd</code>. Open <strong>Finder</strong> (Mac) or <strong>File Explorer</strong> (Windows) and go to <strong>Downloads</strong>.</li>
+<li>Open your <code>DATA-R155</code> course folder in a second window. Drag <code>chapter3_notes.Rmd</code> from <strong>Downloads</strong> into that folder.</li>
+<li>In RStudio, choose <strong>File → Open File</strong> and open <code>chapter3_notes.Rmd</code> from your course folder.</li>
+</ol>
+<p>Once you’ve opened the template, go to <a href="#the-yaml-header">The YAML Header</a>.</p>
 </section>
 <section id="open-an-r-notebook" class="level4">
-<h4 class="anchored" data-anchor-id="open-an-r-notebook">Step 1: Open an R Notebook</h4>
-<p>To create an R Notebook in RStudio:</p>
+<h4 class="anchored" data-anchor-id="open-an-r-notebook">Create a Notebook from Scratch</h4>
 <ol type="1">
-<li><p>Go to <code>File</code> &gt; <code>New File</code> &gt; <code>R Notebook</code>.</p></li>
-<li><p>An .Rmd file opens in the Source pane.</p></li>
+<li>Go to <code>File</code> &gt; <code>New File</code> &gt; <code>R Notebook</code>.</li>
+<li><strong>Only if you started from scratch</strong>, delete the sample text and code below the header. Keep the header, including both lines of <code>---</code>.</li>
 </ol>
 <p>💡 <strong>Tip:</strong> If your RStudio version does not show “R Notebook,” choose R Markdown. Select HTML Notebook as the output format. The end result is still an R Notebook stored as an <code>.Rmd</code> file.</p>
 </section>
@@ -575,29 +596,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="the-yaml-header" class="level3">
 <h3 class="anchored" data-anchor-id="the-yaml-header">The YAML Header</h3>
 <p>At the very top of your notebook you will see a block that looks like this:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"Untitled"</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">output</span><span class="kw">:</span><span class="at"> html_notebook</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"Untitled"</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">output</span><span class="kw">:</span><span class="at"> html_notebook</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div>
 <p>This is called the <span class="glossary-term" data-term="YAML Header">YAML header</span> (pronounced “YAM-ul”). It is document metadata—settings that control the notebook’s title and output type. Think of it as the document’s “front label,” not code.</p>
 <section id="renaming-the-notebook" class="level4">
 <h4 class="anchored" data-anchor-id="renaming-the-notebook">Renaming the Notebook</h4>
-<p>🎯 Edit the title so it describes the work in this notebook.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"Chapter 3 Guided Activity"</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">output</span><span class="kw">:</span><span class="at"> html_notebook</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>🎯 In the YAML header, change the <strong>document title</strong> from <code>Untitled</code> to <code>Chapter 3 Guided Activity</code>. The <strong>filename</strong> is <code>chapter3_notes.Rmd</code>.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"Chapter 3 Guided Activity"</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">output</span><span class="kw">:</span><span class="at"> html_notebook</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div>
 </section>
 <section id="saving-the-notebook" class="level4">
 <h4 class="anchored" data-anchor-id="saving-the-notebook">Saving the Notebook</h4>
-<p>🎯 To save your R Notebook:</p>
-<ol type="1">
-<li><p>Go to <code>File</code> &gt; <code>Save As...</code>.</p></li>
-<li><p>Choose a folder where you keep your R work (e.g., <code>Data-R155</code>).</p></li>
-<li><p>Name the file <code>chapter3_notes</code>.</p></li>
-<li><p>Note that the file extension is <code>.Rmd</code>.</p></li>
-</ol>
-<p>✅ <strong>Check:</strong> Confirm that <code>chapter3_notes.Rmd</code> appears in the <strong>Files</strong> pane.</p>
+<p>🎯 If you downloaded the template, choose <strong>File → Save</strong>. If you created a new notebook, choose <strong>File → Save As</strong> and save it in your course folder as <code>chapter3_notes.Rmd</code>.</p>
+<p>✅ <strong>Check</strong> Confirm that <code>chapter3_notes.Rmd</code> appears in the <strong>Files</strong> pane.</p>
 </section>
 </section>
 <section id="code-chunks" class="level3">
@@ -650,54 +665,53 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Method C. <strong>Keyboard Shortcut</strong></p>
 <p>Place your cursor inside the chunk and press <code>Ctrl + Shift + Enter</code> (Windows/Linux) or <code>Cmd + Shift + Enter</code> (macOS).</p>
+<p><span id="reading-log"></span></p>
 <section id="vector-arithmetic" class="level4">
 <h4 class="anchored" data-anchor-id="vector-arithmetic">Example: Vector Arithmetic</h4>
 <p><span class="glossary-term" data-term="Vectorization">Vectorization</span> allows an operation to work directly with a vector instead of requiring you to process one element at a time. In the arithmetic examples below, R applies the operation element by element.</p>
-<p>🎯 Insert a code chunk then type and run the following R code to do vector arithmetic.</p>
+<p>🎯 <a href="#inserting-code-chunks">Insert an R code chunk</a> below the first ⚡ in the template or below the header in your own notebook. Type the following code inside the chunk and <a href="#run-code-chunks">run it</a>.</p>
 <p><code>```{r}</code></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">6</span>)</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">5</span>)</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>x <span class="sc">+</span> y     <span class="co"># We should see three values: 3, 7, and 11</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">6</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">5</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>x <span class="sc">+</span> y     <span class="co"># We should see three values: 3, 7, and 11</span></span></code></pre></div>
 </div>
 <p><code>```</code></p>
-<p>🎯 Click the green play button in the chunk (top-right of the chunk), or use the Run menu to run the current chunk / all chunks.</p>
+<p>Compare your output with the result below.</p>
 <pre><code>[1]  3  7 11</code></pre>
-<p>🗣 <strong>Modeled Comment:</strong> The output shows the result of adding the two vectors element by element: 2 + 1 = <strong>3</strong>, 4 + 3 = <strong>7</strong>, and 6 + 5 = <strong>11</strong>.</p>
+<p>🗣 <strong>Comment:</strong> The output shows the result of adding the two vectors element by element: 2 + 1 = <strong>3</strong>, 4 + 3 = <strong>7</strong>, and 6 + 5 = <strong>11</strong>.</p>
+<p>✍️ Below the first chunk, write your own 🗣 <strong>Comment</strong>. What is a code chunk? How did you add yours? In the template, replace the line that begins “Write your answer here.”</p>
+<p>🎯 <a href="#inserting-code-chunks">Insert a new R chunk</a> below your memo. If you’re using the template, use the next ⚡. Type and run the following code.</p>
 <p><code>```{r}</code></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">#  ⚡ Type this in your R Notebook</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>x <span class="sc">*</span> <span class="dv">2</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>x <span class="sc">/</span> y</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">#  ⚡ Type this in your R Notebook</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>x <span class="sc">*</span> <span class="dv">2</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>x <span class="sc">/</span> y</span></code></pre></div>
 </div>
 <p><code>```</code></p>
 <pre><code>[1]  4  8 12
 [1] 2.000000 1.333333 1.200000</code></pre>
-<p>🗣 <strong>Modeled Comment:</strong> The code chunk contains two calculations, and the results appear in the same order as the calculations.</p>
+<p>🗣 <strong>Comment:</strong> The code chunk contains two calculations, and the results appear in the same order as the calculations.</p>
+<p>From here on, type each R example or code check in a new chunk and run it. Each ⚡ in the template marks where a chunk goes. Use the printed results in the book to check your work.</p>
 <p>🎯 Try creating a sequence of powers of 3 using the exponent operator <code>^</code>. Create a vector named <code>small_exponents</code> that contains the integers from 0 to 4, then create a new vector named <code>powers_of_three</code> that raises 3 to the power of each element in <code>small_exponents</code>.</p>
 <p><code>```{r}</code></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>small_exponents <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">4</span></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>powers_of_three <span class="ot">&lt;-</span> <span class="dv">3</span> <span class="sc">^</span> small_exponents</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>powers_of_three</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1]  1  3  9 27 81</code></pre>
-</div>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>small_exponents <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">4</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>powers_of_three <span class="ot">&lt;-</span> <span class="dv">3</span> <span class="sc">^</span> small_exponents</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>powers_of_three</span></code></pre></div>
 </div>
 <p><code>```</code></p>
+<pre><code>[1]  1  3  9 27 81</code></pre>
 <p><code>```{r}</code></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(powers_of_three)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 5</code></pre>
-</div>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(powers_of_three)</span></code></pre></div>
 </div>
 <p><code>```</code></p>
-<p>🗣 <strong>Modeled Comment:</strong> R reads <code>3 ^ small_exponents</code> as “raise 3 to each value stored in <code>small_exponents</code>.” The vector <code>small_exponents</code> tells R which exponents to use. The length tells us how many powers were created, not how large the biggest value is.</p>
+<pre><code>[1] 5</code></pre>
+<p>🗣 <strong>Comment:</strong> R reads <code>3 ^ small_exponents</code> as “raise 3 to each value stored in <code>small_exponents</code>.” The vector <code>small_exponents</code> tells R which exponents to use. The length tells us how many powers were created, not how large the biggest value is.</p>
 <p>✍️ <strong>Transparency:</strong> Keep a visible record of your learning as you work. The examples below model 🗣 <strong>Comment</strong>, 🪞 <strong>Reflect</strong>, and 👀 <strong>Cite</strong> memos in Markdown outside code chunks.</p>
 </section>
 </section>
@@ -710,7 +724,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </blockquote>
 <p>A 🗣 <strong>Comment</strong> prompt asks for a Markdown memo <strong>outside</strong> the code chunk unless the instructions say otherwise. This differs from an R code comment, which begins with <code>#</code> inside a chunk.</p>
 <p><span class="glossary-term" data-term="Markdown">Markdown</span> lets you write memos as readable paragraphs instead of a wall of <code>#</code> comments. Markdown is a simple formatting syntax for creating headings, lists, links, and other structured text. In R Notebooks, you can write Markdown text <strong>between</strong> code chunks to explain your thought process, document your findings, and provide context for your code.</p>
-<p>Click on a blank line outside the chunk and type a short memo like this:</p>
+<p>Write your <strong>Transparency Memo</strong> outside the code chunks. Answer each prompt <strong>once in your notebook</strong>, even if it appears in both the book and the template. Which two values did R add to make one of the sums? How did the number of sums compare with what you expected?</p>
+<p>Here’s an example.</p>
 <p>✍️ <strong>Transparency memo</strong></p>
 <ul>
 <li><p>🎯 <strong>Goal:</strong> Practice creating vectors and doing arithmetic.</p></li>
@@ -738,10 +753,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>When you perform arithmetic on two vectors of different lengths, R will <span class="glossary-term" data-term="Recycling">recycle</span> the shorter one to match the longer one.</p>
 <p>🎯 Create a new vector named <code>recycled_result</code> by adding the <code>combination</code> vector to the <code>numbers3</code> vector.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>numbers3 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">1.5</span>, <span class="fl">2.5</span>, <span class="sc">-</span><span class="fl">3.5</span>)     <span class="co"># length of 3 elements</span></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>combination <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>)   <span class="co"># length of 5 elements</span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>recycled_result <span class="ot">&lt;-</span> numbers3 <span class="sc">+</span> combination</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>numbers3 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">1.5</span>, <span class="fl">2.5</span>, <span class="sc">-</span><span class="fl">3.5</span>)     <span class="co"># length of 3 elements</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>combination <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>)   <span class="co"># length of 5 elements</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>recycled_result <span class="ot">&lt;-</span> numbers3 <span class="sc">+</span> combination</span></code></pre></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Warning in numbers3 + combination: longer object length is not a multiple of
 shorter object length</code></pre>
@@ -750,12 +765,12 @@ shorter object length</code></pre>
 <p>⚠️ A <strong>Warning</strong> message appears because the longer vector length is not a multiple of the shorter vector length. R still completes the calculation by recycling the shorter vector, but the warning tells you to stop and verify that both vector lengths are what you intended.</p>
 <p><code>```{r}</code></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check the recycled_result vector</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(recycled_result)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check the recycled_result vector</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(recycled_result)</span></code></pre></div>
 </div>
 <p><code>```</code></p>
 <pre><code>[1]  2.5  4.5 -0.5  5.5  7.5</code></pre>
-<p>🗣 <strong>Modeled Comment:</strong> R recycles <code>numbers3</code> by repeating it as needed: <code>1.5, 2.5, -3.5, 1.5, 2.5</code>. Then R adds element-by-element: <code>1 + 1.5</code>, <code>2 + 2.5</code>, <code>3 + -3.5</code>, <code>4 + 1.5</code>, and <code>5 + 2.5</code>.</p>
+<p>🗣 <strong>Comment:</strong> R recycles <code>numbers3</code> by repeating it as needed: <code>1.5, 2.5, -3.5, 1.5, 2.5</code>. Then R adds element-by-element: <code>1 + 1.5</code>, <code>2 + 2.5</code>, <code>3 + -3.5</code>, <code>4 + 1.5</code>, and <code>5 + 2.5</code>.</p>
 <hr>
 <p>✍️ <strong>Transparency Memo Example</strong></p>
 <div class="quarto-figure quarto-figure-center">
@@ -782,29 +797,29 @@ shorter object length</code></pre>
 <p>🎯 Store any date in a variable named <code>start_date</code> using <code>as.Date()</code>. Then use <code>mode()</code>, <code>typeof()</code>, and <code>class()</code> to compare the underlying storage with the way R treats the object.</p>
 <p><code>```{r}</code></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook</span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>start_date <span class="ot">&lt;-</span> <span class="fu">as.Date</span>(<span class="st">"2026-08-24"</span>)</span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(start_date)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>start_date <span class="ot">&lt;-</span> <span class="fu">as.Date</span>(<span class="st">"2026-08-24"</span>)</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(start_date)</span></code></pre></div>
 </div>
 <p><code>```</code></p>
 <p><code>```{r}</code></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mode</span>(start_date)</span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="fu">typeof</span>(start_date)</span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(start_date)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mode</span>(start_date)</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="fu">typeof</span>(start_date)</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(start_date)</span></code></pre></div>
 </div>
 <p><code>```</code></p>
-<p>🗣 <strong>Modeled Comment:</strong> <code>mode(start_date)</code> returns <code>"numeric"</code>, <code>typeof(start_date)</code> returns <code>"double"</code>, and <code>class(start_date)</code> returns <code>"Date"</code>. The class tells R to print and work with the object as a date.</p>
+<p>🗣 <strong>Comment:</strong> <code>mode(start_date)</code> returns <code>"numeric"</code>, <code>typeof(start_date)</code> returns <code>"double"</code>, and <code>class(start_date)</code> returns <code>"Date"</code>. The class tells R to print and work with the object as a date.</p>
 <p>Why does this matter? R uses the <code>"Date"</code> class to apply date-specific behavior even though the object is stored underneath as a double.</p>
 <p>🎯 What date was it one week after <code>start_date</code>?</p>
 <p><code>```{r}</code></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>start_date <span class="sc">+</span> <span class="dv">7</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>start_date <span class="sc">+</span> <span class="dv">7</span></span></code></pre></div>
 </div>
 <p><code>```</code></p>
-<p>🗣 <strong>Modeled Comment:</strong> R treats <code>7</code> as seven days and returns the date one week after <code>start_date</code>.</p>
+<p>🗣 <strong>Comment:</strong> R treats <code>7</code> as seven days and returns the date one week after <code>start_date</code>.</p>
 </section>
 <section id="types-vs-classes" class="level3">
 <h3 class="anchored" data-anchor-id="types-vs-classes">Types, Modes, and Classes</h3>
@@ -844,19 +859,19 @@ shorter object length</code></pre>
 <p>🎯 Create two character vectors named <code>first_names</code> and <code>last_names</code>, then use the <code>paste()</code> function to combine them into a new vector named <code>full_names</code>.</p>
 <p><code>```{r}</code></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>first_names <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Demi"</span>, <span class="st">"Snoop"</span>, <span class="st">"Ed"</span>)</span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>last_names <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Moore"</span>, <span class="st">"Dogg"</span>, <span class="st">"Sheeran"</span>)</span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>full_names <span class="ot">&lt;-</span> <span class="fu">paste</span>(first_names, last_names)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>first_names <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Demi"</span>, <span class="st">"Snoop"</span>, <span class="st">"Ed"</span>)</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>last_names <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Moore"</span>, <span class="st">"Dogg"</span>, <span class="st">"Sheeran"</span>)</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>full_names <span class="ot">&lt;-</span> <span class="fu">paste</span>(first_names, last_names)</span></code></pre></div>
 </div>
 <p><code>```</code></p>
 <p><code>```{r}</code></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check the full_names vector</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(full_names)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check the full_names vector</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(full_names)</span></code></pre></div>
 </div>
 <p><code>```</code></p>
-<p>🗣 <strong>Modeled Comment:</strong> The output shows the full names created by combining the first and last names element-wise.</p>
+<p>🗣 <strong>Comment:</strong> The output shows the full names created by combining the first and last names element-wise.</p>
 <p>🌳 If you don’t want spaces, try <code>paste0(first_names, last_names)</code>.</p>
 </section>
 <section id="factor-vectors-categorical-data" class="level3">
@@ -872,19 +887,19 @@ shorter object length</code></pre>
 <p>🎯 Create a factor vector named <code>grades</code> that contains the following letter grades: “A”, “B”, “C”, “A”, “B”, “A” using the <code>factor()</code> function.</p>
 <p><code>```{r}</code></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>grades <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"A"</span>)</span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>grades <span class="ot">&lt;-</span> <span class="fu">factor</span>(grades)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>grades <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"A"</span>)</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>grades <span class="ot">&lt;-</span> <span class="fu">factor</span>(grades)</span></code></pre></div>
 </div>
 <p><code>```</code></p>
-<p>🗣 <strong>Modeled Comment:</strong> The object <code>grades</code> is overwritten as a factor using the <code>factor()</code> function because the same name is used in the assignment process <code>grades &lt;-</code>.</p>
+<p>🗣 <strong>Comment:</strong> The object <code>grades</code> is overwritten as a factor using the <code>factor()</code> function because the same name is used in the assignment process <code>grades &lt;-</code>.</p>
 <p><code>```{r}</code></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check the grades factor</span></span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mode</span>(grades)</span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="fu">typeof</span>(grades)</span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(grades)</span>
-<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(grades)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check the grades factor</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mode</span>(grades)</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="fu">typeof</span>(grades)</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(grades)</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(grades)</span></code></pre></div>
 </div>
 <p><code>```</code></p>
 <pre><code>[1] "numeric"
@@ -892,7 +907,7 @@ shorter object length</code></pre>
 [1] "factor"
 [1] A B C A B A
 Levels: A B C</code></pre>
-<p>🗣 <strong>Modeled Comment:</strong> The output shows that the <code>grades</code> object has class <code>"factor"</code>. Underneath, R stores the factor using integer codes, even though it prints the category labels.</p>
+<p>🗣 <strong>Comment:</strong> The output shows that the <code>grades</code> object has class <code>"factor"</code>. Underneath, R stores the factor using integer codes, even though it prints the category labels.</p>
 </section>
 <section id="levels-and-ordering" class="level4">
 <h4 class="anchored" data-anchor-id="levels-and-ordering">Levels and Ordering</h4>
@@ -901,18 +916,18 @@ Levels: A B C</code></pre>
 <p>🎯 Create a factor vector named <code>sizes</code> with levels ordered as <code>"Small"</code>, <code>"Medium"</code>, and <code>"Large"</code> using the <code>factor()</code> function.</p>
 <p><code>```{r}</code></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook</span></span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>sizes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Medium"</span>, <span class="st">"Large"</span>, <span class="st">"Small"</span>, <span class="st">"Medium"</span>, <span class="st">"Large"</span>)</span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>sizes <span class="ot">&lt;-</span> <span class="fu">factor</span>(sizes, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Small"</span>, <span class="st">"Medium"</span>, <span class="st">"Large"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>sizes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Medium"</span>, <span class="st">"Large"</span>, <span class="st">"Small"</span>, <span class="st">"Medium"</span>, <span class="st">"Large"</span>)</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>sizes <span class="ot">&lt;-</span> <span class="fu">factor</span>(sizes, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Small"</span>, <span class="st">"Medium"</span>, <span class="st">"Large"</span>))</span></code></pre></div>
 </div>
 <p><code>```</code></p>
 <p><code>```{r}</code></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check the sizes factor</span></span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(sizes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check the sizes factor</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(sizes)</span></code></pre></div>
 </div>
 <p><code>```</code></p>
-<p>🗣 <strong>Modeled Comment:</strong> The output shows the <code>sizes</code> factor with levels ordered as <code>"Small"</code>, <code>"Medium"</code>, and <code>"Large"</code>, as specified in the <code>factor()</code> function.</p>
+<p>🗣 <strong>Comment:</strong> The output shows the <code>sizes</code> factor with levels ordered as <code>"Small"</code>, <code>"Medium"</code>, and <code>"Large"</code>, as specified in the <code>factor()</code> function.</p>
 <hr>
 <p>✍️ <strong>Transparency Memo Example</strong></p>
 <div class="quarto-figure quarto-figure-center">
@@ -935,14 +950,14 @@ Levels: A B C</code></pre>
 <p>🎯 What happens if you mix numbers and characters?</p>
 <p><code>```{r}</code></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>mixed <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"candy"</span>, <span class="dv">4</span>, <span class="st">"book"</span>, <span class="dv">92</span>)</span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check the mixed vector</span></span>
-<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(mixed)</span>
-<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(mixed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>mixed <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"candy"</span>, <span class="dv">4</span>, <span class="st">"book"</span>, <span class="dv">92</span>)</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check the mixed vector</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(mixed)</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(mixed)</span></code></pre></div>
 </div>
 <p><code>```</code></p>
-<p>🗣 <strong>Modeled Comment:</strong> The values 4 and 92 print as character values because the entire vector was coerced to character.</p>
+<p>🗣 <strong>Comment:</strong> The values 4 and 92 print as character values because the entire vector was coerced to character.</p>
 <p>An atomic vector stores elements of one underlying type. Mixing types triggers <span class="glossary-term" data-term="Coercion">coercion</span> to a common type. A common coercion order is <code>logical</code> → <code>integer</code> → <code>double</code> → <code>complex</code> → <code>character</code>. R moves toward a type that can represent all the elements.</p>
 <section id="converting-between-types" class="level4">
 <h4 class="anchored" data-anchor-id="converting-between-types">Converting Between Types</h4>
@@ -953,19 +968,20 @@ Levels: A B C</code></pre>
 <p>🎯 Try converting a character vector of numbers to numeric using the <code>as.numeric()</code> function.</p>
 <p><code>```{r}</code></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">as.numeric</span>(<span class="fu">c</span>(<span class="st">"1"</span>, <span class="st">"2"</span>, <span class="st">"3"</span>)) <span class="co"># character → numeric: text converts to numbers</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">as.numeric</span>(<span class="fu">c</span>(<span class="st">"1"</span>, <span class="st">"2"</span>, <span class="st">"3"</span>)) <span class="co"># character → numeric: text converts to numbers</span></span></code></pre></div>
 </div>
 <p><code>```</code></p>
-<p>🗣 <strong>Modeled Comment:</strong> The output shows the numeric values 1, 2, and 3 successfully converted from character strings.</p>
+<p>🗣 <strong>Comment:</strong> The output shows the numeric values 1, 2, and 3 successfully converted from character strings.</p>
 <p>🎯 Try converting the <code>mixed</code> vector to numeric using the <code>as.numeric()</code> function.</p>
 <p><code>```{r}</code></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook</span></span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="fu">as.numeric</span>(mixed)            <span class="co"># character → numeric: text converts to NA</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="fu">as.numeric</span>(mixed)            <span class="co"># character → numeric: text converts to NA</span></span></code></pre></div>
 </div>
 <p><code>```</code></p>
-<p>🗣 <strong>Modeled Comment:</strong> The output shows <code>NA</code> for <code>"candy"</code> and <code>"book"</code> because those text values cannot be converted to numbers. The character values <code>"4"</code> and <code>"92"</code> can be converted to numeric values, so they become <code>4</code> and <code>92</code>.</p>
+<p>🗣 <strong>Comment:</strong> The output shows <code>NA</code> for <code>"candy"</code> and <code>"book"</code> because those text values cannot be converted to numbers. The character values <code>"4"</code> and <code>"92"</code> can be converted to numeric values, so they become <code>4</code> and <code>92</code>.</p>
 <p>R also gives the <span class="glossary-term" data-term="Warning">warning</span> <code>NAs introduced by coercion</code> because some character values could not be converted to numbers. The warning tells you to inspect the new <code>NA</code> values and determine which conversions failed.</p>
+<p>🎯 Save <code>chapter3_notes.Rmd</code> in your course folder. Keep these notes for yourself. There’s nothing to submit from this Guided Activity.</p>
 <hr>
 </section>
 </section>
@@ -974,7 +990,7 @@ Levels: A B C</code></pre>
 <h2 class="anchored" data-anchor-id="summary">Summary</h2>
 <p>In this chapter, you began using an R Notebook to keep writing, code, and output in one inspectable workflow. You practiced transparency by adding short memos that record what your code does, what the output shows, what you checked, and what you learned.</p>
 <p>You created numeric vectors with <code>c()</code>, checked their length, used arithmetic operators, built sequences with <code>:</code> and <code>seq()</code>, and applied exponents. You also examined vectorization and recycling, including the warning R gives when vector lengths do not align evenly.</p>
-<p>You then used <code>mode()</code>, <code>typeof()</code>, and <code>class()</code> to investigate how R stores and interprets objects. Dates, character vectors, factors, levels, and coercion demonstrated how underlying type and class affect behavior. You finished by clearing the Environment, running the notebook from top to bottom, and knitting it to HTML to verify that the record works in order.</p>
+<p>You then used <code>mode()</code>, <code>typeof()</code>, and <code>class()</code> to investigate how R stores and interprets objects. Dates, character vectors, factors, levels, and coercion demonstrated how underlying type and class affect behavior. In the Practice Space, you’ll use a second notebook and check that your work runs in order.</p>
 </section>
 <section id="chapter-terms" class="level2">
 <h2 class="anchored" data-anchor-id="chapter-terms">Chapter Terms</h2>
@@ -1002,23 +1018,34 @@ Levels: A B C</code></pre>
 </section>
 <section id="practice-space" class="level2">
 <h2 class="anchored" data-anchor-id="practice-space">📝 Practice Space</h2>
-<p>Fill in the blanks to complete the code in your R Notebook.</p>
-<p>Before you begin:</p>
-<ol type="1">
-<li>Create a new R Notebook in RStudio.</li>
-<li>Save it in the folder where you keep your Intro to R work as <code>chapter3_practice.Rmd</code>.</li>
-<li>Complete all Practice Space tasks in that notebook.</li>
-<li>Save your workspace as <code>chapter3_practice.RData</code> where you keep your Intro to R work.</li>
-</ol>
-<p>✍️ <strong>Transparency:</strong> Write your memo responses as Markdown text outside the code chunks. Keep them near the code and output they explain.</p>
+<p><strong>Before You Begin</strong></p>
+<p>You’ll submit <code>chapter3_practice.Rmd</code> and <code>chapter3_practice.RData</code> together in one file assignment. Complete the Vector Basics Practice Space quiz separately. You’ll use the HTML report to check your work.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Practice Space">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Practice Space
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><a href="downloads/chapter3_practice.Rmd" download="chapter3_practice.Rmd">Download the practice notebook (chapter3_practice.Rmd)</a></p>
+</div>
+</div>
+<p>In <strong>Finder</strong> (Mac) or <strong>File Explorer</strong> (Windows), move <code>chapter3_practice.Rmd</code> from <strong>Downloads</strong> to your course folder. In RStudio, choose <strong>File → Open File</strong> and open <code>chapter3_practice.Rmd</code> from that folder.</p>
+<p>Save any work you want to keep, then <a href="../01-tenacity/ch01-navigation.html#clear-all-objects">clear your Environment</a>. If you followed the Chapter 1 link, use <strong>Back</strong> when you see <code>character(0)</code>. Start Task 1 here in Chapter 3 with <code>sales_q1</code>.</p>
+<p>For Tasks 1–7, <a href="#inserting-code-chunks">insert an R code chunk</a> below the ⚡ in your notebook. You can put the code and checks for a task in the same chunk. Run each chunk and inspect the output as you go.</p>
+<p><code># ⚡ Type the code in your notebook. Fill in the blanks.</code></p>
+<p>✍️ <strong>Transparency</strong> · Write your <a href="#memoing-in-r-notebooks">memos outside the code chunks</a>, near the results they explain. Keep the labels below each chunk. Replace the <strong>Comment</strong>, <strong>Reflect</strong> and Task 7 <strong>Check</strong> prompts with your own words.</p>
 <ul>
 <li>🗣 <strong>Comment:</strong> Explain what the code, output, evidence, or decision means.</li>
 <li>🪞 <strong>Reflect:</strong> Record what you learned, what confused you, what changed in your understanding, or what you would do next.</li>
 <li>👀 <strong>Cite:</strong> If you use help from a peer, instructor, documentation, website, or AI tool, identify the resource and explain what it contributed. Follow the policies that apply to your work.</li>
 </ul>
-<p>Keep each memo focused. One to three thoughtful sentences is enough. Complete each 🗣 <strong>Comment</strong> prompt and the 🪞 <strong>Reflect</strong> prompts included with selected tasks.</p>
-<p>If you encounter an error, practice tenacity by choosing an informed next step and transparency by recording what happened, what you tried, what you checked, and what remains unclear. If a resource helped you troubleshoot, include a 👀 <strong>Cite</strong> memo near that work.</p>
-<p>Before you finish, clear your Environment and run the notebook from top to bottom. Then knit to HTML to check that the notebook works in order.</p>
+<p>Write one 🗣 <strong>Comment</strong> for each of Tasks 1–7 and a 🪞 <strong>Reflect</strong> memo for Tasks 3, 5, 6 and 7. Keep each response to 1–3 sentences.</p>
+<p>If you encounter an error, document what happened, what you tried, what you checked and what remains unclear. Cite any help you used near that work.</p>
+<p>💡 <strong>AI tip.</strong> Follow your course’s guidelines for permitted AI use. You could ask, “I think adding two vectors pairs the numbers in matching positions. Can you give me a different example to test?” If you used AI, name the tool in your 👀 <strong>Cite</strong> memo, summarize what you asked or explained and describe whether the exchange helped and why.</p>
 <section id="task-1" class="level3">
 <h3 class="anchored" data-anchor-id="task-1">Task 1</h3>
 <p>🛠 <strong>Build numeric vectors</strong></p>
@@ -1027,38 +1054,38 @@ Levels: A B C</code></pre>
 <li>Create a vector called <code>sales_q1</code> with FOUR numbers of <strong>your choice</strong> values.</li>
 </ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook, Fill in the blanks</span></span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>sales_q1 <span class="ot">&lt;-</span> <span class="fu">c</span>(___, ___, ___, ___)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>sales_q1 <span class="ot">&lt;-</span> <span class="fu">c</span>(___, ___, ___, ___)</span></code></pre></div>
 </div>
 <ol start="2" type="1">
 <li>Create a vector called <code>sales_q2</code> with FOUR numbers of <strong>your choice</strong> values.</li>
 </ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook, Fill in the blanks</span></span>
-<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>sales_q2 <span class="ot">&lt;-</span> <span class="fu">c</span>(___, ___, ___, ___)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>sales_q2 <span class="ot">&lt;-</span> <span class="fu">c</span>(___, ___, ___, ___)</span></code></pre></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check the sales_q1 and sales_q2</span></span>
-<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(___)</span>
-<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a><span class="fu">___</span>(sales_q2)</span>
-<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(___)</span>
-<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a><span class="fu">___</span>(sales_q2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check the sales_q1 and sales_q2</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(___)</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="fu">___</span>(sales_q2)</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(___)</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a><span class="fu">___</span>(sales_q2)</span></code></pre></div>
 </div>
 <p>🗣 <strong>Comment:</strong> In 1–3 sentences, explain what <code>print()</code> and <code>length()</code> show for <code>sales_q1</code> and <code>sales_q2</code>. State how you verified that the vectors have the same length.</p>
 </section>
 <section id="task-2" class="level3">
 <h3 class="anchored" data-anchor-id="task-2">Task 2</h3>
-<p>📈 <strong>Vector arithmetic</strong></p>
-<p>Using <span class="glossary-term" data-term="Vector Arithmetic">vector arithmetic</span>, create an object named <code>growth</code> that stores the difference between <code>sales_q2</code> and <code>sales_q1</code>.</p>
+<p>📈 <strong><a href="#vector-arithmetic">Vector arithmetic</a></strong></p>
+<p>Using <span class="glossary-term" data-term="Vector Arithmetic">vector arithmetic</span>, find the change in sales from <code>sales_q1</code> to <code>sales_q2</code> at each position. Store the results in <code>growth</code>.</p>
 <p><em>💡 <strong>Tip:</strong> One of the missing characters is an operator.</em></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook, Fill in the blanks</span></span>
-<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>growth <span class="ot">&lt;-</span> ______ _ ______</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>growth <span class="ot">&lt;-</span> ______ _ ______</span></code></pre></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check the growth vector</span></span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(growth)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check the growth vector</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(growth)</span></code></pre></div>
 </div>
 <p>🗣 <strong>Comment:</strong> In 1–3 sentences, explain what each value in <code>growth</code> represents and how it was calculated from <code>sales_q1</code> and <code>sales_q2</code>.</p>
 </section>
@@ -1067,68 +1094,69 @@ Levels: A B C</code></pre>
 <p>🔢 <strong>Exponents and vectorized math</strong></p>
 <p>🎯 Create a numeric vector named <code>binary_powers</code> that contains the powers of 2 from (2^0) through (2^{10}).</p>
 <p>First, create a vector that stores the exponent values. Then use that vector on the right side of the <code>^</code> operator. 💡 <strong>Tip:</strong> Do not build the exponent vector out of powers. The <code>exponents</code> vector will store the exponent positions.</p>
+<p>🗣 <strong>Before you run the code</strong>, do you expect one result or several? Complete “I predict ____.” above the chunk in your notebook.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook, Fill in the blanks</span></span>
-<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 1: create the exponent values 0 through 10</span></span>
-<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>exponents <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">10</span></span>
-<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 2: raise the base to each exponent value</span></span>
-<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>binary_powers <span class="ot">&lt;-</span> <span class="dv">2</span> ___ exponents</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 1: create the exponent values 0 through 10</span></span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>exponents <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">10</span></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 2: raise the base to each exponent value</span></span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>binary_powers <span class="ot">&lt;-</span> <span class="dv">2</span> ___ exponents</span></code></pre></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check the length of the binary_powers vector</span></span>
-<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="fu">_____</span>(binary_powers)</span>
-<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(binary_powers)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check the length of the binary_powers vector</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="fu">_____</span>(binary_powers)</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(binary_powers)</span></code></pre></div>
 </div>
 <p>🗣 <strong>Comment:</strong> In 1–3 sentences, explain what <code>length(binary_powers)</code> and <code>print(binary_powers)</code> show. Include how many values are in the vector and why the first value is 1.</p>
-<p>🪞 <strong>Reflect:</strong> Before running the code, did you expect <code>2 ^ exponents</code> to create one answer or many answers? In 1–3 sentences, explain how this task changed or confirmed your understanding of vectorized math in R.</p>
+<p>🪞 <strong>Reflect:</strong> In 1–3 sentences, describe one way the output matched or differed from what you expected R to do with the vector of exponents.</p>
 </section>
 <section id="task-4" class="level3">
 <h3 class="anchored" data-anchor-id="task-4">Task 4</h3>
 <p>📈 <strong>Subtract one vector from another</strong></p>
 <p>🎯 Find the <code>anomaly</code> by subtracting the <code>cursed_seq</code> vector from the <code>travel_jumps</code> vector. We’ll recreate vectors seen in Chapter 2 and then subtract them.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook</span></span>
-<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>cursed_seq <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">4</span>L, <span class="dv">8</span>L, <span class="dv">15</span>L, <span class="dv">16</span>L, <span class="dv">23</span>L, <span class="dv">42</span>L)          <span class="co"># Integer via c()</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>cursed_seq <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">4</span>L, <span class="dv">8</span>L, <span class="dv">15</span>L, <span class="dv">16</span>L, <span class="dv">23</span>L, <span class="dv">42</span>L)          <span class="co"># Integer via c()</span></span></code></pre></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook</span></span>
-<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>travel_jumps <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="at">from =</span> <span class="dv">1887</span>, <span class="at">to =</span> <span class="dv">2052</span>, <span class="at">by =</span> <span class="dv">33</span>)   <span class="co"># numeric via seq()</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>travel_jumps <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="at">from =</span> <span class="dv">1887</span>, <span class="at">to =</span> <span class="dv">2052</span>, <span class="at">by =</span> <span class="dv">33</span>)   <span class="co"># numeric via seq()</span></span></code></pre></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook, Fill in the blanks</span></span>
-<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>anomaly <span class="ot">&lt;-</span> __________ <span class="sc">-</span> __________</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>anomaly <span class="ot">&lt;-</span> __________ <span class="sc">-</span> __________</span></code></pre></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check the anomaly vector</span></span>
-<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(anomaly)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check the anomaly vector</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(anomaly)</span></code></pre></div>
 </div>
 <p>🗣 <strong>Comment:</strong> In 1–3 sentences, explain how R produced the values in <code>anomaly</code> by pairing <code>travel_jumps</code> with <code>cursed_seq</code>.</p>
 <p><em>These are just playful example vectors. The important skill is subtracting one vector from another.</em></p>
 </section>
 <section id="task-5" class="level3">
 <h3 class="anchored" data-anchor-id="task-5">Task 5</h3>
-<p>🔎 <strong>Check type and class</strong></p>
+<p>🔎 <strong><a href="#types-vs-classes">Check type and class</a></strong></p>
 <p>A <span class="glossary-term" data-term="Class">class</span> tells R how to interpret an object and how functions should treat it. The <code>mode()</code> and <code>typeof()</code> functions help you inspect what kind of data R is storing.</p>
 <p>🎯 Use <code>mode()</code>, <code>typeof()</code>, and <code>class()</code> to inspect different R objects.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook</span></span>
-<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>lucky_numbers <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">7</span>, <span class="dv">11</span>, <span class="dv">42</span>)</span>
-<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>values <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"curious"</span>, <span class="st">"careful"</span>, <span class="st">"honest"</span>, <span class="st">"open"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>lucky_numbers <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">7</span>, <span class="dv">11</span>, <span class="dv">42</span>)</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>values <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"curious"</span>, <span class="st">"careful"</span>, <span class="st">"honest"</span>, <span class="st">"open"</span>)</span></code></pre></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check lucky_numbers</span></span>
+<div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check lucky_numbers</span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mode</span>(__________)</span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a><span class="fu">typeof</span>(__________)</span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(__________)</span></code></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check values</span></span>
 <span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mode</span>(__________)</span>
 <span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a><span class="fu">typeof</span>(__________)</span>
-<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(__________)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check values</span></span>
-<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mode</span>(__________)</span>
-<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a><span class="fu">typeof</span>(__________)</span>
-<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(__________)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(__________)</span></code></pre></div>
 </div>
 <p>🗣 <strong>Comment:</strong> In 1–3 sentences, explain what <code>mode()</code>, <code>typeof()</code>, and <code>class()</code> showed for <code>lucky_numbers</code> and <code>values</code>.</p>
 <p>🪞 <strong>Reflect:</strong> Did R treat the number vector and the word vector the same way or differently? In 1–3 sentences, explain what this helped you notice about how R stores objects.</p>
@@ -1139,16 +1167,16 @@ Levels: A B C</code></pre>
 <p>A <span class="glossary-term" data-term="Factor Class">factor</span> helps R treat values as categories instead of ordinary text. <span class="glossary-term" data-term="Factor Levels">Factor levels</span> are the allowed category labels stored inside a factor.</p>
 <p>🎯 Create a factor for categorical data, then inspect its class and levels.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook. Fill in the blank.</span></span>
-<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>course_path <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Core"</span>, <span class="st">"Advanced"</span>, <span class="st">"Core"</span>, <span class="st">"Core"</span>, <span class="st">"Advanced"</span>, <span class="st">"Core"</span>)</span>
-<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>course_path_factor <span class="ot">&lt;-</span> <span class="fu">______</span>(course_path)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡</span></span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>course_path <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Core"</span>, <span class="st">"Advanced"</span>, <span class="st">"Core"</span>, <span class="st">"Core"</span>, <span class="st">"Advanced"</span>, <span class="st">"Core"</span>)</span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a>course_path_factor <span class="ot">&lt;-</span> <span class="fu">______</span>(course_path)</span></code></pre></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check the factor</span></span>
-<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(__________________)</span>
-<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(__________________)</span>
-<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(__________________)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check the factor</span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(__________________)</span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(__________________)</span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(__________________)</span></code></pre></div>
 </div>
 <p>🗣 <strong>Comment:</strong> In 1–3 sentences, explain what <code>class(course_path_factor)</code> and <code>levels(course_path_factor)</code> show.</p>
 <p>🪞 <strong>Reflect:</strong> Why might R need a special class for categorical values instead of treating everything as ordinary character text? Keep your answer to 1–3 sentences.</p>
@@ -1159,31 +1187,40 @@ Levels: A B C</code></pre>
 <p>A single atomic vector can only store one basic data type at a time. When numbers and text are mixed in the same vector, R has to choose one type that can hold all the values. This process is called <span class="glossary-term" data-term="Coercion">coercion</span>.</p>
 <p>🎯 Explain why numeric values may be coerced to character values if you mix them inside a single vector.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook</span></span>
-<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>mixed_vector <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">20</span>, <span class="st">"thirty"</span>, <span class="dv">40</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>mixed_vector <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">20</span>, <span class="st">"thirty"</span>, <span class="dv">40</span>)</span></code></pre></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check whether coercion happened</span></span>
-<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(mixed_vector)</span>
-<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mode</span>(mixed_vector)</span>
-<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a><span class="fu">typeof</span>(mixed_vector)</span>
-<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(mixed_vector)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check whether coercion happened</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(mixed_vector)</span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mode</span>(mixed_vector)</span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a><span class="fu">typeof</span>(mixed_vector)</span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(mixed_vector)</span></code></pre></div>
 </div>
 <p>🗣 <strong>Comment:</strong> In 1–3 sentences, explain why R turns the numeric values into character values when numbers and text are combined in one atomic vector.</p>
 <p>✅ <strong>Check:</strong> Name one function or output you would use to confirm that coercion happened.</p>
-<p>🪞 <strong>Reflect:</strong> In 1–3 sentences, explain what this task clarified or changed in your understanding of how an atomic vector stores mixed values.</p>
+<p>🪞 <strong>Reflect:</strong> Choose one of the numbers you typed. What did you learn or confirm about how R stored it in <code>mixed_vector</code>? Respond in 1–3 sentences.</p>
 </section>
 <section id="task-8" class="level3">
 <h3 class="anchored" data-anchor-id="task-8">Task 8</h3>
-<p>✅ <strong>Final checks</strong></p>
-<p>🎯 <strong>Step 1: Sweep your Environment. Start clean.</strong><br>
-Click the 🧹 <strong>broom icon</strong> in the Environment pane to clear objects.</p>
-<p>🎯 <strong>Step 2: Run everything top-to-bottom.</strong><br>
-Use <strong>Run → Run All</strong> to execute every chunk in order. If an error appears, document what happened, what you tried, and how you resolved it or what still confuses you.</p>
-<p>🎯 <strong>Step 3: Knit to HTML.</strong><br>
-Knit your notebook to HTML to check that the report works from beginning to end.</p>
-<p>🎯 <strong>Step 4: Save your work.</strong><br>
-After your notebook runs without errors, save the <code>.Rmd</code> file and review the rendered HTML.</p>
+<p>✅ <strong>Check and save your work</strong></p>
+<ol type="1">
+<li>Finish your code and memos. Check for seven 🗣 <strong>Comments</strong>, four 🪞 <strong>Reflections</strong>, your Task 3 prediction and your answer to the ✅ <strong>Check</strong> in Task 7. Save <code>chapter3_practice.Rmd</code>.</li>
+<li>Save any other work you need, clear your Environment and use <a href="#run-code-chunks">Run → Run All</a>. If you encounter an error, document what happened, what you tried and how you resolved it or what remains unclear. After a correction, save and repeat the clean run.</li>
+<li>Knit to HTML. Open the report and check that the code, output and memos appear together in order. If you edit the notebook, save it, run it from a clean Environment and knit again.</li>
+<li>Save the workspace from your final successful run as <code>chapter3_practice.RData</code> in the same course folder.</li>
+</ol>
+<p>Submit <code>chapter3_practice.Rmd</code> and <code>chapter3_practice.RData</code> together. Keep the HTML report for your own review.</p>
+<details>
+<summary>
+What if I see Preview instead of Knit?
+</summary>
+<p>Save your notebook. Run <code>getwd()</code> in the Console. If it shows a different folder, <a href="../01-tenacity/ch01-navigation.html#set-working-directory">set your working directory</a> to the course folder containing <code>chapter3_practice.Rmd</code>. Then run this command in the Console to build the HTML report.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>rmarkdown<span class="sc">::</span><span class="fu">render</span>(<span class="st">"chapter3_practice.Rmd"</span>, <span class="at">output_format =</span> <span class="st">"html_document"</span>)</span></code></pre></div>
+</div>
+<p>Open <code>chapter3_practice.html</code> in your course folder.</p>
+</details>
 </section>
 </section>
 <section id="references" class="level2">
@@ -1204,68 +1241,6 @@ After your notebook runs without errors, save the <code>.Rmd</code> file and rev
       icon: icon
     };
     anchorJS.add('.anchored');
-    const isCodeAnnotation = (el) => {
-      for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {                     
-          return true;
-        }
-      }
-      return false;
-    }
-    const onCopySuccess = function(e) {
-      // button target
-      const button = e.trigger;
-      // don't keep focus
-      button.blur();
-      // flash "checked"
-      button.classList.add('code-copy-button-checked');
-      var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
-      let tooltip;
-      if (window.bootstrap) {
-        button.setAttribute("data-bs-toggle", "tooltip");
-        button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button, 
-          { trigger: "manual", 
-            customClass: "code-copy-button-tooltip",
-            offset: [0, -8]});
-        tooltip.show();    
-      }
-      setTimeout(function() {
-        if (tooltip) {
-          tooltip.hide();
-          button.removeAttribute("data-bs-title");
-          button.removeAttribute("data-bs-toggle");
-          button.removeAttribute("data-bs-placement");
-        }
-        button.setAttribute("title", currentTitle);
-        button.classList.remove('code-copy-button-checked');
-      }, 1000);
-      // clear code selection
-      e.clearSelection();
-    }
-    const getTextToCopy = function(trigger) {
-      const outerScaffold = trigger.parentElement.cloneNode(true);
-      const codeEl = outerScaffold.querySelector('code');
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
-        }
-      }
-      return codeEl.innerText;
-    }
-    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-      text: getTextToCopy
-    });
-    clipboard.on('success', onCopySuccess);
-    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-        text: getTextToCopy,
-        container: window.document.getElementById('quarto-embedded-source-code-modal')
-      });
-      clipboardModal.on('success', onCopySuccess);
-    }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp("https:\/\/lorrainegaudio\.github\.io\/guided-activities-for-learning-R-workflow\/");

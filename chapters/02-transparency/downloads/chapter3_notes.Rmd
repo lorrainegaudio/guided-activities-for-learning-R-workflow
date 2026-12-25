@@ -1,0 +1,170 @@
+---
+title: "Untitled"
+output: html_notebook
+---
+
+Follow the **Chapter 3 Guided Activity** as you work in this notebook.
+
+## R Notebooks
+
+### The YAML Header
+
+🎯 **Goal** Change the title in the YAML header from `Untitled` to `Chapter 3 Guided Activity`.
+
+✅ **Check** Save your notes. Can you find `chapter3_notes.Rmd` in your course folder?
+
+## Vector Arithmetic
+
+### Add a Code Chunk
+
+🎯 **Goal** Insert an R code chunk and use it to add two vectors.
+
+⚡ *Add a code chunk on the blank line below. Inside the chunk, type the first Vector Arithmetic example from the book. Run the chunk.*
+
+
+
+🗣 **Comment** *What is a code chunk? How did you add yours?*
+
+*Write your answer here, outside the chunk. Replace this line with your own words.*
+
+### Run Code Chunks
+
+🎯 **Goal** Multiply `x` by 2 and divide `x` by `y`.
+
+*For the rest of the activity, add a new R chunk below each lightning bolt. Type the code from the book inside the chunk and run it.*
+
+⚡ *Multiply and divide.*
+
+
+
+🗣 **Comment** *(Example)* R printed the products first and the quotients second, in the same order I typed the calculations.
+
+### Powers of Three
+
+🎯 **Goal** Use the exponents 0 through 4 to create a vector of powers of three.
+
+⚡ *Create `small_exponents` and `powers_of_three`. Display the powers.*
+
+
+
+⚡ *Check the length of `powers_of_three`.*
+
+
+
+## Memoing in R Notebooks
+
+### Transparency Memo
+
+🎯 **Goal** Write a memo outside the code chunks explaining how R paired the values in `x` and `y`.
+
+✅ **Check** Find the three results for `x + y`, `x * 2` and `x / y`.
+
+🗣 **Comment** *Choose one sum. Which two values did R add to get it?*
+
+🪞 **Reflect** *How did the number of sums compare with what you expected?*
+
+👀 **Cite** *If you used a resource, name it and explain how it helped.*
+
+### Recycling Vectors
+
+🎯 **Goal** Find out what happens when you add two vectors of different lengths.
+
+⚡ *Create `numbers3` and `combination`, then add them to make `recycled_result`.*
+
+
+
+⚡ *Print `recycled_result`.*
+
+
+
+✅ **Check** Read the warning. Trace the fourth sum back to the two values R used.
+
+## Vector Types and Classes
+
+### Class and Behavior
+
+🎯 **Goal** Choose a date and find out how R works with it.
+
+⚡ *Create and print `start_date`.*
+
+
+
+⚡ *Check its mode, type and class.*
+
+
+
+⚡ *Find the date one week after `start_date`.*
+
+
+
+### Types, Modes, and Classes
+
+🎯 **Goal** Distinguish how R stores a date from how it displays the date.
+
+✅ **Check** Look back at the results for `start_date`. Which one tells you that R treats the value as a date?
+
+### Character Strings
+
+🎯 **Goal** Combine the first and last names in the book to make a vector of full names.
+
+⚡ *Create `first_names` and `last_names`, then combine them in `full_names`.*
+
+
+
+⚡ *Print `full_names`.*
+
+
+
+### Factor Vectors (Categorical Data)
+
+#### Creating Factors
+
+🎯 **Goal** Turn the letter grades into a factor.
+
+⚡ *Create `grades` and convert it to a factor.*
+
+
+
+⚡ *Check the mode, type and class of `grades`. Print the factor.*
+
+
+
+✅ **Check** Compare the labels you see with the type R reports.
+
+#### Levels and Ordering
+
+🎯 **Goal** Set the levels of `sizes` in order from Small to Large.
+
+⚡ *Create `sizes` and set the order of its levels.*
+
+
+
+⚡ *Print `sizes`.*
+
+
+
+✅ **Check** Compare the first size in the vector with the first level listed below it.
+
+### Data Coercion
+
+🎯 **Goal** Find out how R stores numbers and words in the same vector.
+
+⚡ *Create `mixed`, print it and check its class.*
+
+
+
+#### Converting Between Types
+
+🎯 **Goal** Compare what happens when you convert two different character vectors to numbers.
+
+⚡ *Convert the three numbers written in quotation marks.*
+
+
+
+⚡ *Try the same conversion with `mixed`.*
+
+
+
+✅ **Check** Read the warning. Which values in `mixed` became `NA`?
+
+Save your notes in `chapter3_notes.Rmd`.
