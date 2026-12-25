@@ -140,7 +140,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-sidebar docked fullcontent quarto-light">
+<body class="nav-sidebar docked quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -362,8 +362,26 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../activities/ai-adventure/" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Human-Centered AI Adventure</span></a>
+  <a href="../../activities/ai-adventure/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">🧘 Human-Centered AI Adventure</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../activities/vector-madlib/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">🤪 Vector MadLib</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../activities/term-in-context/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">📖 Review Quest</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../activities/data-understanding-notebook/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">📝 Data Understanding Notebook</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -391,7 +409,31 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#setting-up-your-notes" id="toc-setting-up-your-notes" class="nav-link" data-scroll-target="#setting-up-your-notes">Setting Up Your Notes</a></li>
+  <li><a href="#monte-carlo-simulation" id="toc-monte-carlo-simulation" class="nav-link" data-scroll-target="#monte-carlo-simulation">Monte Carlo simulation</a>
+  <ul class="collapse">
+  <li><a href="#model-inputs" id="toc-model-inputs" class="nav-link" data-scroll-target="#model-inputs">Model inputs</a></li>
+  <li><a href="#how-the-simulation-works" id="toc-how-the-simulation-works" class="nav-link" data-scroll-target="#how-the-simulation-works">How the simulation works</a></li>
+  <li><a href="#task-1" id="toc-task-1" class="nav-link" data-scroll-target="#task-1">Task 1. Create category labels</a></li>
+  <li><a href="#task-2" id="toc-task-2" class="nav-link" data-scroll-target="#task-2">Task 2. Create category probabilities</a></li>
+  <li><a href="#task-3" id="toc-task-3" class="nav-link" data-scroll-target="#task-3">Task 3. Create lognormal parameter vectors</a></li>
+  <li><a href="#task-4" id="toc-task-4" class="nav-link" data-scroll-target="#task-4">Task 4. Set the simulation values</a></li>
+  <li><a href="#task-5" id="toc-task-5" class="nav-link" data-scroll-target="#task-5">Task 5. Sample categories for one season</a></li>
+  <li><a href="#task-6" id="toc-task-6" class="nav-link" data-scroll-target="#task-6">Task 6. Draw distances for one season</a></li>
+  <li><a href="#task-7" id="toc-task-7" class="nav-link" data-scroll-target="#task-7">Task 7. Count fast-growing ignitions in one season</a></li>
+  <li><a href="#task-8" id="toc-task-8" class="nav-link" data-scroll-target="#task-8">Task 8. Bundle the one-season simulation</a></li>
+  <li><a href="#task-9" id="toc-task-9" class="nav-link" data-scroll-target="#task-9">Task 9. Simulate many seasons</a></li>
+  <li><a href="#task-10" id="toc-task-10" class="nav-link" data-scroll-target="#task-10">Task 10. Plot the seasonal counts</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
@@ -414,6 +456,29 @@ window.Quarto = {
 </header>
 
 
+<details class="activity-toc d-md-none d-print-none mb-3 border-start border-primary border-3 ps-3">
+<summary class="fw-bold text-primary">On this page</summary>
+<nav aria-label="On this page">
+<ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#setting-up-your-notes">Setting Up Your Notes</a></li>
+<li><a href="#monte-carlo-simulation">Monte Carlo simulation</a>
+<ul>
+<li><a href="#model-inputs">Model inputs</a></li>
+<li><a href="#how-the-simulation-works">How the simulation works</a></li>
+<li><a href="#task-1">Task 1. Create category labels</a></li>
+<li><a href="#task-2">Task 2. Create category probabilities</a></li>
+<li><a href="#task-3">Task 3. Create lognormal parameter vectors</a></li>
+<li><a href="#task-4">Task 4. Set the simulation values</a></li>
+<li><a href="#task-5">Task 5. Sample categories for one season</a></li>
+<li><a href="#task-6">Task 6. Draw distances for one season</a></li>
+<li><a href="#task-7">Task 7. Count fast-growing ignitions in one season</a></li>
+<li><a href="#task-8">Task 8. Bundle the one-season simulation</a></li>
+<li><a href="#task-9">Task 9. Simulate many seasons</a></li>
+<li><a href="#task-10">Task 10. Plot the seasonal counts</a></li>
+</ul></li>
+</ul>
+</nav></details>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
 <p>How far could a new wildfire spread in 8 hours? In Part C, you will use a model that allows ignitions to occur across seven wildfire hazard categories in Idaho. You will simulate one season, then repeat the simulation to see how the number of fast-growing ignitions varies from season to season.</p>

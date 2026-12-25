@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/index.html</loc>
-    <lastmod>2026-11-29T19:37:59.841Z</lastmod>
+    <lastmod>2026-12-25T03:46:25.827Z</lastmod>
   </url>
   <url>
     <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/front-matter/preface.html</loc>
@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/chapters/02-transparency/transparency.html</loc>
-    <lastmod>2026-11-23T02:10:18.437Z</lastmod>
+    <lastmod>2026-12-25T04:17:50.149Z</lastmod>
   </url>
   <url>
     <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/chapters/02-transparency/ch03-vectors.html</loc>
@@ -46,7 +46,7 @@
   </url>
   <url>
     <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/chapters/04-autonomy/autonomy.html</loc>
-    <lastmod>2026-11-23T02:10:18.437Z</lastmod>
+    <lastmod>2026-12-25T04:38:10.992Z</lastmod>
   </url>
   <url>
     <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/chapters/04-autonomy/ch07-importing-data.html</loc>
@@ -58,7 +58,7 @@
   </url>
   <url>
     <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/chapters/05-openmindedness/openmindedness.html</loc>
-    <lastmod>2026-11-23T02:10:18.438Z</lastmod>
+    <lastmod>2026-12-25T03:46:25.826Z</lastmod>
   </url>
   <url>
     <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/chapters/05-openmindedness/ch09-github.html</loc>
@@ -106,18 +106,30 @@
   </url>
   <url>
     <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/activities/index.html</loc>
-    <lastmod>2026-12-25T03:12:10.495Z</lastmod>
+    <lastmod>2026-12-25T04:38:10.986Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/activities/vector-madlib/index.html</loc>
+    <lastmod>2026-12-25T04:19:53.311Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/activities/term-in-context/index.html</loc>
+    <lastmod>2026-12-25T04:38:10.990Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/activities/data-understanding-notebook/index.html</loc>
+    <lastmod>2026-12-25T04:08:26.776Z</lastmod>
   </url>
   <url>
     <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/activities/wildfire/part-a.html</loc>
-    <lastmod>2026-12-25T03:12:10.514Z</lastmod>
+    <lastmod>2026-12-25T04:08:26.777Z</lastmod>
   </url>
   <url>
     <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/activities/wildfire/part-b.html</loc>
-    <lastmod>2026-12-25T03:12:10.515Z</lastmod>
+    <lastmod>2026-12-25T04:08:26.778Z</lastmod>
   </url>
   <url>
     <loc>https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/activities/wildfire/part-c.html</loc>
-    <lastmod>2026-12-25T03:12:10.516Z</lastmod>
+    <lastmod>2026-12-25T04:08:26.779Z</lastmod>
   </url>
 </urlset>

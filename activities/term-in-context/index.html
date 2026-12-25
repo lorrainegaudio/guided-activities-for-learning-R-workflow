@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>📖 Review Quest – Introduction to R Programming: Goal, Code, Verify, Reflect</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../activities/data-understanding-notebook/index.html" rel="next">
+<link href="../../activities/vector-madlib/index.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-30a6f3117ec04dc5da00a6077361ea08.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-c8971607295254a5d87c0ee3b04cb448.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-sidebar docked fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../activities/index.html">Activities</a></li><li class="breadcrumb-item"><a href="../../activities/term-in-context/index.html">📖 Review Quest</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Introduction to R Programming: Goal, Code, Verify, Reflect</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/lorrainegaudio/guided-activities-for-learning-R-workflow" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction to R Programming</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../front-matter/preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/01-tenacity/tenacity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tenacity</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-tenacity/ch01-navigation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 1: Navigation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-tenacity/ch02-scripts.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 2: Scripts</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/02-transparency/transparency.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Transparency</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-transparency/ch03-vectors.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 3: Vectors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-transparency/ch04-structures.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 4: Structures</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/03-courage/courage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Courage</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-courage/ch05-help.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 5 Help!</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-courage/ch06-missing-values.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 6: Missing Values</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/04-autonomy/autonomy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Autonomy</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-autonomy/ch07-importing-data.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 7: Importing Data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-autonomy/ch08-indexing.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 8: Indexing</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/05-openmindedness/openmindedness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Open-mindedness</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-openmindedness/ch09-github.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 9: Git and GitHub</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-openmindedness/ch10-and-or-in.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 10: And, Or, and Membership</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-openmindedness/ch11-dplyr-subsetting.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 11: dplyr Subsetting</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/06-curiosity/curiosity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Curiosity</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-curiosity/ch12-recoding.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 12: Recoding</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-curiosity/ch13-grouped-summaries.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 13: Grouped Summaries</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-curiosity/ch14-chaining.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 14: Chaining</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/07-thoroughness/thoroughness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Thoroughness</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-thoroughness/ch15-probability-functions.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 15: Probability functions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-thoroughness/ch16-ggplot2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 16: ggplot2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-thoroughness/ch17-string-detect.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 17: String Detect</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../activities/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Activities</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../activities/ai-adventure/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">🧘 Human-Centered AI Adventure</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../activities/vector-madlib/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">🤪 Vector MadLib</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../activities/term-in-context/index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">📖 Review Quest</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../activities/data-understanding-notebook/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">📝 Data Understanding Notebook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../activities/wildfire/part-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">🔥 Wildfire Part A · Explore and Wrangle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../activities/wildfire/part-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">🔥 Wildfire Part B · Probability Calculations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../activities/wildfire/part-c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">🔥 Wildfire Part C · Monte Carlo Simulation</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../activities/index.html">Activities</a></li><li class="breadcrumb-item"><a href="../../activities/term-in-context/index.html">📖 Review Quest</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">📖 Review Quest</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<style>
+/* Game controls stay scoped to this activity. Prose inherits the book typography. */
+#rq {
+  --ink:#142f50; --navy:#003795; --ember:#ad3908; --line:#becfdf;
+  --sky:#f1f7fc; --green:#116449; --ui:Arial,Helvetica,sans-serif;
+  color:var(--ink); container-type:inline-size; line-height:1.48;
+}
+#rq [hidden] {display:none!important}
+#rq :is(button,h2,h3,label,.rq-kicker,.rq-key,.rq-note,#rq-total,#rq-badges,.rq-return) {font-family:var(--ui)}
+#rq h2,#rq h3 {border:0; padding:0; margin:1.3rem 0 .5rem; color:var(--ink); letter-spacing:-.015em}
+#rq h2 {font-size:1.32rem}
+#rq h3 {font-size:1.09rem}
+#rq p {margin:0 0 .84rem}
+#rq button {
+  color:var(--navy); font-size:.89rem; font-weight:650; line-height:1.25; background:#fff;
+  border:1px solid var(--line); border-radius:.55rem; min-height:44px; padding:.6rem .9rem;
+  cursor:pointer; transition:background .15s,border-color .15s,box-shadow .15s; touch-action:manipulation;
+}
+#rq button:disabled {cursor:default}
+#rq button:enabled:hover {background:#eaf2fd; border-color:#3568ad; box-shadow:0 2px 5px #193d6720}
+#rq button.rq-primary {background:var(--navy); color:#fff; border-color:var(--navy)}
+#rq button.rq-primary:hover {background:#082b69}
+#rq :focus-visible {outline:3px solid #bf480e; outline-offset:3px}
+#rq :is(button,textarea,[tabindex]) {scroll-margin:5rem 0 1.3rem}
+#rq .rq-banner {
+  display:grid; grid-template-columns:56% 44%; background:var(--sky); isolation:isolate;
+  overflow:hidden; border-radius:.9rem; border:1px solid #c8dce9; align-items:stretch;
+}
+#rq .rq-art {position:relative; overflow:hidden; pointer-events:none; z-index:-1}
+#rq .rq-art svg {height:100%; width:100%; position:absolute; inset:0}
+#rq .rq-art::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--sky),transparent 22%)}
+#rq-intro {align-self:center; padding:clamp(1rem,3.8cqw,2.2rem) .3rem clamp(1rem,3.8cqw,2.2rem) clamp(1rem,4cqw,2.2rem)}
+#rq-intro p:not(.rq-kicker) {font-size:1.07rem; line-height:1.42}
+#rq .rq-kicker {color:#8c310b; text-transform:uppercase; font-size:.74rem; font-weight:700; letter-spacing:.085em}
+#rq-start span {margin-left:.45rem}
+#rq-overview {max-width:72ch}
+#rq[data-view]:not([data-view="intro"]) .rq-banner {grid-template-columns:1fr min(26%,9rem);border-radius:.7rem}
+#rq-progress {padding:.9rem 1rem 1rem; scroll-margin-top:5rem; align-self:center}
+#rq .rq-stats {display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.2rem .5rem}
+#rq #rq-heading {margin:0; font-size:1.2rem}
+#rq-total {font-size:.83rem; font-weight:700; color:var(--green)}
+#rq-meter {width:100%; display:block; height:.55rem; margin-top:.55rem; appearance:none; border:0; border-radius:1rem;background:#d4dfe9;overflow:hidden;accent-color:var(--green)}
+#rq-meter::-webkit-progress-bar {background:#d4dfe9}
+#rq-meter::-webkit-progress-value {background:var(--green);border-radius:1rem}
+#rq-meter::-moz-progress-bar {background:var(--green)}
+#rq .rq-scenario {padding:1.25rem 0 1rem}
+#rq-story {font-size:1.12rem}
+#rq #rq-prompt {margin:.65rem 0 0; line-height:1.4}
+#rq code {color:#173a6e; padding:.09em .22em; background:#eef3f9; border-radius:.25em; white-space:pre-wrap; overflow-wrap:anywhere; font-size:.85em}
+#rq pre {margin:.85rem 0; padding:.7rem 1rem; background:#eef3f9; border-left:.22rem solid #4571b2; border-radius:.3rem}
+#rq pre code {padding:0; font-size:.9rem}
+#rq-options {display:grid; grid-template-columns:1fr 1fr; gap:.65rem}
+#rq-options button {display:flex; align-items:center; padding:.78rem; gap:.75rem; text-align:left; font-size:.95rem; color:var(--ink); overflow-wrap:anywhere}
+#rq-options button b {width:1.84rem; height:1.84rem; flex:none; display:grid; place-items:center; background:#e9f1fb; color:var(--navy); border-radius:50%; font-size:.84rem}
+#rq-options button strong {margin-left:auto; font-size:1.25rem}
+#rq-options button:disabled:not([class]) {color:#536378; background:#fafbfd}
+#rq .rq-strong {color:#0b5a40; background:#edf9f3; border-color:#80bda8}
+#rq .rq-review {color:#883508; background:#fff4e7; border-color:#e5af73}
+#rq-options .rq-strong b {background:var(--green);color:#fff}
+#rq-options .rq-review b {background:var(--ember);color:#fff}
+#rq-feedback,#rq-navigation,#rq-confirm,#rq-manual {padding:1rem; margin-top:1rem; border-radius:.55rem}
+#rq-feedback {border-left:.25rem solid currentColor}
+#rq #rq-feedback h3 {margin:0 0 .25rem; color:inherit}
+#rq #rq-feedback p {margin:0}
+#rq .rq-actions,#rq .rq-tools,#rq .rq-return,#rq .rq-key,#rq-badges {display:flex; flex-wrap:wrap; align-items:center; gap:.6rem}
+#rq .rq-actions {margin:1rem 0 .55rem}
+#rq-back:disabled {color:#657384; background:#f3f6fa; border-color:#dae3eb}
+#rq-forward {margin-left:auto}
+#rq .rq-tools,#rq .rq-return {border-top:1px solid #d8e1ec; justify-content:space-between; padding-top:.55rem; gap:.15rem .4rem}
+#rq .rq-tools button {text-decoration:underline; text-underline-offset:3px; background:none; padding:.2rem; border:0; font-size:.82rem}
+#rq-navigation,#rq-confirm,#rq-manual {background:var(--sky)}
+#rq #rq-navigation h3:first-child {margin-top:0}
+#rq .rq-key,#rq .rq-note {font-size:.82rem}
+#rq-map,#rq-topics {display:grid; gap:.48rem; margin:.75rem 0}
+#rq-map {grid-template-columns:repeat(auto-fit,minmax(3.1rem,1fr))}
+#rq-map button {padding:.45rem .1rem}
+#rq-map small {margin-left:.28rem}
+#rq-map [aria-current] {box-shadow:0 0 0 2px #003795}
+#rq-badges span {border:1px solid #e1c77a; border-radius:2rem; font-size:.8rem; background:#fff8d9; color:#67470c; padding:.28rem .62rem}
+#rq #rq-status {margin:1rem 0}
+#rq-topics {grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr))}
+#rq-topics button {text-align:left; display:grid; gap:.22rem; padding:.72rem .8rem}
+#rq-topics small {font-size:.72rem; font-weight:500}
+#rq-reflection {border-top:1px solid var(--line); margin-top:1.75rem}
+#rq label {display:block;font-weight:700;color:var(--navy); margin:1.25rem 0 .4rem}
+#rq textarea {font:inherit; color:var(--ink); background:#fff; resize:vertical; padding:.65rem .85rem; width:100%;border:1px solid #788ba2;border-radius:.5rem}
+#rq-message:not(:empty) {padding:.8rem; border-left:4px solid var(--navy); background:var(--sky)}
+#rq .rq-return {margin-top:1.6rem; font-size:.86rem; padding-top:1rem}
+#rq .rq-return a {color:var(--navy); text-decoration:underline; text-underline-offset:3px}
+@container (max-width: 600px) {
+  #rq[data-view="intro"] .rq-banner {grid-template-columns:1fr}
+  #rq[data-view="intro"] .rq-art {grid-row:1; height:clamp(145px,41cqw,196px)}
+  #rq[data-view="intro"] .rq-art::after {background:linear-gradient(0deg,var(--sky),transparent 16%)}
+  #rq-intro {padding:.8rem 1rem 1.2rem}
+  #rq-intro p:not(.rq-kicker) {font-size:1rem}
+  #rq-progress {padding:.8rem}
+  #rq #rq-heading {font-size:1.04rem}
+  #rq-options {grid-template-columns:1fr; gap:.45rem}
+  #rq-options button {padding:.55rem .72rem}
+  #rq .rq-actions button {padding:.55rem .6rem; font-size:.82rem}
+  #rq .rq-actions {gap:.4rem}
+  #rq .rq-tools button {font-size:.76rem}
+  #rq-topics {grid-template-columns:1fr 1fr}
+  #rq-topics button {padding:.62rem; font-size:.83rem;overflow-wrap:anywhere}
+}
+#rq textarea[aria-invalid="true"] {border:2px solid var(--ember)}
+#rq[data-view]:not([data-view="intro"]) .rq-art {min-height:5rem}
+</style>
+<script id="rq-bank" type="application/json">[{"id":1,"scenario":"A student changes `replace = TRUE` inside `sample()` so R is allowed to draw values from the same pool more than once.","prompt":"Which term best describes `replace = TRUE`?","correct":"C","choices":{"A":{"term":"Package","feedback":"Try Again. A package is an installable collection of R functions, documentation, and sometimes datasets. In this scenario, the best match is Argument, not Package."},"B":{"term":"RData","feedback":"Try Again. RData is an R-specific file type that stores R objects so they can be loaded again later. In this scenario, the best match is Argument, not RData."},"C":{"term":"Argument","feedback":"Correct. An argument is an input inside a function call that changes how the function behaves. Here, `replace = TRUE` changes how `sample()` draws values."},"D":{"term":"Code chunk","feedback":"Try Again. A code chunk is a fenced block in an R Notebook or R Markdown document where R code runs. In this scenario, the best match is Argument, not Code chunk."}}},{"id":2,"scenario":"A student downloads a data file where each row is one record, each column is separated by commas, and the file can be opened by many different programs because it is plain text.","prompt":"Which term best describes this file type?","correct":"A","choices":{"A":{"term":"CSV","feedback":"Correct. A CSV is a plain-text file for rectangular data where values are separated by commas. An Excel file can also store rows and columns, but it can include worksheets, formulas, and formatting that CSV does not preserve."},"B":{"term":"RData","feedback":"Try Again. RData is an R-specific file type that stores R objects so they can be loaded again later. In this scenario, the best match is CSV, not RData."},"C":{"term":"Excel","feedback":"Try Again. An Excel file is a spreadsheet workbook, often `.xlsx`, that can include sheets, formulas, and formatting. In this scenario, the best match is CSV, not Excel."},"D":{"term":"HTML","feedback":"Try Again. HTML is the rendered web page file that opens in a browser and displays a formatted report. In this scenario, the best match is CSV, not HTML."}}},{"id":3,"scenario":"A student uses `transport[[\"year\"]]` to pull one column out of a data frame as the column itself, so it can be passed into `mean()`.","prompt":"Which term best describes this operation?","correct":"C","choices":{"A":{"term":"Knit / Preview","feedback":"Try Again. Knit or Preview renders an R Notebook or R Markdown document into an output file such as HTML. In this scenario, the best match is Extraction, not Knit / Preview."},"B":{"term":"R script","feedback":"Try Again. An R script is a plain-text `.R` file that stores R commands and comments. In this scenario, the best match is Extraction, not R script."},"C":{"term":"Extraction","feedback":"Correct. Extraction retrieves a single component from an object, often returning the thing itself. Subassignment would replace part of the object instead of just retrieving it."},"D":{"term":"Subassignment","feedback":"Try Again. Subassignment replaces part of an object by putting an index on the left side of `\u003c-`. In this scenario, the best match is Extraction, not Subassignment."}}},{"id":4,"scenario":"A student runs `scores >= 70` and R returns `TRUE`, `FALSE`, and possibly `NA` values showing which scores meet the condition.","prompt":"Which term best describes the class of values returned by this comparison?","correct":"D","choices":{"A":{"term":"Character Class","feedback":"Try Again. Character Class stores text strings written in quotation marks. In this scenario, the best match is Logical Class, not Character Class."},"B":{"term":"Numeric Class","feedback":"Try Again. Numeric Class stores numbers that can be used for arithmetic and summaries. In this scenario, the best match is Logical Class, not Numeric Class."},"C":{"term":"Factor Class","feedback":"Try Again. Factor Class stores categorical data using levels, even when the values print like text. In this scenario, the best match is Logical Class, not Factor Class."},"D":{"term":"Logical Class","feedback":"Correct. Logical values are `TRUE`, `FALSE`, and sometimes `NA`. Comparisons such as `scores >= 70` usually create logical vectors, which are often used for filtering or logical indexing."}}},{"id":5,"scenario":"A student writes `mean(scores, na.rm = TRUE)` so R runs the `mean()` function using the object `scores` and a setting that ignores missing values.","prompt":"Which term best describes the whole expression `mean(scores, na.rm = TRUE)`?","correct":"D","choices":{"A":{"term":"Argument","feedback":"Try Again. An argument is an input inside a function call that tells the function what data or settings to use. In this scenario, the best match is Function call, not Argument."},"B":{"term":"Default argument","feedback":"Try Again. A default argument already has a preset value that R uses unless the user changes it. In this scenario, the best match is Function call, not Default argument."},"C":{"term":"Package","feedback":"Try Again. A package is an installable collection of R functions, documentation, and sometimes datasets. In this scenario, the best match is Function call, not Package."},"D":{"term":"Function call","feedback":"Correct. A function call is the act of running a function by writing its name followed by parentheses. The values inside the parentheses, such as `scores` and `na.rm = TRUE`, are arguments."}}},{"id":6,"scenario":"A student clicks a button in RStudio that runs the notebook from top to bottom, combines the code, output, and written text, and creates a finished report file.","prompt":"Which term best describes this action?","correct":"C","choices":{"A":{"term":"Save RData","feedback":"Try Again. Saving RData stores R objects from the environment; it does not render a readable report. In this scenario, the best match is Knit / Preview, not Save RData."},"B":{"term":"Load package","feedback":"Try Again. Loading a package makes installed package tools available in the current R session. In this scenario, the best match is Knit / Preview, not Load package."},"C":{"term":"Knit / Preview","feedback":"Correct. Knit or Preview renders the document into an output file such as HTML by running code chunks and combining results with the written text. Saving RData stores objects, not a formatted report."},"D":{"term":"Logical indexing","feedback":"Try Again. Logical indexing uses TRUE/FALSE values inside brackets to keep or drop parts of an object. In this scenario, the best match is Knit / Preview, not Logical indexing."}}},{"id":7,"scenario":"A student writes `scores[scores >= 70]` so R keeps only the values where the condition evaluates to `TRUE`.","prompt":"Which term best describes this selection method?","correct":"D","choices":{"A":{"term":"Package","feedback":"Try Again. A package is an installable collection of R functions, documentation, and sometimes datasets. In this scenario, the best match is Logical indexing, not Package."},"B":{"term":"YAML","feedback":"Try Again. YAML is the metadata block at the top of an R Markdown or Quarto document between `---` lines. In this scenario, the best match is Logical indexing, not YAML."},"C":{"term":"File path","feedback":"Try Again. A file path is the text address that tells R where a file or folder is located. In this scenario, the best match is Logical indexing, not File path."},"D":{"term":"Logical indexing","feedback":"Correct. Logical indexing uses `TRUE` and `FALSE` values to keep or drop elements. This is different from positional indexing, which selects by number position."}}},{"id":8,"scenario":"A student runs `read_csv(\"field_sightings.csv\")`, and R looks in one specific folder by default because no full file address was provided.","prompt":"Which term best describes that default folder?","correct":"A","choices":{"A":{"term":"Working directory","feedback":"Correct. The working directory is the folder R treats as the default location for reading and saving files when relative paths are used. A file path is the address to a specific file or folder."},"B":{"term":"Environment pane","feedback":"Try Again. The Environment pane lists objects currently stored in memory for the active R session. In this scenario, the best match is Working directory, not Environment pane."},"C":{"term":"File path","feedback":"Try Again. A file path is the text address that tells R where a file or folder is located. In this scenario, the best match is Working directory, not File path."},"D":{"term":"Package","feedback":"Try Again. A package is an installable collection of R functions, documentation, and sometimes datasets. In this scenario, the best match is Working directory, not Package."}}},{"id":9,"scenario":"A researcher writes `transport[transport$year == 9999, \"year\"] \u003c- NA` to replace only the suspicious year values while leaving the rest of the data frame unchanged.","prompt":"Which term best describes this use of indexing on the left side of `\u003c-`?","correct":"B","choices":{"A":{"term":"Function call","feedback":"Try Again. A function call runs a function by writing its name followed by parentheses. In this scenario, the best match is Subassignment, not Function call."},"B":{"term":"Subassignment","feedback":"Correct. Subassignment replaces part of an object by putting an index on the left side of `\u003c-`. Logical indexing helps identify which rows to change, but the full action is replacement, not just selection."},"C":{"term":"Logical indexing","feedback":"Try Again. Logical indexing uses TRUE/FALSE values inside brackets to keep or drop parts of an object. In this scenario, the best match is Subassignment, not Logical indexing."},"D":{"term":"Extraction","feedback":"Try Again. Extraction retrieves a component from an object, often with `[[ ]]` or `$`, without changing the object. In this scenario, the best match is Subassignment, not Extraction."}}},{"id":10,"scenario":"A student reads `mean(x, trim = 0, na.rm = FALSE, ...)` in the help file and notices that `na.rm` already has a value `FALSE`.","prompt":"Which term best describes `na.rm = FALSE` in the Usage line?","correct":"D","choices":{"A":{"term":"Required argument","feedback":"Try Again. A required argument has no preset value and must be supplied for the function to work. In this scenario, the best match is Default argument, not Required argument."},"B":{"term":"Markdown","feedback":"Try Again. Markdown is plain-text formatting used for headings, lists, links, emphasis, and regular report text. In this scenario, the best match is Default argument, not Markdown."},"C":{"term":"File path","feedback":"Try Again. A file path is the text address that tells R where a file or folder is located. In this scenario, the best match is Default argument, not File path."},"D":{"term":"Default argument","feedback":"Correct. A default argument has a preset value that R uses unless the student supplies a different value. A required argument does not already have a value in the Usage line."}}},{"id":11,"scenario":"A student opens `chapter6_practice.Rmd` and edits the exact YAML header, Markdown headings, code chunk fences, and R code in the document.","prompt":"Which term best describes this editing view?","correct":"C","choices":{"A":{"term":"Console","feedback":"Try Again. The Console is where R runs commands immediately and prints results, messages, warnings, and errors. In this scenario, the best match is Source pane, not Console."},"B":{"term":"HTML file","feedback":"Try Again. An HTML file is the rendered report file that opens in a browser; it is not the editing view. In this scenario, the best match is Source pane, not HTML file."},"C":{"term":"Source pane","feedback":"Correct. The Source pane is where students edit saved scripts and computational documents such as `.R`, `.Rmd`, and `.qmd` files. The Console runs commands immediately, but it is not the saved document editor."},"D":{"term":"Environment pane","feedback":"Try Again. The Environment pane lists objects currently stored in memory for the active R session. In this scenario, the best match is Source pane, not Environment pane."}}},{"id":12,"scenario":"A student installs `readxl`, loads it with `library(readxl)`, and can then use `read_excel()` to import an `.xlsx` file.","prompt":"Which term best describes `readxl` in this situation?","correct":"D","choices":{"A":{"term":"RData","feedback":"Try Again. RData is an R-specific file type that stores R objects so they can be loaded again later. In this scenario, the best match is Package, not RData."},"B":{"term":"Argument","feedback":"Try Again. An argument is an input inside a function call that tells the function what data or settings to use. In this scenario, the best match is Package, not Argument."},"C":{"term":"Function call","feedback":"Try Again. A function call runs a function by writing its name followed by parentheses. In this scenario, the best match is Package, not Function call."},"D":{"term":"Package","feedback":"Correct. A package is an installable collection of R tools, often including functions, documentation, and sometimes datasets. `read_excel()` is a function call from the package, not the package itself."}}},{"id":13,"scenario":"A student creates `prices \u003c- c(12.50, 9.99, 15.75)` and uses `mean(prices)` because the values are numbers that can be used in arithmetic.","prompt":"Which term best describes the class of values in `prices`?","correct":"A","choices":{"A":{"term":"Numeric Class","feedback":"Correct. Numeric values are numbers that R can use for arithmetic, summaries, and calculations. Character values may look like numbers if they are inside quotation marks, but R treats quoted values as text."},"B":{"term":"Character Class","feedback":"Try Again. Character Class stores text strings written in quotation marks. In this scenario, the best match is Numeric Class, not Character Class."},"C":{"term":"Logical Class","feedback":"Try Again. Logical Class stores `TRUE`, `FALSE`, and sometimes `NA` values. In this scenario, the best match is Numeric Class, not Logical Class."},"D":{"term":"Factor Class","feedback":"Try Again. Factor Class stores categorical data using levels, even when the values print like text. In this scenario, the best match is Numeric Class, not Factor Class."}}},{"id":14,"scenario":"At the top of an R Notebook, a student edits the section between two `---` lines to change the title, author, date, and output format before rendering.","code":"---\ntitle: \"Chapter 6 Notes\"\nauthor: \"Student Name\"\ndate: \"`r Sys.Date()`\"\noutput: html_notebook\n---","prompt":"Which term best describes this section?","correct":"A","choices":{"A":{"term":"YAML","feedback":"Correct. YAML is the metadata section at the top of an R Markdown or Quarto document. Markdown controls document text formatting, while YAML controls document settings such as title and output format."},"B":{"term":"Code chunk","feedback":"Try Again. A code chunk is a fenced block in an R Notebook or R Markdown document where R code runs. In this scenario, the best match is YAML, not Code chunk."},"C":{"term":"Console","feedback":"Try Again. The Console is where R runs commands immediately and prints results, messages, warnings, and errors. In this scenario, the best match is YAML, not Console."},"D":{"term":"Markdown","feedback":"Try Again. Markdown is plain-text formatting used for headings, lists, links, emphasis, and regular report text. In this scenario, the best match is YAML, not Markdown."}}},{"id":15,"scenario":"A student types `## Missing Values Check` outside a code chunk so the rendered report shows that text as a section heading instead of running it as R code.","prompt":"Which term best describes the formatting system being used?","correct":"A","choices":{"A":{"term":"Markdown","feedback":"Correct. Markdown is a plain-text formatting system used for headings, lists, links, emphasis, and code formatting. YAML controls document metadata at the top of the file, not regular section headings in the body."},"B":{"term":"RData","feedback":"Try Again. RData is an R-specific file type that stores R objects so they can be loaded again later. In this scenario, the best match is Markdown, not RData."},"C":{"term":"Function call","feedback":"Try Again. A function call runs a function by writing its name followed by parentheses. In this scenario, the best match is Markdown, not Function call."},"D":{"term":"YAML","feedback":"Try Again. YAML is the metadata block at the top of an R Markdown or Quarto document between `---` lines. In this scenario, the best match is Markdown, not YAML."}}},{"id":16,"scenario":"After running `scores \u003c- c(80, 90, 85)`, a student checks the upper-right pane to confirm that the object `scores` now exists and is stored in the current R session.","prompt":"Which term best describes the pane the student is using?","correct":"D","choices":{"A":{"term":"Console","feedback":"Try Again. The Console is where R runs commands immediately and prints results, messages, warnings, and errors. In this scenario, the best match is Environment pane, not Console."},"B":{"term":"YAML","feedback":"Try Again. YAML is the metadata block at the top of an R Markdown or Quarto document between `---` lines. In this scenario, the best match is Environment pane, not YAML."},"C":{"term":"File pane","feedback":"Try Again. The File pane is used to browse and manage files and folders on your computer. In this scenario, the best match is Environment pane, not File pane."},"D":{"term":"Environment pane","feedback":"Correct. The Environment pane lists objects currently stored in memory during the R session. It helps students check object names, object types, and whether an object exists before using it."}}},{"id":17,"scenario":"A student creates `student_ids \u003c- c(\"ID_001\", \"ID_002\", \"ID_003\")` because these values are labels, not quantities that should be averaged or added.","prompt":"Which term best describes the class of values in `student_ids`?","correct":"C","choices":{"A":{"term":"Logical Class","feedback":"Try Again. Logical Class stores `TRUE`, `FALSE`, and sometimes `NA` values. In this scenario, the best match is Character Class, not Logical Class."},"B":{"term":"Factor Class","feedback":"Try Again. Factor Class stores categorical data using levels, even when the values print like text. In this scenario, the best match is Character Class, not Factor Class."},"C":{"term":"Character Class","feedback":"Correct. Character values are text strings written in quotation marks. Even when a character value contains digits, R treats it as text if it is stored in quotes, so it should not be treated as a quantity."},"D":{"term":"Numeric Class","feedback":"Try Again. Numeric Class stores numbers that can be used for arithmetic and summaries. In this scenario, the best match is Character Class, not Numeric Class."}}},{"id":18,"scenario":"A student finishes a Practice Space, saves the environment objects, and later loads the file so the same vectors and data frames reappear in the Environment pane.","prompt":"Which term best describes this saved file type?","correct":"B","choices":{"A":{"term":"HTML","feedback":"Try Again. HTML is the rendered web page file that opens in a browser and displays a formatted report. In this scenario, the best match is RData, not HTML."},"B":{"term":"RData","feedback":"Correct. An RData file stores R objects so they can be loaded back into an R session later. An R script stores commands, not the current objects themselves."},"C":{"term":"R script","feedback":"Try Again. An R script is a plain-text `.R` file that stores R commands and comments. In this scenario, the best match is RData, not R script."},"D":{"term":"Markdown","feedback":"Try Again. Markdown is plain-text formatting used for headings, lists, links, emphasis, and regular report text. In this scenario, the best match is RData, not Markdown."}}},{"id":19,"scenario":"A student has a vector named `scores` and writes `scores[3]` to ask R for the third value instead of printing the whole vector.","prompt":"Which term best describes the square brackets used in `scores[3]`?","correct":"C","choices":{"A":{"term":"Function call","feedback":"Try Again. A function call runs a function by writing its name followed by parentheses. In this scenario, the best match is Indexing Operator, not Function call."},"B":{"term":"YAML","feedback":"Try Again. YAML is the metadata block at the top of an R Markdown or Quarto document between `---` lines. In this scenario, the best match is Indexing Operator, not YAML."},"C":{"term":"Indexing Operator","feedback":"Correct. The indexing operator uses square brackets to select part of an object, such as one value from a vector or specific rows and columns from a data frame. A function call uses a function name followed by parentheses, such as `mean(scores)`."},"D":{"term":"Argument","feedback":"Try Again. An argument is an input inside a function call that tells the function what data or settings to use. In this scenario, the best match is Indexing Operator, not Argument."}}},{"id":20,"scenario":"A student inserts a fenced block that starts with triple backticks and `{r}`, types R code inside it, and runs that block so the output appears below it.","code":"```{r}\nmean(scores, na.rm = TRUE)\n```","prompt":"Which term best describes this part of an R Notebook?","correct":"D","choices":{"A":{"term":"File path","feedback":"Try Again. A file path is the text address that tells R where a file or folder is located. In this scenario, the best match is Code chunk, not File path."},"B":{"term":"Markdown","feedback":"Try Again. Markdown is plain-text formatting used for headings, lists, links, emphasis, and regular report text. In this scenario, the best match is Code chunk, not Markdown."},"C":{"term":"YAML","feedback":"Try Again. YAML is the metadata block at the top of an R Markdown or Quarto document between `---` lines. In this scenario, the best match is Code chunk, not YAML."},"D":{"term":"Code chunk","feedback":"Correct. A code chunk is the fenced area in an R Markdown or R Notebook document where R code is written and executed. Markdown text outside a chunk is for writing, not running R code."}}},{"id":21,"scenario":"A student tries to write inline R for the date field and learns that the small mark above the Tab key must surround the expression in `r Sys.Date()`.","prompt":"Which term best describes this character?","correct":"C","choices":{"A":{"term":"Quotation mark","feedback":"Try Again. A quotation mark creates or surrounds text strings; it does not run inline R code. In this scenario, the best match is Backtick, not Quotation mark."},"B":{"term":"Comma","feedback":"Try Again. A comma separates items or arguments; it is not the character used to mark inline R. In this scenario, the best match is Backtick, not Comma."},"C":{"term":"Backtick","feedback":"Correct. A backtick is the code-related character used in Markdown and R Markdown for inline code, fenced code blocks, and inline R expressions. Quotation marks are different characters and do not trigger inline R evaluation."},"D":{"term":"Parenthesis","feedback":"Try Again. Parentheses group information in function calls or expressions; they are not the small mark used for inline R. In this scenario, the best match is Backtick, not Parenthesis."}}},{"id":22,"scenario":"An instructor wants to ✅ verify the subset vector `scores` only contains “✅ Complete”, “🟡 Not Ready”, and “❌ Missing” character values. She does not want to include it in the R report, so she types `unique(scores)` in the pane where R immediately runs the command and prints the result.","prompt":"Which term best describes this part of RStudio?","correct":"C","choices":{"A":{"term":"File pane","feedback":"Try Again. The File pane is used to browse and manage files and folders on your computer. In this scenario, the best match is Console, not File pane."},"B":{"term":"Source pane","feedback":"Try Again. The Source pane is the saved editing area for scripts and documents such as `.R`, `.Rmd`, and `.qmd` files. In this scenario, the best match is Console, not Source pane."},"C":{"term":"Console","feedback":"Correct. The Console is where R executes commands immediately and prints results, messages, warnings, and errors. The Source pane is where students write and save reusable code before running it."},"D":{"term":"Environment pane","feedback":"Try Again. The Environment pane lists objects currently stored in memory for the active R session. In this scenario, the best match is Console, not Environment pane."}}},{"id":23,"scenario":"A student clicks Preview/Knit after working in an R Notebook, and a browser window opens showing a formatted report with headings, code, output, and plots.","prompt":"Which term best describes the file type being displayed in the browser?","correct":"A","choices":{"A":{"term":"HTML","feedback":"Correct. HTML is the web page file type that browsers open and display as formatted documents. In this course, students submit the actual `.html` or `.nb.html` file, not the browser address."},"B":{"term":"RData","feedback":"Try Again. RData is an R-specific file type that stores R objects so they can be loaded again later. In this scenario, the best match is HTML, not RData."},"C":{"term":"YAML","feedback":"Try Again. YAML is the metadata block at the top of an R Markdown or Quarto document between `---` lines. In this scenario, the best match is HTML, not YAML."},"D":{"term":"CSV","feedback":"Try Again. A CSV is a plain-text data file where rows are lines and values are usually separated by commas. In this scenario, the best match is HTML, not CSV."}}},{"id":24,"scenario":"A researcher stores survey responses as `factor(c(\"Agree\", \"Neutral\", \"Disagree\"))` so R treats the responses as categories instead of ordinary text.","prompt":"Which term best describes this kind of R object?","correct":"B","choices":{"A":{"term":"Numeric Class","feedback":"Try Again. Numeric Class stores numbers that can be used for arithmetic and summaries. In this scenario, the best match is Factor Class, not Numeric Class."},"B":{"term":"Factor Class","feedback":"Correct. A factor is used for categorical data. It may print like text, but R stores the values using category labels called levels. A character vector stores text strings but does not treat the values as a defined set of categories."},"C":{"term":"Logical Class","feedback":"Try Again. Logical Class stores `TRUE`, `FALSE`, and sometimes `NA` values. In this scenario, the best match is Factor Class, not Logical Class."},"D":{"term":"Character Class","feedback":"Try Again. Character Class stores text strings written in quotation marks. In this scenario, the best match is Factor Class, not Character Class."}}}]</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  "use strict";
+  const root = document.getElementById("rq");
+  const get = name => document.getElementById("rq-" + name);
+  const questions = JSON.parse(get("bank").textContent);
+  const total = questions.length;
+  const topics = questions.map(q => q.choices[q.correct].term);
+  const sections = ["describe", "examine", "articulate"].map(get);
+  const threshold = Math.ceil(total * 0.8);
+  const answers = new Map();
+  const earned = new Set();
+  let current = 0;
+
+  // Only inline backticks mark code. Scenario text is never interpreted as HTML.
+  function showText(el, text) {
+    el.replaceChildren();
+    text.split(/(`[^`]+`)/g).forEach((s, i) => {
+      if (i % 2) {
+        const code = document.createElement("code");
+        code.textContent = s.slice(1, -1);
+        el.append(code);
+      } else el.append(s);
+    });
+  }
+  function element(tag, text) {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    return el;
+  }
+  function button(text, action) {
+    const b = element("button", text);
+    b.type = "button";
+    b.addEventListener("click", action);
+    return b;
+  }
+  function focusOn(el) {
+    el.focus({preventScroll: true});
+    el.scrollIntoView({block: "nearest"});
+  }
+  function screen(name) {
+    root.dataset.view = name;
+    get("intro").hidden = get("overview").hidden = true;
+    get("progress").hidden = false;
+    get("play").hidden = name !== "play";
+    get("final").hidden = get("reflection").hidden = name !== "final";
+    get("confirm").hidden = true;
+    get("heading").textContent = name === "play" ?
+      "Question " + (current + 1) + " of " + total : "Your quiz readiness";
+    get("total").textContent = earned.size + " / " + total + " Strong";
+    get("meter").max = total;
+    get("meter").value = earned.size;
+    const route = get("trail");
+    const part = earned.size / total;
+    // Keep the whole path in view in the smaller progress banner.
+    route.ownerSVGElement.setAttribute("preserveAspectRatio", "xMaxYMax meet");
+    get("traveled").setAttribute("stroke-dasharray", (part * 100) + " 100");
+    const pos = route.getPointAtLength(route.getTotalLength() * part);
+    get("marker").setAttribute("transform", "translate(" + pos.x + " " + pos.y + ")");
+  }
+  function focusHeading() {
+    get("heading").focus({preventScroll:true});
+    get("progress").scrollIntoView({block:"start"});
+  }
+  function go(i) {
+    if (i < 0 || i >= total) return;
+    current = i;
+    screen("play");
+    drawQuestion();
+    focusHeading();
+  }
+  function mapButtons(summary) {
+    const box = get(summary ? "topics" : "map");
+    box.replaceChildren();
+    questions.forEach((q, i) => {
+      const strong = earned.has(q.id);
+      const tried = answers.has(q.id);
+      const state = strong ? "strong" : tried ? "review" : "new";
+      const label = strong ? "Strong" : tried ? "Needs review" : "Unanswered";
+      const b = button("", () => go(i));
+      b.className = "rq-" + state;
+      b.setAttribute("aria-label", "Question " + (i + 1) + ", " +
+        (summary ? topics[i] + ", " : "") + label);
+      if (summary) {
+        b.append(element("small", "Q" + (i + 1) + " · " + label), element("span", topics[i]));
+      } else {
+        if (i === current) b.setAttribute("aria-current", "step");
+        b.append(String(i + 1), element("small", strong ? "✓" : tried ? "↻" : "○"));
+      }
+      box.append(b);
+    });
+    if (!summary) {
+      const badges = get("badges");
+      badges.replaceChildren();
+      questions.forEach((q, i) => {
+        if (earned.has(q.id)) badges.append(element("span", "★ " + topics[i]));
+      });
+      if (!earned.size) badges.textContent = "Your first correct answer earns a badge.";
+    }
+  }
+  function choose(key) {
+    const q = questions[current];
+    if (answers.has(q.id)) return;
+    answers.set(q.id, key);
+    if (key === q.correct) earned.add(q.id);
+    screen("play");
+    drawQuestion();
+    focusOn(get("feedback"));
+  }
+  function drawQuestion() {
+    const q = questions[current];
+    const picked = answers.get(q.id);
+    showText(get("story"), q.scenario);
+    get("sample").hidden = !q.code;
+    get("sample").firstElementChild.textContent = q.code || "";
+    showText(get("prompt"), q.prompt);
+    const grid = get("options");
+    grid.replaceChildren();
+    for (const [key, choice] of Object.entries(q.choices)) {
+      const b = button("", () => choose(key));
+      const term = element("span", "");
+      showText(term, choice.term);
+      b.append(element("b", key), term);
+      if (picked) {
+        b.disabled = true;
+        if (key === q.correct || key === picked) {
+          const good = key === q.correct;
+          b.className = good ? "rq-strong" : "rq-review";
+          b.append(element("strong", good ? "✓" : "×"));
+          b.setAttribute("aria-label", key + ". " + choice.term +
+            (key === picked ? ", your choice" : "") + (good ? ", correct" : ", incorrect"));
+        }
+      }
+      grid.append(b);
+    }
+    get("feedback").hidden = get("retry").hidden = !picked;
+    if (picked) {
+      const good = picked === q.correct;
+      get("feedback").className = good ? "rq-strong" : "rq-review";
+      get("result").textContent = good ? "✓ Strong · " + topics[current] :
+        "Review · " + topics[current];
+      showText(get("explanation"), q.choices[picked].feedback);
+      if (!good && earned.has(q.id)) get("explanation").append(" You keep the badge you earned earlier.");
+    }
+    get("back").disabled = current === 0;
+    get("forward").textContent = current === total - 1 ? "Summary →" : picked ? "Continue →" : "Next →";
+    mapButtons(false);
+  }
+  function summary() {
+    screen("final");
+    const left = total - earned.size;
+    const status = element("strong", earned.size >= threshold ? "Strong. " : "Needs review. ");
+    get("status").replaceChildren(status, left === 0 ? "You’ve earned every topic badge." :
+      left + (left === 1 ? " topic still needs" : " topics still need") + " review.");
+    get("status").append(" The overall practice signal changes to Strong at " +
+      threshold + " of " + total + " badges. It doesn’t affect your grade.");
+    mapButtons(true);
+    focusHeading();
+  }
+  function clearCopy() {
+    get("manual").hidden = true;
+    get("combined").value = "";
+    get("message").textContent = "";
+    sections.forEach(el => el.removeAttribute("aria-invalid"));
+  }
+  async function copy() {
+    clearCopy();
+    const missing = sections.find(el => !el.value.trim());
+    if (missing) {
+      get("message").textContent = "Complete all three parts of your independent reflection before copying.";
+      missing.setAttribute("aria-invalid","true");
+      focusOn(missing);
+      return;
+    }
+    const response = sections.map(el => el.labels[0].textContent + ":\n" + el.value.trim()).join("\n\n");
+    try {
+      await navigator.clipboard.writeText(response);
+      get("message").textContent = "Reflection copied. Paste it into a document to save it.";
+    } catch {
+      get("manual").hidden = false;
+      get("combined").value = response;
+      get("message").textContent = "Automatic copying is unavailable. Copy the selected text below using your device’s Copy command.";
+      focusOn(get("combined"));
+      get("combined").select();
+    }
+  }
+  function toggleMap(open) {
+    get("navigation").hidden = !open;
+    get("open-map").setAttribute("aria-expanded", String(open));
+  }
+  get("size").textContent = total + (total === 1 ? " question" : " questions");
+  get("start").onclick = () => go(0);
+  get("back").onclick = () => go(current - 1);
+  get("forward").onclick = () => current + 1 < total ? go(current + 1) : summary();
+  get("retry").onclick = () => {
+    answers.delete(questions[current].id);
+    drawQuestion();
+    focusOn(get("options").firstElementChild);
+  };
+  get("open-map").onclick = () => toggleMap(get("navigation").hidden);
+  get("summary").onclick = summary;
+  get("return").onclick = () => go(current);
+  get("write").onclick = () => {
+    get("deal").focus({preventScroll:true});
+    get("deal").scrollIntoView({block:"start"});
+  };
+  sections.forEach(el => el.addEventListener("input", clearCopy));
+  get("copy").onclick = copy;
+  get("restart").onclick = () => {
+    get("confirm").hidden = false;
+    focusOn(get("cancel"));
+  };
+  get("cancel").onclick = () => {
+    get("confirm").hidden = true;
+    focusOn(get("restart"));
+  };
+  get("reset").onclick = () => {
+    answers.clear();
+    earned.clear();
+    toggleMap(false);
+    clearCopy();
+    go(0);
+  };
+  get("start").disabled = false;
+}, {once:true});
+</script>
+<div id="rq" data-view="intro">
+  <noscript>Turn on JavaScript in your browser to play Review Quest.</noscript>
+  <div class="rq-banner">
+    <div id="rq-intro">
+      <p class="rq-kicker">Chapters 1–8 <span aria-hidden="true">·</span> <span id="rq-size"></span></p>
+      <p>Read each scenario and choose the R term that best describes it. Use the feedback to check your understanding and decide what to review before the Review Quiz.</p>
+      <button id="rq-start" class="rq-primary" type="button" disabled="">Start Review Quest <span aria-hidden="true">→</span></button>
+    </div>
+    <div id="rq-progress" hidden="">
+      <div class="rq-stats"><h2 id="rq-heading" tabindex="-1"></h2><span id="rq-total"></span></div>
+      <progress id="rq-meter" aria-label="Topics marked Strong"></progress>
+    </div>
+    <div class="rq-art" aria-hidden="true">
+      <svg viewbox="0 0 420 340" preserveaspectratio="xMidYMid slice" width="420" height="340" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <lineargradient id="rq-sky" x1="0" x2="0" y1="0" y2="1">
+            <stop stop-color="#c2e3f6"></stop><stop offset=".55" stop-color="#fff2d1"></stop><stop offset="1" stop-color="#ffda98"></stop>
+          </lineargradient>
+          <lineargradient id="rq-ridge" x1="0" x2=".6" y1="0" y2="1">
+            <stop stop-color="#94bbd0"></stop><stop offset="1" stop-color="#467ba0"></stop>
+          </lineargradient>
+          <path id="rq-pine" d="M-1 0v-7h-12l8-13h-6l8-12h-5L0-50l8 18H3l8 12H5l8 13H1v7Z"></path>
+          <g id="rq-grove">
+            <use href="#rq-pine" transform="translate(0 2) scale(.64)"></use>
+            <use href="#rq-pine" transform="translate(12 1) scale(.9)"></use>
+            <use href="#rq-pine" transform="translate(23 3) scale(.52)"></use>
+            <use href="#rq-pine" transform="translate(31 0) scale(.73)"></use>
+          </g>
+        </defs>
+        <path fill="url(#rq-sky)" d="M0 0h420v340H0z"></path>
+        <circle cx="263" cy="93" r="63" fill="#fff3d6" opacity=".45"></circle>
+        <circle cx="263" cy="93" r="45" fill="#ffbd60"></circle>
+        <g fill="#fff" opacity=".84">
+          <path d="M0 87h87q-4-8-18-7-14-19-31-6Q22 68 16 81H0zM306 55h100q-2-7-18-7-13-21-35-5-13-3-18 7-18-1-29 5Z"></path>
+          <path d="M81 110h104q-6-8-19-6-17-20-32-1-9-3-19 3Z"></path>
+        </g>
+        <g fill="none" stroke="#274d6c" stroke-width="2" stroke-linecap="round">
+          <path d="M125 57q6-2 10 4 3-7 10-7m8 15q5-1 8 3 2-5 7-6m12-25q5-1 8 3 2-5 7-6"></path>
+        </g>
+        <path fill="#bbd3df" d="M0 163l74-43 49 29 25-9 33 14 51-41 29 13 35-11 43 26 81-42v159H0Z"></path>
+        <path fill="url(#rq-ridge)" d="M0 213 60 176 86 179 171 97 196 121 225 110 258 152 286 173 318 154 371 89 420 131V252H0Z"></path>
+        <path fill="#38648e" d="M171 97 196 121 225 110 258 152 286 173 284 195 233 175 207 140 211 167 188 144 179 150Z M371 89 420 131V213L382 170 368 153Z"></path>
+        <path fill="#f5fbff" d="M116 150 171 97 196 121 225 110 253 145 224 127 215 136 207 128 211 145 183 125 174 137 163 121 151 139 145 135Z M334 134 371 89 420 131 386 116 392 127 369 107 353 130 355 119Z"></path>
+        <path fill="#427493" d="M0 206Q83 152 186 190T420 149V264H0Z"></path>
+        <path fill="#286280" d="M0 227Q113 180 223 216L420 176V274H0Z"></path>
+        <path fill="#88c5cd" d="M0 224 150 210 261 222 211 262 0 275Z"></path>
+        <path d="M16 230h149m-45 10h69m-79 7h38m-90-11h24" fill="none" stroke="#d6f2ed" stroke-width="2"></path>
+        <g fill="#195467">
+          <use href="#rq-grove" transform="translate(86 209) scale(.5)"></use>
+          <use href="#rq-grove" transform="translate(110 208) scale(.44)"></use>
+          <use href="#rq-grove" transform="translate(371 178) scale(1.1)"></use>
+          <use href="#rq-grove" transform="translate(335 186) scale(.66)"></use>
+        </g>
+        <path fill="#70a58d" d="M0 274Q150 255 227 210T420 174V340H0Z"></path>
+        <path fill="#457e70" d="M0 310Q106 236 254 242T420 210V340H0Z"></path>
+        <path fill="#265967" d="M0 284Q82 270 195 308T420 259V340H0Z"></path>
+        <path id="rq-trail" d="M135 320C154 293 300 298 284 268S141 258 213 226S319 219 303 183" fill="none" stroke="#fff2cc" stroke-width="12" stroke-linecap="round"></path>
+        <use href="#rq-trail" stroke="#86572c" stroke-dasharray="1 9" stroke-width="2.7" stroke-linecap="round"></use>
+        <path id="rq-traveled" d="M135 320C154 293 300 298 284 268S141 258 213 226S319 219 303 183" pathlength="100" fill="none" stroke="#e15b1e" stroke-width="5" stroke-dasharray="0 100" stroke-linecap="round"></path>
+        <g fill="#123d50">
+          <use href="#rq-grove" transform="translate(45 289) scale(1.52)"></use>
+          <use href="#rq-pine" transform="translate(119 297) scale(1.15)"></use>
+          <use href="#rq-grove" transform="translate(357 278) scale(1.97)"></use>
+          <use href="#rq-pine" transform="translate(332 286) scale(1.3)"></use>
+          <path d="M181 340Q300 327 341 272L420 247V340Z"></path>
+        </g>
+        <g fill="#ffe09b"><circle cx="245" cy="310" r="2"></circle><circle cx="255" cy="304" r="2"></circle><circle cx="302" cy="272" r="2"></circle><circle cx="222" cy="272" r="2"></circle><circle cx="236" cy="268" r="2"></circle><circle cx="161" cy="282" r="2"></circle></g>
+        <path d="M303 183v-57" stroke="#14354d" stroke-width="4" stroke-linecap="round"></path>
+        <path d="M305 127h46l-11 12 11 12h-46Z" fill="#dc490c"></path>
+        <circle cx="303" cy="183" r="5" stroke="white" stroke-width="3" fill="#ba4109"></circle>
+        <g id="rq-marker" transform="translate(135 320)">
+          <circle r="11" fill="#be3f08" stroke="#fff" stroke-width="3"></circle>
+          <path fill="#fff" d="M0-7 2-2 7-2 3 1 4 6 0 3-4 6-3 1-7-2-2-2Z"></path>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div id="rq-overview">
+    <h2>Your first pass</h2>
+    <p>Try answering the questions in order before you go back. Notice which terms you recognize right away and which ones you need to think through.</p>
+    <p>Each correct answer earns a topic badge, even on a retry. Your readiness bar counts each badge once. It helps you plan your review and doesn’t affect your grade.</p>
+    <p>When you finish, use your topic map to write your independent DEAL reflection. Copy your reflection before you leave. This page doesn’t save or submit your work.</p>
+  </div>
+<section id="rq-play" aria-labelledby="rq-heading" hidden="">
+  <div class="rq-scenario">
+    <p id="rq-story"></p>
+    <pre id="rq-sample" hidden=""><code></code></pre>
+    <h3 id="rq-prompt"></h3>
+  </div>
+  <div id="rq-options" role="group" aria-labelledby="rq-prompt"></div>
+  <section id="rq-feedback" tabindex="-1" aria-label="Answer feedback" hidden="">
+    <h3 id="rq-result"></h3>
+    <p id="rq-explanation"></p>
+  </section>
+  <div class="rq-actions">
+    <button type="button" id="rq-back">Back</button>
+    <button type="button" id="rq-retry" hidden="">Try again</button>
+    <button type="button" class="rq-primary" id="rq-forward">Next</button>
+  </div>
+  <div class="rq-tools">
+    <button type="button" id="rq-open-map" aria-controls="rq-navigation" aria-expanded="false">Question map &amp; badges</button>
+    <button type="button" id="rq-summary">View summary</button>
+  </div>
+  <div id="rq-navigation" hidden="">
+    <h3>Question map</h3>
+    <p class="rq-note">Select a number to revisit a question.</p>
+    <div class="rq-key">
+      <span><b>✓</b> Strong</span><span><b>↻</b> Needs review</span><span>○ Unanswered</span>
+    </div>
+    <div id="rq-map"></div>
+    <h3>Topic badges</h3>
+    <div id="rq-badges"></div>
+  </div>
+</section>
+<section id="rq-final" aria-labelledby="rq-heading" hidden="">
+  <p id="rq-status"></p>
+  <div class="rq-actions">
+    <button type="button" id="rq-return">Return to questions</button>
+    <button type="button" id="rq-write" class="rq-primary">Go to reflection ↓</button>
+  </div>
+  <h2>Topic status map</h2>
+  <p>Choose a topic to revisit its question. Topics you haven’t tried yet count toward <strong>Needs review</strong>.</p>
+  <div id="rq-topics"></div>
+</section>
+<section id="rq-reflection" aria-labelledby="rq-deal" hidden="">
+  <h2 id="rq-deal" tabindex="-1">Independent DEAL reflection</h2>
+  <p><strong>Complete this reflection without AI.</strong> Use your own thinking, the topic status map, and the feedback from this activity. Do not use AI to generate, organize, revise, or summarize your response.</p>
+  <p>Write all three parts before the Review Quiz. Copy your response and save it before you refresh or close this page. The game does not save or submit your writing.</p>
+  <label for="rq-describe">Describe</label>
+  <p id="rq-d">What did your readiness results and topic status map show? Name at least one specific topic that felt strong and one that still needs review. If every topic is marked Strong, identify two topics that confirmed your readiness.</p>
+  <textarea id="rq-describe" rows="4" aria-describedby="rq-d" autocomplete="off"></textarea>
+  <label for="rq-examine">Examine</label>
+  <p id="rq-e">Choose one question, term, or piece of feedback that revealed something important about your understanding. What did it help you distinguish, correct, or understand more clearly, and why did that matter?</p>
+  <textarea id="rq-examine" rows="4" aria-describedby="rq-e" autocomplete="off"></textarea>
+  <label for="rq-articulate">Articulate Learning</label>
+  <p id="rq-a">What will you do before the Review Quiz? Name the topic or topics you will review, the resource or practice strategy you will use, and how you will check whether you are ready.</p>
+  <textarea id="rq-articulate" rows="4" aria-describedby="rq-a" autocomplete="off"></textarea>
+  <div class="rq-actions">
+    <button type="button" id="rq-copy" class="rq-primary">Copy independent reflection</button>
+    <button type="button" id="rq-restart">Start over</button>
+  </div>
+  <p id="rq-message" role="status"></p>
+  <div id="rq-manual" hidden="">
+    <label for="rq-combined">Your complete reflection</label>
+    <textarea id="rq-combined" rows="7" readonly="" aria-describedby="rq-message"></textarea>
+  </div>
+  <div id="rq-confirm" hidden="">
+    <p>Start a new round? This clears your badges and answers. Your reflection stays on this page.</p>
+    <div class="rq-actions">
+      <button type="button" id="rq-reset">Start new round</button>
+      <button type="button" id="rq-cancel">Keep this round</button>
+    </div>
+  </div>
+</section>
+  <nav class="rq-return" aria-label="Return to the book">
+    <a href="../../chapters/04-autonomy/autonomy.html" class="no-external">Return to Autonomy</a>
+    <a href="../index.html" class="no-external">Browse all activities</a>
+  </nav>
+</div>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/lorrainegaudio\.github\.io\/guided-activities-for-learning-R-workflow\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../activities/vector-madlib/index.html" class="pagination-link" aria-label="🤪 Vector MadLib">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">🤪 Vector MadLib</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../activities/data-understanding-notebook/index.html" class="pagination-link" aria-label="📝 Data Understanding Notebook">
+        <span class="nav-page-text">📝 Data Understanding Notebook</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Goal, Code, Verify, Reflect</p>
+</div>   
+    <div class="nav-footer-center">
+<p>Boise State University</p>
+</div>
+    <div class="nav-footer-right">
+<p><a href="mailto:lorrainegaudio@boisestate.edu">lorrainegaudio@boisestate.edu</a></p>
+</div>
+  </div>
+</footer>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (typeof bootstrap === "undefined") return;
+
+  function normalizeTerm(text) {
+    return String(text || "")
+      .toLowerCase()
+      .replace(/[’']/g, "")
+      .replace(/[^a-z0-9]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function getDefinitionNodes(chapterTermsContainer) {
+    const nodes = [];
+
+    if (!chapterTermsContainer) return nodes;
+
+    /*
+      Quarto often places the id on a <section>, not directly on the heading.
+      In that case, the term paragraphs are children inside the section.
+    */
+    if (chapterTermsContainer.tagName === "SECTION") {
+      Array.from(chapterTermsContainer.children).forEach(function (child) {
+        if (child.matches("p, li")) {
+          nodes.push(child);
+        }
+      });
+
+      return nodes;
+    }
+
+    /*
+      Fallback: if the id is on the heading itself, collect paragraphs
+      after the heading until the next major section.
+    */
+    let node = chapterTermsContainer.nextElementSibling;
+
+    while (node && !["H1", "H2"].includes(node.tagName)) {
+      if (node.matches && node.matches("p, li")) {
+        nodes.push(node);
+      }
+
+      node = node.nextElementSibling;
+    }
+
+    return nodes;
+  }
+
+  function getChapterTerms() {
+    const terms = new Map();
+    const chapterTermsContainer = document.getElementById("chapter-terms");
+    const definitionNodes = getDefinitionNodes(chapterTermsContainer);
+
+    definitionNodes.forEach(function (node) {
+      const strong = node.querySelector("strong");
+      if (!strong) return;
+
+      const fullText = node.textContent.replace(/\s+/g, " ").trim();
+      const strongTerm = strong.textContent.replace(/\s+/g, " ").trim();
+      const colonIndex = fullText.indexOf(":");
+
+      if (colonIndex === -1) return;
+
+      const fullTerm = fullText.slice(0, colonIndex).trim();
+      const definition = fullText.slice(colonIndex + 1).trim();
+
+      if (!strongTerm || !definition) return;
+
+      const entry = {
+        title: fullTerm,
+        definition: definition
+      };
+
+      terms.set(normalizeTerm(strongTerm), entry);
+      terms.set(normalizeTerm(fullTerm), entry);
+    });
+
+    return terms;
+  }
+
+  const chapterTerms = getChapterTerms();
+
+  document.querySelectorAll(".glossary-term").forEach(function (termElement) {
+    const dataTerm = termElement.getAttribute("data-term");
+    const requestedTerm = dataTerm && dataTerm.trim()
+      ? dataTerm.trim()
+      : termElement.textContent.trim();
+
+    const glossaryEntry = chapterTerms.get(normalizeTerm(requestedTerm));
+
+    if (!glossaryEntry) {
+      termElement.classList.add("glossary-term-missing");
+      termElement.setAttribute("title", "Definition not found in Chapter Terms.");
+      console.warn("Glossary definition not found for:", requestedTerm);
+      return;
+    }
+
+    termElement.setAttribute("tabindex", "0");
+    termElement.setAttribute("role", "button");
+    termElement.setAttribute("data-bs-toggle", "popover");
+    termElement.setAttribute("data-bs-trigger", "hover focus");
+    termElement.setAttribute("data-bs-placement", "auto");
+    termElement.setAttribute("data-bs-title", glossaryEntry.title);
+    termElement.setAttribute("data-bs-content", glossaryEntry.definition);
+
+    const existingPopover = bootstrap.Popover.getInstance(termElement);
+    if (existingPopover) {
+      existingPopover.dispose();
+    }
+
+    new bootstrap.Popover(termElement, {
+      container: "body",
+      html: false,
+      customClass: "glossary-popover"
+    });
+  });
+});
+</script>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

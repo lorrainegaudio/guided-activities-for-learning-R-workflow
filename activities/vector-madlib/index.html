@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>🤪 Vector MadLib – Introduction to R Programming: Goal, Code, Verify, Reflect</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../activities/term-in-context/index.html" rel="next">
+<link href="../../activities/ai-adventure/index.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-30a6f3117ec04dc5da00a6077361ea08.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-c8971607295254a5d87c0ee3b04cb448.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../activities/index.html">Activities</a></li><li class="breadcrumb-item"><a href="../../activities/vector-madlib/index.html">🤪 Vector MadLib</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Introduction to R Programming: Goal, Code, Verify, Reflect</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/lorrainegaudio/guided-activities-for-learning-R-workflow" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction to R Programming</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../front-matter/preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/01-tenacity/tenacity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tenacity</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-tenacity/ch01-navigation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 1: Navigation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-tenacity/ch02-scripts.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 2: Scripts</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/02-transparency/transparency.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Transparency</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-transparency/ch03-vectors.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 3: Vectors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-transparency/ch04-structures.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 4: Structures</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/03-courage/courage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Courage</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-courage/ch05-help.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 5 Help!</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-courage/ch06-missing-values.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 6: Missing Values</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/04-autonomy/autonomy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Autonomy</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-autonomy/ch07-importing-data.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 7: Importing Data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-autonomy/ch08-indexing.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 8: Indexing</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/05-openmindedness/openmindedness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Open-mindedness</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-openmindedness/ch09-github.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 9: Git and GitHub</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-openmindedness/ch10-and-or-in.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 10: And, Or, and Membership</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-openmindedness/ch11-dplyr-subsetting.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 11: dplyr Subsetting</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/06-curiosity/curiosity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Curiosity</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-curiosity/ch12-recoding.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 12: Recoding</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-curiosity/ch13-grouped-summaries.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 13: Grouped Summaries</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-curiosity/ch14-chaining.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 14: Chaining</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/07-thoroughness/thoroughness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Thoroughness</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-thoroughness/ch15-probability-functions.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 15: Probability functions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-thoroughness/ch16-ggplot2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 16: ggplot2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-thoroughness/ch17-string-detect.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 17: String Detect</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../activities/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Activities</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../activities/ai-adventure/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">🧘 Human-Centered AI Adventure</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../activities/vector-madlib/index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">🤪 Vector MadLib</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../activities/term-in-context/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">📖 Review Quest</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../activities/data-understanding-notebook/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">📝 Data Understanding Notebook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../activities/wildfire/part-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">🔥 Wildfire Part A · Explore and Wrangle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../activities/wildfire/part-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">🔥 Wildfire Part B · Probability Calculations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../activities/wildfire/part-c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">🔥 Wildfire Part C · Monte Carlo Simulation</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#setting-up-your-notes" id="toc-setting-up-your-notes" class="nav-link" data-scroll-target="#setting-up-your-notes">Setting Up Your Notes</a>
+  <ul class="collapse">
+  <li><a href="#ai-and-outside-help" id="toc-ai-and-outside-help" class="nav-link" data-scroll-target="#ai-and-outside-help">AI and Outside Help</a></li>
+  </ul></li>
+  <li><a href="#part-1-create-the-foundational-vectors" id="toc-part-1-create-the-foundational-vectors" class="nav-link" data-scroll-target="#part-1-create-the-foundational-vectors">Part 1 · Create the Foundational Vectors</a>
+  <ul class="collapse">
+  <li><a href="#numeric-vector-measurements" id="toc-numeric-vector-measurements" class="nav-link" data-scroll-target="#numeric-vector-measurements">Numeric Vector · Measurements</a></li>
+  <li><a href="#integer-vector-counts" id="toc-integer-vector-counts" class="nav-link" data-scroll-target="#integer-vector-counts">Integer Vector · Counts</a></li>
+  <li><a href="#logical-vector-quality-checks" id="toc-logical-vector-quality-checks" class="nav-link" data-scroll-target="#logical-vector-quality-checks">Logical Vector · Quality Checks</a></li>
+  </ul></li>
+  <li><a href="#part-2-create-the-character-vectors" id="toc-part-2-create-the-character-vectors" class="nav-link" data-scroll-target="#part-2-create-the-character-vectors">Part 2 · Create the Character Vectors</a>
+  <ul class="collapse">
+  <li><a href="#researchers" id="toc-researchers" class="nav-link" data-scroll-target="#researchers">Researchers</a></li>
+  <li><a href="#research-topics" id="toc-research-topics" class="nav-link" data-scroll-target="#research-topics">Research Topics</a></li>
+  <li><a href="#field-sites" id="toc-field-sites" class="nav-link" data-scroll-target="#field-sites">Field Sites</a></li>
+  <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">Methods</a></li>
+  <li><a href="#unexpected-complications" id="toc-unexpected-complications" class="nav-link" data-scroll-target="#unexpected-complications">Unexpected Complications</a></li>
+  <li><a href="#check-the-character-vectors" id="toc-check-the-character-vectors" class="nav-link" data-scroll-target="#check-the-character-vectors">Check the Character Vectors</a></li>
+  </ul></li>
+  <li><a href="#part-3-create-and-convert-the-project-stage-vector" id="toc-part-3-create-and-convert-the-project-stage-vector" class="nav-link" data-scroll-target="#part-3-create-and-convert-the-project-stage-vector">Part 3 · Create and Convert the Project-Stage Vector</a>
+  <ul class="collapse">
+  <li><a href="#create-the-character-vector" id="toc-create-the-character-vector" class="nav-link" data-scroll-target="#create-the-character-vector">Create the Character Vector</a></li>
+  <li><a href="#convert-the-character-vector-to-factor-class" id="toc-convert-the-character-vector-to-factor-class" class="nav-link" data-scroll-target="#convert-the-character-vector-to-factor-class">Convert the Character Vector to Factor Class</a></li>
+  </ul></li>
+  <li><a href="#before-you-run-the-story" id="toc-before-you-run-the-story" class="nav-link" data-scroll-target="#before-you-run-the-story">Before You Run the Story</a></li>
+  <li><a href="#part-4-generate-the-madlib-stories" id="toc-part-4-generate-the-madlib-stories" class="nav-link" data-scroll-target="#part-4-generate-the-madlib-stories">Part 4 · Generate the MadLib Stories</a></li>
+  <li><a href="#transparency-reflection" id="toc-transparency-reflection" class="nav-link" data-scroll-target="#transparency-reflection">Transparency Reflection</a>
+  <ul class="collapse">
+  <li><a href="#outside-help-disclosure" id="toc-outside-help-disclosure" class="nav-link" data-scroll-target="#outside-help-disclosure">Outside-Help Disclosure</a></li>
+  </ul></li>
+  <li><a href="#final-check" id="toc-final-check" class="nav-link" data-scroll-target="#final-check">Final Check</a></li>
+  <li><a href="#troubleshooting-reference" id="toc-troubleshooting-reference" class="nav-link" data-scroll-target="#troubleshooting-reference">Troubleshooting Reference</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../activities/index.html">Activities</a></li><li class="breadcrumb-item"><a href="../../activities/vector-madlib/index.html">🤪 Vector MadLib</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">🤪 Vector MadLib</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<details class="activity-toc d-md-none d-print-none mb-3 border-start border-primary border-3 ps-3">
+<summary class="fw-bold text-primary">On this page</summary>
+<nav aria-label="On this page">
+<ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#setting-up-your-notes">Setting Up Your Notes</a>
+<ul>
+<li><a href="#ai-and-outside-help">AI and Outside Help</a></li>
+</ul></li>
+<li><a href="#part-1-create-the-foundational-vectors">Part 1 · Create the Foundational Vectors</a>
+<ul>
+<li><a href="#numeric-vector-measurements">Numeric Vector · Measurements</a></li>
+<li><a href="#integer-vector-counts">Integer Vector · Counts</a></li>
+<li><a href="#logical-vector-quality-checks">Logical Vector · Quality Checks</a></li>
+</ul></li>
+<li><a href="#part-2-create-the-character-vectors">Part 2 · Create the Character Vectors</a>
+<ul>
+<li><a href="#researchers">Researchers</a></li>
+<li><a href="#research-topics">Research Topics</a></li>
+<li><a href="#field-sites">Field Sites</a></li>
+<li><a href="#methods">Methods</a></li>
+<li><a href="#unexpected-complications">Unexpected Complications</a></li>
+<li><a href="#check-the-character-vectors">Check the Character Vectors</a></li>
+</ul></li>
+<li><a href="#part-3-create-and-convert-the-project-stage-vector">Part 3 · Create and Convert the Project-Stage Vector</a>
+<ul>
+<li><a href="#create-the-character-vector">Create the Character Vector</a></li>
+<li><a href="#convert-the-character-vector-to-factor-class">Convert the Character Vector to Factor Class</a></li>
+</ul></li>
+<li><a href="#before-you-run-the-story">Before You Run the Story</a></li>
+<li><a href="#part-4-generate-the-madlib-stories">Part 4 · Generate the MadLib Stories</a></li>
+<li><a href="#transparency-reflection">Transparency Reflection</a>
+<ul>
+<li><a href="#outside-help-disclosure">Outside-Help Disclosure</a></li>
+</ul></li>
+<li><a href="#final-check">Final Check</a></li>
+<li><a href="#troubleshooting-reference">Troubleshooting Reference</a></li>
+</ul>
+</nav></details>
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p><strong>The Research Project That Got Weird</strong></p>
+<p>You’ll choose the values for a research project, check how R stored them, and run code that turns them into two stories. You can borrow a topic from your own field. If you’ve ever wondered what could go wrong during data collection, this is your chance to get creative.</p>
+</section>
+<section id="setting-up-your-notes" class="level2">
+<h2 class="anchored" data-anchor-id="setting-up-your-notes">Setting Up Your Notes</h2>
+<div class="callout callout-style-default callout-note callout-titled" title="Download the Vector MadLib student copy">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Download the Vector MadLib student copy
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Save the R Markdown file and open it in RStudio. Write your code and comments in that file. The checks and story code are already there.</p>
+<p><a href="downloads/vector-madlib-student.Rmd" download="vector-madlib-student.Rmd">Download the Vector MadLib student copy (.Rmd)</a></p>
+</div>
+</div>
+<p>You’ll write ten assignment statements. For a refresher, see <a href="../../chapters/02-transparency/ch03-vectors.html#vector-types-and-classes">vector types and classes</a> and <a href="../../chapters/02-transparency/ch03-vectors.html#factor-vectors-categorical-data">factor levels</a> in Chapter 3.</p>
+<ol type="1">
+<li>Replace <code>YOUR NAME</code> in the author line with your name. Keep the quotation marks.</li>
+<li>Work from top to bottom. At each 🎯 goal, write the complete assignment statement in the ⚡ chunk. Use the object name exactly as shown.</li>
+<li>Run each chunk as you go. Compare the ✅ output with the goal. If something looks off, check the <a href="#troubleshooting-reference">Troubleshooting Reference</a> before moving on.</li>
+<li>Answer each 🗣 <strong>Comment</strong> prompt in your own words.</li>
+<li>Save your work in the <code>.Rmd</code> file. You don’t need to knit or render it.</li>
+</ol>
+<p>Use fictional researcher names and nonsensitive research topics. Simple choices work well. If you’re spending more than a few minutes choosing story details, try one of the examples and see how it fits.</p>
+<section id="ai-and-outside-help" class="level3">
+<h3 class="anchored" data-anchor-id="ai-and-outside-help">AI and Outside Help</h3>
+<p>You may use AI or another resource to understand a concept or troubleshoot a specific error. Do not ask AI to complete the activity, write all the vector code, or write your comments. If you use AI, record the tool, what you asked, how you used its response, and whether it helped or hindered your learning in the Transparency Reflection at the end.</p>
+</section>
+</section>
+<section id="part-1-create-the-foundational-vectors" class="level2">
+<h2 class="anchored" data-anchor-id="part-1-create-the-foundational-vectors">Part 1 · Create the Foundational Vectors</h2>
+<p>For each vector, write a complete statement that uses <code>&lt;-</code> to assign the object and <code>c()</code> to combine its values.</p>
+<section id="numeric-vector-measurements" class="level3">
+<h3 class="anchored" data-anchor-id="numeric-vector-measurements">Numeric Vector · Measurements</h3>
+<p>🎯 Create a numeric vector with three positive values and assign it to an object named <code>measurements</code>. At least one value must contain a decimal. These values will become target and final measurements in the stories.</p>
+<p>For example, you could use <code>2.5</code> or <code>14.2</code>.</p>
+<p>Run the supplied checks after you create the vector.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Print the vector and check its class and length.</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>measurements</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(measurements)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(measurements)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>🗣 <strong>Comment</strong> In one sentence, explain how the output shows that <code>measurements</code> has the class and length required for the story.</p>
+</section>
+<section id="integer-vector-counts" class="level3">
+<h3 class="anchored" data-anchor-id="integer-vector-counts">Integer Vector · Counts</h3>
+<p>🎯 Create an integer vector with three positive whole numbers of 2 or greater and assign it to an object named <code>counts</code>. These values will become numbers of observations and hours in the stories. Remember the syntax that tells R to store each value as an integer.</p>
+<p>For example, you could use <code>4L</code> or <code>12L</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Print the vector and check its class and length.</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>counts</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(counts)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(counts)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>🗣 <strong>Comment</strong> In one sentence, explain what you included in your code so R would report the class as <code>integer</code> instead of <code>numeric</code>.</p>
+</section>
+<section id="logical-vector-quality-checks" class="level3">
+<h3 class="anchored" data-anchor-id="logical-vector-quality-checks">Logical Vector · Quality Checks</h3>
+<p>🎯 Create a logical vector with four comparison expressions and assign it to an object named <code>quality_checks</code>. Write two comparisons that return <code>TRUE</code> and two that return <code>FALSE</code>. The story draws from both sets of results for its two quality checks.</p>
+<p>For example, you could use <code>8 &lt; 10</code> or <code>3 == 7</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Print the vector and check its class and length.</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>quality_checks</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(quality_checks)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(quality_checks)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">sum</span>(quality_checks) <span class="sc">!=</span> <span class="dv">2</span>) {</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stop</span>(<span class="st">"quality_checks must contain exactly two TRUE results and two FALSE results."</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>🗣 <strong>Comment</strong> Choose one comparison you wrote. Explain why R evaluates it as <code>TRUE</code> or <code>FALSE</code>.</p>
+</section>
+</section>
+<section id="part-2-create-the-character-vectors" class="level2">
+<h2 class="anchored" data-anchor-id="part-2-create-the-character-vectors">Part 2 · Create the Character Vectors</h2>
+<p>Character values need quotation marks. Each vector in this section must contain two values. Run each assignment as you go, then check all five vectors at the end of Part 2.</p>
+<section id="researchers" class="level3">
+<h3 class="anchored" data-anchor-id="researchers">Researchers</h3>
+<p>🎯 Create a character vector with two fictional first names and assign it to an object named <code>researchers</code>. The selected researcher will appear more than once in each story.</p>
+<p>For example, you could use <code>"Maya"</code> or <code>"Jordan"</code>.</p>
+</section>
+<section id="research-topics" class="level3">
+<h3 class="anchored" data-anchor-id="research-topics">Research Topics</h3>
+<p>🎯 Create a character vector with two short research topics and assign it to an object named <code>topics</code>. Your topics may come from anthropology, psychology, biology, environmental science, geoscience, material science, or another field that interests you. Write each topic so it fits after the word <em>studying</em>.</p>
+<p>For example, you could use <code>"soil moisture"</code> or <code>"campus stress"</code>.</p>
+</section>
+<section id="field-sites" class="level3">
+<h3 class="anchored" data-anchor-id="field-sites">Field Sites</h3>
+<p>🎯 Create a character vector with two real or imagined research locations and assign it to an object named <code>field_sites</code>. The story places each value after <em>at</em> and <em>to</em>, so write a complete noun phrase without adding those prepositions.</p>
+<ul>
+<li>Use <code>a</code> for a general place, such as <code>"a river floodplain"</code>.</li>
+<li>Use <code>an</code> before a vowel sound, such as <code>"an archaeology lab"</code>.</li>
+<li>Use <code>the</code> for a specific place, such as <code>"the campus courtyard"</code>.</li>
+</ul>
+</section>
+<section id="methods" class="level3">
+<h3 class="anchored" data-anchor-id="methods">Methods</h3>
+<p>🎯 Create a character vector with two methods or tools that could be used to collect information and assign it to an object named <code>methods</code>. The story places each value after <em>using</em>, so begin each phrase with <code>a</code>, <code>an</code>, or <code>the</code> when appropriate.</p>
+<p>For example, you could use <code>"a soil probe"</code> or <code>"a short survey"</code>.</p>
+</section>
+<section id="unexpected-complications" class="level3">
+<h3 class="anchored" data-anchor-id="unexpected-complications">Unexpected Complications</h3>
+<p>🎯 Create a character vector with two people, objects, organisms, or events that could interrupt a research project and assign it to an object named <code>surprises</code>. Write each as a noun phrase that can perform the action <em>interrupted the project</em>.</p>
+<p>For example, you could use <code>"a curious raven"</code> or <code>"an unlabeled sample bag"</code>.</p>
+</section>
+<section id="check-the-character-vectors" class="level3">
+<h3 class="anchored" data-anchor-id="check-the-character-vectors">Check the Character Vectors</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Print each vector and check its class and length.</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>researchers</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(researchers)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(researchers)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>topics</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(topics)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(topics)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>field_sites</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(field_sites)</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(field_sites)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>methods</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(methods)</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(methods)</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>surprises</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(surprises)</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(surprises)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>🗣 <strong>Comment</strong> Explain why character values need quotation marks in R. Then describe one choice you made so a phrase would fit the story.</p>
+</section>
+</section>
+<section id="part-3-create-and-convert-the-project-stage-vector" class="level2">
+<h2 class="anchored" data-anchor-id="part-3-create-and-convert-the-project-stage-vector">Part 3 · Create and Convert the Project-Stage Vector</h2>
+<p>The project stages follow this sequence.</p>
+<p><code>planning</code> → <code>collecting</code> → <code>reporting</code></p>
+<p>The supplied <code>table()</code> calls count how many times each category appears. You do not need to write the <code>table()</code> code. Run the supplied calls and compare how the categories are displayed before and after the factor conversion.</p>
+<section id="create-the-character-vector" class="level3">
+<h3 class="anchored" data-anchor-id="create-the-character-vector">Create the Character Vector</h3>
+<p>🎯 Create a character vector with four values and assign it to an object named <code>project_stage_raw</code>. Use only <code>"planning"</code>, <code>"collecting"</code>, and <code>"reporting"</code>. Include every category at least once and repeat one category.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check the class and see how R displays the character values.</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(project_stage_raw)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(project_stage_raw)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(project_stage_raw)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="convert-the-character-vector-to-factor-class" class="level3">
+<h3 class="anchored" data-anchor-id="convert-the-character-vector-to-factor-class">Convert the Character Vector to Factor Class</h3>
+<p>🎯 Assign a new object named <code>project_stage</code>. Use <code>factor()</code> to convert <code>project_stage_raw</code>, and set its levels in the order <code>planning</code>, <code>collecting</code>, <code>reporting</code>.</p>
+<p>If you need a reminder, review factor vectors in Chapter 3.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check the factor class, levels, and displayed order.</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(project_stage)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(project_stage)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(project_stage)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(project_stage, <span class="at">useNA =</span> <span class="st">"ifany"</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>required_stages <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"planning"</span>, <span class="st">"collecting"</span>, <span class="st">"reporting"</span>)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">length</span>(project_stage_raw) <span class="sc">!=</span> <span class="dv">4</span> <span class="sc">||</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  <span class="sc">!</span><span class="fu">all</span>(required_stages <span class="sc">%in%</span> project_stage_raw)</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>) {</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stop</span>(<span class="st">'project_stage_raw must contain four values and include "planning", "collecting", and "reporting" at least once.'</span>)</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">identical</span>(<span class="fu">levels</span>(project_stage), required_stages) <span class="sc">||</span> <span class="fu">anyNA</span>(project_stage)) {</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stop</span>(<span class="st">'Check your factor code. Set the levels to "planning", "collecting", and "reporting" in that order.'</span>)</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>🗣 <strong>Comment</strong> Compare the original character vector and table with the factor class, levels, and table. What changed after the conversion, and what category order did you tell R to use?</p>
+</section>
+</section>
+<section id="before-you-run-the-story" class="level2">
+<h2 class="anchored" data-anchor-id="before-you-run-the-story">Before You Run the Story</h2>
+<p>Compare the output of your checks with the list below.</p>
+<ul>
+<li><code>measurements</code> · numeric class and length 3, with positive values and at least one decimal</li>
+<li><code>counts</code> · integer class and length 3, with every value 2 or greater</li>
+<li><code>quality_checks</code> · logical class and length 4, with exactly two <code>TRUE</code> results and two <code>FALSE</code> results</li>
+<li><code>researchers</code> · character class and length 2</li>
+<li><code>topics</code> · character class and length 2</li>
+<li><code>field_sites</code> · character class and length 2</li>
+<li><code>methods</code> · character class and length 2</li>
+<li><code>surprises</code> · character class and length 2</li>
+<li><code>project_stage_raw</code> · character class and length 4</li>
+<li><code>project_stage</code> · factor class and length 4, with the levels <code>planning</code>, <code>collecting</code>, and <code>reporting</code> in that order</li>
+</ul>
+<p>Fix any object that does not match before continuing.</p>
+</section>
+<section id="part-4-generate-the-madlib-stories" class="level2">
+<h2 class="anchored" data-anchor-id="part-4-generate-the-madlib-stories">Part 4 · Generate the MadLib Stories</h2>
+<p>The story uses your character vectors to choose a researcher, a topic, a place, a method, and a surprise. It draws measurements, adds observation counts, and selects a failed check followed by a passed check. The order of your factor levels moves the project from collecting to reporting.</p>
+<p>Once your checks match the goals, run the supplied <code>generate-stories</code> chunk once, without editing it. Look for your values in <strong>Story 1</strong> and <strong>Story 2</strong>. What stayed the same? What changed?</p>
+<p>You are not expected to understand or explain every line of this supplied code yet. Focus on how the code uses the objects you created.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="View the supplied story code">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>View the supplied story code
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Select one random value from a vector.</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>pick <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">sample</span>(x, <span class="dv">1</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Build one research story from the supplied vectors.</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>make_research_story <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  lead <span class="ot">&lt;-</span> <span class="fu">pick</span>(researchers)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  topic <span class="ot">&lt;-</span> <span class="fu">pick</span>(topics)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  site <span class="ot">&lt;-</span> <span class="fu">pick</span>(field_sites)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  method <span class="ot">&lt;-</span> <span class="fu">pick</span>(methods)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  surprise <span class="ot">&lt;-</span> <span class="fu">pick</span>(surprises)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  target_measurement <span class="ot">&lt;-</span> <span class="fu">pick</span>(measurements)</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  final_measurement <span class="ot">&lt;-</span> <span class="fu">pick</span>(measurements)</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>  first_count <span class="ot">&lt;-</span> <span class="fu">pick</span>(counts)</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>  hours <span class="ot">&lt;-</span> <span class="fu">pick</span>(counts)</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>  additional_count <span class="ot">&lt;-</span> <span class="fu">pick</span>(counts)</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>  total_count <span class="ot">&lt;-</span> first_count <span class="sc">+</span> additional_count</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>  first_check <span class="ot">&lt;-</span> <span class="fu">pick</span>(quality_checks[<span class="sc">!</span>quality_checks])</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>  second_check <span class="ot">&lt;-</span> <span class="fu">pick</span>(quality_checks[quality_checks])</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>  starting_stage <span class="ot">&lt;-</span> <span class="fu">levels</span>(project_stage)[<span class="dv">2</span>]</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>  ending_stage <span class="ot">&lt;-</span> <span class="fu">levels</span>(project_stage)[<span class="dv">3</span>]</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">paste</span>(</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>    <span class="st">"During the"</span>, starting_stage, <span class="st">"stage,"</span>, lead,</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>    <span class="st">"led an interdisciplinary team studying"</span>, topic, <span class="st">"at"</span>, <span class="fu">paste0</span>(site, <span class="st">"."</span>),</span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>    <span class="st">"They planned to collect"</span>, first_count, <span class="st">"observations using"</span>, method,</span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>    <span class="st">"and compare the results with a target measurement of"</span>, <span class="fu">paste0</span>(target_measurement, <span class="st">"."</span>),</span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>    <span class="st">"After"</span>, hours, <span class="st">"hours,"</span>, surprise, <span class="st">"interrupted the project, and the first quality check"</span>,</span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ifelse</span>(first_check, <span class="st">"passed."</span>, <span class="st">"failed."</span>),</span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>    lead, <span class="st">"returned to"</span>, <span class="fu">paste0</span>(site, <span class="st">","</span>), <span class="st">"used"</span>, method,</span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>    <span class="st">"again, and collected"</span>, additional_count, <span class="st">"more observations."</span>,</span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>    <span class="st">"This time the measurement was"</span>, <span class="fu">paste0</span>(final_measurement, <span class="st">","</span>),</span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>    <span class="st">"and the second quality check"</span>, <span class="fu">ifelse</span>(second_check, <span class="st">"passed."</span>, <span class="st">"failed."</span>),</span>
+<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>    <span class="st">"The project moved into"</span>, <span class="fu">paste0</span>(ending_stage, <span class="st">","</span>),</span>
+<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>    <span class="st">"and the team named the dataset"</span>,</span>
+<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a>    <span class="fu">paste0</span>(<span class="st">'"'</span>, topic, <span class="st">" after "</span>, surprise, <span class="st">": "</span>, total_count, <span class="st">' observations."'</span>)</span>
+<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a><span class="co"># The seed makes the same completed notebook produce the same stories when rerun.</span></span>
+<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">4</span>)</span>
+<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>story1 <span class="ot">&lt;-</span> <span class="fu">make_research_story</span>()</span>
+<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a>story2 <span class="ot">&lt;-</span> <span class="fu">make_research_story</span>()</span>
+<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"STORY 1</span><span class="sc">\n</span><span class="st">"</span>, story1, <span class="st">"</span><span class="sc">\n\n</span><span class="st">"</span>)</span>
+<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"STORY 2</span><span class="sc">\n</span><span class="st">"</span>, story2, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<p>One run prints both stories. They’ll usually differ from each other. The line <code>set.seed(4)</code> makes the choices reproducible, so you’ll see the same pair when you rerun the file with the same values.</p>
+</section>
+<section id="transparency-reflection" class="level2">
+<h2 class="anchored" data-anchor-id="transparency-reflection">Transparency Reflection</h2>
+<p>🪞 <strong>Reflect</strong> In 2–3 sentences, explain one thing you checked, fixed, or learned.</p>
+<section id="outside-help-disclosure" class="level3">
+<h3 class="anchored" data-anchor-id="outside-help-disclosure">Outside-Help Disclosure</h3>
+<p>If you used an outside resource, name it and explain what it helped you understand. For AI use, include the tool, what you asked, how you used its response, and whether it helped or hindered your learning. If you did not use outside help, write <code>No outside help used.</code></p>
+</section>
+</section>
+<section id="final-check" class="level2">
+<h2 class="anchored" data-anchor-id="final-check">Final Check</h2>
+<ol type="1">
+<li>Check that your name appears in the author line.</li>
+<li>Check your five 🗣 <strong>Comments</strong>, your Transparency Reflection, and your Outside-Help Disclosure.</li>
+<li>Save your completed <code>.Rmd</code> file without knitting it.</li>
+<li>Clear your RStudio Environment, then run every chunk from top to bottom.</li>
+<li>Confirm that R recreates all ten objects, that the checks match the goals, and that <strong>Story 1</strong> and <strong>Story 2</strong> both print.</li>
+<li>Save the <code>.Rmd</code> file again.</li>
+</ol>
+</section>
+<section id="troubleshooting-reference" class="level2">
+<h2 class="anchored" data-anchor-id="troubleshooting-reference">Troubleshooting Reference</h2>
+<ul>
+<li><strong><code>object not found</code></strong> Return to the chunk that creates that object. Correct and run that chunk before running its check.</li>
+<li><strong><code>unexpected symbol</code> or <code>unexpected string</code></strong> Inspect your commas, quotation marks, parentheses, and comparison operators.</li>
+<li><strong>Unexpected class or length</strong> Return to the object’s 🎯 directions and compare your code with the required class and number of values.</li>
+<li><strong>Factor-check message</strong> Recheck the spelling and quotation marks in <code>project_stage_raw</code>, then verify the order of the levels in your <code>factor()</code> code.</li>
+<li>After making a correction, rerun the object-creation chunk and its ✅ check before continuing.</li>
+<li>If you’re still stuck after about five minutes, save the exact error message and ask your instructor for help. Leave the code that already works in place.</li>
+</ul>
+<p><a href="../../chapters/02-transparency/transparency.html" class="no-external">Return to Transparency</a> · <a href="../index.html" class="no-external">Browse all activities</a></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/lorrainegaudio\.github\.io\/guided-activities-for-learning-R-workflow\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../activities/ai-adventure/index.html" class="pagination-link" aria-label="🧘 Human-Centered AI Adventure">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">🧘 Human-Centered AI Adventure</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../activities/term-in-context/index.html" class="pagination-link" aria-label="📖 Review Quest">
+        <span class="nav-page-text">📖 Review Quest</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Goal, Code, Verify, Reflect</p>
+</div>   
+    <div class="nav-footer-center">
+<p>Boise State University</p>
+</div>
+    <div class="nav-footer-right">
+<p><a href="mailto:lorrainegaudio@boisestate.edu">lorrainegaudio@boisestate.edu</a></p>
+</div>
+  </div>
+</footer>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (typeof bootstrap === "undefined") return;
+
+  function normalizeTerm(text) {
+    return String(text || "")
+      .toLowerCase()
+      .replace(/[’']/g, "")
+      .replace(/[^a-z0-9]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function getDefinitionNodes(chapterTermsContainer) {
+    const nodes = [];
+
+    if (!chapterTermsContainer) return nodes;
+
+    /*
+      Quarto often places the id on a <section>, not directly on the heading.
+      In that case, the term paragraphs are children inside the section.
+    */
+    if (chapterTermsContainer.tagName === "SECTION") {
+      Array.from(chapterTermsContainer.children).forEach(function (child) {
+        if (child.matches("p, li")) {
+          nodes.push(child);
+        }
+      });
+
+      return nodes;
+    }
+
+    /*
+      Fallback: if the id is on the heading itself, collect paragraphs
+      after the heading until the next major section.
+    */
+    let node = chapterTermsContainer.nextElementSibling;
+
+    while (node && !["H1", "H2"].includes(node.tagName)) {
+      if (node.matches && node.matches("p, li")) {
+        nodes.push(node);
+      }
+
+      node = node.nextElementSibling;
+    }
+
+    return nodes;
+  }
+
+  function getChapterTerms() {
+    const terms = new Map();
+    const chapterTermsContainer = document.getElementById("chapter-terms");
+    const definitionNodes = getDefinitionNodes(chapterTermsContainer);
+
+    definitionNodes.forEach(function (node) {
+      const strong = node.querySelector("strong");
+      if (!strong) return;
+
+      const fullText = node.textContent.replace(/\s+/g, " ").trim();
+      const strongTerm = strong.textContent.replace(/\s+/g, " ").trim();
+      const colonIndex = fullText.indexOf(":");
+
+      if (colonIndex === -1) return;
+
+      const fullTerm = fullText.slice(0, colonIndex).trim();
+      const definition = fullText.slice(colonIndex + 1).trim();
+
+      if (!strongTerm || !definition) return;
+
+      const entry = {
+        title: fullTerm,
+        definition: definition
+      };
+
+      terms.set(normalizeTerm(strongTerm), entry);
+      terms.set(normalizeTerm(fullTerm), entry);
+    });
+
+    return terms;
+  }
+
+  const chapterTerms = getChapterTerms();
+
+  document.querySelectorAll(".glossary-term").forEach(function (termElement) {
+    const dataTerm = termElement.getAttribute("data-term");
+    const requestedTerm = dataTerm && dataTerm.trim()
+      ? dataTerm.trim()
+      : termElement.textContent.trim();
+
+    const glossaryEntry = chapterTerms.get(normalizeTerm(requestedTerm));
+
+    if (!glossaryEntry) {
+      termElement.classList.add("glossary-term-missing");
+      termElement.setAttribute("title", "Definition not found in Chapter Terms.");
+      console.warn("Glossary definition not found for:", requestedTerm);
+      return;
+    }
+
+    termElement.setAttribute("tabindex", "0");
+    termElement.setAttribute("role", "button");
+    termElement.setAttribute("data-bs-toggle", "popover");
+    termElement.setAttribute("data-bs-trigger", "hover focus");
+    termElement.setAttribute("data-bs-placement", "auto");
+    termElement.setAttribute("data-bs-title", glossaryEntry.title);
+    termElement.setAttribute("data-bs-content", glossaryEntry.definition);
+
+    const existingPopover = bootstrap.Popover.getInstance(termElement);
+    if (existingPopover) {
+      existingPopover.dispose();
+    }
+
+    new bootstrap.Popover(termElement, {
+      container: "body",
+      html: false,
+      customClass: "glossary-popover"
+    });
+  });
+});
+</script>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

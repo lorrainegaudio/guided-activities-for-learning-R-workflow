@@ -69,7 +69,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
 <link href="../../activities/wildfire/part-b.html" rel="next">
-<link href="../../activities/ai-adventure/" rel="prev">
+<link href="../../activities/data-understanding-notebook/index.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
@@ -115,7 +115,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </head>
 
-<body class="nav-sidebar docked fullcontent quarto-light">
+<body class="nav-sidebar docked quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -337,8 +337,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../activities/ai-adventure/" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Human-Centered AI Adventure</span></a>
+  <a href="../../activities/ai-adventure/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">🧘 Human-Centered AI Adventure</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../activities/vector-madlib/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">🤪 Vector MadLib</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../activities/term-in-context/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">📖 Review Quest</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../activities/data-understanding-notebook/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">📝 Data Understanding Notebook</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -366,7 +384,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#setting-up-your-notes" id="toc-setting-up-your-notes" class="nav-link" data-scroll-target="#setting-up-your-notes">Setting Up Your Notes</a>
+  <ul class="collapse">
+  <li><a href="#dataset" id="toc-dataset" class="nav-link" data-scroll-target="#dataset">Dataset</a></li>
+  </ul></li>
+  <li><a href="#part-a" id="toc-part-a" class="nav-link" data-scroll-target="#part-a">Part A</a>
+  <ul class="collapse">
+  <li><a href="#task-1" id="toc-task-1" class="nav-link" data-scroll-target="#task-1">Task 1</a></li>
+  <li><a href="#task-2" id="toc-task-2" class="nav-link" data-scroll-target="#task-2">Task 2</a></li>
+  <li><a href="#task-3" id="toc-task-3" class="nav-link" data-scroll-target="#task-3">Task 3</a></li>
+  <li><a href="#task-4" id="toc-task-4" class="nav-link" data-scroll-target="#task-4">Task 4</a></li>
+  <li><a href="#task-5" id="toc-task-5" class="nav-link" data-scroll-target="#task-5">Task 5</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
@@ -389,6 +427,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
+<details class="activity-toc d-md-none d-print-none mb-3 border-start border-primary border-3 ps-3">
+<summary class="fw-bold text-primary">On this page</summary>
+<nav aria-label="On this page">
+<ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#setting-up-your-notes">Setting Up Your Notes</a>
+<ul>
+<li><a href="#dataset">Dataset</a></li>
+</ul></li>
+<li><a href="#part-a">Part A</a>
+<ul>
+<li><a href="#task-1">Task 1</a></li>
+<li><a href="#task-2">Task 2</a></li>
+<li><a href="#task-3">Task 3</a></li>
+<li><a href="#task-4">Task 4</a></li>
+<li><a href="#task-5">Task 5</a></li>
+</ul></li>
+</ul>
+</nav></details>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
 <p>In Part A, you will explore a sample of Idaho Wildfire Hazard Potential (WHP) data. Each row represents one sampled cell from a map. You will check the data, use quantiles to group cells by their WHP values, and summarize the sampled area in each group.</p>
@@ -1001,8 +1058,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../../activities/ai-adventure/" class="pagination-link" aria-label="Human-Centered AI Adventure">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Human-Centered AI Adventure</span>
+      <a href="../../activities/data-understanding-notebook/index.html" class="pagination-link" aria-label="📝 Data Understanding Notebook">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">📝 Data Understanding Notebook</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
