@@ -1,0 +1,176 @@
+---
+title: "Wildfire"
+subtitle: "Part A: Explore and Wrangle"
+author: "YOUR NAME"
+date: today
+format: 
+  html:
+    embed-resources: true
+---
+
+## Introduction
+
+In Part A, you will work with a sample of Idaho Wildfire Hazard Potential (WHP) data. Each row represents one sampled cell. You will check the data, group cells by their WHP values, and summarize the sampled area in each group.
+
+## Explore and Wrangle
+
+Keep the Part A guide open as you work. Replace `YOUR NAME` in the YAML header with your name. Save `whp_raw_sample.csv` in the same folder as this Quarto document.
+
+Use the supplied 🎯 goals and ✅ checks as you work. Write one or two sentences outside the R code chunks where you see 🗣 **Add Comments**. If a person or resource helped, note what they contributed.
+
+Run this setup chunk once at the start of each session. It makes the pipe (`%>%`) and the `dplyr` functions available for the tasks below.
+
+```{r wf-a-0-code}
+#| message: false
+library(dplyr)
+```
+
+Each group of underscores in an R chunk marks one blank. If two blanks appear side by side, fill them separately. Run the supplied chunks too, even when they have no blanks.
+
+### Task 1 {#task-1}
+
+**Load and inspect the sample**
+
+🎯 Import `whp_raw_sample.csv` with `readr`. Store it as **`county_raw`** and check what it contains.
+
+```{r wf-a-1-code}
+#| message: false
+#| warning: false
+# ⚡ Code
+library(readr)
+____ <- ____("whp_raw_sample.csv")
+```
+
+✅ **Quick check:** Inspect the column names and types, then count the rows. Use the two supplied checks or choose your own structural checks.
+
+```{r wf-a-1-check}
+dplyr::glimpse(county_raw)
+nrow(county_raw)
+```
+
+### Task 2 {#task-2}
+
+**Summarize the data audit**
+
+🎯 Create **`county_summary`** with the row count, the number of missing WHP values, and the minimum and maximum cell areas.
+
+```{r wf-a-2-code}
+# ⚡ Code
+____ <- county_raw %>%
+  summarize(
+    n_rows = ____,
+    n_na_whp = ____,
+    min_area = ____,
+    max_area = ____
+  )
+```
+
+✅ **Quick check:** Display `county_summary` and check that it has one row with the four audit values.
+
+```{r wf-a-2-check}
+knitr::kable(county_summary)
+```
+
+🗣 **Add Comments:** What do the missing-WHP count and the range of cell areas tell you about the data you will use in the next tasks? Use your `county_summary` results.
+
+Your comment: ____________________________
+
+### Task 3 {#task-3}
+
+**Find the WHP quantile cut points**
+
+🎯 Use `stats::quantile()` to find eight WHP cut points in `county_raw`. Store them as **`e`**.
+
+Use probabilities 0, .25, .50, .75, .90, .95, .99, and 1.00 to define seven categories.
+
+```{r wf-a-3-code}
+# ⚡ Code
+____ <- stats::quantile(
+  county_raw$____,
+  probs = ____,
+  na.rm = ____
+)
+```
+
+✅ **Quick check:** Print `e` and check that it contains eight values ordered from smallest to largest.
+
+```{r wf-a-3-check}
+e
+```
+
+### Task 4 {#task-4}
+
+**Create ordered WHP categories**
+
+🎯 Starting from `county_raw`, create **`county_cats`** with an ordered **`Category`** column based on `whp` and the cut points in `e`.
+
+✔️ In `filter()`, you used `&` to join two comparisons so both had to be true. The same kind of test works in `case_when()`. In `filter()`, the test helps decide which rows to keep. Here, it helps decide which label each cell gets.
+
+Include each interval’s lower boundary and exclude its upper boundary. The last interval also includes the maximum.
+
+```{r wf-a-4-code}
+# ⚡ Code
+county_cats <- county_raw %>%
+  mutate(
+    Category = ____(
+      whp ____ e[____] & whp < e[____] ~ "Very Low",
+      whp >= e[2] & whp < e[____] ~ "Low",
+      whp >= e[3] & whp < e[4] ~ "Moderate",
+      whp >= e[____] & whp < e[5] ~ "High",
+      whp >= e[5] & whp < e[____] ~ "Very High",
+      whp >= e[6] & whp < e[7] ~ "Extreme",
+      whp >= e[____] & whp ____ e[____] ~ "Ultra (Top 1%)",
+      TRUE ~ ____
+    ),
+    Category = ____(
+      Category,
+      levels = c("Very Low", "Low", "Moderate", "High", "Very High",
+                 "Extreme", "Ultra (Top 1%)"),
+      ordered = ____
+    )
+  )
+```
+
+✅ **Quick check:** Inspect the counts by category. You can also check the structure of `Category` to confirm that it is an ordered factor.
+
+```{r wf-a-4-check}
+county_cats %>% count(Category)
+```
+
+🗣 **Add Comments:** If a cell's WHP is exactly the 90th percentile, which category does your code assign? Explain which comparison places it there.
+
+Your comment: ____________________________
+
+### Task 5 {#task-5}
+
+**Summarize sampled area by category**
+
+🎯 Create **`prob_tbl`** to show the cell count, sampled area, and share of sampled area for each WHP category.
+
+✔️ In Task 2, you summarized all the sampled cells together. Here, `group_by(Category)` tells `summarize()` to work on each category separately. Notice what changes: each row of the summary now describes one category.
+
+Group the cells by category. Find the area and cell count in each group, then ungroup the result. Express each category’s share as a proportion of the total sampled area. Keep `Category`, `Probability`, `area_km2`, and `n_cells` in that order.
+
+```{r wf-a-5-code}
+# ⚡ Code
+____ <- county_cats %>%
+  group_by(____) %>%
+  summarize(
+    area_km2 = ____,
+    n_cells = ____,
+    .groups = ____
+  ) %>%
+  mutate(Probability = area_km2 / ____) %>%
+  select(____, ____, ____, ____)
+```
+
+✅ **Quick check:** Inspect `prob_tbl` and check that the sampled area shares sum to about 1.
+
+```{r wf-a-5-check}
+prob_tbl
+sum(prob_tbl$Probability)
+```
+
+🗣 **Add Comments:** Choose one category. What does its `Probability` value tell you, and what total area did you use as the denominator?
+
+Your comment: ____________________________
