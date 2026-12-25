@@ -1,0 +1,103 @@
+---
+title: "Chapter 3 Practice"
+output: html_notebook
+---
+
+For Tasks 1–7, insert your own R chunks where you see ⚡. Type the code and checks from the book. In Task 3, type your prediction above the chunk before you run it.
+
+Keep the labels below each chunk. Replace the **Comment**, **Reflect** and Task 7 **Check** prompts with your own words.
+
+## Task 1 | Build numeric vectors
+
+🎯 **Goal** Build `sales_q1` and `sales_q2` with four numbers of your choice in each vector. Check that the vectors have the same length.
+
+⚡ *Insert your chunk below.*
+
+
+
+🗣 **Comment:** In 1–3 sentences, explain what `print()` and `length()` show for `sales_q1` and `sales_q2`. State how you verified that the vectors have the same length.
+
+## Task 2 | Vector arithmetic
+
+🎯 **Goal** Find the change in sales from `sales_q1` to `sales_q2` at each position. Store the results in `growth`.
+
+⚡ *Insert your chunk below.*
+
+
+
+🗣 **Comment:** In 1–3 sentences, explain what each value in `growth` represents and how it was calculated from `sales_q1` and `sales_q2`.
+
+## Task 3 | Exponents and vectorized math
+
+🎯 **Goal** Use the exponents 0 through 10 to calculate powers of 2. Store the result in `binary_powers`.
+
+🗣 **Before you run the code**, do you expect one result or several?
+
+I predict ____.
+
+⚡ *Insert your chunk below.*
+
+
+
+🗣 **Comment:** In 1–3 sentences, explain what `length(binary_powers)` and `print(binary_powers)` show. Include how many values are in the vector and why the first value is 1.
+
+🪞 **Reflect:** In 1–3 sentences, describe one way the output matched or differed from what you expected R to do with the vector of exponents.
+
+## Task 4 | Subtract one vector from another
+
+🎯 **Goal** Subtract `cursed_seq` from `travel_jumps` and store the result in `anomaly`.
+
+⚡ *Insert your chunk below.*
+
+
+
+🗣 **Comment:** In 1–3 sentences, explain how R produced the values in `anomaly` by pairing `travel_jumps` with `cursed_seq`.
+
+## Task 5 | Check type and class
+
+🎯 **Goal** Use `mode()`, `typeof()`, and `class()` to compare `lucky_numbers` and `values`.
+
+⚡ *Insert your chunk below.*
+
+
+
+🗣 **Comment:** In 1–3 sentences, explain what `mode()`, `typeof()`, and `class()` showed for `lucky_numbers` and `values`.
+
+🪞 **Reflect:** Did R treat the number vector and the word vector the same way or differently? In 1–3 sentences, explain what this helped you notice about how R stores objects.
+
+## Task 6 | Create and check a factor
+
+🎯 **Goal** Create `course_path_factor` from `course_path`. Check its class and levels.
+
+⚡ *Insert your chunk below.*
+
+
+
+🗣 **Comment:** In 1–3 sentences, explain what `class(course_path_factor)` and `levels(course_path_factor)` show.
+
+🪞 **Reflect:** Why might R need a special class for categorical values instead of treating everything as ordinary character text? Keep your answer to 1–3 sentences.
+
+## Task 7 | Reflect on coercion
+
+🎯 **Goal** Combine numbers and text in `mixed_vector`. Check how R stores the values.
+
+⚡ *Insert your chunk below.*
+
+
+
+🗣 **Comment:** In 1–3 sentences, explain why R turns the numeric values into character values when numbers and text are combined in one atomic vector.
+
+✅ **Check:** Name one function or output you would use to confirm that coercion happened.
+
+🪞 **Reflect:** Choose one of the numbers you typed. What did you learn or confirm about how R stored it in `mixed_vector`? Respond in 1–3 sentences.
+
+## Task 8 | Check and save your work
+
+Follow Task 8 in the book.
+
+1. Check for seven 🗣 **Comments**, four 🪞 **Reflections**, your Task 3 prediction and your answer to the ✅ **Check** in Task 7. Save `chapter3_practice.Rmd`.
+2. Save any other work you need, clear your Environment and run all chunks in order.
+3. Knit and inspect the HTML report. If you make changes, save, run from a clean Environment and knit again.
+4. Save the workspace from your final successful run as `chapter3_practice.RData`.
+
+Submit the `.Rmd` and `.RData` files together. Keep the HTML report for your own review.

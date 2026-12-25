@@ -2,11 +2,12 @@
 title: "Chapter 1: Navigation"
 subtitle: "RStudio Interface, Console, Environment, and Files"
 toc: true
+code-copy: false
 ---
 
 ## Overview {#overview}
 
-In Chapter 1, you will learn how to navigate the RStudio interface by identifying the four main panes (Source, Console, Environment, and the Output pane that includes Files/Help), and you will practice running basic calculations and functions in the Console so you can see how R evaluates commands and returns results. You will then learn how to store results as objects using the assignment operator (`<-`), follow R’s object-naming rules, and recognize a few core syntax habits that prevent beginner errors from snowballing into hours of confusion. Finally, you will learn the file-management workflow that makes or breaks this course: organizing a dedicated course folder, explicitly setting and checking your working directory (since that determines where files actually save), saving your workspace as an `.RData` “snapshot,” cleaning your Environment to include only assignment-relevant objects, loading a saved workspace when needed, and uploading the correct `.RData` file to Canvas.
+In Chapter 1, you will learn how to navigate the RStudio interface by identifying the four main panes (Source, Console, Environment, and the Output pane that includes Files/Help), and you will practice running basic calculations and functions in the Console so you can see how R evaluates commands and returns results. You will then learn how to store results as objects using the assignment operator (`<-`), follow R’s object-naming rules, and recognize a few core syntax habits that prevent beginner errors from snowballing into hours of confusion. In the Guided Activity, you’ll set your working directory, save your workspace in your course folder, clear your Environment and restore your work. In the Practice Space, you’ll save and submit a workspace containing your calculations.
 
 In Chapter One you will learn how to:
 
@@ -22,7 +23,7 @@ In Chapter One you will learn how to:
 
 - 🧹 Remove objects you no longer need.
 
-- 📤 Upload your RData to Canvas
+- 📤 Upload your Practice Space `.RData` file to Canvas.
 
 ## RStudio Interface {#rstudio-interface}
 
@@ -120,7 +121,7 @@ We'll use functions throughout this course. Before we dive into more details abo
 
 During a session, you can create or load [objects]{.glossary-term data-term="Objects"} into the global environment. These are named containers that store data values (such as numbers, vectors, data tables, or models), which can then be accessed and manipulated later. Objects are also sometimes called [variables]{.glossary-term data-term="variables"}, identifiers, or data structures. 
 
-The [Environment pane]{.glossary-term data-term="Environment Pane"} lists all of the objects that currently exist in your R session and gives a quick preview of their contents.
+The [Environment pane]{.glossary-term data-term="Environment Pane"} gives you a preview of the objects in your R session. Some names can be hidden.
 
 ### Naming and Storing Results {#naming-and-storing-results}
 
@@ -195,7 +196,9 @@ TRUE  <- 5  # built-in constant; do not use as a name
 .5number  <- 5  # starts with . followed by digit (tokenizes like a number)
 number five <- 5  # space not allowed without backticks
 ```
-🗣 R will return error messages for the invalid names (unless you use backticks). 
+🗣 R will return error messages for the invalid names (unless you use backticks).
+
+💡 **AI tip.** If your course guidelines allow AI, try explaining a naming rule. “I think `Box` and `box` can hold different values in R. How could I test my explanation?” Try your own example in the Console. Did the response help you predict what R did?
 
 ### R Syntax Basics {#r-syntax-basics}
 
@@ -218,9 +221,9 @@ total   <-   5  -  2 # tokens: total, <-, 5, -, 2 (stores 5 minus 2)
 
 ```{r eval=FALSE}
 # ⚡ Type this in the Console and press Enter
-total < -5 -2        # tokens: total, <, -5, -, 2 (tests if total is less-than negative 7)
+total < -5 -2        # tokens: total, <, -, 5, -, 2 (tests if total is less-than negative 7)
 ```
-🗣 R tokenizes th`total` (name/identifier), `<` (comparison operator), `-5` (negative number), and `-` (mathematical operator), and `2` (number). This line does not store a value; instead, it tests whether `total` is less than negative 7, returning `TRUE` or `FALSE`.
+🗣 What changed when you put a space between `<` and `-`? R now reads them as two tokens. The `<` asks for a comparison. The first `-` makes the `5` negative, and the second `-` subtracts `2`. R checks whether `total` is less than `-7` and returns `TRUE` or `FALSE`. Check the value of `total`. Did it change?
 
 _____
 
@@ -316,11 +319,9 @@ getwd()
 
 ### Save Workspace {#save-workspace}
 
-Saving your workspace is a convenient way to preserve all of the objects you have created during your R session. It is one way you can to share your data with other R users as they can easily load them into RStudio.
+A saved workspace is a snapshot of your objects. You can load it later to pick up where you left off.
 
-Most assignments in this course will require that you submit your R workspace (environment) as an R Data file (`.RData`). This file contains all of the objects you have created during your session.
-
-There are two primary functions for saving your workspace. You can choose to use either method.
+Choose **one** of the following methods to save `workspace.RData` in your course folder. You’ll use this file to practice restoring your work.
 
 Method A. **Floppy disk icon**
 
@@ -349,123 +350,107 @@ Use the function `save.image()` to save the entire workspace (all objects) to a 
 save.image(file = "workspace.RData")
 ```
 
-Open your file explorer (e.g., File Explorer on Windows, Finder on macOS). Navigate to your course folder (the working directory you set earlier) and verify that `workspace.RData` is present.
+🎯 Open your course folder in File Explorer (Windows) or Finder (macOS). Find `workspace.RData` and check the file extension.
 
-```{r eval=FALSE}
-# ✅ Check your course folder and verify `workspace.RData` is in your working directory.
-```
-
-💡 **Tip:** If `workspace.RData` is not in your folder, your working directory is wrong. Run `getwd()` and reset it using the UI. 
+💡 **Tip:** If you can’t find the file, run `getwd()` to check your working directory. If you used the Save Workspace icon, check which folder you selected in the dialog.
 
 ### Clean Environment {#clean-environment}
 
-Saving your workspace is a snapshot of your current R session. You will use it to submit assignments. For this course, your Environment must contain **only the objects you created for the current assignment**. Extra objects make it harder to grade, harder to debug, and easier to mix up results.
+Before you remove objects, make sure you’ve saved any work you want to keep. Clearing your Environment leaves your saved file in your course folder.
+
+For this course, your Environment must contain **only the objects you created for the current assignment**.
 
 #### Listing Objects {#listing-objects}
 
-🎯  Check the objects in your Environment pane using `ls()` to list objects
+🎯 Which names from the [naming exercise](#object-naming-rules) do you expect to see? Run each line in the Console and compare the lists.
 
 ```{r eval=FALSE}
-# ⚡ Type this in the Console and press Enter
+# ⚡ List the visible names
 ls()
+
+# ⚡ Include hidden names
+ls(all.names = TRUE)
 ```
 
-🗣 R prints a character vector of the names of all objects currently in your environment.
+🗣 Did `.fine.with.dot` appear in both lists? By default, `ls()` hides names that start with a period. The object is still there.
 
 #### Removing Objects {#removing-objects}
 
-If you have extra objects that are not needed, remove them using the `rm()` function. 
-
-🎯 Remove items using the `rm()` function.
+🎯 Use `rm()` to remove one object and then two others. Watch the Environment pane as you run each line.
 
 ```{r eval=FALSE}
-# ⚡ Type this in the Console and press Enter 
-# Remove one object 
+# ⚡ Remove one object
 rm(total)
 
-# Remove multiple objects
-rm(value, total)
+# ⚡ Remove two other objects from the naming exercise
+rm(value, Sum)
 ```
 
-🗣 R removes the specified objects from your environment.
+#### Clearing All Objects {#clear-all-objects}
 
-Before beginning any new assignment, start with a clean environment.
+Save any work you want to keep before you clear your Environment. Choose one method, then check the result.
 
-🎯 Remove all objects from your environment.
+Method A. **Environment pane**
 
-Method A. **Environment Pane**
-
-- Click the 🧹 **broom icon** (Clear All) in the Environment pane to remove all objects.
+Click the 🧹 **broom icon** (Clear All) in the Environment pane.
 
 ![Figure 9. The RStudio Environment pane with the "Clear All" broom icon circled.](images/ch01-navigation/clear_environment.png)
 
 Method B. **`rm()` function**
 
-- Use `ls()` inside of `rm()` to remove all objects.
+Include hidden names in the list of objects to remove.
 
 ```{r eval=FALSE}
-# ⚡ Type this in the Console and press Enter 
-# Remove all objects from the environment
-rm(list = ls())
+# ⚡ Type this in the Console and press Enter
+rm(list = ls(all.names = TRUE))
 ```
 
-Confirm with ls()
+🎯 Whichever method you chose, check for names that might still be hidden.
 
 ```{r eval=FALSE}
-# ✅ Check the objects in your environment again
-ls()
+# ✅ Check for any remaining objects
+ls(all.names = TRUE)
 ```
-🗣 R prints an empty character vector if all objects were removed successfully.
+
+🗣 If you see `character(0)`, the list is empty. If names remain, check that you’ve saved anything you need, then use Method B and check again.
+
+Here from the Chapter 1 Practice Space? Once you see `character(0)`, [return to Task 1](#task-1).
 
 ### Loading Workspace {#loading-workspace}
 
-If you quit RStudio or start a new session, your environment will be empty. You can restore your saved workspace using the `load()` function.
+The `load()` function adds saved objects to your current Environment. It can replace objects with the same names. That’s why you checked for an empty Environment first.
 
-`load()` restores objects from an .RData file into your current session. 
-
-💡 **Tip:** Loading data into a messy workspace is a common way to create confusion. Objects with the same names will be overwritten. 
-
-🎯 Load the workspace you saved earlier.
+🎯 Load the file you saved in your course folder. Which objects do you expect to see again?
 
 ```{r eval=FALSE}
 # ⚡ Type this in the Console and press Enter
 load("workspace.RData")
+
+# ✅ List the restored objects, including hidden names
+ls(all.names = TRUE)
 ```
 
-🗣 R restores all objects from `workspace.RData` into your current session. 
-
-Verify by checking the Environment pane or using `ls()`.
-
-```{r eval=FALSE}
-# ✅ Check the objects in your environment again
-ls()
-```
 ___
 
-### Submit Workspace {#submit-workspace}
+### Check Your Restored Work {#submit-workspace}
 
-It is common for novice R users to struggle with locating their saved RData file or submit the incorrect file type. To avoid this issue later in the course, let's practice. Please submit your R workspace as an RData file (`.RData`).
+🎯 Choose an object you remember creating. Type its name in the Console and press **Enter**. Is the value what you expected? If it’s different, check which file you loaded.
 
-Use the file explorer on your computer to locate the `workspace.RData` file you saved earlier. Verify that the file type is `.RData`. Upload this file to the assignment submission area on Canvas.
+Keep `workspace.RData` in your course folder. You won’t submit anything from the Guided Activity.
 
-```{r eval=FALSE}
-# ✅  In Canvas
-# 1. Open the assignment submission page.
-# 2. Open your file explorer and navigate to your course folder.
-# 3. Select and upload the file named `workspace.RData`.
-# 4. Confirm the file name ends in `.RData` before submitting
-```
 ___
 
-Saving your workspace is a snapshot for submission. Your next chapter (Scripts) is the long-term skill: saving the instructions (code) that recreate your work. [Script Editor]{.glossary-term data-term="Script Editor Pane"} (Source) is a place for creating, saving, and submitting R files that keep a record of your code and research process.
+A workspace saves your objects. How could you recreate them? In Chapter 2, you’ll use the [Script Editor]{.glossary-term data-term="Script Editor Pane"} to save the instructions that produced them.
 
 ___
 
 ## Summary {#summary}
 
-The Console is where R runs commands and shows results. You can perform arithmetic operations directly in the Console or use built-in functions like `sum()` and `mean()` to perform calculations. The Environment pane displays the objects you create during your session. You can store results in objects using the assignment operator `<-`, following R's object-naming rules. R reads your code as tokens (the smallest meaningful units, like names, numbers, and operators). Spaces usually don’t matter between tokens (`x<-1` and `x <- 1` behave the same), but a space can change meaning if it splits or changes tokens. For example, `total<-5` assigns `-5` to `total` when written as `total < -5` because R now sees the `<` operator followed by the number `-5`. Also, a space can’t appear inside an object name because it would split the name into two tokens (number five), which is invalid unless you use backticks like `` `number five` ``.
+The Console is where R runs commands and shows results. You can perform arithmetic operations directly in the Console or use built-in functions like `sum()` and `mean()` to perform calculations. The Environment pane displays the objects you create during your session. You can store results in objects using the assignment operator `<-`, following R's object-naming rules. R reads your code as tokens (the smallest meaningful units, like names, numbers, and operators). Spaces usually don’t matter between tokens (`x<-1` and `x <- 1` behave the same), but a space can change meaning if it splits or changes tokens. For example, `total<-5` assigns `5` to `total`. With a space between `<` and `-`, `total < -5` asks whether `total` is less than `-5`. The comparison leaves `total` unchanged. Also, a space can’t appear inside an object name because it would split the name into two tokens (number five), which is invalid unless you use backticks like `` `number five` ``.
 
-The Files pane helps you navigate folders so you can find course materials and, when needed, set your working directory—the default folder where R will look for files and where it will save outputs unless you specify a different path. RStudio shows the current working directory at the top of the Console pane, and you can also print it with `getwd()`; if you “saved it but can’t find it,” the working directory is the first thing to check. For this course, you should create one dedicated course folder (ideally in local, non-synced storage) and then explicitly set it as the working directory using the menu option or the Files pane’s More → Set As Working Directory command—browsing folders in the Files pane alone isn’t enough unless you take that explicit “set” action. After your working directory is correct, you can save your entire workspace as `workspace.RData` using either the Environment pane’s save option or `save.image("workspace.RData")`, verify the file exists in your course folder, and keep your workspace clean with `ls()` and `rm()` so it only contains objects relevant to the current assignment. When you load an `.RData` file with `load()`, it adds objects into your current session and can overwrite objects with the same names, so loading into a messy workspace is a common way to create confusion.
+Use the Files pane to find your course folder. To set it as your working directory, select **More → Set As Working Directory** or use the Session menu. Check the path with `getwd()`.
+
+Use the Environment pane or `save.image()` to save your workspace. Find the file in your course folder before clearing your Environment. Check for hidden objects with `ls(all.names = TRUE)`. When you use `load()`, R restores saved objects and can overwrite objects with the same names.
 
 ## Chapter Terms {#chapter-terms}
 
@@ -507,17 +492,20 @@ The Files pane helps you navigate folders so you can find course materials and, 
 
 ## 📝 Practice Space {#practice-space}
 
-Clear your environment before starting this practice space. When you are done, save your workspace as `chapter1_practice.RData` and upload it to Canvas as directed.
+**Before You Begin**
 
-🎯 **Step 1: Start clean.**  
-Click the 🧹 **broom icon** in the Environment pane to clear objects. Then complete Tasks 1-5 below.
+You’ll create and submit one file, `chapter1_practice.RData`. It will contain the objects you make in Tasks 1–3. Complete the Navigation Practice Space quiz separately.
+
+🎯 **Start clean.** Save any work you want to keep, then [clear your Environment](#clear-all-objects). Run `ls(all.names = TRUE)` in the Console. When you see `character(0)`, you’re ready for Task 1.
+
+`# ⚡ Type this in your Console. Fill in the blanks.`
 
 ### Task 1 {#task-1}
 
 🎯  Store the quantity `62` in an object called `items_sold`
 
 ```{r , eval=FALSE}
-# ⚡ Type this in your Console, filling in the blanks
+# ⚡
 items_sold <- ___
 ```
 
@@ -531,7 +519,7 @@ ______
 🎯  Store the unit price 100 in an object called `unit_price`
 
 ```{r , eval=FALSE}
-# ⚡ Type this in your Console, filling in the blanks
+# ⚡
 unit_price <- ___
 ```
 
@@ -545,7 +533,7 @@ ______
 🎯  Calculate `total_revenue` by multiplying the stored objects `items_sold`  and `unit_price`.
 
 ```{r , eval=FALSE}
-# ⚡ Type this in your Console, filling in the blanks
+# ⚡
 total_revenue <- _______ * _______    
 ```
 
@@ -570,8 +558,18 @@ Select your answers in Canvas as directed.
 
 ### Task 5 {#task-5}
 
-🎯 **Step 2: Save**  
-Save your workspace (`chapter1_practice.RData`) 
+🎯 **Check, save and submit your workspace.**
 
+1. Check the names and values of the objects you created in Tasks 1–3. Does the total revenue agree with the number of items sold and the price per item?
+2. Save your workspace as `chapter1_practice.RData`. Choose one method.
 
+    - **Icon.** Click the **Save Workspace** icon in the Environment pane. Choose your course folder and name the file `chapter1_practice.RData`.
+    - **Console.** Check that your [working directory](#set-working-directory) is your course folder. Then type this command in the Console.
 
+      ```{r eval=FALSE}
+      save.image(file = "chapter1_practice.RData")
+      ```
+
+3. Find the file in your course folder. Check the full name, including `.RData`, and upload `chapter1_practice.RData` to the Navigation file assignment in Canvas.
+
+Complete the Navigation Practice Space quiz separately.

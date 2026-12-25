@@ -2,6 +2,7 @@
 title: "Chapter 2: Scripts"
 subtitle: "Document Your Learning Process"
 toc: true
+code-copy: false
 ---
 
 ## Overview {#overview}
@@ -639,39 +640,34 @@ Finally, you combined same-length vectors into a simple data frame using `data.f
 
 ## 📝 Practice Space {#practice-space}
 
-Fill in the blanks to complete the code in your R Script.
+**Before You Begin**
 
-Before you begin:
+You will create two files in this Practice Space and submit them together.
 
-1. Create a new R Script in RStudio.
-2. Save it in your course folder as `chapter2_practice.R`.
-3. Complete all Practice Space tasks in that script.
-4. Save your [workspace]{.glossary-term data-term="Workspace"} as `chapter2_practice.RData`.
-
-Files you should save:
-
-- `chapter2_practice.R`
-- `chapter2_practice.RData`
-
-As you work, add short comments or memo notes explaining what your code is doing and what the output shows.
-
-If you encounter an error, document your **tenacity** by briefly noting what happened, what you tried, and how you fixed it or what still confuses you.
-
-Before you finish, clear your Environment and run the script from top to bottom. Objects need to be created in sequential order.
-
-Follow your course’s guidelines for permitted AI use. If you use an AI tool, document how it helped you, inspect any suggested code, and verify that the code does what you intend. Type the final code into your script so you practice the syntax and can explain your work.
+- `chapter2_practice.R` is your R script.
+- `chapter2_practice.RData` is your saved workspace.
 
 ### Task 0 {#task-0}
 
-Make sure you have created and saved a new R script in the Source pane. Clear the Environment before running the code. When you finish, source the complete script to confirm that it runs from top to bottom without unexpected errors.
+1. In RStudio, [create a new R script](#create-script) in the Source pane. [Save it](#save-script) in your course folder as `chapter2_practice.R`.
+2. Save any work you want to keep, then clear your Environment.
 
-Remember to document your **tenacity** in a memo if you encounter errors while completing the tasks.
+`# ⚡ Type this in your R script. Fill in the blanks.`
 
-Save your script before closing RStudio.
+For Tasks 1–7, include the quotation marks and commas. [Run the code](#run-code) as you go. Use `#` to write short [memos](#memos) explaining what your code does and what the output shows.
+
+If you encounter an error, [document your **tenacity**](#record-what-you-tried). Keep the attempted code and error message as comments. Explain what happened, what you tried and what worked or still confuses you.
+
+Follow your course’s guidelines for permitted AI use. You can explore a concept without sharing the Practice Space question or asking for its answer.
+
+- **Ask for an example.** “Show me how `c()` works in R using tree names.”
+- **Test your explanation.** “I think `c("red fox", "elk")` has two elements because the quotes keep `"red fox"` together. Is my reasoning correct? How can I check in R?”
+
+Inspect any suggested code, type it yourself, run it and explain how you verified the result.
+
+If you used AI, [name the tool in your memo](#cite-resources) and summarize what you asked or explained. Did the conversation help you understand the concept? Why or why not?
 
 ### Task 1 {#task-1}
-
-Type this in your R Script. Fill in the blanks.
 
 ```{r , eval=FALSE}
 
@@ -691,8 +687,6 @@ mode(________)
 > 🧐 **Notice:** The sequence ends at 9.5 instead of 10. Because `by` is not specified, `seq()` uses a step of 1. After 9.5, the next value would be 10.5, which is beyond the `to = 10` limit.
 
 ### Task 2 {#task-2}
-
-Type this in your R Script. Fill in the blanks.
 
 ```{r , eval=FALSE}
 # 🎯 Create a numeric vector using `:` called `list_numbers` that contains the **integer** values from 1 to 10.
@@ -718,8 +712,6 @@ length(________)
 
 R can store hexadecimal color codes in character vectors. [Hexadecimal color codes ]{.glossary-term data-term="Hexadecimal Color Code"} are six-digit codes that represent colors in web design and digital graphics.
 
-Type this in your R Script. Fill in the blanks.
-
 ```{r , eval=FALSE}
 # 🎯 Create a character vector named `nerdy_palette` that contains the following hexadecimal color codes using the `c()` function.
 
@@ -734,8 +726,6 @@ ______(nerdy_palette)
 ```
 
 ### Task 4 {#task-4}
-
-Type this in your R Script. Fill in the blanks.
 
 ```{r , eval=FALSE}
 # 🎯 Add "#4D9E68" to the end of the existing `nerdy_palette` vector.
@@ -756,8 +746,6 @@ print(____)
 
 ### Task 5 {#task-5}
 
-Type this in your R Script. Fill in the blanks.
-
 ```{r , eval=FALSE}
 # 🎯 Create a vector named `color_names` that contains the following names: "Octarine," "TARDIS Blue," "Rebeccapurple," "Hooloovoo," "Cosmic Latte," "Vantablack," "Matrix Green," "Source Engine Magenta," "Command Red," and "Impossible Green." Use the `c()` function.
 
@@ -773,8 +761,6 @@ length(________)
 
 ### Task 6 {#task-6}
 
-Type this in your R Script. Fill in the blanks.
-
 ```{r , eval=FALSE}
 # 🎯 Create a vector named `origin` that contains "Discworld," "Doctor Who," "CSS/Web Development," "Hitchhiker's Guide to the Galaxy," "Astronomy," "Material Science," "The Matrix," "Video Gaming," "Star Trek," and "Visual Perception." Use the `c()` function.
 
@@ -789,25 +775,31 @@ length(_______)
 
 ### Task 7 {#task-7}
 
-Type this in your R Script. Fill in the blanks.
-
 ```{r eval=FALSE}
 # 🎯 Create a data frame using `data.frame()` named `nerdy_df` that contains three columns: "Color" (`color_names`), "Hex" (`nerdy_palette`), and "Origin" (`origin`). 
 
-# ⚡ Type this in your R Script. Fill in the blanks.
+# ⚡
 nerdy_df <- ______(
   ______ = color_names,
   Hex _ nerdy_palette,
   Origin = ______
 )
 
-# ⚡ Type this in your R Script, Fill in the blanks
+# ✅ Check the data frame
 print(______)
 
 
 # 🗣 Comment: The output shows the `nerdy_df` data frame with three columns: ______, ______, and ______. 
 ```
 
+### Check and save your work {#check-and-save}
+
+1. Finish your memos and save `chapter2_practice.R`.
+2. Clear your Environment, then click **Source** to run the saved script from top to bottom. Did it recreate your vectors and `nerdy_df` without errors?
+3. Compare rows 9 and 10 of `nerdy_df` with the names, color codes and origins given in Tasks 3–6. Does each value match? If you make a correction, repeat Steps 1–3.
+4. Save your [workspace]{.glossary-term data-term="Workspace"} in the same folder as `chapter2_practice.RData`.
+
+Submit `chapter2_practice.R` and `chapter2_practice.RData` together in **one submission**. Complete the Practice Space quiz separately.
 
 ## References {#references}
 

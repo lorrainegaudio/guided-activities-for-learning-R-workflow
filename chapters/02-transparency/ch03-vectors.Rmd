@@ -2,6 +2,7 @@
 title: "Chapter 3: Vectors"
 subtitle: "Vectorization, Vector Types, and Memoing in R Notebooks"
 toc: true
+code-copy: false
 ---
 
 ## Overview {#overview}
@@ -12,7 +13,7 @@ You will practice transparency by writing short memos near your code. These memo
 
 The coding focus is vectors. You will build numeric vectors, perform vectorized arithmetic, create sequences, and work with exponents. You will then examine how `mode()`, `typeof()`, and `class()` describe R objects. Dates, character vectors, factors, and coercion show how an object’s type and class affect the way R stores, prints, and works with its values.
 
-By the end of the chapter, you should be able to create and rerun an R Notebook, document your work with short memos, work with several kinds of vectors, and use checks to explain how R is storing and interpreting your objects.
+You’ll use one R Notebook for your Guided Activity notes and a separate notebook for the Practice Space.
 
 In this chapter, you will learn how to:
 
@@ -68,13 +69,15 @@ An R Notebook provides more room for memoing than an R Script. A script can hold
 | Explanatory Writing | `#` comments inside the script | Markdown prose between chunks and `#` comments inside chunks |
 | Memoing | Short comments placed near code | Formatted memos placed alongside code and output |
 
-### Open a New R Notebook {#open-a-new-r-notebook}
+### Open Your Chapter 3 Notebook {#open-a-new-r-notebook}
 
-To open an R Notebook, you will need to install the `rmarkdown` package and then create a new R Notebook file in RStudio. 
+If you already have `rmarkdown` installed, [choose how to start your notes](#start-your-notes).
 
-#### Step 0: Install the rmarkdown package {#install-rmarkdown-package}
+#### Check for rmarkdown {#install-rmarkdown-package}
 
-To use R Notebooks, you need the `rmarkdown` [package]{.glossary-term data-term="Package"} and then create a new R Notebook file in RStudio. A package is an installable bundle of tools—functions, documentation, and sometimes data—that extends what R can do. Most packages are downloaded from CRAN (the main public repository for R packages).
+Run `packageVersion("rmarkdown")` in the Console. If you see a version number, [choose how to start your notes](#start-your-notes).
+
+If R says it can’t find the [package]{.glossary-term data-term="Package"}, choose one installation method below. A package bundles functions, documentation and sometimes data. Most packages are available from CRAN, the main public repository for R packages.
 
 Method A. **Packages Tab**
 
@@ -107,19 +110,28 @@ packageVersion("rmarkdown")
 
 > 🧐 **Notice:** `install.packages()` is a setup command. Run it in the Console when the package is not installed. Do not add it to code that runs whenever the notebook runs.
 
-```{r , eval=FALSE}
-# install.packages("rmarkdown")
-```
+#### Start Your Notes {#start-your-notes}
 
-#### Step 1: Open an R Notebook {#open-an-r-notebook}
+Choose **one** way to start. You’ll type the code and write your own memos either way. Keep these notes for yourself.
 
-To create an R Notebook in RStudio:
+**Use the notes template** for headings, goals and places to insert code chunks, or [create a notebook from scratch](#open-an-r-notebook).
+
+::: {.callout-note title="Guided Activity"}
+[Download the notes notebook (chapter3_notes.Rmd)](downloads/chapter3_notes.Rmd){download="chapter3_notes.Rmd"}
+:::
+
+1. Download `chapter3_notes.Rmd`. Open **Finder** (Mac) or **File Explorer** (Windows) and go to **Downloads**.
+2. Open your `DATA-R155` course folder in a second window. Drag `chapter3_notes.Rmd` from **Downloads** into that folder.
+3. In RStudio, choose **File → Open File** and open `chapter3_notes.Rmd` from your course folder.
+
+Once you’ve opened the template, go to [The YAML Header](#the-yaml-header).
+
+#### Create a Notebook from Scratch {#open-an-r-notebook}
 
 1. Go to `File` > `New File` > `R Notebook`.
+2. **Only if you started from scratch**, delete the sample text and code below the header. Keep the header, including both lines of `---`.
 
-2. An .Rmd file opens in the Source pane.
-
-💡 **Tip:** If your RStudio version does not show “R Notebook,” choose R Markdown. Select HTML Notebook as the output format. The end result is still an R Notebook stored as an `.Rmd` file. 
+💡 **Tip:** If your RStudio version does not show “R Notebook,” choose R Markdown. Select HTML Notebook as the output format. The end result is still an R Notebook stored as an `.Rmd` file.  
 
 ### The YAML Header {#the-yaml-header}
 
@@ -136,7 +148,7 @@ This is called the [YAML header]{.glossary-term data-term="YAML Header"} (pronou
 
 #### Renaming the Notebook {#renaming-the-notebook}
 
-🎯 Edit the title so it describes the work in this notebook.
+🎯 In the YAML header, change the **document title** from `Untitled` to `Chapter 3 Guided Activity`. The **filename** is `chapter3_notes.Rmd`.
 
 ```yaml
 ---
@@ -147,17 +159,9 @@ output: html_notebook
 
 #### Saving the Notebook {#saving-the-notebook}
 
-🎯 To save your R Notebook:
+🎯 If you downloaded the template, choose **File → Save**. If you created a new notebook, choose **File → Save As** and save it in your course folder as `chapter3_notes.Rmd`.
 
-1. Go to `File` > `Save As...`.
-
-2. Choose a folder where you keep your R work (e.g., `Data-R155`).
-
-3. Name the file `chapter3_notes`.
-
-4. Note that the file extension is `.Rmd`.
-
-✅ **Check:** Confirm that `chapter3_notes.Rmd` appears in the **Files** pane.
+✅ **Check** Confirm that `chapter3_notes.Rmd` appears in the **Files** pane.
 
 ### Code Chunks {#code-chunks}
 
@@ -220,15 +224,16 @@ Method C. **Keyboard Shortcut**
 
 Place your cursor inside the chunk and press `Ctrl + Shift + Enter` (Windows/Linux) or `Cmd + Shift + Enter` (macOS).
 
+[]{#reading-log}
+
 #### Example: Vector Arithmetic {#vector-arithmetic}
 
 [Vectorization]{.glossary-term data-term="Vectorization"} allows an operation to work directly with a vector instead of requiring you to process one element at a time. In the arithmetic examples below, R applies the operation element by element.
 
-🎯 Insert a code chunk then type and run the following R code to do vector arithmetic. 
+🎯 [Insert an R code chunk](#inserting-code-chunks) below the first ⚡ in the template or below the header in your own notebook. Type the following code inside the chunk and [run it](#run-code-chunks).
 
 <code>&#96;&#96;&#96;{r}</code>
 ```{r eval=FALSE}
-# ⚡ Type this in your R Notebook
 x <- c(2, 4, 6)
 y <- c(1, 3, 5)
 
@@ -236,13 +241,17 @@ x + y     # We should see three values: 3, 7, and 11
 ```
 <code>&#96;&#96;&#96;</code>
 
-🎯 Click the green play button in the chunk (top-right of the chunk), or use the Run menu to run the current chunk / all chunks.
+Compare your output with the result below.
 
 ```
 [1]  3  7 11
 ```
 
-🗣 **Modeled Comment:** The output shows the result of adding the two vectors element by element: 2 + 1 = **3**, 4 + 3 = **7**, and 6 + 5 = **11**.
+🗣 **Comment:** The output shows the result of adding the two vectors element by element: 2 + 1 = **3**, 4 + 3 = **7**, and 6 + 5 = **11**.
+
+✍️ Below the first chunk, write your own 🗣 **Comment**. What is a code chunk? How did you add yours? In the template, replace the line that begins “Write your answer here.”
+
+🎯 [Insert a new R chunk](#inserting-code-chunks) below your memo. If you’re using the template, use the next ⚡. Type and run the following code.
 
 <code>&#96;&#96;&#96;{r}</code>
 ```{r eval=FALSE}
@@ -257,12 +266,14 @@ x / y
 [1] 2.000000 1.333333 1.200000
 ```
 
-🗣 **Modeled Comment:** The code chunk contains two calculations, and the results appear in the same order as the calculations.
+🗣 **Comment:** The code chunk contains two calculations, and the results appear in the same order as the calculations.
+
+From here on, type each R example or code check in a new chunk and run it. Each ⚡ in the template marks where a chunk goes. Use the printed results in the book to check your work.
 
 🎯 Try creating a sequence of powers of 3 using the exponent operator `^`. Create a vector named `small_exponents` that contains the integers from 0 to 4, then create a new vector named `powers_of_three` that raises 3 to the power of each element in `small_exponents`.
 
 <code>&#96;&#96;&#96;{r}</code>
-```{r}
+```{r eval=FALSE}
 # ⚡ Type this in your R Notebook
 small_exponents <- 0:4
 powers_of_three <- 3 ^ small_exponents
@@ -271,14 +282,21 @@ powers_of_three
 ```
 <code>&#96;&#96;&#96;</code>
 
+```
+[1]  1  3  9 27 81
+```
 
 <code>&#96;&#96;&#96;{r}</code>
-```{r}
+```{r eval=FALSE}
 length(powers_of_three)
 ```
 <code>&#96;&#96;&#96;</code>
 
-🗣 **Modeled Comment:** R reads `3 ^ small_exponents` as “raise 3 to each value stored in `small_exponents`.” The vector `small_exponents` tells R which exponents to use. The length tells us how many powers were created, not how large the biggest value is.
+```
+[1] 5
+```
+
+🗣 **Comment:** R reads `3 ^ small_exponents` as “raise 3 to each value stored in `small_exponents`.” The vector `small_exponents` tells R which exponents to use. The length tells us how many powers were created, not how large the biggest value is.
 
 ✍️ **Transparency:** Keep a visible record of your learning as you work. The examples below model 🗣 **Comment**, 🪞 **Reflect**, and 👀 **Cite** memos in Markdown outside code chunks.
 
@@ -292,7 +310,9 @@ A 🗣 **Comment** prompt asks for a Markdown memo **outside** the code chunk un
 
 [Markdown]{.glossary-term data-term="Markdown"} lets you write memos as readable paragraphs instead of a wall of `#` comments. Markdown is a simple formatting syntax for creating headings, lists, links, and other structured text. In R Notebooks, you can write Markdown text **between** code chunks to explain your thought process, document your findings, and provide context for your code.
 
-Click on a blank line outside the chunk and type a short memo like this:
+Write your **Transparency Memo** outside the code chunks. Answer each prompt **once in your notebook**, even if it appears in both the book and the template. Which two values did R add to make one of the sums? How did the number of sums compare with what you expected?
+
+Here’s an example.
 
 ✍️ **Transparency memo**
 
@@ -346,7 +366,7 @@ print(recycled_result)
 [1]  2.5  4.5 -0.5  5.5  7.5
 ```
 
-🗣 **Modeled Comment:** R recycles `numbers3` by repeating it as needed: `1.5, 2.5, -3.5, 1.5, 2.5`. Then R adds element-by-element: `1 + 1.5`, `2 + 2.5`, `3 + -3.5`, `4 + 1.5`, and `5 + 2.5`.
+🗣 **Comment:** R recycles `numbers3` by repeating it as needed: `1.5, 2.5, -3.5, 1.5, 2.5`. Then R adds element-by-element: `1 + 1.5`, `2 + 2.5`, `3 + -3.5`, `4 + 1.5`, and `5 + 2.5`.
 
 ___
 
@@ -391,7 +411,7 @@ class(start_date)
 ```
 <code>&#96;&#96;&#96;</code>
 
-🗣 **Modeled Comment:** `mode(start_date)` returns `"numeric"`, `typeof(start_date)` returns `"double"`, and `class(start_date)` returns `"Date"`. The class tells R to print and work with the object as a date.
+🗣 **Comment:** `mode(start_date)` returns `"numeric"`, `typeof(start_date)` returns `"double"`, and `class(start_date)` returns `"Date"`. The class tells R to print and work with the object as a date.
 
 Why does this matter? R uses the `"Date"` class to apply date-specific behavior even though the object is stored underneath as a double.
 
@@ -404,7 +424,7 @@ start_date + 7
 ```
 <code>&#96;&#96;&#96;</code>
 
-🗣 **Modeled Comment:** R treats `7` as seven days and returns the date one week after `start_date`.
+🗣 **Comment:** R treats `7` as seven days and returns the date one week after `start_date`.
 
 ### Types, Modes, and Classes {#types-vs-classes}
 
@@ -466,7 +486,7 @@ print(full_names)
 ```
 <code>&#96;&#96;&#96;</code>
 
-🗣 **Modeled Comment:** The output shows the full names created by combining the first and last names element-wise.
+🗣 **Comment:** The output shows the full names created by combining the first and last names element-wise.
 
 🌳 If you don't want spaces, try `paste0(first_names, last_names)`.
 
@@ -496,7 +516,7 @@ grades <- factor(grades)
 ```
 <code>&#96;&#96;&#96;</code>
 
-🗣 **Modeled Comment:** The object `grades` is overwritten as a factor using the `factor()` function because the same name is used in the assignment process `grades <-`.
+🗣 **Comment:** The object `grades` is overwritten as a factor using the `factor()` function because the same name is used in the assignment process `grades <-`.
 
 <code>&#96;&#96;&#96;{r}</code>
 ```{r , eval=FALSE}
@@ -515,7 +535,7 @@ print(grades)
 Levels: A B C
 ```
 
-🗣 **Modeled Comment:** The output shows that the `grades` object has class `"factor"`. Underneath, R stores the factor using integer codes, even though it prints the category labels. 
+🗣 **Comment:** The output shows that the `grades` object has class `"factor"`. Underneath, R stores the factor using integer codes, even though it prints the category labels. 
 
 #### Levels and Ordering {#levels-and-ordering}
 
@@ -540,7 +560,7 @@ print(sizes)
 ```
 <code>&#96;&#96;&#96;</code>
 
-🗣 **Modeled Comment:** The output shows the `sizes` factor with levels ordered as `"Small"`, `"Medium"`, and `"Large"`, as specified in the `factor()` function.
+🗣 **Comment:** The output shows the `sizes` factor with levels ordered as `"Small"`, `"Medium"`, and `"Large"`, as specified in the `factor()` function.
 
 ___
 
@@ -572,7 +592,7 @@ class(mixed)
 ```
 <code>&#96;&#96;&#96;</code>
 
-🗣 **Modeled Comment:** The values 4 and 92 print as character values because the entire vector was coerced to character.
+🗣 **Comment:** The values 4 and 92 print as character values because the entire vector was coerced to character.
 
 An atomic vector stores elements of one underlying type. Mixing types triggers [coercion]{.glossary-term data-term="Coercion"} to a common type. A common coercion order is `logical` → `integer` → `double` → `complex` → `character`. R moves toward a type that can represent all the elements.
 
@@ -594,7 +614,7 @@ as.numeric(c("1", "2", "3")) # character → numeric: text converts to numbers
 ```
 <code>&#96;&#96;&#96;</code>
 
-🗣 **Modeled Comment:** The output shows the numeric values 1, 2, and 3 successfully converted from character strings.
+🗣 **Comment:** The output shows the numeric values 1, 2, and 3 successfully converted from character strings.
 
 🎯 Try converting the `mixed` vector to numeric using the `as.numeric()` function.
 
@@ -605,9 +625,11 @@ as.numeric(mixed)            # character → numeric: text converts to NA
 ```
 <code>&#96;&#96;&#96;</code>
 
-🗣 **Modeled Comment:** The output shows `NA` for `"candy"` and `"book"` because those text values cannot be converted to numbers. The character values `"4"` and `"92"` can be converted to numeric values, so they become `4` and `92`.
+🗣 **Comment:** The output shows `NA` for `"candy"` and `"book"` because those text values cannot be converted to numbers. The character values `"4"` and `"92"` can be converted to numeric values, so they become `4` and `92`.
 
 R also gives the [warning]{.glossary-term data-term="Warning"} `NAs introduced by coercion` because some character values could not be converted to numbers. The warning tells you to inspect the new `NA` values and determine which conversions failed.
+
+🎯 Save `chapter3_notes.Rmd` in your course folder. Keep these notes for yourself. There’s nothing to submit from this Guided Activity.
 
 ---
 
@@ -617,7 +639,7 @@ In this chapter, you began using an R Notebook to keep writing, code, and output
 
 You created numeric vectors with `c()`, checked their length, used arithmetic operators, built sequences with `:` and `seq()`, and applied exponents. You also examined vectorization and recycling, including the warning R gives when vector lengths do not align evenly.
 
-You then used `mode()`, `typeof()`, and `class()` to investigate how R stores and interprets objects. Dates, character vectors, factors, levels, and coercion demonstrated how underlying type and class affect behavior. You finished by clearing the Environment, running the notebook from top to bottom, and knitting it to HTML to verify that the record works in order.
+You then used `mode()`, `typeof()`, and `class()` to investigate how R stores and interprets objects. Dates, character vectors, factors, levels, and coercion demonstrated how underlying type and class affect behavior. In the Practice Space, you’ll use a second notebook and check that your work runs in order.
 
 ## Chapter Terms {#chapter-terms}
 
@@ -665,26 +687,33 @@ You then used `mode()`, `typeof()`, and `class()` to investigate how R stores an
 
 ## 📝 Practice Space {#practice-space}
 
-Fill in the blanks to complete the code in your R Notebook.
+**Before You Begin**
 
-Before you begin:
+You’ll submit `chapter3_practice.Rmd` and `chapter3_practice.RData` together in one file assignment. Complete the Vector Basics Practice Space quiz separately. You’ll use the HTML report to check your work.
 
-1. Create a new R Notebook in RStudio.
-2. Save it in the folder where you keep your Intro to R work as `chapter3_practice.Rmd`.
-3. Complete all Practice Space tasks in that notebook.
-4. Save your workspace as `chapter3_practice.RData` where you keep your Intro to R work.
+::: {.callout-note title="Practice Space"}
+[Download the practice notebook (chapter3_practice.Rmd)](downloads/chapter3_practice.Rmd){download="chapter3_practice.Rmd"}
+:::
 
-✍️ **Transparency:** Write your memo responses as Markdown text outside the code chunks. Keep them near the code and output they explain.
+In **Finder** (Mac) or **File Explorer** (Windows), move `chapter3_practice.Rmd` from **Downloads** to your course folder. In RStudio, choose **File → Open File** and open `chapter3_practice.Rmd` from that folder.
+
+Save any work you want to keep, then [clear your Environment](../01-tenacity/ch01-navigation.html#clear-all-objects). If you followed the Chapter 1 link, use **Back** when you see `character(0)`. Start Task 1 here in Chapter 3 with `sales_q1`.
+
+For Tasks 1–7, [insert an R code chunk](#inserting-code-chunks) below the ⚡ in your notebook. You can put the code and checks for a task in the same chunk. Run each chunk and inspect the output as you go.
+
+`# ⚡ Type the code in your notebook. Fill in the blanks.`
+
+✍️ **Transparency** · Write your [memos outside the code chunks](#memoing-in-r-notebooks), near the results they explain. Keep the labels below each chunk. Replace the **Comment**, **Reflect** and Task 7 **Check** prompts with your own words.
 
 - 🗣 **Comment:** Explain what the code, output, evidence, or decision means.
 - 🪞 **Reflect:** Record what you learned, what confused you, what changed in your understanding, or what you would do next.
 - 👀 **Cite:** If you use help from a peer, instructor, documentation, website, or AI tool, identify the resource and explain what it contributed. Follow the policies that apply to your work.
 
-Keep each memo focused. One to three thoughtful sentences is enough. Complete each 🗣 **Comment** prompt and the 🪞 **Reflect** prompts included with selected tasks.
+Write one 🗣 **Comment** for each of Tasks 1–7 and a 🪞 **Reflect** memo for Tasks 3, 5, 6 and 7. Keep each response to 1–3 sentences.
 
-If you encounter an error, practice tenacity by choosing an informed next step and transparency by recording what happened, what you tried, what you checked, and what remains unclear. If a resource helped you troubleshoot, include a 👀 **Cite** memo near that work.
+If you encounter an error, document what happened, what you tried, what you checked and what remains unclear. Cite any help you used near that work.
 
-Before you finish, clear your Environment and run the notebook from top to bottom. Then knit to HTML to check that the notebook works in order.
+💡 **AI tip.** Follow your course’s guidelines for permitted AI use. You could ask, “I think adding two vectors pairs the numbers in matching positions. Can you give me a different example to test?” If you used AI, name the tool in your 👀 **Cite** memo, summarize what you asked or explained and describe whether the exchange helped and why.
 
 ### Task 1 {#task-1}
 
@@ -695,14 +724,14 @@ Before you finish, clear your Environment and run the notebook from top to botto
 1.  Create a vector called `sales_q1` with FOUR numbers of **your choice** values.
 
 ```{r eval=FALSE}
-# ⚡ Type this in your R Notebook, Fill in the blanks
+# ⚡
 sales_q1 <- c(___, ___, ___, ___)
 ```
 
 2.  Create a vector called `sales_q2` with FOUR numbers of **your choice** values.
 
 ```{r eval=FALSE}
-# ⚡ Type this in your R Notebook, Fill in the blanks
+# ⚡
 sales_q2 <- c(___, ___, ___, ___)
 ```
 
@@ -719,14 +748,14 @@ ___(sales_q2)
 
 ### Task 2 {#task-2}
 
-📈 **Vector arithmetic**
+📈 **[Vector arithmetic](#vector-arithmetic)**
 
-Using [vector arithmetic]{.glossary-term data-term="Vector Arithmetic"}, create an object named `growth` that stores the difference between `sales_q2` and `sales_q1`. 
+Using [vector arithmetic]{.glossary-term data-term="Vector Arithmetic"}, find the change in sales from `sales_q1` to `sales_q2` at each position. Store the results in `growth`.
 
 _💡 **Tip:** One of the missing characters is an operator._
 
 ```{r , eval=FALSE}
-# ⚡ Type this in your R Notebook, Fill in the blanks
+# ⚡
 growth <- ______ _ ______
 ```
 
@@ -745,8 +774,10 @@ print(growth)
 
 First, create a vector that stores the exponent values. Then use that vector on the right side of the `^` operator. 💡 **Tip:** Do not build the exponent vector out of powers. The `exponents` vector will store the exponent positions.
 
+🗣 **Before you run the code**, do you expect one result or several? Complete “I predict ____.” above the chunk in your notebook.
+
 ```{r, eval=FALSE}
-# ⚡ Type this in your R Notebook, Fill in the blanks
+# ⚡
 
 # Step 1: create the exponent values 0 through 10
 exponents <- 0:10
@@ -763,7 +794,7 @@ print(binary_powers)
 
 🗣 **Comment:** In 1–3 sentences, explain what `length(binary_powers)` and `print(binary_powers)` show. Include how many values are in the vector and why the first value is 1.
 
-🪞 **Reflect:** Before running the code, did you expect `2 ^ exponents` to create one answer or many answers? In 1–3 sentences, explain how this task changed or confirmed your understanding of vectorized math in R.
+🪞 **Reflect:** In 1–3 sentences, describe one way the output matched or differed from what you expected R to do with the vector of exponents.
 
 ### Task 4 {#task-4}
 
@@ -772,18 +803,18 @@ print(binary_powers)
 🎯 Find the `anomaly` by subtracting the `cursed_seq` vector from the `travel_jumps` vector. We'll recreate vectors seen in Chapter 2 and then subtract them.
 
 ```{r , eval=FALSE}
-# ⚡ Type this in your R Notebook
+# ⚡
 cursed_seq <- c(4L, 8L, 15L, 16L, 23L, 42L)          # Integer via c()
 ``` 
 
 ```{r , eval=FALSE}
-# ⚡ Type this in your R Notebook
+# ⚡
 travel_jumps <- seq(from = 1887, to = 2052, by = 33)   # numeric via seq()
 ```
 
 
 ```{r , eval=FALSE}
-# ⚡ Type this in your R Notebook, Fill in the blanks
+# ⚡
 anomaly <- __________ - __________
 ```
 
@@ -798,14 +829,14 @@ _These are just playful example vectors. The important skill is subtracting one 
 
 ### Task 5 {#task-5}
 
-🔎 **Check type and class**
+🔎 **[Check type and class](#types-vs-classes)**
 
 A [class]{.glossary-term data-term="Class"} tells R how to interpret an object and how functions should treat it. The `mode()` and `typeof()` functions help you inspect what kind of data R is storing.
 
 🎯 Use `mode()`, `typeof()`, and `class()` to inspect different R objects.
 
 ```{r eval=FALSE}
-# ⚡ Type this in your R Notebook
+# ⚡
 lucky_numbers <- c(3, 7, 11, 42)
 
 values <- c("curious", "careful", "honest", "open")
@@ -838,7 +869,7 @@ A [factor]{.glossary-term data-term="Factor Class"} helps R treat values as cate
 🎯 Create a factor for categorical data, then inspect its class and levels.
 
 ```{r eval=FALSE}
-# ⚡ Type this in your R Notebook. Fill in the blank.
+# ⚡
 course_path <- c("Core", "Advanced", "Core", "Core", "Advanced", "Core")
 
 course_path_factor <- ______(course_path)
@@ -864,7 +895,7 @@ A single atomic vector can only store one basic data type at a time. When number
 🎯 Explain why numeric values may be coerced to character values if you mix them inside a single vector.
 
 ```{r eval=FALSE}
-# ⚡ Type this in your R Notebook
+# ⚡
 mixed_vector <- c(10, 20, "thirty", 40)
 ```
 
@@ -880,23 +911,31 @@ class(mixed_vector)
 
 ✅ **Check:** Name one function or output you would use to confirm that coercion happened.
 
-🪞 **Reflect:** In 1–3 sentences, explain what this task clarified or changed in your understanding of how an atomic vector stores mixed values.
+🪞 **Reflect:** Choose one of the numbers you typed. What did you learn or confirm about how R stored it in `mixed_vector`? Respond in 1–3 sentences.
 
 ### Task 8 {#task-8}
 
-✅ **Final checks**
+✅ **Check and save your work**
 
-🎯 **Step 1: Sweep your Environment. Start clean.**  
-Click the 🧹 **broom icon** in the Environment pane to clear objects.
+1. Finish your code and memos. Check for seven 🗣 **Comments**, four 🪞 **Reflections**, your Task 3 prediction and your answer to the ✅ **Check** in Task 7. Save `chapter3_practice.Rmd`.
+2. Save any other work you need, clear your Environment and use [Run → Run All](#run-code-chunks). If you encounter an error, document what happened, what you tried and how you resolved it or what remains unclear. After a correction, save and repeat the clean run.
+3. Knit to HTML. Open the report and check that the code, output and memos appear together in order. If you edit the notebook, save it, run it from a clean Environment and knit again.
+4. Save the workspace from your final successful run as `chapter3_practice.RData` in the same course folder.
 
-🎯 **Step 2: Run everything top-to-bottom.**  
-Use **Run → Run All** to execute every chunk in order. If an error appears, document what happened, what you tried, and how you resolved it or what still confuses you.
+Submit `chapter3_practice.Rmd` and `chapter3_practice.RData` together. Keep the HTML report for your own review.
 
-🎯 **Step 3: Knit to HTML.**  
-Knit your notebook to HTML to check that the report works from beginning to end.
+<details>
+<summary>What if I see Preview instead of Knit?</summary>
 
-🎯 **Step 4: Save your work.**  
-After your notebook runs without errors, save the `.Rmd` file and review the rendered HTML.
+Save your notebook. Run `getwd()` in the Console. If it shows a different folder, [set your working directory](../01-tenacity/ch01-navigation.html#set-working-directory) to the course folder containing `chapter3_practice.Rmd`. Then run this command in the Console to build the HTML report.
+
+```{r eval=FALSE}
+rmarkdown::render("chapter3_practice.Rmd", output_format = "html_document")
+```
+
+Open `chapter3_practice.html` in your course folder.
+
+</details>
 
 ## References {#references}
 
