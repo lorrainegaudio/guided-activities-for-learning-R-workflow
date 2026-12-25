@@ -1,0 +1,53 @@
+---
+toc: true
+toc-depth: 3
+toc-expand: true
+filters:
+  - quarto
+  - ../_guide-toc.lua
+---
+
+# 🤪 Vector MadLib {.unnumbered}
+
+## Overview
+
+**The Research Project That Got Weird**
+
+You’ll choose the values for a research project, check how R stored them, and run code that turns them into two stories. You can borrow a topic from your own field. If you’ve ever wondered what could go wrong during data collection, this is your chance to get creative.
+
+## Setting Up Your Notes
+
+::: {.callout-note title="Download the Vector MadLib student copy"}
+
+Save the R Markdown file and open it in RStudio. Write your code and comments in that file. The checks and story code are already there.
+
+[Download the Vector MadLib student copy (.Rmd)](downloads/vector-madlib-student.Rmd){download="vector-madlib-student.Rmd"}
+
+:::
+
+You’ll write ten assignment statements. For a refresher, see [vector types and classes](../../chapters/02-transparency/ch03-vectors.html#vector-types-and-classes) and [factor levels](../../chapters/02-transparency/ch03-vectors.html#factor-vectors-categorical-data) in Chapter 3.
+
+```{r show-directions, echo=FALSE, results='asis'}
+# The downloadable starter is the source for the directions, prompts and R code.
+# Display the supplied chunks as examples without executing unfinished exercises.
+lines <- readLines("downloads/vector-madlib-student.Rmd", encoding = "UTF-8")
+start <- which(lines == "## Start Here")
+stopifnot(length(start) == 1L)
+lines <- lines[seq.int(start + 1L, length(lines))]
+lines <- lines[!startsWith(lines, "> Replace this text with your ")]
+# Keep the longer generator available without pushing the reflection off screen.
+story <- which(lines == "```{r generate-stories}")
+stopifnot(length(story) == 1L)
+end <- which(lines == "```" & seq_along(lines) > story)[1]
+stopifnot(!is.na(end))
+lines[story] <- '::: {.callout-note collapse="true" title="View the supplied story code"}\n\n```r'
+lines[end] <- "```\n\n:::"
+guide <- paste(lines, collapse = "\n")
+# Omit the empty writing spaces in the book. Keep every goal and supplied check.
+guide <- gsub("```\\{r [a-z-]+\\}\n# ⚡ [^\n]+\n\n```\n", "", guide)
+guide <- gsub("```\\{r check-[a-z-]+\\}", "```r", guide)
+stopifnot(!grepl("```{r ", guide, fixed = TRUE))
+cat("\n", gsub("\n{3,}", "\n\n", guide), "\n\n", sep = "")
+```
+
+[Return to Transparency](../../chapters/02-transparency/transparency.html){.no-external} · [Browse all activities](../index.html){.no-external}

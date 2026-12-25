@@ -1,0 +1,366 @@
+---
+title: "🤪 Vector MadLib: The Research Project That Got Weird"
+author: "YOUR NAME"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Overview
+
+Which values in your vectors will turn up in the story? You’ll write ten assignment statements, check how R stored the values, and run the supplied code to tell two versions of a research story.
+
+You’ll practice using `<-` and `c()` to create numeric, integer, logical, and character vectors. You’ll check their classes and lengths, convert a character vector to a factor, and explain how the order of its levels affects what you see.
+
+## Start Here
+
+1. Replace `YOUR NAME` in the author line with your name. Keep the quotation marks.
+2. Work from top to bottom. At each 🎯 goal, write the complete assignment statement in the ⚡ chunk. Use the object name exactly as shown.
+3. Run each chunk as you go. Compare the ✅ output with the goal. If something looks off, check the [Troubleshooting Reference](#troubleshooting-reference) before moving on.
+4. Answer each 🗣 **Comment** prompt in your own words.
+5. Save your work in the `.Rmd` file. You don’t need to knit or render it.
+
+Use fictional researcher names and nonsensitive research topics. Simple choices work well. If you’re spending more than a few minutes choosing story details, try one of the examples and see how it fits.
+
+### AI and Outside Help
+
+You may use AI or another resource to understand a concept or troubleshoot a specific error. Do not ask AI to complete the activity, write all the vector code, or write your comments. If you use AI, record the tool, what you asked, how you used its response, and whether it helped or hindered your learning in the Transparency Reflection at the end.
+
+## Part 1 · Create the Foundational Vectors
+
+For each vector, write a complete statement that uses `<-` to assign the object and `c()` to combine its values.
+
+### Numeric Vector · Measurements
+
+🎯 Create a numeric vector with three positive values and assign it to an object named `measurements`. At least one value must contain a decimal. These values will become target and final measurements in the stories.
+
+For example, you could use `2.5` or `14.2`.
+
+```{r measurements}
+# ⚡ Write the complete assignment statement below.
+
+```
+
+Run the supplied checks after you create the vector.
+
+```{r check-measurements}
+# ✅ Print the vector and check its class and length.
+measurements
+class(measurements)
+length(measurements)
+```
+
+🗣 **Comment** In one sentence, explain how the output shows that `measurements` has the class and length required for the story.
+
+> Replace this text with your comment.
+
+### Integer Vector · Counts
+
+🎯 Create an integer vector with three positive whole numbers of 2 or greater and assign it to an object named `counts`. These values will become numbers of observations and hours in the stories. Remember the syntax that tells R to store each value as an integer.
+
+For example, you could use `4L` or `12L`.
+
+```{r counts}
+# ⚡ Write the complete assignment statement below.
+
+```
+
+```{r check-counts}
+# ✅ Print the vector and check its class and length.
+counts
+class(counts)
+length(counts)
+```
+
+🗣 **Comment** In one sentence, explain what you included in your code so R would report the class as `integer` instead of `numeric`.
+
+> Replace this text with your comment.
+
+### Logical Vector · Quality Checks
+
+🎯 Create a logical vector with four comparison expressions and assign it to an object named `quality_checks`. Write two comparisons that return `TRUE` and two that return `FALSE`. The story draws from both sets of results for its two quality checks.
+
+For example, you could use `8 < 10` or `3 == 7`.
+
+```{r quality-checks}
+# ⚡ Write the complete assignment statement below.
+
+```
+
+```{r check-quality-checks}
+# ✅ Print the vector and check its class and length.
+quality_checks
+class(quality_checks)
+length(quality_checks)
+
+if (sum(quality_checks) != 2) {
+  stop("quality_checks must contain exactly two TRUE results and two FALSE results.")
+}
+```
+
+🗣 **Comment** Choose one comparison you wrote. Explain why R evaluates it as `TRUE` or `FALSE`.
+
+> Replace this text with your comment.
+
+## Part 2 · Create the Character Vectors
+
+Character values need quotation marks. Each vector in this section must contain two values. Run each assignment as you go, then check all five vectors at the end of Part 2.
+
+### Researchers
+
+🎯 Create a character vector with two fictional first names and assign it to an object named `researchers`. The selected researcher will appear more than once in each story.
+
+For example, you could use `"Maya"` or `"Jordan"`.
+
+```{r researchers}
+# ⚡ Write the complete assignment statement below.
+
+```
+
+### Research Topics
+
+🎯 Create a character vector with two short research topics and assign it to an object named `topics`. Your topics may come from anthropology, psychology, biology, environmental science, geoscience, material science, or another field that interests you. Write each topic so it fits after the word *studying*.
+
+For example, you could use `"soil moisture"` or `"campus stress"`.
+
+```{r topics}
+# ⚡ Write the complete assignment statement below.
+
+```
+
+### Field Sites
+
+🎯 Create a character vector with two real or imagined research locations and assign it to an object named `field_sites`. The story places each value after *at* and *to*, so write a complete noun phrase without adding those prepositions.
+
+- Use `a` for a general place, such as `"a river floodplain"`.
+- Use `an` before a vowel sound, such as `"an archaeology lab"`.
+- Use `the` for a specific place, such as `"the campus courtyard"`.
+
+```{r field-sites}
+# ⚡ Write the complete assignment statement below.
+
+```
+
+### Methods
+
+🎯 Create a character vector with two methods or tools that could be used to collect information and assign it to an object named `methods`. The story places each value after *using*, so begin each phrase with `a`, `an`, or `the` when appropriate.
+
+For example, you could use `"a soil probe"` or `"a short survey"`.
+
+```{r methods}
+# ⚡ Write the complete assignment statement below.
+
+```
+
+### Unexpected Complications
+
+🎯 Create a character vector with two people, objects, organisms, or events that could interrupt a research project and assign it to an object named `surprises`. Write each as a noun phrase that can perform the action *interrupted the project*.
+
+For example, you could use `"a curious raven"` or `"an unlabeled sample bag"`.
+
+```{r surprises}
+# ⚡ Write the complete assignment statement below.
+
+```
+
+### Check the Character Vectors
+
+```{r check-character-vectors}
+# ✅ Print each vector and check its class and length.
+researchers
+class(researchers)
+length(researchers)
+
+topics
+class(topics)
+length(topics)
+
+field_sites
+class(field_sites)
+length(field_sites)
+
+methods
+class(methods)
+length(methods)
+
+surprises
+class(surprises)
+length(surprises)
+```
+
+🗣 **Comment** Explain why character values need quotation marks in R. Then describe one choice you made so a phrase would fit the story.
+
+> Replace this text with your comment.
+
+## Part 3 · Create and Convert the Project-Stage Vector
+
+The project stages follow this sequence.
+
+`planning` → `collecting` → `reporting`
+
+The supplied `table()` calls count how many times each category appears. You do not need to write the `table()` code. Run the supplied calls and compare how the categories are displayed before and after the factor conversion.
+
+### Create the Character Vector
+
+🎯 Create a character vector with four values and assign it to an object named `project_stage_raw`. Use only `"planning"`, `"collecting"`, and `"reporting"`. Include every category at least once and repeat one category.
+
+```{r project-stage-raw}
+# ⚡ Write the complete assignment statement below.
+
+```
+
+```{r check-project-stage-raw}
+# ✅ Check the class and see how R displays the character values.
+class(project_stage_raw)
+length(project_stage_raw)
+table(project_stage_raw)
+```
+
+### Convert the Character Vector to Factor Class
+
+🎯 Assign a new object named `project_stage`. Use `factor()` to convert `project_stage_raw`, and set its levels in the order `planning`, `collecting`, `reporting`.
+
+If you need a reminder, review factor vectors in Chapter 3.
+
+```{r project-stage-factor}
+# ⚡ Write the complete factor assignment statement below.
+
+```
+
+```{r check-project-stage-factor}
+# ✅ Check the factor class, levels, and displayed order.
+class(project_stage)
+length(project_stage)
+levels(project_stage)
+table(project_stage, useNA = "ifany")
+
+required_stages <- c("planning", "collecting", "reporting")
+
+if (
+  length(project_stage_raw) != 4 ||
+  !all(required_stages %in% project_stage_raw)
+) {
+  stop('project_stage_raw must contain four values and include "planning", "collecting", and "reporting" at least once.')
+}
+
+if (!identical(levels(project_stage), required_stages) || anyNA(project_stage)) {
+  stop('Check your factor code. Set the levels to "planning", "collecting", and "reporting" in that order.')
+}
+```
+
+🗣 **Comment** Compare the original character vector and table with the factor class, levels, and table. What changed after the conversion, and what category order did you tell R to use?
+
+> Replace this text with your comment.
+
+## Before You Run the Story
+
+Compare the output of your checks with the list below.
+
+- `measurements` · numeric class and length 3, with positive values and at least one decimal
+- `counts` · integer class and length 3, with every value 2 or greater
+- `quality_checks` · logical class and length 4, with exactly two `TRUE` results and two `FALSE` results
+- `researchers` · character class and length 2
+- `topics` · character class and length 2
+- `field_sites` · character class and length 2
+- `methods` · character class and length 2
+- `surprises` · character class and length 2
+- `project_stage_raw` · character class and length 4
+- `project_stage` · factor class and length 4, with the levels `planning`, `collecting`, and `reporting` in that order
+
+Fix any object that does not match before continuing.
+
+## Part 4 · Generate the MadLib Stories
+
+The story uses your character vectors to choose a researcher, a topic, a place, a method, and a surprise. It draws measurements, adds observation counts, and selects a failed check followed by a passed check. The order of your factor levels moves the project from collecting to reporting.
+
+Once your checks match the goals, run the supplied `generate-stories` chunk once, without editing it. Look for your values in **Story 1** and **Story 2**. What stayed the same? What changed?
+
+You are not expected to understand or explain every line of this supplied code yet. Focus on how the code uses the objects you created.
+
+```{r generate-stories}
+# Select one random value from a vector.
+pick <- function(x) sample(x, 1)
+
+# Build one research story from the supplied vectors.
+make_research_story <- function() {
+  lead <- pick(researchers)
+  topic <- pick(topics)
+  site <- pick(field_sites)
+  method <- pick(methods)
+  surprise <- pick(surprises)
+
+  target_measurement <- pick(measurements)
+  final_measurement <- pick(measurements)
+
+  first_count <- pick(counts)
+  hours <- pick(counts)
+  additional_count <- pick(counts)
+  total_count <- first_count + additional_count
+
+  first_check <- pick(quality_checks[!quality_checks])
+  second_check <- pick(quality_checks[quality_checks])
+
+  starting_stage <- levels(project_stage)[2]
+  ending_stage <- levels(project_stage)[3]
+
+  paste(
+    "During the", starting_stage, "stage,", lead,
+    "led an interdisciplinary team studying", topic, "at", paste0(site, "."),
+    "They planned to collect", first_count, "observations using", method,
+    "and compare the results with a target measurement of", paste0(target_measurement, "."),
+    "After", hours, "hours,", surprise, "interrupted the project, and the first quality check",
+    ifelse(first_check, "passed.", "failed."),
+    lead, "returned to", paste0(site, ","), "used", method,
+    "again, and collected", additional_count, "more observations.",
+    "This time the measurement was", paste0(final_measurement, ","),
+    "and the second quality check", ifelse(second_check, "passed.", "failed."),
+    "The project moved into", paste0(ending_stage, ","),
+    "and the team named the dataset",
+    paste0('"', topic, " after ", surprise, ": ", total_count, ' observations."')
+  )
+}
+
+# The seed makes the same completed notebook produce the same stories when rerun.
+set.seed(4)
+
+story1 <- make_research_story()
+story2 <- make_research_story()
+
+cat("STORY 1\n", story1, "\n\n")
+cat("STORY 2\n", story2, "\n")
+```
+
+One run prints both stories. They’ll usually differ from each other. The line `set.seed(4)` makes the choices reproducible, so you’ll see the same pair when you rerun the file with the same values.
+
+## Transparency Reflection
+
+🪞 **Reflect** In 2–3 sentences, explain one thing you checked, fixed, or learned.
+
+> Replace this text with your reflection.
+
+### Outside-Help Disclosure
+
+If you used an outside resource, name it and explain what it helped you understand. For AI use, include the tool, what you asked, how you used its response, and whether it helped or hindered your learning. If you did not use outside help, write `No outside help used.`
+
+> Replace this text with your disclosure.
+
+## Final Check
+
+1. Check that your name appears in the author line.
+2. Check your five 🗣 **Comments**, your Transparency Reflection, and your Outside-Help Disclosure.
+3. Save your completed `.Rmd` file without knitting it.
+4. Clear your RStudio Environment, then run every chunk from top to bottom.
+5. Confirm that R recreates all ten objects, that the checks match the goals, and that **Story 1** and **Story 2** both print.
+6. Save the `.Rmd` file again.
+
+## Troubleshooting Reference
+
+- **`object not found`** Return to the chunk that creates that object. Correct and run that chunk before running its check.
+- **`unexpected symbol` or `unexpected string`** Inspect your commas, quotation marks, parentheses, and comparison operators.
+- **Unexpected class or length** Return to the object's 🎯 directions and compare your code with the required class and number of values.
+- **Factor-check message** Recheck the spelling and quotation marks in `project_stage_raw`, then verify the order of the levels in your `factor()` code.
+- After making a correction, rerun the object-creation chunk and its ✅ check before continuing.
+- If you’re still stuck after about five minutes, save the exact error message and ask your instructor for help. Leave the code that already works in place.
