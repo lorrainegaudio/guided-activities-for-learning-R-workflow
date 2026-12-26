@@ -59,7 +59,7 @@ Use names, positions, comparisons, and logical masks to select vector values. Do
 ::: {.section-card .section-nav-card}
 ### [🤪 Vector MadLib](../../activities/vector-madlib/index.html){.section-nav-link .no-external} {.no-anchor}
 
-How did a goose get into your research project? Choose values for your vectors, check how R stored them, and see how the same vectors become two stories.
+Write your vector code in the downloadable R Markdown file (`.Rmd`). Check how R stored your values, then run the supplied code to generate two versions of *The Research Project That Got Weird*.
 :::
 
 ::::

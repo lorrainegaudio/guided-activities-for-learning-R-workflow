@@ -25,9 +25,7 @@ You’ll practice using `<-` and `c()` to create numeric, integer, logical, and 
 
 Use fictional researcher names and nonsensitive research topics. Simple choices work well. If you’re spending more than a few minutes choosing story details, try one of the examples and see how it fits.
 
-### AI and Outside Help
-
-You may use AI or another resource to understand a concept or troubleshoot a specific error. Do not ask AI to complete the activity, write all the vector code, or write your comments. If you use AI, record the tool, what you asked, how you used its response, and whether it helped or hindered your learning in the Transparency Reflection at the end.
+[💡 **AI tip.**]{#ai-and-outside-help} You may use AI or another resource to understand a concept or troubleshoot an error. You could ask, “Can you show me an example of how R stores an integer differently from a numeric value?” Do not ask AI to complete the activity, write all your vector code, or write your comments. If you use AI, document your use in the Outside-Help Disclosure at the end.
 
 ## Part 1 · Create the Foundational Vectors
 
@@ -53,7 +51,7 @@ class(measurements)
 length(measurements)
 ```
 
-🗣 **Comment** In one sentence, explain how the output shows that `measurements` has the class and length required for the story.
+🗣 **Comment** In one sentence, explain how the output of `class()` and `length()` confirms that you created a numeric vector with three values.
 
 > Replace this text with your comment.
 
@@ -106,6 +104,8 @@ if (sum(quality_checks) != 2) {
 > Replace this text with your comment.
 
 ## Part 2 · Create the Character Vectors
+
+Your choices don’t have to make sense together. That’s part of the fun!
 
 Character values need quotation marks. Each vector in this section must contain two values. Run each assignment as you go, then check all five vectors at the end of Part 2.
 
@@ -191,7 +191,7 @@ class(surprises)
 length(surprises)
 ```
 
-🗣 **Comment** Explain why character values need quotation marks in R. Then describe one choice you made so a phrase would fit the story.
+🗣 **Comment** Explain why character values need quotation marks in R. Then describe one choice you made when writing your character values.
 
 > Replace this text with your comment.
 
@@ -281,7 +281,8 @@ Once your checks match the goals, run the supplied `generate-stories` chunk once
 You are not expected to understand or explain every line of this supplied code yet. Focus on how the code uses the objects you created.
 
 ```{r generate-stories}
-# Select one random value from a vector.
+# pick() uses sample(x, 1) to select a value at random from the vector x.
+# The 1 tells R how many values to select.
 pick <- function(x) sample(x, 1)
 
 # Build one research story from the supplied vectors.
@@ -334,6 +335,8 @@ cat("STORY 2\n", story2, "\n")
 ```
 
 One run prints both stories. They’ll usually differ from each other. The line `set.seed(4)` makes the choices reproducible, so you’ll see the same pair when you rerun the file with the same values.
+
+Want to try another version? Run `make_research_story()` in the Console as many times as you like. See how weird your research project can get!
 
 ## Transparency Reflection
 
