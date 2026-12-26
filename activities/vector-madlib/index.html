@@ -393,10 +393,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
-  <li><a href="#setting-up-your-notes" id="toc-setting-up-your-notes" class="nav-link" data-scroll-target="#setting-up-your-notes">Setting Up Your Notes</a>
-  <ul class="collapse">
-  <li><a href="#ai-and-outside-help" id="toc-ai-and-outside-help" class="nav-link" data-scroll-target="#ai-and-outside-help">AI and Outside Help</a></li>
-  </ul></li>
+  <li><a href="#setting-up-your-notes" id="toc-setting-up-your-notes" class="nav-link" data-scroll-target="#setting-up-your-notes">Setting Up Your Notes</a></li>
   <li><a href="#part-1-create-the-foundational-vectors" id="toc-part-1-create-the-foundational-vectors" class="nav-link" data-scroll-target="#part-1-create-the-foundational-vectors">Part 1 · Create the Foundational Vectors</a>
   <ul class="collapse">
   <li><a href="#numeric-vector-measurements" id="toc-numeric-vector-measurements" class="nav-link" data-scroll-target="#numeric-vector-measurements">Numeric Vector · Measurements</a></li>
@@ -455,10 +452,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <nav aria-label="On this page">
 <ul>
 <li><a href="#overview">Overview</a></li>
-<li><a href="#setting-up-your-notes">Setting Up Your Notes</a>
-<ul>
-<li><a href="#ai-and-outside-help">AI and Outside Help</a></li>
-</ul></li>
+<li><a href="#setting-up-your-notes">Setting Up Your Notes</a></li>
 <li><a href="#part-1-create-the-foundational-vectors">Part 1 · Create the Foundational Vectors</a>
 <ul>
 <li><a href="#numeric-vector-measurements">Numeric Vector · Measurements</a></li>
@@ -519,10 +513,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Save your work in the <code>.Rmd</code> file. You don’t need to knit or render it.</li>
 </ol>
 <p>Use fictional researcher names and nonsensitive research topics. Simple choices work well. If you’re spending more than a few minutes choosing story details, try one of the examples and see how it fits.</p>
-<section id="ai-and-outside-help" class="level3">
-<h3 class="anchored" data-anchor-id="ai-and-outside-help">AI and Outside Help</h3>
-<p>You may use AI or another resource to understand a concept or troubleshoot a specific error. Do not ask AI to complete the activity, write all the vector code, or write your comments. If you use AI, record the tool, what you asked, how you used its response, and whether it helped or hindered your learning in the Transparency Reflection at the end.</p>
-</section>
+<p><span id="ai-and-outside-help">💡 <strong>AI tip.</strong></span> You may use AI or another resource to understand a concept or troubleshoot an error. You could ask, “Can you show me an example of how R stores an integer differently from a numeric value?” Do not ask AI to complete the activity, write all your vector code, or write your comments. If you use AI, document your use in the Outside-Help Disclosure at the end.</p>
 </section>
 <section id="part-1-create-the-foundational-vectors" class="level2">
 <h2 class="anchored" data-anchor-id="part-1-create-the-foundational-vectors">Part 1 · Create the Foundational Vectors</h2>
@@ -536,7 +527,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>measurements</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(measurements)</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(measurements)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>🗣 <strong>Comment</strong> In one sentence, explain how the output shows that <code>measurements</code> has the class and length required for the story.</p>
+<p>🗣 <strong>Comment</strong> In one sentence, explain how the output of <code>class()</code> and <code>length()</code> confirms that you created a numeric vector with three values.</p>
 </section>
 <section id="integer-vector-counts" class="level3">
 <h3 class="anchored" data-anchor-id="integer-vector-counts">Integer Vector · Counts</h3>
@@ -565,6 +556,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="part-2-create-the-character-vectors" class="level2">
 <h2 class="anchored" data-anchor-id="part-2-create-the-character-vectors">Part 2 · Create the Character Vectors</h2>
+<p>Your choices don’t have to make sense together. That’s part of the fun!</p>
 <p>Character values need quotation marks. Each vector in this section must contain two values. Run each assignment as you go, then check all five vectors at the end of Part 2.</p>
 <section id="researchers" class="level3">
 <h3 class="anchored" data-anchor-id="researchers">Researchers</h3>
@@ -617,7 +609,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>surprises</span>
 <span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(surprises)</span>
 <span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(surprises)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>🗣 <strong>Comment</strong> Explain why character values need quotation marks in R. Then describe one choice you made so a phrase would fit the story.</p>
+<p>🗣 <strong>Comment</strong> Explain why character values need quotation marks in R. Then describe one choice you made when writing your character values.</p>
 </section>
 </section>
 <section id="part-3-create-and-convert-the-project-stage-vector" class="level2">
@@ -692,60 +684,62 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Select one random value from a vector.</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>pick <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">sample</span>(x, <span class="dv">1</span>)</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Build one research story from the supplied vectors.</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>make_research_story <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  lead <span class="ot">&lt;-</span> <span class="fu">pick</span>(researchers)</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  topic <span class="ot">&lt;-</span> <span class="fu">pick</span>(topics)</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  site <span class="ot">&lt;-</span> <span class="fu">pick</span>(field_sites)</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  method <span class="ot">&lt;-</span> <span class="fu">pick</span>(methods)</span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  surprise <span class="ot">&lt;-</span> <span class="fu">pick</span>(surprises)</span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  target_measurement <span class="ot">&lt;-</span> <span class="fu">pick</span>(measurements)</span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  final_measurement <span class="ot">&lt;-</span> <span class="fu">pick</span>(measurements)</span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>  first_count <span class="ot">&lt;-</span> <span class="fu">pick</span>(counts)</span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>  hours <span class="ot">&lt;-</span> <span class="fu">pick</span>(counts)</span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>  additional_count <span class="ot">&lt;-</span> <span class="fu">pick</span>(counts)</span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>  total_count <span class="ot">&lt;-</span> first_count <span class="sc">+</span> additional_count</span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>  first_check <span class="ot">&lt;-</span> <span class="fu">pick</span>(quality_checks[<span class="sc">!</span>quality_checks])</span>
-<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>  second_check <span class="ot">&lt;-</span> <span class="fu">pick</span>(quality_checks[quality_checks])</span>
-<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>  starting_stage <span class="ot">&lt;-</span> <span class="fu">levels</span>(project_stage)[<span class="dv">2</span>]</span>
-<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>  ending_stage <span class="ot">&lt;-</span> <span class="fu">levels</span>(project_stage)[<span class="dv">3</span>]</span>
-<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">paste</span>(</span>
-<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>    <span class="st">"During the"</span>, starting_stage, <span class="st">"stage,"</span>, lead,</span>
-<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>    <span class="st">"led an interdisciplinary team studying"</span>, topic, <span class="st">"at"</span>, <span class="fu">paste0</span>(site, <span class="st">"."</span>),</span>
-<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>    <span class="st">"They planned to collect"</span>, first_count, <span class="st">"observations using"</span>, method,</span>
-<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>    <span class="st">"and compare the results with a target measurement of"</span>, <span class="fu">paste0</span>(target_measurement, <span class="st">"."</span>),</span>
-<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>    <span class="st">"After"</span>, hours, <span class="st">"hours,"</span>, surprise, <span class="st">"interrupted the project, and the first quality check"</span>,</span>
-<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ifelse</span>(first_check, <span class="st">"passed."</span>, <span class="st">"failed."</span>),</span>
-<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>    lead, <span class="st">"returned to"</span>, <span class="fu">paste0</span>(site, <span class="st">","</span>), <span class="st">"used"</span>, method,</span>
-<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>    <span class="st">"again, and collected"</span>, additional_count, <span class="st">"more observations."</span>,</span>
-<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>    <span class="st">"This time the measurement was"</span>, <span class="fu">paste0</span>(final_measurement, <span class="st">","</span>),</span>
-<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>    <span class="st">"and the second quality check"</span>, <span class="fu">ifelse</span>(second_check, <span class="st">"passed."</span>, <span class="st">"failed."</span>),</span>
-<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>    <span class="st">"The project moved into"</span>, <span class="fu">paste0</span>(ending_stage, <span class="st">","</span>),</span>
-<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>    <span class="st">"and the team named the dataset"</span>,</span>
-<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a>    <span class="fu">paste0</span>(<span class="st">'"'</span>, topic, <span class="st">" after "</span>, surprise, <span class="st">": "</span>, total_count, <span class="st">' observations."'</span>)</span>
-<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a><span class="co"># The seed makes the same completed notebook produce the same stories when rerun.</span></span>
-<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">4</span>)</span>
-<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>story1 <span class="ot">&lt;-</span> <span class="fu">make_research_story</span>()</span>
-<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a>story2 <span class="ot">&lt;-</span> <span class="fu">make_research_story</span>()</span>
-<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"STORY 1</span><span class="sc">\n</span><span class="st">"</span>, story1, <span class="st">"</span><span class="sc">\n\n</span><span class="st">"</span>)</span>
-<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"STORY 2</span><span class="sc">\n</span><span class="st">"</span>, story2, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># pick() uses sample(x, 1) to select a value at random from the vector x.</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># The 1 tells R how many values to select.</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>pick <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">sample</span>(x, <span class="dv">1</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Build one research story from the supplied vectors.</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>make_research_story <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  lead <span class="ot">&lt;-</span> <span class="fu">pick</span>(researchers)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  topic <span class="ot">&lt;-</span> <span class="fu">pick</span>(topics)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  site <span class="ot">&lt;-</span> <span class="fu">pick</span>(field_sites)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  method <span class="ot">&lt;-</span> <span class="fu">pick</span>(methods)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  surprise <span class="ot">&lt;-</span> <span class="fu">pick</span>(surprises)</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  target_measurement <span class="ot">&lt;-</span> <span class="fu">pick</span>(measurements)</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>  final_measurement <span class="ot">&lt;-</span> <span class="fu">pick</span>(measurements)</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>  first_count <span class="ot">&lt;-</span> <span class="fu">pick</span>(counts)</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>  hours <span class="ot">&lt;-</span> <span class="fu">pick</span>(counts)</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>  additional_count <span class="ot">&lt;-</span> <span class="fu">pick</span>(counts)</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>  total_count <span class="ot">&lt;-</span> first_count <span class="sc">+</span> additional_count</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>  first_check <span class="ot">&lt;-</span> <span class="fu">pick</span>(quality_checks[<span class="sc">!</span>quality_checks])</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>  second_check <span class="ot">&lt;-</span> <span class="fu">pick</span>(quality_checks[quality_checks])</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>  starting_stage <span class="ot">&lt;-</span> <span class="fu">levels</span>(project_stage)[<span class="dv">2</span>]</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>  ending_stage <span class="ot">&lt;-</span> <span class="fu">levels</span>(project_stage)[<span class="dv">3</span>]</span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">paste</span>(</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>    <span class="st">"During the"</span>, starting_stage, <span class="st">"stage,"</span>, lead,</span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>    <span class="st">"led an interdisciplinary team studying"</span>, topic, <span class="st">"at"</span>, <span class="fu">paste0</span>(site, <span class="st">"."</span>),</span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>    <span class="st">"They planned to collect"</span>, first_count, <span class="st">"observations using"</span>, method,</span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>    <span class="st">"and compare the results with a target measurement of"</span>, <span class="fu">paste0</span>(target_measurement, <span class="st">"."</span>),</span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>    <span class="st">"After"</span>, hours, <span class="st">"hours,"</span>, surprise, <span class="st">"interrupted the project, and the first quality check"</span>,</span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ifelse</span>(first_check, <span class="st">"passed."</span>, <span class="st">"failed."</span>),</span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>    lead, <span class="st">"returned to"</span>, <span class="fu">paste0</span>(site, <span class="st">","</span>), <span class="st">"used"</span>, method,</span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>    <span class="st">"again, and collected"</span>, additional_count, <span class="st">"more observations."</span>,</span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>    <span class="st">"This time the measurement was"</span>, <span class="fu">paste0</span>(final_measurement, <span class="st">","</span>),</span>
+<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>    <span class="st">"and the second quality check"</span>, <span class="fu">ifelse</span>(second_check, <span class="st">"passed."</span>, <span class="st">"failed."</span>),</span>
+<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>    <span class="st">"The project moved into"</span>, <span class="fu">paste0</span>(ending_stage, <span class="st">","</span>),</span>
+<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a>    <span class="st">"and the team named the dataset"</span>,</span>
+<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>    <span class="fu">paste0</span>(<span class="st">'"'</span>, topic, <span class="st">" after "</span>, surprise, <span class="st">": "</span>, total_count, <span class="st">' observations."'</span>)</span>
+<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a><span class="co"># The seed makes the same completed notebook produce the same stories when rerun.</span></span>
+<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">4</span>)</span>
+<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a>story1 <span class="ot">&lt;-</span> <span class="fu">make_research_story</span>()</span>
+<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a>story2 <span class="ot">&lt;-</span> <span class="fu">make_research_story</span>()</span>
+<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"STORY 1</span><span class="sc">\n</span><span class="st">"</span>, story1, <span class="st">"</span><span class="sc">\n\n</span><span class="st">"</span>)</span>
+<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"STORY 2</span><span class="sc">\n</span><span class="st">"</span>, story2, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
 <p>One run prints both stories. They’ll usually differ from each other. The line <code>set.seed(4)</code> makes the choices reproducible, so you’ll see the same pair when you rerun the file with the same values.</p>
+<p>Want to try another version? Run <code>make_research_story()</code> in the Console as many times as you like. See how weird your research project can get!</p>
 </section>
 <section id="transparency-reflection" class="level2">
 <h2 class="anchored" data-anchor-id="transparency-reflection">Transparency Reflection</h2>
