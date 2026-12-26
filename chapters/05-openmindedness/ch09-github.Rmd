@@ -11,6 +11,8 @@ In this guided activity, you will connect GitHub, Git, and RStudio so they can w
 
 In this chapter, you are not expected to learn how to write Git commands from memory. Git can be confusing at first, so the chapter keeps things simple with low-tech workarounds when useful. RStudio provides a beginner-friendly way to use Git, but its built-in Git tools are limited, so learning Git commands is necessary to take full advantage of Git.
 
+Watch for the 🧭 autonomy marker as you decide whether you need to install Git and which files to share on GitHub.
+
 By the end of this activity, you will 
 
 - 🐙 have a working GitHub repository that proves your setup works.
@@ -62,7 +64,7 @@ When you **push**, you send local commits to the remote repository. When you **p
 
 Only tracked and committed work becomes part of Git history, and only commits that have been pushed appear in the remote repository on GitHub. Untracked, ignored, uncommitted, or unpushed files are not stored there.
 
-> Git tracks the history. GitHub stores that history remotly. RStudio provides the working interface. An RStudio Project keeps the work connected to the correct folder.
+> Git tracks the history. GitHub stores that history remotely. RStudio provides the working interface. An RStudio Project keeps the work connected to the correct folder.
 
 GitHub provides a useful remote copy and version history for tracked files, but it is not a complete backup of your project or computer.
 
@@ -87,7 +89,7 @@ As you are beginning to understand, [Git]{.glossary-term data-term="Git"} is the
 
 Git tools appear after version control is enabled for an RStudio Project.
 
-Before downloading anything, check whether RStudio can already find Git. If RStudio can find Git, you do not need to install it again. RStudio Git integration means RStudio can use Git inside an RStudio Project. When this works, RStudio knows where Git is installed on your computer.
+🧭 Before downloading anything, check whether RStudio can already find Git. If RStudio can find Git, you do not need to install it again. RStudio Git integration means RStudio can use Git inside an RStudio Project. When this works, RStudio knows where Git is installed on your computer.
 
 ### Step 1 {#step-1-git-check}
 
@@ -1619,7 +1621,7 @@ Recall that [stage]{.glossary-term data-term="Staged"} means selecting the file 
 github_practice.Rmd
 ```
 
-💡 **Tip:** Stage only the files you want to record in version control. Before committing, verify that you have not staged private, protected, restricted, or proprietary information.
+🧭 Stage only the files you want to record in version control. Before committing, verify that you have not staged private, protected, restricted, or proprietary information.
 
 ### Step 7 {#step-7-workflow}
 
@@ -1823,7 +1825,7 @@ github_practice.Rmd
 
 🗣 The test file exists on your computer but is unavailable to stage. This confirms that the `data/` rule is working for an untracked file.
 
-🤔 Compare this workflow with keeping a data file beside your notebook. What did your checks show about which files stayed local and which files you chose to share? Which arrangement better fits the goal of this project?
+🧭 Compare this workflow with keeping a data file beside your notebook. What did your checks show about which files stayed local and which files you chose to share? Which arrangement better fits the goal of this project?
 
 💡 **Tip:** If `data/ignore-check.txt` appears in the Git pane, do not stage it. Check that:
 

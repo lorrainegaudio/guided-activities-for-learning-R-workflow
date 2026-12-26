@@ -34,6 +34,7 @@ The compass may mark opportunities to:
 - select an R method according to the kind of result you need,
 - test and evaluate code suggested by another resource,
 - protect original data while experimenting with a possible change,
+- decide which files to share on GitHub and which to keep on your computer,
 - and recognize when another resource or person can help you move forward.
 
 The compass does not mean that you must solve every problem alone. It reminds you to use available support while remaining responsible for understanding and checking your work.
@@ -53,6 +54,13 @@ Organize notebooks and data files, examine working directories, install and load
 ### [Chapter 8: Indexing](ch08-indexing.html){.section-nav-link .no-external} {.no-anchor}
 
 Use positions, names, and logical conditions to select data. Practice choosing between subsetting, extraction, and replacement methods according to the result you need, then check that the code returned what you intended.
+
+:::
+
+::: {.section-card .section-nav-card}
+### [Chapter 9: Git and GitHub](../05-openmindedness/ch09-github.html){.section-nav-link .no-external} {.no-anchor}
+
+Connect Git, GitHub, and RStudio to track changes in an R project. Practice making commits, pushing changes, pulling before you work, and reviewing which files belong in a repository. Examine how version control supports your existing workflow.
 
 :::
 
