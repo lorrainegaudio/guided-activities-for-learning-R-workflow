@@ -356,7 +356,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../activities/data-understanding-notebook/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">📝 Data Understanding Notebook</span></a>
+ <span class="menu-text">📝 Data Understanding Notebook Part 1 · Describing and Comparing Data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../activities/data-understanding-notebook/part-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">📝 Data Understanding Notebook Part 2 · Understanding Variability</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -950,7 +956,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook to import the CSV file</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>dplace_df <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"Values_Transport_dplace.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>🗣 The <code>read_csv()</code> function reads the CSV file and creates <code>dplace_df</code>, a data frame that contains the data from the CSV file.</p>
+<p>🗣 The <code>read_csv()</code> function reads the CSV file and creates <code>dplace_df</code>, a data frame that contains the data from the CSV file. You can now modify <code>dplace_df</code> in R without changing the original CSV file.</p>
 <p>✅ You can click on <code>dplace_df</code> in your Environment to view the imported data.</p>
 <blockquote class="blockquote">
 <p>🧐 <strong>Notice:</strong> When loading, R prints an import summary to confirm what it found. The <code>dplace_df</code> data frame contains 185 rows and 7 columns. <code>Delimiter: ","</code> means R detected a comma-separated file. The column specification shows how <code>readr</code> interpreted each column. In this case, <code>chr (3)</code> means 3 character columns: <code>id</code>, <code>name</code>, and <code>sub_case</code>. <code>dbl (4)</code> means 4 numeric columns: <code>domainelement_pk</code>, <code>pk</code>, <code>valueset_pk</code>, and <code>year</code>.</p>
@@ -1032,6 +1038,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>🗣 <code>save()</code> writes <code>chapter7_practice.RData</code> in the current working directory. When you Knit the notebook used in this chapter, that directory is the folder containing <code>chapter7_practice.Rmd</code>. After knitting, use <code>list.files()</code> or Finder or File Explorer to confirm that the RData file is there.</p>
+<p>Notice that you saved your R objects in a separate file without overwriting the original data files. Researchers preserve their original data so they can repeat an analysis from the same starting point.</p>
 <p>🧭 Saving selected objects gives you control over what the RData file restores later. Here, you are preserving the four objects used in this chapter rather than saving everything in the Environment.</p>
 <hr>
 </section>
