@@ -581,7 +581,7 @@ For the notebook setup used in this chapter, the CSV file is saved in the same f
 dplace_df <- read_csv("Values_Transport_dplace.csv")
 ```
 
-🗣 The `read_csv()` function reads the CSV file and creates `dplace_df`, a data frame that contains the data from the CSV file.
+🗣 The `read_csv()` function reads the CSV file and creates `dplace_df`, a data frame that contains the data from the CSV file. You can now modify `dplace_df` in R without changing the original CSV file.
 
 ✅ You can click on `dplace_df` in your Environment to view the imported data.
 
@@ -687,6 +687,8 @@ save(
 ```
 
 🗣 `save()` writes `chapter7_practice.RData` in the current working directory. When you Knit the notebook used in this chapter, that directory is the folder containing `chapter7_practice.Rmd`. After knitting, use `list.files()` or Finder or File Explorer to confirm that the RData file is there.
+
+Notice that you saved your R objects in a separate file without overwriting the original data files. Researchers preserve their original data so they can repeat an analysis from the same starting point.
 
 🧭 Saving selected objects gives you control over what the RData file restores later. Here, you are preserving the four objects used in this chapter rather than saving everything in the Environment.
 

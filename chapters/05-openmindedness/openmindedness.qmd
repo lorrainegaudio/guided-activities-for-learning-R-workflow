@@ -72,9 +72,15 @@ Use pipes, `select()`, and `filter()` to build readable data workflows. Compare 
 :::: {.section-card-grid .section-nav-grid}
 
 ::: {.section-card .section-nav-card}
-### [📝 Data Understanding Notebook](../../activities/data-understanding-notebook/index.html){.section-nav-link .no-external} {.no-anchor}
+### [📝 Data Understanding Notebook Part 1 · Describing and Comparing Data](../../activities/data-understanding-notebook/index.html){.section-nav-link .no-external} {#data-understanding-notebook .no-anchor}
 
 How do penguin body measurements differ across groups? Build a Quarto report that lets a reader follow your question, check your R code and see how you interpreted the results.
+:::
+
+::: {.section-card .section-nav-card}
+### [📝 Data Understanding Notebook Part 2 · Understanding Variability](../../activities/data-understanding-notebook/part-2.html){.section-nav-link .no-external} {.no-anchor}
+
+How much do penguin measurements vary? Continue your Part 1 report and explain which measure of spread was most useful for your variable.
 :::
 
 ::::

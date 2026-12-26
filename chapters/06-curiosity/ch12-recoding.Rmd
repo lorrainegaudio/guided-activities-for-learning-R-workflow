@@ -512,7 +512,7 @@ measurements %>%
   mutate(height_cm = height_in * 2.54)
 ```
 
-🗣 `mutate(height_cm = height_in * 2.54)` creates a new column called `height_cm`. Each value in `height_cm` is calculated from the matching value in `height_in`. 
+🗣 `mutate(height_cm = height_in * 2.54)` creates a new column called `height_cm`. Each value in `height_cm` is calculated from the matching value in `height_in`. Keeping both columns lets you check each conversion against the original measurement.
 
 #### `case_when()` inside `mutate()` {#case-when-inside-mutate}
 

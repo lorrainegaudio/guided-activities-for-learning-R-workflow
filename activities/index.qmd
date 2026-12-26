@@ -25,9 +25,15 @@ Match R terms from Chapters 1–8 to scenarios. Use the feedback and your topic 
 :::
 
 ::: {.section-card .section-nav-card}
-### [📝 Data Understanding Notebook](data-understanding-notebook/index.html){.section-nav-link .no-external} {.no-anchor}
+### [📝 Data Understanding Notebook Part 1 · Describing and Comparing Data](data-understanding-notebook/index.html){.section-nav-link .no-external} {#data-understanding-notebook .no-anchor}
 
 How do penguin body measurements differ across groups? Build a Quarto report that lets a reader follow your question, check your R code and see how you interpreted the results.
+:::
+
+::: {.section-card .section-nav-card}
+### [📝 Data Understanding Notebook Part 2 · Understanding Variability](data-understanding-notebook/part-2.html){.section-nav-link .no-external} {.no-anchor}
+
+How much do penguin measurements vary? Continue your Part 1 report and explain which measure of spread was most useful for your variable.
 :::
 
 ::::

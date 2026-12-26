@@ -89,6 +89,7 @@ book:
         - activities/vector-madlib/index.Rmd
         - activities/term-in-context/index.qmd
         - activities/data-understanding-notebook/index.Rmd
+        - activities/data-understanding-notebook/part-2.Rmd
         - activities/wildfire/part-a.Rmd
         - activities/wildfire/part-b.Rmd
         - activities/wildfire/part-c.Rmd
