@@ -354,6 +354,14 @@ save.image(file = "workspace.RData")
 
 💡 **Tip:** If you can’t find the file, run `getwd()` to check your working directory. If you used the Save Workspace icon, check which folder you selected in the dialog.
 
+#### Show File Extensions {#show-file-extensions}
+
+If you see `workspace` instead of `workspace.RData`, your computer may be hiding file extensions. Displaying file extensions helps you identify which type of file you’re working with and which file to submit.
+
+- **macOS:** Open Finder and choose **Finder → Settings → Advanced**. Select **Show all filename extensions**. [Apple Support](https://support.apple.com/guide/mac-help/show-or-hide-filename-extensions-on-mac-mchlp2304/mac).
+- **Windows 11:** Open File Explorer and select **View → Show → File name extensions**. [Microsoft Support](https://support.microsoft.com/en-us/windows/experience/fileexplorer/file-explorer-in-windows).
+- **Windows 10:** In File Explorer, open **View → Options**. Under the **View** tab, clear **Hide extensions for known file types** and select **OK**.
+
 ### Clean Environment {#clean-environment}
 
 Before you remove objects, make sure you’ve saved any work you want to keep. Clearing your Environment leaves your saved file in your course folder.
