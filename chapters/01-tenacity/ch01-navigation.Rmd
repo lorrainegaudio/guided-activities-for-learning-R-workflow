@@ -46,7 +46,7 @@ You should see a window with four main [panes]{.glossary-term data-term="Panes"}
 3. [Script Editor (Source)]{.glossary-term data-term="Script Editor Pane"} – where you write and save your R scripts and notebooks 
 4. [Files]{.glossary-term data=term="File Pane"} and [Help]{.glossary-term data=term="Help"} – where you browse files and access plots, packages, and help pages
 
-![Figure 2. The RStudio interface with four panes: Console, Environment, Script Editor, and Files/Help.](images/ch01-navigation/r_studio.png)
+![Figure 2. The RStudio interface with four panes: Console, Environment, Script Editor, and Files/Help. ([Screenshot by L. Gaudio](ch02-scripts.html#rstudio-screenshots))](images/ch01-navigation/r_studio.png){fig-alt="Figure 2. The RStudio interface with four panes: Console, Environment, Script Editor, and Files/Help."}
 
 💡 **Tip:** If your layout looks different, that’s okay—RStudio lets you move panes. Look at the **tab labels** in each pane (for example, *Console*, *Environment*, *Files*, *Help*) to identify them. You can always reset the layout later using **[Tools]{.glossary-term data-term="Tools"} → [Global Options]{.glossary-term data-term="Global Options"} → [Pane Layout]{.glossary-term data-term="Pane Layout"}**.
 
@@ -198,11 +198,11 @@ number five <- 5  # space not allowed without backticks
 ```
 🗣 R will return error messages for the invalid names (unless you use backticks).
 
-💡 **AI tip.** If your course guidelines allow AI, try explaining a naming rule. “I think `Box` and `box` can hold different values in R. How could I test my explanation?” Try your own example in the Console. Did the response help you predict what R did?
+💡 **AI tip.** Try explaining a naming rule to AI. “I think `Box` and `box` can hold different values in R. How could I test my explanation?” Try your own example in the Console. Did the response help you predict what R did?
 
 ### R Syntax Basics {#r-syntax-basics}
 
-The syntax of R can be difficult for students to learn, and they often report spending many hours debugging simple problems. Understanding how R reads your code can help you avoid common pitfalls. I encourage students to reach out to peers, consult with instructors, explore online resources, use AI tools, and refer to R’s help files, since these errors are often simple but difficult to notice on your own. 
+The syntax of R can be difficult for students to learn, and they often report spending many hours debugging simple problems. Understanding how R reads your code can help you avoid common pitfalls. I encourage students to reach out to peers, consult with instructors, explore online resources, [ask AI for a hint](ch02-scripts.html#what-to-ask-ai), and refer to R’s help files, since these errors are often simple but difficult to notice on your own.
 
 The smallest meaningful units R reads when it parses your code is called a [token]{.glossary-term data-term="Tokens"}. R breaks each line into tokens, then checks whether that sequence forms valid syntax.
 
