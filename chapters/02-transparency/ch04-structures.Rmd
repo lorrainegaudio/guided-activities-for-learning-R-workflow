@@ -122,7 +122,7 @@ I cleared the default text because the default text is just an example and I wan
 
 ## Applying Transparency {#transparency}
 
-The Transparency module introduction explains why methods, decisions, checks, and resource use should remain visible. Chapter 3 introduced the R Notebook practices that support this record.
+The Transparency module introduction explains why methods, decisions, checks, and resource use should remain visible. Chapter 3 showed you how to [write a memo in an R Notebook](ch03-vectors.html#memoing-in-r-notebooks).
 
 ✍️ In this chapter, apply those practices to indexing and filtering. Add a short memo when you need to explain:
 
@@ -130,7 +130,7 @@ The Transparency module introduction explains why methods, decisions, checks, an
 - whether you selected by position, name, or logical condition,
 - how you checked that the intended values were returned,
 - what an unexpected `NA` or omitted value showed,
-- and what resource helped if you used outside assistance.
+- and, if you sought help, which resource you tried and whether it helped.
 
 You do not need every memo prompt for every line of code. Document choices and results that would be difficult to reconstruct later.
 
@@ -399,9 +399,11 @@ As you work, add short comments or memo notes explaining what your code is doing
 
 These are there to help you practice the habit of writing memos as you work. Keep responses short: 1–3 thoughtful sentences is enough. For this Practice Space, answer the 🗣 **Add Comments** prompt for each coding task. Then answer 🪞 **Reflect** prompts where your thinking, prediction, confusion, or troubleshooting changed.
 
-If you encounter an error, practice tenacity by choosing an informed next step. Practice ✍️ transparency by recording what happened, what you tried, what you checked, and what remains unclear. If a resource helped you troubleshoot, identify it and explain what it contributed.
+If you encounter an error, practice tenacity by choosing an informed next step. Practice ✍️ transparency by recording what happened, what you tried, what you checked, and what remains unclear. If you used a resource to troubleshoot, name it and explain how it helped or why it didn’t.
 
-If you use generative AI, follow the policies or guidance that apply to your work. Document the tool, what you asked, what the response contributed, and how you checked it. If you quote AI output, mark it clearly as quoted material and explain in your own words why you included it.
+💡 **AI tip.** You could ask, “I printed my vector. All the numbers are there, but one name is missing. Can you give me one hint about what to check?”
+
+If you use AI, name the tool in your memo and summarize what you asked. Explain how you checked the response and what, if anything, it contributed to your work. If you quote AI output, mark it clearly as quoted material and explain in your own words why you included it.
 
 Before you finish, clear your Environment and run the notebook from top to bottom. Then knit to HTML to check that the notebook works in order.
 
