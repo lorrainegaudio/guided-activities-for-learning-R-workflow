@@ -3,7 +3,7 @@ title: "Untitled"
 output: html_notebook
 ---
 
-Follow the **Chapter 3 Guided Activity** as you work in this notebook.
+Follow the **[Chapter 3 Guided Activity](https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/chapters/02-transparency/ch03-vectors.html#the-yaml-header)** as you work in this notebook.
 
 ## R Notebooks
 
@@ -63,7 +63,7 @@ Follow the **Chapter 3 Guided Activity** as you work in this notebook.
 
 🪞 **Reflect** *How did the number of sums compare with what you expected?*
 
-👀 **Cite** *If you used a resource, name it and explain how it helped.*
+👀 **Cite** *If you used a resource, name it and explain whether it helped and why.*
 
 ### Recycling Vectors
 

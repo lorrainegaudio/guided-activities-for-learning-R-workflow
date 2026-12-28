@@ -636,8 +636,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>In RStudio, the insert chunk button usually looks like a green button with a C or an icon depending on version.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="images/ch03-vector/Code_chunk.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="R Notebook Toolbar with Insert Chunk Button Highlighted"><img src="images/ch03-vector/Code_chunk.png" class="img-fluid figure-img" alt="R Notebook Toolbar with Insert Chunk Button Highlighted"></a></p>
-<figcaption>R Notebook Toolbar with Insert Chunk Button Highlighted</figcaption>
+<p><a href="images/ch03-vector/Code_chunk.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="R Notebook Toolbar with Insert Chunk Button Highlighted (Screenshot by L. Gaudio)"><img src="images/ch03-vector/Code_chunk.png" class="img-fluid figure-img" alt="R Notebook Toolbar with Insert Chunk Button Highlighted"></a></p>
+<figcaption>R Notebook Toolbar with Insert Chunk Button Highlighted (<a href="#rstudio-screenshots">Screenshot by L. Gaudio</a>)</figcaption>
 </figure>
 </div>
 <p>Method B. <strong>Keyboard Shortcut</strong></p>
@@ -739,9 +739,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>🗣 <strong>Comment:</strong> The three outputs each contain one result for every position in <code>x</code>. R added <code>x</code> and <code>y</code> element by element, multiplied each value in <code>x</code> by 2, and divided each value in <code>x</code> by the matching value in <code>y</code>.</p></li>
 <li><p>🪞 <strong>Reflect:</strong> I initially expected <code>x + y</code> to produce one total. Seeing three values helped me understand that vector arithmetic works position by position.</p></li>
 </ul>
-<p>If a resource helped you understand or troubleshoot the example, add a 👀 <strong>Cite</strong> memo that identifies the resource and explains what it contributed.</p>
+<p>If you used a resource, add a 👀 <strong>Cite</strong> memo. Name the resource and explain whether it helped and why.</p>
 <hr>
 <p>💬 What does this look like in practice?</p>
+<p>I wrote the code and memos in the next four screenshots from a student’s point of view.</p>
 <p>✍️ <strong>Transparency Memo Example</strong></p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -1015,7 +1016,7 @@ Levels: A B C</code></pre>
 <p><strong>R Notebook</strong>: An <code>.Rmd</code> document that combines Markdown writing with R code chunks. You can run code interactively and view results below chunks or in another relevant pane, depending on your RStudio settings. Rendering creates a finished document that combines narrative, code, and computed output.</p>
 <p><strong>Recycling</strong>: R’s rule for handling vector operations when vectors have different lengths. R repeats the shorter vector as needed and then performs the operation element by element. If the longer length is not an exact multiple of the shorter length, R issues a warning. If it is an exact multiple, recycling occurs silently, so you should still verify that recycling was intentional.</p>
 <p><strong>Research Journal</strong>: A running record of your analysis and learning process. This includes the questions you asked, code you tried, outputs you received, resources you consulted, and decisions you made. In practice, you can maintain this record in an R Script or R Notebook using notes, comments, checks, and citations.</p>
-<p><strong>Transparency</strong>: The practice of disclosing the methods, materials, assumptions, values, and interests that shaped the work. In an R Notebook, transparency means keeping relevant code, output, decisions, checks, and resource use visible so the process can be examined.</p>
+<p><strong>Transparency</strong>: The practice of disclosing the methods, materials, assumptions, values, and interests that shaped the work (<a href="#references">Resnik &amp; Elliott, 2023</a>). In an R Notebook, transparency means keeping relevant code, output, decisions, checks, and resource use visible so the process can be examined.</p>
 <p><strong>Vector</strong>: A fundamental R data structure. Atomic vectors store elements of one underlying type, while lists can contain elements of different types and lengths. In this chapter, vector refers primarily to atomic vectors created with functions such as <code>c()</code>.</p>
 <p><strong>Vector Arithmetic</strong>: Performing mathematical operations directly on vectors. In R, operations such as <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, and <code>^</code> are applied element by element, so <code>c(1, 2, 3) + c(10, 20, 30)</code> returns <code>c(11, 22, 33)</code>.</p>
 <p><strong>Vectorization</strong>: Writing an operation so it works directly with a vector instead of processing one element at a time in an explicit loop. In element-wise operations, R pairs corresponding elements and returns a vector of results. Other vectorized functions may summarize or otherwise transform the complete vector.</p>
@@ -1231,8 +1232,8 @@ What if I see Preview instead of Knit?
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
-<p>Resnik, D. B., &amp; Elliott, K. C. (2023). Science, values, and the new demarcation problem. Journal for General Philosophy of Science, 54(2), 259–286.</p>
-<p>Thomas, P. A. (2023). Wikipedia and large language models: Perfect pairing or perfect storm? Library Hi Tech News, 40(10), 6–8.</p>
+<p>Resnik, D. B., &amp; Elliott, K. C. (2023). <a href="https://doi.org/10.1007/s10838-022-09633-2">Science, values, and the new demarcation problem</a>. <em>Journal for General Philosophy of Science, 54</em>(2), 259–286.</p>
+<p><span id="rstudio-screenshots"><strong>RStudio screenshots.</strong> Lorraine Gaudio captured the RStudio screenshots in this chapter.</span></p>
 
 
 </section>

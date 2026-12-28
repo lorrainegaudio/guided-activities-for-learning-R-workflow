@@ -490,8 +490,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ol>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="images/ch01-navigation/r_studio.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure 2. The RStudio interface with four panes: Console, Environment, Script Editor, and Files/Help."><img src="images/ch01-navigation/r_studio.png" class="img-fluid figure-img" alt="Figure 2. The RStudio interface with four panes: Console, Environment, Script Editor, and Files/Help."></a></p>
-<figcaption>Figure 2. The RStudio interface with four panes: Console, Environment, Script Editor, and Files/Help.</figcaption>
+<p><a href="images/ch01-navigation/r_studio.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure 2. The RStudio interface with four panes: Console, Environment, Script Editor, and Files/Help. (Screenshot by L. Gaudio)"><img src="images/ch01-navigation/r_studio.png" class="img-fluid figure-img" alt="Figure 2. The RStudio interface with four panes: Console, Environment, Script Editor, and Files/Help."></a></p>
+<figcaption>Figure 2. The RStudio interface with four panes: Console, Environment, Script Editor, and Files/Help. (<a href="ch02-scripts.html#rstudio-screenshots">Screenshot by L. Gaudio</a>)</figcaption>
 </figure>
 </div>
 <p>💡 <strong>Tip:</strong> If your layout looks different, that’s okay—RStudio lets you move panes. Look at the <strong>tab labels</strong> in each pane (for example, <em>Console</em>, <em>Environment</em>, <em>Files</em>, <em>Help</em>) to identify them. You can always reset the layout later using <strong><span class="glossary-term" data-term="Tools">Tools</span> → <span class="glossary-term" data-term="Global Options">Global Options</span> → <span class="glossary-term" data-term="Pane Layout">Pane Layout</span></strong>.</p>
@@ -627,11 +627,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>number five <span class="ot">&lt;-</span> <span class="dv">5</span>  <span class="co"># space not allowed without backticks</span></span></code></pre></div>
 </div>
 <p>🗣 R will return error messages for the invalid names (unless you use backticks).</p>
-<p>💡 <strong>AI tip.</strong> If your course guidelines allow AI, try explaining a naming rule. “I think <code>Box</code> and <code>box</code> can hold different values in R. How could I test my explanation?” Try your own example in the Console. Did the response help you predict what R did?</p>
+<p>💡 <strong>AI tip.</strong> Try explaining a naming rule to AI. “I think <code>Box</code> and <code>box</code> can hold different values in R. How could I test my explanation?” Try your own example in the Console. Did the response help you predict what R did?</p>
 </section>
 <section id="r-syntax-basics" class="level3">
 <h3 class="anchored" data-anchor-id="r-syntax-basics">R Syntax Basics</h3>
-<p>The syntax of R can be difficult for students to learn, and they often report spending many hours debugging simple problems. Understanding how R reads your code can help you avoid common pitfalls. I encourage students to reach out to peers, consult with instructors, explore online resources, use AI tools, and refer to R’s help files, since these errors are often simple but difficult to notice on your own.</p>
+<p>The syntax of R can be difficult for students to learn, and they often report spending many hours debugging simple problems. Understanding how R reads your code can help you avoid common pitfalls. I encourage students to reach out to peers, consult with instructors, explore online resources, <a href="ch02-scripts.html#what-to-ask-ai">ask AI for a hint</a>, and refer to R’s help files, since these errors are often simple but difficult to notice on your own.</p>
 <p>The smallest meaningful units R reads when it parses your code is called a <span class="glossary-term" data-term="Tokens">token</span>. R breaks each line into tokens, then checks whether that sequence forms valid syntax.</p>
 <p>White space between tokens is generally flexible and ignored by the interpreter for most operations, which offers a high degree of formatting freedom for readability. The whitespace inside a multi-character token can change meaning, because it splits the token.</p>
 <p>🛠 <strong>Break Things!</strong> Test out this by adding extra spaces or removing spaces around the assignment operator <code>&lt;-</code> when creating a new object named <code>total</code> that stores the value <code>5 - 2</code>.</p>
