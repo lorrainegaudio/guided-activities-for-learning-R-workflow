@@ -3,9 +3,11 @@ title: "Chapter 3 Practice"
 output: html_notebook
 ---
 
-For Tasks 1–7, insert your own R chunks where you see ⚡. Type the code and checks from the book. In Task 3, type your prediction above the chunk before you run it.
+For Tasks 1–7, insert your own R chunks where you see ⚡. Type the code and checks from the [Chapter 3 Practice Space](https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/chapters/02-transparency/ch03-vectors.html#practice-space). In Task 3, type your prediction above the chunk before you run it.
 
 Keep the labels below each chunk. Replace the **Comment**, **Reflect** and Task 7 **Check** prompts with your own words.
+
+👀 **Cite:** If you used outside help, name the resource near that work and explain what it contributed. For AI, include what you asked or explained, whether it helped and why.
 
 ## Task 1 | Build numeric vectors
 

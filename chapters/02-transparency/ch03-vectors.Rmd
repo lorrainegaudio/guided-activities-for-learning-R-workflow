@@ -185,7 +185,7 @@ Click the **Insert Chunk** button in the toolbar and choose R from the drop-down
 
 In RStudio, the insert chunk button usually looks like a green button with a C or an icon depending on version.
 
-![R Notebook Toolbar with Insert Chunk Button Highlighted](images/ch03-vector/Code_chunk.png)
+![R Notebook Toolbar with Insert Chunk Button Highlighted ([Screenshot by L. Gaudio](#rstudio-screenshots))](images/ch03-vector/Code_chunk.png){fig-alt="R Notebook Toolbar with Insert Chunk Button Highlighted"}
 
 Method B. **Keyboard Shortcut**
 
@@ -324,11 +324,13 @@ Here’s an example.
 
 - 🪞 **Reflect:** I initially expected `x + y` to produce one total. Seeing three values helped me understand that vector arithmetic works position by position.
 
-If a resource helped you understand or troubleshoot the example, add a 👀 **Cite** memo that identifies the resource and explains what it contributed.
+If you used a resource, add a 👀 **Cite** memo. Name the resource and explain whether it helped and why.
 
 ___
 
 💬 What does this look like in practice?
+
+I wrote the code and memos in the next four screenshots from a student’s point of view.
 
 ✍️ **Transparency Memo Example**
 
@@ -673,7 +675,7 @@ You then used `mode()`, `typeof()`, and `class()` to investigate how R stores an
 
 **Research Journal**: A running record of your analysis and learning process. This includes the questions you asked, code you tried, outputs you received, resources you consulted, and decisions you made. In practice, you can maintain this record in an R Script or R Notebook using notes, comments, checks, and citations.
 
-**Transparency**: The practice of disclosing the methods, materials, assumptions, values, and interests that shaped the work. In an R Notebook, transparency means keeping relevant code, output, decisions, checks, and resource use visible so the process can be examined.
+**Transparency**: The practice of disclosing the methods, materials, assumptions, values, and interests that shaped the work ([Resnik & Elliott, 2023](#references)). In an R Notebook, transparency means keeping relevant code, output, decisions, checks, and resource use visible so the process can be examined.
 
 **Vector**: A fundamental R data structure. Atomic vectors store elements of one underlying type, while lists can contain elements of different types and lengths. In this chapter, vector refers primarily to atomic vectors created with functions such as `c()`.
 
@@ -939,6 +941,6 @@ Open `chapter3_practice.html` in your course folder.
 
 ## References {#references}
 
-Resnik, D. B., & Elliott, K. C. (2023). Science, values, and the new demarcation problem. Journal for General Philosophy of Science, 54(2), 259–286.
+Resnik, D. B., & Elliott, K. C. (2023). [Science, values, and the new demarcation problem](https://doi.org/10.1007/s10838-022-09633-2). *Journal for General Philosophy of Science, 54*(2), 259–286.
 
-Thomas, P. A. (2023). Wikipedia and large language models: Perfect pairing or perfect storm? Library Hi Tech News, 40(10), 6–8.
+[**RStudio screenshots.** Lorraine Gaudio captured the RStudio screenshots in this chapter.]{#rstudio-screenshots}
