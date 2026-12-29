@@ -128,18 +128,6 @@ If you prefer a video walkthrough, you can watch a short tutorial:
 
 [R for Ecologists (Lesson 1) Installing R and RStudio](https://youtu.be/YKvkXKeGoa8?si=YAMM-MpMqtQX-6ep){target="_blank" rel="noopener noreferrer"}
 
-## How I Used AI to Write This Book {#how-i-used-ai-to-write-this-book}
-
-I ask you to tell me how you use AI in your work. It’s only fair that I do the same.
-
-Before this was a book, it was a collection of activities I wrote for my students. When I took over the course, I kept the R topics and rethought how I wanted to teach them.
-
-Over about a year and a half, I went back and forth with several versions of ChatGPT as I wrote and revised each chapter. Sometimes I asked for help developing an idea. Other times ChatGPT suggested something I hadn’t thought of and I ran with it.
-
-I used Gemini briefly when I was getting started and Boise State AI occasionally. GitHub Copilot regularly suggested text as I typed in RStudio.
-
-I read through the drafts and made edits by hand. I’ve lost count of how many times I’ve rewritten the scripts. Feedback from my students shaped those revisions, too.
-
 ## Chapter Terms {#chapter-terms}
 
 **Integrated Development Environment (IDE)**: A software application that combines the core tools you need to write and run code in one place. RStudio is an IDE because it brings script editing, the R console, environment/object viewing, help/documentation, and file navigation into a single interface.
