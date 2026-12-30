@@ -25,7 +25,7 @@ Keep these goals in mind as you move through each section.
 
 ## Setting Up Your Notes {#setup}
 
-Continue using Quarto to keep your code, output, checks, and memos in one document. The setup below follows Chapter 14. If you choose another file type introduced earlier in this book, include the same code, checks, and memos.
+Continue using Quarto to keep your code, output, checks, and memos in one document. If you choose another file type introduced earlier in this book, include the same code, checks, and memos.
 
 1. Open RStudio. Open the project or navigate to the folder where you keep your work for this book.
 
@@ -68,15 +68,15 @@ No extra packages are needed. This chapter uses functions included with R.
 
 🧶 **Test render.** Save your Quarto document and click **Render**. Check that it opens as HTML with your title and headings.
 
-## Distribution of Sums {#distribution}
+## Distribution Shapes {#distribution}
 
-🎯 Reading about the shape, or distribution, of data is *optional*, but may help you answer questions in this chapter.
+Reading about distribution shapes is optional. You can [skip to the Warm-Up](#warmup).
 
 Below are examples of different histogram shapes that you may encounter in real data. A **[histogram]{.glossary-term data-term="Histogram"}** groups numerical values into intervals (bins); in these examples, bar heights show [counts]{.glossary-term data-term="Count"}. Its shape can provide insights into the underlying **[distribution]{.glossary-term data-term="Distribution"}** of the data, such as whether it is uniform, symmetric, skewed, or bimodal.
 
 1. **[Uniform]{.glossary-term data-term="Uniform Distribution"}**: Equal-width intervals have equal probabilities, so the bars of a sample histogram should be approximately the same height.
 
-```{r echo=FALSE, fig.width=6.5, fig.height=4, out.width='100%'}
+```{r echo=FALSE, fig.width=6.5, fig.height=4, out.width='100%', fig.alt="Uniform sample. The bars are roughly level across the range. The mean and median are close together."}
 # Generate uniform data
 uniform_data <- runif(1000, min = 0, max = 100)
 
@@ -106,7 +106,7 @@ legend("topright",
 
 2. **[Normal]{.glossary-term data-term="Normal Distribution"}**: The underlying distribution is bell-shaped and symmetric. A histogram of a large random sample is usually approximately symmetric, with similar mean and median. $Median \approx Mean$.
 
-```{r echo=FALSE, fig.width=6.5, fig.height=4, out.width='100%'}
+```{r echo=FALSE, fig.width=6.5, fig.height=4, out.width='100%', fig.alt="Bell-shaped sample centered near 50. The mean and median are near the center."}
 # Generate symmetric (normal) data
 symmetric_data <- rnorm(1000, mean = 50, sd = 10)
 
@@ -169,7 +169,7 @@ legend("topright",
 
 4. **Skewed Left**: The left _tail_ is longer than the right tail, indicating that there are a few low values that pull the mean to the left. *Negative skewness*. $Median > Mean$.
 
-```{r echo=FALSE, fig.width=6.5, fig.height=4, out.width='100%'}
+```{r echo=FALSE, fig.width=6.5, fig.height=4, out.width='100%', fig.alt="Most values are near the upper end. A long tail extends to the left, pulling the mean below the median."}
 # Generate left-skewed data
 left_skewed_data <- 100 - rexp(1000, rate = 0.1)
 
@@ -200,7 +200,7 @@ legend("topleft",
 
 5. Bimodal (Split Distribution): The distribution has two distinct peaks or modes. This suggests that the data might come from two different groups or processes. The mean and median may fall between the peaks, providing misleading summary statistics. Bimodal distributions often indicate hidden subpopulations.
 
-```{r echo=FALSE, fig.width=6.5, fig.height=4, out.width='100%'}
+```{r echo=FALSE, fig.width=6.5, fig.height=4, out.width='100%', fig.alt="Two clusters peak near 30 and 70. The mean and median lie between the clusters."}
 # Generate bimodal data
 bimodal_data <- c(rnorm(500, mean = 30, sd = 5), rnorm(500, mean = 70, sd = 5))
 
@@ -255,9 +255,9 @@ Set Notation: $S$ = {Head, Tail}
 
 1. 🎯 Create the data through a simulation
 
-✔️ In [Chapter 5's discussion of required and default arguments](../03-courage/ch05-help.html#required-arguments), you learned to read a function's inputs and recognize preset values. `sample()` has the default `replace = FALSE`, but our call supplies `replace = TRUE`. This is the same kind of choice you made when changing `trim = 0` to `trim = 0.2` in `mean()`.
+✔️ In [Chapter 5's discussion of required and default arguments](../03-courage/ch05-help.html#required-arguments), you learned to read a function's inputs and recognize preset values. [`sample()`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/sample.html) has the default `replace = FALSE`, but our call supplies `replace = TRUE`. This is the same kind of choice you made when changing `trim = 0` to `trim = 0.2` in `mean()`.
 
-```{r , eval=FALSE}
+```{r}
 # ⚡ Test
 # sample(x, size, replace = FALSE, prob = NULL)
 coins <- sample(x = 0:1, size = 1000, replace = TRUE)
@@ -288,9 +288,9 @@ sum(coins)
 
 🗣 Comment (your turn): How many tails are in our data set? Why does `sum(coins)` count the tails?
 
-🚀 Explore and Play: Can you make a new data set where heads = 1? Try `1 - coins` and sum. Why would this work?
+🚀 Explore and Play (optional): Can you make a new data set where heads = 1? Try `1 - coins` and sum. Why would this work?
 
-🛠 Break Things! What happens if `replace = FALSE` keeping `size = 1000`? Memo: paste the error message and 1 sentence on why it occurs.
+🛠 Break Things! In the Console, try `replace = FALSE` with `size = 1000`. Paste the error message in your notes and explain in one sentence why it occurred.
 
 ### 🎲 Dice Rolls {#dice-rolls}
 
@@ -309,7 +309,7 @@ To investigate our hypothesis, we'll visualize the results with a histogram usin
 
 ## 📊 Histograms {#histograms}
 
-🎯 Use `hist()` to create a histogram of the dice rolls, showing the frequency of each face value.
+🎯 Use [`hist()`](https://stat.ethz.ch/R-manual/R-devel/library/graphics/html/hist.html) to create a histogram of the dice rolls, showing the frequency of each face value.
 
 ```{r , eval=FALSE}
 ?hist
@@ -328,7 +328,7 @@ To investigate our hypothesis, we'll visualize the results with a histogram usin
 - `xlab` and `ylab` label the x- and y-axes
 
 
-```{r}
+```{r, fig.alt="Five bars for six die faces. The first bar combines rolls of 1 and 2 and is about twice as tall as the others."}
 # ✅  Verify 
 hist(dice,                  # The data to plot
      breaks = 6,
@@ -345,7 +345,7 @@ When we use `breaks = 6`, R treats 6 as a suggested number of bins. Here it crea
 
 🎯 Fix the breaks to align with die face values. 
 
-```{r}
+```{r, fig.alt="Six bars of roughly equal height. Each bin is centered on a single die face from 1 to 6."}
 # ⚡ Test
 hist(dice,
      breaks = seq(0.5, 6.5, by = 1),  # centers bars on 1:6
@@ -356,7 +356,9 @@ hist(dice,
 
 🗣 The bars look more even now.
 
-```{r}
+You can skip typing the code for this graph. Notice that each die face has its own bar, just as it did when we corrected the breaks in our histogram.
+
+```{r, fig.alt="A separate bar for each face of the die shows similar counts for all six faces."}
 # Alternative display for discrete data 
 barplot(table(dice), 
         main = "Counts by Die Face (table method)", 
@@ -374,7 +376,7 @@ barplot(table(dice),
 
 ✔️ In [Chapter 3's vector arithmetic example](../02-transparency/ch03-vectors.html#vector-arithmetic), `x + y` added matching positions in two vectors. Each `sample()` call below returns a vector of 10,000 rolls. The same `+` adds their matching positions, producing 10,000 two-dice totals rather than one grand total.
 
-```{r , eval=FALSE}
+```{r, fig.show='hide'}
 # ⚡ Test
 sum_two <- sample(1:6, 10000, TRUE) + sample(1:6, 10000, TRUE)
 
@@ -390,7 +392,7 @@ hist(sum_two,
 
 ___
 
-🚀 Explore and Play: We used the color "salmon" to create the figure. Test out other `col` options. Which are your favorite?
+🚀 Explore and Play (optional): We used the color "salmon" to create the figure. Test out other `col` options. Which are your favorite?
 
 ```{r , eval=FALSE}
 colors()  # Lists all color names in R
@@ -400,7 +402,7 @@ ___
 
 ## ☯️ Symmetric Data {#symmetric-data}
 
-The function `rnorm()` generates a vector of random numbers sampled from a [normal (bell-shaped) distribution]{.glossary-term data-term="Normal Distribution"}.
+The function [`rnorm()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html) generates a vector of random numbers sampled from a [normal (bell-shaped) distribution]{.glossary-term data-term="Normal Distribution"}.
 
 ```{r , eval=FALSE}
 ?rnorm  # Check the help file for rnorm()
@@ -423,7 +425,7 @@ heights <- rnorm(n = 1000, mean = 64, sd = 2.5)
 
 
 
-```{r}
+```{r, fig.alt="Simulated heights form a roughly bell-shaped distribution centered near 64 inches."}
 # ✅  Verify
 hist(heights,
      col    = "yellowgreen",
@@ -449,7 +451,7 @@ In summary, the function `rnorm()` generates random numbers from a normal distri
 
 ## 🔁 Repeating Simulation {#repeating-simulation}
 
-The function `replicate()` repeats an expression multiple times and collects the results. It can repeat simulations to estimate probabilities or study variability. It can also repeat expressions that do not generate random values.
+The function [`replicate()`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/lapply.html) repeats an expression multiple times and collects the results. It can repeat simulations to estimate probabilities or study variability. It can also repeat expressions that do not generate random values.
 
 **[Monte Carlo simulations]{.glossary-term data-term="Monte Carlo Simulation"}** use repeated random sampling to estimate probabilities or study uncertainty. They are a common use for `replicate()`.
 
@@ -491,7 +493,7 @@ summary(tails_100)
 
 🗣 The minimum and maximum show the range of tail counts across these simulations. The counts vary between repetitions, and their mean should be close to 2,500, the expected number of tails in 5,000 fair coin flips.
 
-```{r}
+```{r, fig.alt="Across 100 simulations of 5,000 coin flips, the number of tails clusters around 2,500."}
 # ✅  Verify
 hist(tails_100,
      col    = "gold",
@@ -520,7 +522,7 @@ We'll first simulate a survey of 50 students. Then we simulate many 50-student s
 
 🎯 Generate 50 random numbers, compare each to zero, and count how many are below zero. 
 
-```{r , eval=FALSE}
+```{r, results='hide'}
 set.seed(1234)  # For reproducibility
 # Generate 50 random numbers to represent hypothetical student attitudes
 # with a normal distribution (mean = 2, sd = 3)
@@ -584,15 +586,9 @@ mean(values_below_zero >= 15)  # How often do we see ≥15 opponents out of 50?
 
 Because 15 out of 50 is 30%, the returned [proportion]{.glossary-term data-term="Proportion"} estimates how often simulated surveys reach the halt threshold under our assumed model. It does not establish the actual level of opposition at a university.
 
-```{r}
-# One-line estimate using a new set of simulated surveys:
-risk_halt <- mean(replicate(200, sum(rnorm(50, 2, 3) < 0)) >= 15)
-risk_halt
-```
+You can skip typing the code for this graph. Pay attention to the bars at and to the right of the dashed red line. These represent surveys where at least 15 students opposed the proposal.
 
-This one-line version generates 200 new samples rather than reusing `values_below_zero`, so the two estimates need not match exactly.
-
-```{r, fig.width=6.5, fig.height=4, out.width='100%'}
+```{r, fig.width=6.5, fig.height=4, out.width='100%', fig.alt="Opponent counts in 200 simulated surveys. The dashed line marks the halt threshold of 15. The solid line marks the mean count, to its left."}
 # Integer-aligned histogram with threshold and mean lines
 threshold <- 15
 max_count <- max(values_below_zero)
@@ -641,7 +637,7 @@ The `prob` parameter specifies the probability weights for each element in the s
 rolls <- sample(1:6, 1000, prob = c(.12,.13,.07,.23,.22,.23), replace = TRUE)
 ```
 
-🗣 This simulates rolling one biased or "loaded" die `1000` times. The `prob` vector supplies one weight for each of the six possible face values in `1:6`. The weights do not have to sum to 1; R rescales them to sum to 1 when needed.
+🗣 This simulates rolling one biased or "loaded" die `1000` times. The `prob` vector supplies one weight for each of the six possible face values in `1:6`. The weights must be nonnegative, and at least one must be positive. R rescales them to sum to 1 when needed.
 
 ```{r}
 # ✅  Verify that relative frequencies should be near the weights
@@ -651,7 +647,15 @@ round(prop.table(table(rolls)), 3)
 🗣 The relative frequencies should be close to the probabilities specified in this simulation, though they will vary from run to run. This checks how the simulated results compare with the model; it does not test a physical die.
 
 ___
-🛠 Break Things! What happens if the length of `prob` does not match the length of `x`? Paste the error message and 1 sentence on why it occurs. What happens if the `prob` values do not sum to 1? Can you have negative probabilities? You could try `sample(1:6, 10, replace = TRUE, prob = c(.5, .5))` and try `sample(1:6, 10, replace = TRUE, prob = c(1, 2, 3, 4, 5, 6))` and `sample(1:6, 1000, prob = c(.22,-.13,.07,.23,.22,.23), replace = TRUE)`. Explain what happens and what the rules are for the `prob` argument in `sample()`.
+
+🛠 Break Things! What happens if the length of `prob` does not match the length of `x`? Try this in the Console.
+
+```{r, eval=FALSE}
+sample(1:6, 10, replace = TRUE, prob = c(.5, .5))
+```
+
+Paste the error message in your notes and explain in one sentence why it occurred.
+
 ___
 
 ### Fair vs. Unfair Dice {#fair-vs-unfair-dice}
@@ -683,7 +687,9 @@ ploaded <- prop.table(table(friend_sum))
 pfair <- prop.table(table(fair_sum))
 
 ```
-```{r}
+You can skip typing the code for this graph. Look at the shape formed by the red bars for the loaded dice and compare it with the shape formed by the blue bars for the fair dice.
+
+```{r, fig.alt="Pairs of bars compare sums from 2 through 12 for loaded and fair dice. Each bar shows the proportion of 1,000 rolls with that sum. Loaded dice appear first in each pair."}
 # ✅  Investigate
 # Side-by-side bar plot
 face_props <- rbind(Bias = ploaded, Fair = pfair)
@@ -747,34 +753,17 @@ In this chapter, you used R to study probability through simulation. You learned
 
 In this Practice Space, you will simulate fair dice and newborn lengths, inspect the results, and repeat a simulation to explore week-to-week variation. Task 0 sets the seed for reproducibility, Tasks 1–3 ask you to write and check code, and Task 4 asks you to reflect on your work.
 
-Replace each ____ placeholder (and any TODO comments) with working code or a short written answer. Store requested objects with the exact names given in each task. Run your code and inspect the output using the supplied checks and any other checks appropriate to the result.
+**Type all code yourself.** Fill in the blanks, use the object names given and run the checks.
 
-Save your source document and the `chapter15_practice.RData` workspace using the [saving instructions below](#save-and-upload). If this Practice Space is assigned for submission, follow your instructor's directions for which files to submit.
+Save your source document and the `chapter15_practice.RData` workspace using the [saving instructions below](#save-and-upload).
 
 ### Setup {#practice-setup}
 
 1. Create a new document in the folder where you keep your work for this book. If you are using Quarto, save it as `chapter15_practice.qmd`. If you choose another familiar file type, use the matching extension.
 
-🧶 **Test render.** For Quarto, save your document and click **Render**. Inspect the HTML as you work to check formatting, code, output, and memos. If you use R Markdown, knit and inspect the HTML instead.
+2. For Quarto, use the title “Chapter 15 Practice”, your name, the date and the [HTML settings](#yaml-header) from your notes. In Quarto or R Markdown, keep the YAML header, remove any starter content below it and use level-two headings for Tasks 0–4. Keep the steps within Tasks 2 and 3 in order.
 
-2. For Quarto, set up your existing YAML header with the title `"Chapter 15 Practice"`, your name, the date, and the [HTML settings](#yaml-header) used in your notes.
-
-In Quarto or R Markdown, keep your YAML header and remove any starter content below it. Use level-two headings for Tasks 0–4 and keep the steps within Tasks 2 and 3 in order.
-
-3. 📦 No extra packages are required
-
-This chapter uses base R functions for probability and simulation, so your code should run cleanly in a fresh R session without loading extra packages.
-
-4. Make your simulation work reproducible.
-
-- Because this chapter uses random simulation, use `set.seed()` when you want your simulated results to be reproducible.
-- Run your document from top to bottom to confirm that your output, objects, and explanations all match.
-
-Use the same memo labels as in earlier chapters:
-
-- 🗣 **Add Comments** asks you to explain what the code or output shows.
-- 🪞 **Reflect** asks you to explain your learning process or understanding.
-- 👀 **Cite** asks you to name a person or outside resource that helped and explain how it contributed.
+3. 🧶 **Test render.** Save and render your Quarto document. If you use R Markdown, knit it. Check that your code, output and memos appear in the HTML as you work.
 
 In Quarto or R Markdown, write your memos outside R code chunks. In an R script, use `#` comments.
 
@@ -786,9 +775,9 @@ For this Practice Space:
 - **Task 3:** Write your prediction before running Step 1 code. Complete the single-week and repeated simulations, then answer the Comments in Steps 2 and 3.
 - **Task 4:** Write one short paragraph answering the reflection prompt. No code or checks are required for this task.
 
-Use the supplied 🎯 goals to organize your work. Answer the prompts where they appear; you do not need an additional generic memo after every expression.
+Answer the prompts where they appear. You don’t need an additional memo after every expression. If you encounter an error, briefly record what happened, what you tried and what you would check next or ask for help with.
 
-If you encounter an error, briefly record what happened, what you tried, and what you would check next or ask for help with. Add an 👀 Cite memo when a person or outside resource helps you. **Type all code yourself.**
+👀 **Cite** any help you use. Name the person, resource or AI tool. Explain what you asked, how the response helped or didn’t and how you checked it.
 
 ___
 
@@ -796,7 +785,7 @@ ___
 
 **Make your simulation work reproducible.**
 
-🎯 Set a seed for reproducibility. Using the same seed and running the same random operations in the same order reproduces the results with the same R setup.
+🎯 [Set a seed](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Random.html) for reproducibility. Using the same seed and running the same random operations in the same order reproduces the results with the same R setup.
 
 ```{r}
 # ✅  Set seed for reproducibility
@@ -807,7 +796,9 @@ set.seed(2025)
 
 ### Task 1 {#task-1}
 
-💭 Scenario. 🧙‍♂️🗡️📜 Your friend shows up to your DnD game with a big 3D printed 20-sided die and claims it is fair. For practice, you will simulate what 300 rolls of a fair 20-sided die can look like, then inspect the variation in its counts. This gives you a fair-die model for comparison, but it does not test the physical die. [How to Make Fair DnD Dice from ANY Shape](https://www.youtube.com/watch?v=-gp7AbYD9NI)
+💭 Scenario. 🧙‍♂️🗡️📜 Your friend shows up to your DnD game with a big 3D printed 20-sided die and claims it is fair. For practice, you will simulate what 300 rolls of a fair 20-sided die can look like, then inspect the variation in its counts. This gives you a fair-die model for comparison, but it does not test the physical die.
+
+Optional video from SciShow · [How to Make Fair DnD Dice from ANY Shape](https://www.youtube.com/watch?v=-gp7AbYD9NI)
 
 🎯 Simulate 300 rolls of a fair 20-sided die using the values `1:20` and store the result in **`big_die`**.
 
@@ -873,7 +864,7 @@ mean(boring_weekend == ___)
 abs(mean(boring_weekend == ___) - 0.05)
 ```
 
-🗣 **Add Comments:** Does the pattern in this simulation look consistent with the fair-die model? Explain using both the full frequency table from Step 2 and the natural-20 rate here.
+🗣 **Add Comments:** Does the proportion of natural 20s support your observation in Step 2? Explain.
 
 💡 **Tip:** A fair die should have counts that are roughly even overall and a natural-20 rate close to 0.05, but not perfectly exact.
 
@@ -923,7 +914,7 @@ sum(________________)
 
 ⚠️  **Week-to-week risk**
 
-🎯 Repeat Steps 1 and 2 for 1000 simulated weeks, with 100 newborns per week. Store a vector named `weeks_too_long` that records, for each simulated week, **how many babies were longer than 23 inches**. Hint: use `replicate()`.
+🎯 Repeat Steps 1 and 2 for 1000 simulated weeks, with 100 newborns per week. Store a vector named `weeks_too_long` that records, for each simulated week, **how many babies were longer than 23 inches**. Hint: use [`replicate()`](#many-samples-simulation).
 
 ```{r, eval=FALSE}
 weeks_too_long <- replicate(___, sum(rnorm(___, mean = ___, sd = ___) > ___))
@@ -938,6 +929,8 @@ max(weeks_too_long)
 ```
 
 🗣 **Add Comments:** In these 1000 simulated weeks, how often do you see at least one baby longer than 23 inches? Based on this model, what does that suggest about keeping some larger blankets available?
+
+💡 **AI tip.** You could ask, “I know each number in `x` is a count for one week. I got almost the same answer for `mean(x)` and `mean(x > 0)`. I don’t understand what changes when I add `> 0`. Can you make up an example and walk me through it one question at a time? Wait for me to answer before explaining.”
 
 ### Task 4 {#task-4}
 
@@ -954,25 +947,25 @@ Before you finish, confirm that your document includes:
 - one Task 4 reflection, and
 - citations for any outside help you used.
 
-Save your source document and the `chapter15_practice.RData` workspace. If this Practice Space is assigned for submission, follow your instructor's directions for the required files.
-
 📖 **Review:** A workspace file (`.RData`) saves the objects currently in your Environment. It does not replace your source document, which contains the code and memos.
 
-🎯 Recreate your work from the saved code before saving the final files.
+**Step 1. Save your source document and start clean.**
 
-**Step 1: Sweep your Environment (start clean).**  
 Click the 🧹 **broom icon** in the Environment pane to clear objects.
 
-**Step 2: Run everything top-to-bottom.**  
-Use **Run → Run All** to execute every chunk in order, beginning with your seed-setting code. Confirm that the requested objects are recreated without relying on previously saved objects.
+**Step 2. Run everything from top to bottom.**
 
-**Step 3: Save, render, and inspect.**
+Use **Run → Run All** for your Quarto or R Markdown document. If you use a script, run it from the beginning. Start with the seed and check that your code recreates your objects.
 
-Save your source document. For Quarto, render it and open the newly rendered `chapter15_practice.html` from your folder. Check that the table-of-contents links work, section numbers and styling appear, and your code, results, checks, and memos are visible. If you use R Markdown, knit and inspect the HTML instead.
+**Step 3. Render or knit and inspect your report.**
 
-**Step 4: Save your workspace.**
+For Quarto, render and open the new `chapter15_practice.html`. Check the table of contents, section numbers and formatting. If you use R Markdown, knit and open the HTML. Check that your code, results, checks and memos appear in order. If you make a correction, save, rerun your code and inspect the updated report.
 
-Run this command in the RStudio Console after running your Practice Space code:
+**Step 4. Save your workspace.**
+
+Check that you see all six objects in your Environment. Look for `big_die`, `big_die_counts`, `boring_weekend`, `d20_counts`, `blanketed_babies` and `weeks_too_long`.
+
+Run this command in the RStudio Console.
 
 ```{r , eval=FALSE}
 save.image("chapter15_practice.RData")
@@ -980,6 +973,6 @@ save.image("chapter15_practice.RData")
 
 Or use the "Save Workspace" button in the Environment pane.
 
-💾 **Always save your source document before closing.**
+**Always save your source document before closing.**
 
 If this Practice Space is assigned for submission, follow your instructor's directions for which files to submit, including your source document, rendered HTML, or workspace file as requested. If HTML is requested, submit the file you just inspected.

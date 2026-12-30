@@ -6,11 +6,11 @@ toc: false
 
 Throughout this book, you have practiced reading and writing base R and `dplyr` code. You have created objects, supplied arguments to functions, worked with vectors and small data sets in simple analysis. The limited breadth of the material covered so far in this book has allowed you to develop a deeper foundation of understanding. This foundation will support you as you learn new functions and packages.
 
-How much of unfamiliar code do you already understand? Baehr (2022) describes intellectual thoroughness as seeking deeper understanding, making connections between ideas, and explaining what you know. A thorough understanding lets you do more than reproduce a familiar example. You can explain how its parts work together and generalize that understanding to a different situation.
+How much of unfamiliar code do you already understand? [Baehr (2022)](#references) describes intellectual thoroughness as seeking deeper understanding, making connections between ideas, and explaining what you know. A thorough understanding lets you do more than reproduce a familiar example. You can explain how its parts work together and generalize that understanding to a different situation.
 
 In this module, you will connect familiar R ideas with new code, explain those connections, and recognize when a new tool introduces a different convention. Probability functions, graphing, and text searches provide new settings in which to broaden your understanding of R.
 
-Thoroughness does not require memorizing functions. King’s (2021) discussion of carefulness distinguishes appropriate attention from scrupulous obsession. Concentrate on the connections needed to understand the code you are using, and consult help when a core topic is unfamiliar.
+Thoroughness does not require memorizing functions. [King’s (2021)](#references) discussion of carefulness distinguishes appropriate attention from scrupulous obsession. Concentrate on the connections needed to understand the code you are using, and consult help when a core topic is unfamiliar.
 
 ## Thoroughness while learning R
 
@@ -96,6 +96,6 @@ These connections can help you approach a new function or package with something
 
 ## References
 
-Baehr, J. (2022). *Deep in thought: A practical guide to teaching for intellectual virtues*. Harvard Education Press.
+Baehr, J. (2022). [*Deep in thought: A practical guide to teaching for intellectual virtues*](https://hep.gse.harvard.edu/9781682536704/deep-in-thought/). Harvard Education Press.
 
-King, N. L. (2021). *The excellent mind: Intellectual virtues for everyday life*. Oxford University Press.
+King, N. L. (2021). [*The excellent mind: Intellectual virtues for everyday life*](https://academic.oup.com/book/39634). Oxford University Press.

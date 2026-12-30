@@ -127,18 +127,18 @@ The three core steps of **ggplot2** are: (1) supply a data frame, (2) map aesthe
 
 ## The Blank Canvas {#blank-canvas}
 
-We'll start building a plot step-by-step. First, we create a blank canvas with `ggplot()`. The data set we'll use is `divorce_margarine` from the `dslabs` package.
+We'll start building a plot step-by-step. First, we create a blank canvas with `ggplot()`. The data set we'll use is [`divorce_margarine`](https://cran.r-project.org/web/packages/dslabs/dslabs.pdf#page=5) from the `dslabs` package. The data come from Tyler Vigen’s *Spurious Correlations*.
 
 ```{r , eval=FALSE}
 data("divorce_margarine")  # Load the divorce_margarine data
 View(divorce_margarine)    # View the data frame
 ```
 
-🎯 Goal. Start every plot by piping a data frame into `ggplot()`.
+🎯 Goal. Start the plot by piping a data frame into `ggplot()`.
 
 `df %>% ggplot()`
 
-```{r}
+```{r, fig.alt="Empty plotting area with no axes or points. The data have been supplied to ggplot()."}
 # ⚡Code Example: Blank canvas
 divorce_margarine %>%
   ggplot()
@@ -146,7 +146,7 @@ divorce_margarine %>%
 
 
 ```{r , eval=FALSE}
-# Without piping:
+# The same blank plot without the pipe
 ggplot(data = divorce_margarine)
 ```
 
@@ -171,7 +171,7 @@ The `mapping` argument accepts the mappings created by the `aes()` function. Map
 🎯 The GOAL: Map divorce rate to the x-axis and margarine consumption to the y-axis using `aes()`.  
 
 
-```{r}
+```{r, fig.alt="Axes for the Maine divorce rate and per capita margarine consumption appear, with no points yet."}
 # ⚡Code Example: Mapping aesthetics
 divorce_margarine %>%
   ggplot(aes(x = divorce_rate_maine, y = margarine_consumption_per_capita))
@@ -205,7 +205,7 @@ Geometric objects (**[geoms]{.glossary-term data-term="geom"}**) are the actual 
 
 1. 🎯 The GOAL: Add points to the plot using `geom_point()`.
 
-```{r}
+```{r, fig.alt="Points rise from lower left to upper right. Higher Maine divorce rates coincide with higher per capita margarine consumption."}
 # ⚡Code Example: Scatterplot
 divorce_margarine %>%
   ggplot(aes(divorce_rate_maine, margarine_consumption_per_capita)) +
@@ -218,7 +218,7 @@ divorce_margarine %>%
 
 
 
-```{r}
+```{r, fig.alt="The same upward pattern, with point color mapped to year. A color key beside the plot identifies the years."}
 divorce_margarine %>%
   ggplot(aes(x = divorce_rate_maine,   # Global aes mapping: x-axis
              y = margarine_consumption_per_capita)) + # Global aes mapping: y-axis
@@ -227,6 +227,8 @@ divorce_margarine %>%
 ```
 
 🤔 "Wait," you might be thinking, "`aes()` is already defined in `ggplot()`, why are we using it again in `geom_point()`?" The mappings defined by `aes()` inside `ggplot()` are global mappings for the plot and are inherited by its layers by default. When we use `aes()` inside a specific geom like `geom_point()`, we're defining mappings that are specific to that layer. This allows for more granular control over how different layers of the plot behave.
+
+🛠 Break Things! Add `show.legend = FALSE` to `geom_point()`. Your points are still different colors. Can you tell which year each color represents? Remove `show.legend = FALSE` to bring back the legend.
 
 `geom_point()` understands these aesthetics:
 
@@ -270,7 +272,7 @@ Look at the argument `method`: This controls the smoothing method used. Common o
 
 Since the relationship looks linear, we'll use `method = "lm"` to fit a straight line. We'll also set `se = FALSE` to hide the confidence interval around the line for clarity.
 
-```{r message=FALSE, warning=FALSE}
+```{r message=FALSE, warning=FALSE, fig.alt="A straight line slopes upward through the scatterplot. Point color still represents year."}
 # ⚡Code Example: Scatterplot with trend line
 divorce_margarine %>%
   ggplot(aes(x = divorce_rate_maine, 
@@ -319,7 +321,7 @@ Tallness %>%
 
 2. 🎯 The GOAL: Build a histogram of heights using `geom_histogram()`.
 
-```{r message=FALSE, warning=FALSE}
+```{r message=FALSE, warning=FALSE, fig.alt="Histogram of 2,000 simulated heights. Most heights cluster in the mid to high 60s, with fewer at either end."}
 # ⚡Code Example: Histogram
 Tallness %>%
   ggplot(aes(Height)) +    # only x for histograms
@@ -354,7 +356,7 @@ Use `aes()` to map variables to aesthetics. To set a fixed appearance, supply va
 
 3. 🎯 The GOAL: Customize the histogram by setting `fill`, `color`, and `binwidth`.
 
-```{r}
+```{r, fig.alt="Blue bars group the same heights into half-inch intervals. The distribution has one main peak in the high 60s."}
 # ⚡Code Example: Customized Histogram
 Tallness %>%
   ggplot(aes(Height)) +                # only x for histograms
@@ -366,8 +368,6 @@ Tallness %>%
 🗣 Comment: The histogram shows a unimodal distribution roughly centered in the high 60s.
 
 🚀 Explore and Play: Change `binwidth = 0.25` inside `geom_histogram()`. Are the overall center and spread the same, even though the “smoothness” changes? Reflect on how binwidth trades off smooth vs. noisy appearance and what you’d choose for a report.
-
-🛠 Break Things! Try adding aesthetics that `geom_histogram()` understands.
 
 ### Density Plot {#density-plot}
 
@@ -385,7 +385,7 @@ Now we’ll look at a smooth version of the height distribution using a density 
 
 🎯 The GOAL: Make a smooth density plot of heights in the `Tallness` data and emphasize that the vertical axis is density, not counts. Add a density layer that shows a smooth curve for the distribution of heights. Fill the area under the curve, make it partially transparent so the shape is not too heavy.
 
-```{r}
+```{r, fig.alt="A filled density curve for the simulated heights peaks in the high 60s and tapers toward shorter and taller heights."}
 # ⚡Code Example: Density Plot
 Tallness %>%
   ggplot(aes(x = Height)) +
@@ -413,14 +413,14 @@ To compare a histogram with a density curve, they need the same y-scale. Map `y`
 
 🎯 The GOAL: Put a histogram of `Tallness` heights on the density scale.
 
-```{r}
+```{r, fig.alt="The half-inch bins show density on the vertical axis. Together the bars have an area of one."}
 # ⚡Code Example: Histogram on the density scale
 Tallness %>%
   ggplot(aes(x = Height)) +
   geom_histogram(aes(y = after_stat(density)), binwidth = 0.5)
 ```
 
-🗣 Comment: `density` is computed by the histogram, not a column in `Tallness`. The bars are scaled so their total area is 1; a bar's height is not itself a proportion. This puts the histogram on the same scale as `geom_density()`.
+🗣 Comment: `density` is computed by the histogram, not a column in `Tallness`. The bars are scaled so their total area is 1; a bar's height is not itself a proportion. This puts the histogram on the same scale as `geom_density()`. If I wanted to show the proportion of simulated heights between 65 and 67 inches, I would look at the area of the bars between those values.
 
 ### Overlaid Histograms {#overlaid-histograms}
 
@@ -428,7 +428,7 @@ Let's compare the two height distributions by overlaying histograms and using `f
 
 🎯 The GOAL: Compare height distributions between USA and CAN by overlaying two histograms using `fill = Country`. Let's store the graph as `tall_compared_fig`. Then, we'll print the figure to take a look. 
 
-```{r message=FALSE, warning=FALSE}
+```{r message=FALSE, warning=FALSE, fig.alt="The simulated height distributions overlap. The CAN group has a narrower, taller peak and the USA group spreads farther in both directions."}
 # ⚡Code Example: Overlaid Histograms
 tall_compared_fig <- Tallness %>%
   ggplot(aes(Height, fill = Country)) +
@@ -456,7 +456,7 @@ We can use boxplots to compare height distributions between USA and CAN.
 
 🎯 The GOAL: Build side-by-side boxplots of height by country using `geom_boxplot()`. Map `Country` to the x-axis and `Height` to the y-axis. Use `fill = Country` to color the boxes by country and set `show.legend = FALSE` to hide the legend. We'll store the boxplot as `Tall_Box`.
 
-```{r}
+```{r, fig.alt="Side-by-side boxplots show a slightly higher median and a taller box for the simulated USA group than for CAN. Points beyond the whiskers are shown separately."}
 # ⚡Code Example: Boxplot
 Tall_Box <- Tallness %>%
   ggplot(aes(Country, Height, fill = Country)) +
@@ -480,7 +480,7 @@ Type `?theme_bw` to explore available themes in `ggtheme {ggplot2}`
 🎯 The GOAL: Add axis labels and a light theme to the boxplot of height by country.
 
 
-```{r}
+```{r, fig.alt="The same boxplots now have a light grid and axes labeled North American Country and Height (inches). The simulated USA group has a higher median and a larger interquartile range."}
 # ⚡Code Example: Boxplot with labels and theme
 Tall_Box <- Tallness %>%
   ggplot(aes(Country, Height, fill = Country)) +
@@ -529,35 +529,17 @@ You also improved plot readability by adding axis labels and applying themes. Th
 
 In this Practice Space, you will create scatterplots, boxplots, and density plots, then combine a histogram with a density curve. Task 0 loads the packages, Task 1 reviews the three core `ggplot2` steps, Tasks 2–5 ask you to write and inspect plots, and Task 6 asks you to reflect on plot choice.
 
-Replace each ____ placeholder (and any TODO comments) with working code or a short written answer. Store requested plots with the exact object names given in each task. Run your code and inspect the plots using the supplied checks and any other checks appropriate to the result.
+**Type all code yourself.** Fill in the blanks, use the plot object names given and run the checks.
 
-Save your source document and the `chapter16_practice.RData` workspace using the [saving instructions below](#save-upload). If this Practice Space is assigned for submission, follow your instructor's directions for which files to submit.
+Save your source document and the `chapter16_practice.RData` workspace using the [saving instructions below](#save-upload).
 
 ### Setup {#practice-setup}
 
 1. Create a new document in the folder where you keep your work for this book. If you are using Quarto, save it as `chapter16_practice.qmd`. If you choose another familiar file type, use the matching extension.
 
-🧶 **Test render.** For Quarto, save your document and click **Render**. Inspect the HTML as you work to check formatting, code, plots, and memos. If you use R Markdown, knit and inspect the HTML instead.
+2. For Quarto, use the title “Chapter 16 Practice”, your name, the date and the [HTML settings](#yaml_header) from your notes. In Quarto or R Markdown, keep the YAML header, remove any starter content below it and use level-two headings for Tasks 0–6.
 
-2. For Quarto, set up your existing YAML header with the title `"Chapter 16 Practice"`, your name, the date, and the [HTML settings](#yaml_header) used in your notes.
-
-In Quarto or R Markdown, keep your YAML header and remove any starter content below it. Use level-two headings for Tasks 0–6 and keep them in order.
-
-3. 📦 Load the packages used in this chapter
-
-This Practice Space uses `ggplot2`, `dplyr`, and `dslabs`, so your document should load those packages near the top and run cleanly from start to finish.
-
-4. Make your plotting work reproducible.
-
-- Run your document from top to bottom to confirm that your plots, objects, and explanations all match.
-- Print each plot object after you create it so you can verify what it looks like in your rendered document.
-- Make sure the requested plot objects appear in your Environment with the exact names listed in the tasks.
-
-Use the same memo labels as in earlier chapters:
-
-- 🗣 **Add Comments** asks you to explain what the code or output shows.
-- 🪞 **Reflect** asks you to explain your learning process or understanding.
-- 👀 **Cite** asks you to name a person or outside resource that helped and explain how it contributed.
+3. 🧶 **Test render.** Save and render your Quarto document. If you use R Markdown, knit it. Check that your code, plots and memos appear in the HTML as you work.
 
 In Quarto or R Markdown, write your memos outside R code chunks. In an R script, use `#` comments.
 
@@ -568,9 +550,9 @@ For this Practice Space:
 - **Tasks 2–5:** Complete the code and checks, print each plot, and answer the Comment prompts that follow. In Task 2, also answer the reflection about column names and quoted text.
 - **Task 6:** Write one short paragraph answering the reflection prompt. No code or checks are required for this task.
 
-Use the supplied 🎯 goals to organize your work. Answer the prompts where they appear; you do not need an additional generic memo after every expression.
+Answer the prompts where they appear. You don’t need an additional memo after every expression. If you encounter an error, briefly record what happened, what you tried and what you would check next or ask for help with.
 
-If you encounter an error, briefly record what happened, what you tried, and what you would check next or ask for help with. Add an 👀 Cite memo when a person or outside resource helps you. **Type all code yourself.**
+👀 **Cite** any help you use. Name the person, resource or AI tool. Explain what you asked, how the response helped or didn’t and how you checked it.
 
 ---
 
@@ -604,7 +586,7 @@ List the three core `ggplot2` steps and write a short explanation of each step.
 
 **Scatterplot**
 
-🎯  Create a scatterplot from the built-in `iris` dataset, and save it in an object called `Pretty_Flowers`. Put sepal length on the horizontal axis and petal length on the vertical axis. Color the points by species so that each species has a different color. Make the points moderately large so they are easy to see. Finally, label the x-axis as “Sepal Length (cm)” and the y-axis as “Petal Length (cm)”.
+🎯  Create a scatterplot from the built-in [`iris`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/iris.html) dataset, and save it in an object called `Pretty_Flowers`. Put sepal length on the horizontal axis and petal length on the vertical axis. Color the points by species so that each species has a different color. Make the points moderately large so they are easy to see. Finally, label the x-axis as “Sepal Length (cm)” and the y-axis as “Petal Length (cm)”.
 
 
 ```{r, eval=FALSE}
@@ -630,7 +612,7 @@ Pretty_Flowers
 
 **Boxplot: Group Comparison**
 
-🎯  Create a boxplot from the built-in iris dataset and store it in an object called `Petal_Spread`. Put species on the horizontal axis and petal width on the vertical axis. For each species, draw a separate boxplot showing the spread and typical values of petal width. Fill each box with a different color according to species, but remove the legend so only the colored boxplots and axis labels indicate which species is which.
+🎯  Create a [boxplot](#boxplot) from the built-in iris dataset and store it in an object called `Petal_Spread`. Put species on the horizontal axis and petal width on the vertical axis. For each species, draw a separate boxplot showing the spread and typical values of petal width. Fill each box with a different color according to species, but remove the legend so only the colored boxplots and axis labels indicate which species is which.
 
 ```{r, eval=FALSE}
 # ⚡Code 
@@ -645,13 +627,13 @@ class(Petal_Spread)
 Petal_Spread
 ```
 
-🗣 **Add Comments:** Which species appears to have the widest petal-width distribution? What does the boxplot help you see that a table of values would not show as quickly?
+🗣 **Add Comments:** Which species appears to have the greatest spread in petal width? Explain which part of the boxplot you used to make that decision. What does the boxplot help you see that a table of values would not show as quickly?
 
 ### Task 4 {#task-4}
 
 **Density plot: split + transparency**
 
-🎯  Create a density plot using the built-in `CO2` dataset and store the plot in an object called `CO2_Graph`. The `Type` column identifies plant origin: Quebec or Mississippi. Put CO2 uptake on the horizontal axis. Use plant type to define separate smooth curves, so each plant type has its own density curve filled with a different color. Make the filled areas partially transparent so the curves can overlap and still be visible where they intersect. Finally, add the title “CO2 Uptake by Plant Type” (use `ggtitle()`) at the top of the plot.
+🎯  Create a density plot using the built-in [`CO2`](https://stat.ethz.ch/R-manual/R-patched/library/datasets/html/zCO2.html) dataset and store the plot in an object called `CO2_Graph`. The `Type` column identifies plant origin: Quebec or Mississippi. Put CO2 uptake on the horizontal axis. Use plant type to define separate smooth curves, so each plant type has its own density curve filled with a different color. Make the filled areas partially transparent so the curves can overlap and still be visible where they intersect. Finally, add the title “CO2 Uptake by Plant Type” (use `ggtitle()`) at the top of the plot.
 
 ```{r, eval=FALSE}
 # ⚡Code 
@@ -659,7 +641,6 @@ CO2_Graph <- CO2 %>%
   _____(_____(x = uptake, fill = Type)) + 
   _____(alpha = 0.5) + 
   _____(__________)
-CO2_Graph
 ```
 
 ```{r, eval=FALSE}
@@ -670,15 +651,17 @@ CO2_Graph
 
 🗣 **Add Comments:** What does the overlap between the density curves suggest about the two plant types?
 
+💡 **AI tip.** You could ask, “I understand that the y-axis shows density, but I’m confused about what the height of the curve tells me. Does a taller peak mean there are more observations? Can you show me an example using two made-up groups with the same number of observations? Ask me one question at a time and wait for me to answer before explaining.”
+
 ### Task 5 {#task-5}
 
 ⚖️ **Histogram vs. Density**
 
-🎯  Create a graph from the `heights` dataset and save it in an object called `Tall_Density`. Put height (in inches) on the horizontal axis. Draw a histogram of heights using bars that are 1 inch wide, filled in blue with white borders. Scale the histogram so that the vertical axis shows density, not raw counts. On top of this, add a smooth density curve that shows the overall shape of the height distribution, using a dark orange line. Fill the area under that density curve with the same dark orange color, but make it partially transparent so you can still see the blue histogram bars underneath. Label the x-axis “Height (inches)” and the y-axis “Density” (**Hint**: See Layering geoms and use `geom_histogram()` first, then `geom_density()`.)
+🎯  Create a graph from the [`heights`](https://cran.r-project.org/web/packages/dslabs/dslabs.pdf#page=11) dataset in `dslabs` and save it in an object called `Tall_Density`. Put height (in inches) on the horizontal axis. Draw a histogram of heights using bars that are 1 inch wide, filled in blue with white borders. Scale the histogram so that the vertical axis shows density, not raw counts. On top of this, add a smooth density curve that shows the overall shape of the height distribution, using a dark orange line. Fill the area under that density curve with the same dark orange color, but make it partially transparent so you can still see the blue histogram bars underneath. Label the x-axis “Height (inches)” and the y-axis “Density” (**Hint**: See [Layering geoms](#layering-geoms) and [Density Plot](#density-plot). Use `geom_histogram()` first, then `geom_density()`.)
 
 ```{r, eval=FALSE}
 # ⚡Code 
-Tall_Density <- heights %>% 
+Tall_Density <- dslabs::heights %>% 
   _____(_____(___ = height)) +
   __________(___(___ = after_stat(density)),
                  _____ = 1,
@@ -699,8 +682,8 @@ Tall_Density
 ```
 
 ```{r, eval=FALSE}
-head(heights)
-nrow(heights)
+head(dslabs::heights)
+nrow(dslabs::heights)
 ```
 
 🗣 **Add Comments:** What does the density curve add to the histogram? Does the combined graph make the overall shape easier to describe?
@@ -724,27 +707,25 @@ Before you finish, confirm that your document includes:
 - one Task 6 reflection, and
 - citations for any outside help you used.
 
-Save your source document and the `chapter16_practice.RData` workspace. If this Practice Space is assigned for submission, follow your instructor's directions for the required files.
-
 📖 **Review:** A workspace file (`.RData`) saves the objects currently in your Environment. It does not replace your source document, which contains the code and memos.
 
-🎯 Recreate your work from the saved code before saving the final files.
-
-**Step 1: Sweep your Environment (start clean).**
+**Step 1. Save your source document and start clean.**
 
 Click the 🧹 **broom icon** in the Environment pane to clear objects.
 
-**Step 2: Run everything top-to-bottom.**
+**Step 2. Run everything from top to bottom.**
 
-Use **Run → Run All** to execute every chunk in order, beginning with your package-loading code. Confirm that the requested plot objects are recreated without relying on previously saved objects.
+Use **Run → Run All** for your Quarto or R Markdown document. If you use a script, run it from the beginning. Start with the package-loading code and check that your code recreates your plots.
 
-**Step 3: Save, render, and inspect.**
+**Step 3. Render or knit and inspect your report.**
 
-Save your source document. For Quarto, render it and open the newly rendered `chapter16_practice.html` from your folder. Check that the table-of-contents links work, section numbers and styling appear, and your code, plots, checks, and memos are visible. If you use R Markdown, knit and inspect the HTML instead.
+For Quarto, render and open the new `chapter16_practice.html`. Check the table of contents, section numbers and formatting. If you use R Markdown, knit and open the HTML. Check that your code, plots, checks and memos appear in order. If you make a correction, save, rerun your code and inspect the updated report.
 
-**Step 4: Save your workspace.**
+**Step 4. Save your workspace.**
 
-Run this command in the RStudio Console after running your Practice Space code:
+Check that you see all four plot objects in your Environment. Look for `Pretty_Flowers`, `Petal_Spread`, `CO2_Graph` and `Tall_Density`.
+
+Run this command in the RStudio Console.
 
 ```{r , eval=FALSE}
 save.image("chapter16_practice.RData")
@@ -752,7 +733,7 @@ save.image("chapter16_practice.RData")
 
 Or use the "Save Workspace" button in the Environment pane.
 
-💾 **Always save your source document before closing.**
+**Always save your source document before closing.**
 
 If this Practice Space is assigned for submission, follow your instructor's directions for which files to submit, including your source document, rendered HTML, or workspace file as requested. If HTML is requested, submit the file you just inspected.
 
