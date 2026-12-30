@@ -499,7 +499,7 @@ We will practice both in this chapter because future chapters will ask you to us
 
 To load package datasets, use the `data()` function with the name of the dataset and the package it comes from. 
 
-The basic SYNTAX: `data("dataset_name", package = "package_name")`
+📜 The basic SYNTAX: `data("dataset_name", package = "package_name")`
 
 #### Base R Datasets {#base-r-datasets}
 
@@ -572,7 +572,7 @@ Importing a CSV file with `read_csv()` requires the `readr` package, which you l
 
 For the notebook setup used in this chapter, the CSV file is saved in the same folder as the Rmd file. When you Knit, this allows you to use only the file name in the import code.
 
-The basic SYNTAX:
+📜 The basic SYNTAX:
 
 `df <- read_csv("file.csv")`
 
@@ -732,7 +732,7 @@ You now have a repeatable import workflow: place the file, check where R is look
 
 **Working Directory**: The folder on your computer that R treats as the default “home base” for the current session. When you read files (e.g., `read.csv("data.csv")`) or save outputs (e.g., `write.csv(df, "results.csv")`) using relative paths, R looks in (and writes to) the working directory unless you specify a full path. You can view or change it using Session → Set Working Directory, and you can check it with `getwd()` or change it with `setwd("path/to/folder")`.
 
-## Practice Space {#practice-space}
+## 📝 Practice Space {#practice-space}
 
 In most chapters, the Guided Activity helps you create a notes file first, and then the Practice Space asks you to create a separate practice file.
 
@@ -981,7 +981,7 @@ R loads the objects into a temporary environment and prints their names. Do you 
 
 🎯 **Step 1: Clear your Environment.**
 
-Click the broom icon in the Environment pane to remove the current objects.
+Click the 🧹 broom icon in the Environment pane to remove the current objects.
 
 🎯 **Step 2: Run the notebook from top to bottom.**
 
