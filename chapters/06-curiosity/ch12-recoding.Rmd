@@ -8,7 +8,7 @@ toc: true
 
 In this chapter, you will learn how to use [vectorized conditional functions]{.glossary-term data-term="Vectorized conditional"} to return a result for every element in a vector. You will compare `ifelse()` and `case_when()`, learn when each is most useful, and see how conditional rules can be used inside `mutate()` to create or overwrite columns in a data frame. You will also use Quarto to organize your goals, code, checks, and written interpretation in one reproducible document. You move from simply selecting data to actively transforming it into more useful variables. `ifelse()` returns values based on a logical test, `case_when()` applies rules in order using the first match, and `mutate()` creates new columns from existing variables or modifies existing ones.
 
-This chapter matters because data analysts rarely work only with raw variables. In real analysis, you often need to recode categories, group values into meaningful labels, convert units, and create cleaner columns from existing data before you can summarize, visualize, or model it. Learning to do this with readable R code will help you build data sets that are easier to interpret, easier to check, and easier for other people to follow. `dplyr` describes these kinds of recoding and column-building tasks as common data manipulation work, especially when creating entirely new columns from existing ones.
+This chapter matters because data analysts rarely work only with raw variables. In real analysis, you often need to recode categories, group values into meaningful labels, convert units, and create cleaner columns from existing data before you can summarize, visualize, or model it. Learning to do this with readable R code will help you build data sets that are easier to interpret, easier to check, and easier for other people to follow. [`dplyr`](https://dplyr.tidyverse.org/) describes these kinds of recoding and column-building tasks as common data manipulation work, especially when creating entirely new columns from existing ones.
 
 🐱 The [curiosity]{.glossary-term data-term="Curiosity"} notes mark places to predict what code will return, investigate a result with a small check, or record a question for later. Write your predictions before running the corresponding code, then compare them with the output.
 
@@ -36,24 +36,24 @@ Keep these goals in mind as you move through each section.
 
 ## Quarto Set Up {#quarto-setup}
 
+::: {.callout-note}
+If you use Git and GitHub, follow the workflow you learned in [Chapter 9](../05-openmindedness/ch09-github.html): pull before you begin, then save, stage, commit while you work, and push after you finish.
+:::
+
 🎯 Create a Quarto File
 
 1. Open RStudio. Open the project or navigate to the folder where you keep your work for this book.
 
-2. Open a new Quarto document in that folder and save it as `chapter12_notes.qmd` (`File > New File > Quarto Document`).
+2. Choose `File > New File > Quarto Document`.
 
 3. In the box that opens: 
-  - Keep "HTML" selected as the default output format. 
-  - Uncheck "Use visual markdown editor" next to "Editor" 
-  - Click "Create Empty Document".
+   - Keep "HTML" selected as the default output format. 
+   - Uncheck "Use visual markdown editor" next to "Editor" 
+   - Click "Create Empty Document".
+
+4. Save the document in that folder as `chapter12_notes.qmd`.
 
 No starter content should be below the closing `---`. This is where you will keep your notes, code, and memos.
-
-::: {.callout-note}
-If Quarto is new to you, begin with the [Quarto introduction in Chapter 11](../05-openmindedness/ch11-dplyr-subsetting.html#quarto), then follow the file setup steps below. Chapter 11 explains the YAML header, Markdown headings, memos outside code chunks, and `#|` chunk options.
-
-If you use Git and GitHub, follow the workflow you learned in [Chapter 9](../05-openmindedness/ch09-github.html): pull before you begin, then save, stage, commit while you work, and push after you finish.
-:::
 
 This chapter builds two more Quarto skills that make your notes more readable and more reproducible:
 
@@ -156,7 +156,7 @@ The code is written inside a sentence. When the report renders, Quarto runs the 
 
 #### Inline Example {#inline-example}
 
-🎯 Imagine you want to write a sentence that says how many rows are in the filtered `mtcars` dataset. Instead of hardcoding the number, you can use inline code to compute it. 
+🎯 Imagine you want to write a sentence that says how many rows are in the filtered [`mtcars`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/mtcars.html) dataset. Instead of hardcoding the number, you can use inline code to compute it. 
 
 ```{r message=FALSE, warning=FALSE}
 # ⚡ Type this in a Quarto code chunk
@@ -227,7 +227,7 @@ x[x > 3]
 
 🗣 `x[x > 3]` subsets `x` to keep only values greater than `3`. The expression `x > 3` creates a [logical vector]{.glossary-term data-term="Logical Vector"} of `TRUE` and `FALSE` values.
 
-🧐 **Notice:** You used the same idea with data frames in Chapter 11. The `filter()` function also applies a logical condition, but at the row level, keeping rows that satisfy the condition and dropping the rest.
+🧐 **Notice:** You used the same idea with data frames in [Chapter 11](../05-openmindedness/ch11-dplyr-subsetting.html#filtering-rows). The `filter()` function also applies a logical condition, but at the row level, keeping rows that satisfy the condition and dropping the rest.
 
 ### Review Subassignment {#review-subassignment}
 
@@ -257,7 +257,7 @@ That is the key new idea in this chapter. Let's see it in action.
 
 ### Simple `ifelse()` {#simple-ifelse}
 
-`ifelse()` is a base R function described as returning a value with the same shape as the test, filled from `yes` or `no`.
+[`ifelse()`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/ifelse.html) is a base R function described as returning a value with the same shape as the test, filled from `yes` or `no`.
 
 📜 The SYNTAX: `ifelse(test, yes, no)`
 
@@ -330,7 +330,7 @@ Compare the output with your prediction. If a label differs from what you expect
 
 ### Simple `case_when()` {#simple-case-when}
 
-`dplyr` describes [`case_when()`]{.glossary-term data-term="case_when()"} as a general vectorized if-else that evaluates rules in order and uses the first match for each element. This makes it especially useful when you have several categories to assign.
+[`dplyr`](https://dplyr.tidyverse.org/reference/case-and-replace-when.html) describes [`case_when()`]{.glossary-term data-term="case_when()"} as a general vectorized if-else that evaluates rules in order and uses the first match for each element. This makes it especially useful when you have several categories to assign.
 
 
 In this example, `dplyr::case_when()` can perform the same recoding task as `ifelse()`.
@@ -430,7 +430,7 @@ So far, `ifelse()` and `case_when()` have returned new vectors. That is useful, 
 
 So far, `case_when()` has returned a new vector of labels. In real data analysis, you usually want to store that result in a data frame as a new column. That is what [`mutate()`]{.glossary-term data-term="mutate()"} does.
 
-`mutate()` creates new columns that are functions of existing columns. It can also modify an existing column if you reuse the same column name. 
+You can use [`mutate()`](https://dplyr.tidyverse.org/reference/mutate.html) to create a new column from values in existing columns. It can also modify an existing column if you reuse the same column name. 
 
 📜 The SYNTAX: 
 
@@ -512,7 +512,7 @@ measurements %>%
   mutate(height_cm = height_in * 2.54)
 ```
 
-🗣 `mutate(height_cm = height_in * 2.54)` creates a new column called `height_cm`. Each value in `height_cm` is calculated from the matching value in `height_in`. Keeping both columns lets you check each conversion against the original measurement.
+🗣 `mutate(height_cm = height_in * 2.54)` creates a new column called `height_cm`. Each value in `height_cm` is calculated from the matching value in `height_in`. Keeping both columns lets you check each conversion against the original measurement. We didn’t save the result, so `measurements` still has just one column.
 
 #### `case_when()` inside `mutate()` {#case-when-inside-mutate}
 
@@ -591,9 +591,9 @@ When rendered, the changed sentence reads:
 
 Compare this sentence with your prediction.
 
-🗣 The spaces in `" and "` are part of the text R inserts between the names. Removing those spaces joins the names directly to `and`. 
+🗣 The spaces in `" and "` are part of the text R inserts between the names. Removing those spaces joins the names directly to `and`. Did you try it? If you did, put those spaces back in your memo.
 
-🐱 You might also wonder how `paste()` could combine values from two different columns. That would be a separate example. We'll choose to curb our curiosity and return to creating and overwriting columns with `mutate()`.
+🐱 Now I’m wondering how `paste()` could combine values from two different columns. I’d better curb my curiosity before those two little spaces get their own chapter. Let’s get back to `mutate()`.
 
 :::
 
@@ -699,7 +699,7 @@ Before you begin:
 1. Create a new Quarto document in RStudio.
 2. Save it in your module folder as `chapter12_practice.qmd`.
 3. Edit the existing YAML header to match the example below, replacing `YOUR NAME` with your name. Keep one header, including its opening and closing `---` lines.
-4. Keep `toc: true`, `number-sections: true`, and `embed-resources: true` in the HTML settings shown below.
+4. Keep `toc: true`, `number-sections: true`, and `embed-resources: true` in the [HTML settings](#toc-true) shown below.
 5. Remove any starter content below the closing `---`, but keep the YAML header.
 6. Create headings for each task using `## Task 0`, `## Task 1`, and so on.
 7. Render your document often so you can catch formatting problems and code errors early.
@@ -747,13 +747,15 @@ After running your code, use these memo prompts:
 * 🗣 **Add Comments** asks you to explain what the code or output shows.
 * 🪞 **Reflect** asks you to explain your learning process, what confirmed or changed your understanding, or what you would try next.
 
-**Respond to at least one 🗣 Comment or 🪞 Reflect prompt in each of Tasks 2–5.** You may answer more than one when it helps explain your work. If you use an outside resource, add a brief 👀 Cite memo naming the resource and explaining how it helped.
+**Respond to at least one 🗣 Comment or 🪞 Reflect prompt in each of Tasks 2–5.** You may answer more than one when it helps explain your work.
+
+If you use a human or digital resource, add a 👀 **Cite** memo. Name the resource and explain whether it helped and why.
 
 Compare your predictions with the results of your checks. If something differs from what you expected, name a question and choose a small check that could help answer it. Record what you checked and what it showed. You can note a side question for later if investigating it would take you away from the current task.
 
 If you encounter an error, briefly record what happened, what you tried, and what you would check next or ask for help with.
 
-Follow the AI-use guidance that applies to your learning setting. If you use an AI tool, add a 👀 Cite memo naming the tool and explaining what it contributed. Clearly mark any words you reproduce exactly as quoted text, using quotation marks or a block quote with `>`. Then hand-type your own explanation of why you are including the quote.
+If you use AI, name the tool in your 👀 **Cite** memo. Summarize what you asked, how you checked the response and what, if anything, it contributed to your work. Clearly mark any words you reproduce exactly as quoted text, using quotation marks or a block quote with `>`. Then hand-type your own explanation of why you are including the quote.
 
 Before you finish, clear your Environment and render the `.qmd` from top to bottom. Your file should render without errors and show your code, output, checks, and memo notes.
 
@@ -774,6 +776,8 @@ _______(dplyr)
 
 **🧶 Test render.**
 
+💡 **AI tip.** You could ask, “I typed `## Task 0` in my Quarto file. When I rendered it, the heading in my HTML report said `1 Task 0`. I didn’t type that `1`. Can you give me a short lesson to help me figure out where it came from? Give me one thing to check at a time and wait for me to tell you what I see.”
+
 ### Task 1 {#task-1}
 
 🧠 **Concept Check**
@@ -789,7 +793,7 @@ d. `filter()`
 
 🔀 **Simple `ifelse()`**
 
-Use `ifelse()` to label each `height` in the dataset `heights` as `"Tall"` if `height` is greater than `68` and `"Not Tall"` otherwise. Store the result as `height_label`.
+Use `ifelse()` to label each `height` in the dataset [`heights`](https://cran.r-project.org/web/packages/dslabs/dslabs.pdf#page=11) as `"Tall"` if `height` is greater than `68` and `"Not Tall"` otherwise. Store the result as `height_label`.
 
 ```{r, eval=FALSE}
 # ✅ Pre-check
@@ -868,7 +872,7 @@ head(mpg_recode)
 
 ↔️ **Recode: Name Focus**
 
-With the dataset 🌟 `stars` from the `dslabs` package, classify each star by temperature range in a new column called `temp_group`. Store the result as `stars_recode`.
+With the dataset 🌟 [`stars`](https://cran.r-project.org/web/packages/dslabs/dslabs.pdf#page=27) from the `dslabs` package, classify each star by temperature range in a new column called `temp_group`. Store the result as `stars_recode`.
 
 Use these rules:
 
@@ -910,7 +914,7 @@ head(stars_recode)
 
 🗣 Add Comments: Do you see the expected labels? How many `"Cool"`, `"Warm"`, and `"Hot"` stars are there?
 
-🗣 Add Comments: Why does the order of the temperature rules matter here? What could go wrong if the broader rule came before the more specific rule?
+🗣 Add Comments: Why does the [order of the temperature rules](#multiple-rule-case-when) matter here? What could go wrong if the broader rule came before the more specific rule?
 
 🪞 Reflect: Which temperature value would you test first if you were unsure whether your code handled the cutoffs correctly? Explain why you chose that value.
 
@@ -920,7 +924,7 @@ head(stars_recode)
 
 ⚖️ **Unit conversion with `mutate()`**
 
-Create a new data frame named `international_friendly_heights` from `heights`. In the new data frame, **replace the existing `height` values** with centimeters and keep the column name `height`; do not add a separate converted-height column. The original `heights` data frame stays in inches.
+Create a new data frame named `international_friendly_heights` from `heights`. In the new data frame, **[replace the existing `height` values](#overwrite-column-values)** with centimeters and keep the column name `height`; do not add a separate converted-height column. The original `heights` data frame stays in inches.
 
 💡 **Tip:** inches × 2.54
 
@@ -991,7 +995,7 @@ Before finishing, make sure your `.qmd` renders to HTML without errors and that 
 
 * Your report includes the requested goals, predictions for Tasks 2 and 5, and at least one Comment or Reflect response for each of Tasks 2–5.
 
-* Your memos identify any outside resources you used and explain how they helped.
+* Your memos identify any outside resources you used and explain whether they helped and why.
 
 * All code in your Quarto document runs top-to-bottom without errors.
 

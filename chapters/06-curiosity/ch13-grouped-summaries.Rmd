@@ -42,10 +42,10 @@ Keep these goals in mind as you move through each section.
 
 ## Setting Up Your Notes {#setup-notes}
 
-Chapter 11 introduces creating a Quarto file, keeping the YAML header, using Markdown headings, writing memos outside code chunks, and controlling chunks with `#|` options. Chapter 12 adds a table of contents, section numbering, and inline R code inside sentences. In Chapter 13, you will keep practicing those Quarto habits while learning how to count categories and summarize data by groups.
+[Chapter 11](../05-openmindedness/ch11-dplyr-subsetting.html#quarto) introduces creating a Quarto file, keeping the YAML header, using Markdown headings, writing memos outside code chunks, and controlling chunks with `#|` options. [Chapter 12](ch12-recoding.html#toc-true) adds a table of contents, section numbering, and inline R code inside sentences. In Chapter 13, you will keep practicing those Quarto habits while learning how to count categories and summarize data by groups.
 
 ::: {.callout-note}
-If Quarto is new to you, begin with the [Quarto introduction in Chapter 11](../05-openmindedness/ch11-dplyr-subsetting.html#quarto), then return to the setup steps below. If you have used Quarto before, create and save `chapter13_notes.qmd` using your usual workflow, then review the [YAML header](#yaml-header).
+If you use Git and GitHub, follow the workflow you learned in [Chapter 9](../05-openmindedness/ch09-github.html): pull before you begin, then save, stage, commit while you work, and push after you finish.
 :::
 
 ### Create a Quarto File {#create-quarto}
@@ -63,8 +63,6 @@ If Quarto is new to you, begin with the [Quarto introduction in Chapter 11](../0
 4. Save the document in your folder as `chapter13_notes.qmd`.
 
 Keep the YAML header at the top. If any starter content appears below the closing `---`, remove that content and use the space for your notes, code, and memos.
-
-If you use Git and GitHub, follow the workflow you learned in [Chapter 9](../05-openmindedness/ch09-github.html): pull before you begin, then save, stage, commit while you work, and push after you finish.
 
 ### YAML Header {#yaml-header}
 
@@ -203,7 +201,7 @@ We'll start with counting categories with `count()` because counts help you see 
 
 ## dplyr's count() {#dplyr-count}
 
-You can use `count()` to quickly count rows for each category or combination of categories.
+You can use [`count()`](https://dplyr.tidyverse.org/reference/count.html) to quickly count rows for each category or combination of categories.
 
 `count()` is especially useful when you want a **frequency table**.
 
@@ -261,7 +259,7 @@ You can also count combinations of categories.
 
 🎯 Count how many cars fall into each combination of cylinder count and transmission type.
 
-> 🧐 **Notice:** In `mtcars`, `am` is a coded transmission variable. A value of `0` means automatic, and a value of `1` means manual.
+> 🧐 **Notice:** In [`mtcars`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/mtcars.html), `am` is a coded transmission variable. A value of `0` means automatic, and a value of `1` means manual.
 
 ```{r}
 # ⚡ Type this in a Quarto code chunk:
@@ -279,7 +277,7 @@ If our question is only “How many rows are in each category?”, `count()` is 
 
 ## dplyr's summarize() {#summarize}
 
-You can use `summarize()` to compute summary statistics like the mean, median, etc.
+You can use [`summarize()`](https://dplyr.tidyverse.org/reference/summarise.html) to compute summary statistics like the mean, median, etc.
 
 `?summarize` 
 
@@ -337,7 +335,7 @@ Use `count()` when you mainly want frequencies. Use `group_by()` with `summarize
 
 ## dplyr's group_by() {#group_by}
 
-`group_by()` changes the behavior of summary functions.
+[`group_by()`](https://dplyr.tidyverse.org/reference/group_by.html) changes the behavior of summary functions.
 
 📜 The SYNTAX
 
@@ -413,7 +411,7 @@ cyl_stats <- mtcars %>%
 cyl_stats
 ```
 
-🗣 `n()` counts how many rows are in each group created by `group_by()`. 
+🗣 [`n()`](https://dplyr.tidyverse.org/reference/context.html) counts how many rows are in each group created by `group_by()`. 
 
 It is similar to `count()` because both tell you how many observations are in a group, but `n()` is used inside `summarize()` when you are also calculating other statistics.
 
@@ -597,6 +595,18 @@ Pick one method and use it consistently:
 - Use `.groups = "drop"` when you want to remove grouping inside `summarize()`.
 - Use `ungroup()` when you want to remove grouping as a separate step after summarizing.
 
+🛠 **Break Things!** Both tables contain the same summary values. What happens if we summarize them again? Try this in your Console.
+
+```r
+cyl_gear_stats %>%
+  summarize(n = n())
+
+cyl_gear_stats_drop %>%
+  summarize(n = n())
+```
+
+🐱 Wait a minute. I'm counting rows in a summary I already made. Am I still counting cars?
+
 ---
 
 Speaking of summarizing, we've made it to the end of the chapter. Let's review what you learned.
@@ -709,7 +719,9 @@ After running your code, use these memo prompts:
 * 🗣 **Add Comments** asks you to explain what the code or output shows.
 * 🪞 **Reflect** asks you to explain your learning process, what confirmed or changed your understanding, or what you would try next.
 
-**Respond to at least one 🗣 Comment or 🪞 Reflect prompt in each of Tasks 1–5.** You may answer more than one when it helps explain your work. If you use an outside resource, add a brief 👀 Cite memo naming the resource and explaining how it helped.
+**Respond to at least one 🗣 Comment or 🪞 Reflect prompt in each of Tasks 1–5.** You may answer more than one when it helps explain your work.
+
+If you use a human or digital resource, add a 👀 **Cite** memo. Name the resource and explain whether it helped and why.
 
 Complete the final reflection in Task 6. Task 7 is a self-check checklist and does not require an additional memo.
 
@@ -717,7 +729,9 @@ Compare your prediction with the results of your checks. If something differs fr
 
 If you encounter an error, briefly record what happened, what you tried, and what you would check next or ask for help with.
 
-Follow the AI-use guidance that applies to your learning setting. If you use an AI tool, add a 👀 Cite memo naming the tool and explaining what it contributed. Clearly mark any words you reproduce exactly as quoted text, using quotation marks or a block quote with `>`. Then hand-type your own explanation of why you are including the quote.
+💡 **AI tip.** You could ask, “I understand that my summary has one row for each group, but I'm confused about what `n` is counting. Can you make up a small dataset of ice cream orders from two shops that sell three flavors? Leave out one shop-and-flavor combination and repeat another. Ask me to predict what `count(shop, flavor)` will return. Wait for me to explain my thinking before showing me the result.”
+
+If you use AI, name the tool in your 👀 **Cite** memo. Summarize what you asked, how you checked the response and what, if anything, it contributed to your work. Clearly mark any words you reproduce exactly as quoted text, using quotation marks or a block quote with `>`. Then hand-type your own explanation of why you are including the quote.
 
 Before you finish, clear your Environment and render the `.qmd` from top to bottom. Your file should render without errors and show your code, output, checks, and memo notes.
 
@@ -727,14 +741,14 @@ Before you finish, clear your Environment and render the `.qmd` from top to bott
 
 🌟 **Single grouping**
 
-Using the `stars` dataset, compute `mean_temperature` and `mean_magnitude` for each star `type`. Name the result `twinkle_twinkle`.
+Using the [`stars`](https://cran.r-project.org/web/packages/dslabs/dslabs.pdf#page=27) dataset, compute `mean_temperature` and `mean_magnitude` for each star `type`. Name the result `twinkle_twinkle`.
 
-🐱 If you wonder what the star-type labels mean, use `?stars` to investigate. Then return to the task: calculating and interpreting a summary for each `type`.
+🐱 If you wonder what the star-type labels mean, use `?dslabs::stars` to investigate. Then return to the task: calculating and interpreting a summary for each `type`.
 
 ```{r, eval=FALSE}
 # ✅ Pre-check
 data(stars)
-?stars
+?dslabs::stars
 colnames(stars)
 unique(stars$type)
 ```
@@ -772,7 +786,7 @@ is_grouped_df(twinkle_twinkle)
 
 🫒 **Single grouping + three statistics**
 
-Pick one numeric fatty acid in the `olive` dataset, such as `palmitic`, `oleic`, or another fatty-acid variable. Group by `region`, then calculate:
+Pick one numeric fatty acid in the [`olive`](https://cran.r-project.org/web/packages/dslabs/dslabs.pdf#page=18) dataset, such as `palmitic`, `oleic`, or another fatty-acid variable. Group by `region`, then calculate:
 
 * the mean of your chosen fatty acid,
 * the standard deviation of your chosen fatty acid, and
@@ -817,7 +831,7 @@ arrange(Olive_Garden, desc(mean_value))
 is_grouped_df(Olive_Garden)
 ```
 
-🗣 **Add Comments:** Which region has the highest mean value for the fatty acid you selected? How many rows are in each region?
+🗣 **Add Comments:** Which region has the highest mean value for the fatty acid you selected? How many regions are represented in `Olive_Garden`? How many olive oil samples does each row represent?
 
 🪞 **Reflect:** Why is `region` the grouping variable and the fatty acid column the summary variable?
 
@@ -831,7 +845,7 @@ is_grouped_df(Olive_Garden)
 
 Use `unique()` and `length()` to determine how many distinct values appear in a column.
 
-For the `us_contagious_diseases` dataset from `dslabs`, determine the number of unique diseases in the column `disease`.
+For the [`us_contagious_diseases`](https://cran.r-project.org/web/packages/dslabs/dslabs.pdf#page=30) dataset from `dslabs`, determine the number of unique diseases in the column `disease`.
 
 ```{r, eval=FALSE}
 # ✅ Pre-check
@@ -850,7 +864,7 @@ unique(us_contagious_diseases$disease)
 _____(______(us_contagious_diseases$disease))
 ```
 
-🗣 **Inline memo sentence**
+🗣 **[Inline memo sentence](ch12-recoding.html#inline-example)**
 
 Copy the sentence below into the body of your Quarto document, outside a code chunk. Replace both function blanks to report the number of unique diseases.
 
@@ -872,7 +886,7 @@ unique(us_contagious_diseases$state)
 _____(_____(us_contagious_diseases$state))
 ```
 
-🗣 **Inline memo sentence**
+🗣 **[Inline memo sentence](ch12-recoding.html#inline-example)**
 
 Copy the sentence below into the body of your Quarto document, outside a code chunk. Replace both function blanks to report the number of distinct values in the `state` column.
 
@@ -888,7 +902,7 @@ Copy the sentence below into the body of your Quarto document, outside a code ch
 
 🐱 **Make and test a prediction**
 
-In this task, you will predict how many groups will be created when you group by both `state` and `disease`, then test your prediction with code.
+In this task, you will [predict how many groups](#multiple-vars) will be created when you group by both `state` and `disease`, then test your prediction with code.
 
 🎯 **Write the goal:** Restate the goal of this task in your own words.
 
@@ -931,7 +945,7 @@ _____(categorical_counts)
 
 🪞 **Reflect:** Why is grouping useful when reporting the frequency of categorical data like `state` and `disease`?
 
-🐱 Compare the row count with your prediction. If they differ, check the columns used for grouping and the function used to count rows before changing your prediction. Record what you found, even when the result matches what you expected.
+🐱 Compare the row count with your prediction. If they differ, check the columns used for grouping and the function used to count rows. Keep your original prediction so you can explain what you discovered. Record what you found, even when the result matches what you expected.
 
 **🧶 Test render.**
 
@@ -945,7 +959,7 @@ From `us_contagious_diseases`, calculate the mean of `count` across the state-an
 
 > 🧐 **Notice:** Each row records reported cases for one disease in one state and year. This calculation averages those records; it does not calculate national totals. The diseases cover different years, so this ranking does not describe current disease burden.
 
-💡 **Tip:** Arrange the diseases by their mean reported count and keep the top three.
+💡 **Tip:** Arrange the diseases by their mean reported count and keep the top three. `slice_head(n = 3)` keeps the first three rows of the table. The order of the rows matters here.
 
 🐱 “Which disease has the highest mean across its recorded state-and-year counts?”
 
@@ -1038,7 +1052,7 @@ Before you finish, make sure your `.qmd` renders to HTML without errors and that
 
 * Your report includes the requested goals, a prediction for Task 4, and at least one Comment or Reflect response for each of Tasks 1–5.
 
-* Your memos identify any outside resources you used and explain how they helped.
+* Your memos identify any outside resources you used and explain whether they helped and why.
 
 * Your final reflection explains why `group_by()` needs to come before `summarize()` when you want separate results for each group.
 

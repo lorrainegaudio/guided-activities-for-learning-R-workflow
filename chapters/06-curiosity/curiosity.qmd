@@ -6,11 +6,11 @@ toc: false
 
 Why did moving one line of code above another change my results? Why did a grouped summary return a different number of rows than I expected? Questions like these can lead you from running code to understanding what it does.
 
-Baehr (2022) describes curiosity as a desire for knowledge and understanding. Curious learners wonder how and why things work. They ask thoughtful questions and pursue answers. An assignment may give you a reason to begin working, and a question that arises during the work can give you a reason to investigate further.
+[Baehr (2022)](#references) describes curiosity as a desire for knowledge and understanding. Curious learners wonder how and why things work. They ask thoughtful questions and pursue answers. An assignment may give you a reason to begin working, and a question that arises during the work can give you a reason to investigate further.
 
-In *The Alignment Problem*, Brian Christian (2020) explores curiosity in living beings and software development, including how **surprise** can spark a desire to understand. While learning R, an unexpected result can reveal a gap in knowledge. Investigating that gap gives you a purpose beyond completing the assignment or earning a grade: you want to understand why. Before running code, identify what you expect. If what R returns differs, decide what small check could help explain the difference.
+In *The Alignment Problem*, [Brian Christian (2020)](#references) explores curiosity in living beings and software development, including how **surprise** can spark a desire to understand. While learning R, an unexpected result can reveal a gap in knowledge. Investigating that gap gives you a purpose beyond completing the assignment or earning a grade: you want to understand why. Before running code, identify what you expect. If what R returns differs, decide what small check could help explain the difference.
 
-Curiosity involves deciding which questions deserve attention now. Indifference can lead you to pass over valuable learning opportunities. But, following every interesting side question can take you away from your current goal. King (2021) describes a healthy desire to know as involving judgment about what you investigate, when you investigate it, how you seek an answer, and why the answer matters.
+Curiosity involves deciding which questions deserve attention now. Indifference can lead you to pass over valuable learning opportunities. But, following every interesting side question can take you away from your current goal. [King (2021)](#references) describes a healthy desire to know as involving judgment about what you investigate, when you investigate it, how you seek an answer, and why the answer matters.
 
 Curiosity is the learning skill theme for this module. You will use it to investigate recoding rules, grouped summaries, and chains of data transformations. A useful question might help you understand a result, a coding decision, or something important about the data. You can record an interesting side question for later when it would take you away from the current goal.
 
@@ -74,8 +74,8 @@ A useful investigation does not have to be large. A prediction, one deliberate c
 
 ## References
 
-Baehr, J. (2022). *Deep in thought: A practical guide to teaching for intellectual virtues*. Harvard Education Press.
+Baehr, J. (2022). [*Deep in thought: A practical guide to teaching for intellectual virtues*](https://hep.gse.harvard.edu/9781682536728/deep-in-thought/). Harvard Education Press.
 
-Christian, B. (2020). *The alignment problem: Machine learning and human values*. W. W. Norton & Company.
+Christian, B. (2020). [*The alignment problem: Machine learning and human values*](https://brianchristian.org/the-alignment-problem/). W. W. Norton & Company.
 
-King, N. L. (2021). *The excellent mind: Intellectual virtues for everyday life*. Oxford University Press.
+King, N. L. (2021). [*The excellent mind: Intellectual virtues for everyday life*](https://academic.oup.com/book/39634). Oxford University Press.
