@@ -515,6 +515,16 @@ unique(four_or_eight$cyl)
 
 * "I want rows where at least one condition, A **or** B, is `TRUE`." 👉 use `|`
 
+🛠 **Break Things!** Try this in your Console.
+
+```r
+sum(mtcars$cyl == 4 | mtcars$cyl == 8)
+```
+
+Change the `|` to `&` and run it again. What would a car have to be like to count this time?
+
+🗣 If you get zero matches, ask yourself, “Does that make sense given what I know about the data? Did I ask R the question I meant to ask?”
+
 ### Membership `%in%` {#membership}
 [OR]{.glossary-term data-term="OR"} becomes cumbersome when you have many options. The [in set]{.glossary-term data-term="In Set"} `%in%` operator tests if values belong to a set, or vector. For nonmissing values, it is a compact way to write multiple OR `|` comparisons. Unlike those comparisons, `%in%` returns `FALSE` when a missing value is not in the set.
 

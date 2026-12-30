@@ -6,7 +6,7 @@ toc: true
 
 ## Overview {#overview}
 
-In this chapter, you will learn how to subset data efficiently with `dplyr` by combining the pipe `%>%` with two core verbs: `select()` for choosing columns and `filter()` for keeping rows that meet specific conditions. This chapter also introduces Quarto, which combines code, results, and written interpretation in one document. Together, these tools help you move from writing individual R commands to building a clear, repeatable analysis process. The chapter closes with applied practice using datasets such as 🚗 `mtcars`, 🌐 `gapminder`, 🔫 `murders`, and ☣️ `us_contagious_diseases`.
+In this chapter, you will learn how to subset data efficiently with `dplyr` by combining the pipe `%>%` with two core verbs: `select()` for choosing columns and `filter()` for keeping rows that meet specific conditions. This chapter also introduces Quarto, which combines code, results, and written interpretation in one document. Together, these tools help you move from writing individual R commands to building a clear, repeatable analysis process. The guided activity uses datasets such as 🚗 `mtcars`, 🌐 `gapminder`, 🔫 `murders`, and ☣️ `us_contagious_diseases`.
 
 This chapter matters because subsetting is one of the most common tasks in data analysis. Before you can graph, summarize, model, or answer a research question, you usually need to isolate the relevant cases and variables. You can use these skills in later analyses to prepare datasets for visualization, descriptive statistics, hypothesis testing, and project-based analysis. In professional data work, analysts constantly filter records, choose relevant fields, remove duplicates, and create smaller, targeted datasets for reporting and decision-making. Learning to do this with readable `dplyr` code will make your work faster, easier to check, and easier for other people to follow.
 
@@ -116,7 +116,9 @@ execute:
 
 * `html:` tells Quarto to render the document as an HTML file.
 
-* `code-fold: false` keeps code visible in the HTML report. If you change this to `true`, readers can collapse and expand the code.
+* `embed-resources: true` keeps your report and its supporting files together in one HTML file.
+
+* **Optional.** `code-fold: false` keeps code visible in the HTML report. If you change this to `true`, readers can collapse and expand the code.
 
 * `execute:` sets default chunk behavior for the whole document.
 
@@ -162,7 +164,7 @@ The `#` symbol means different things depending on where you type it:
 * Inside a code chunk, `#` creates an R comment.
 * At the top of a Quarto code chunk, `#|` sets a chunk option.
 
-```{r}
+```{{r}}
 #| eval: false
 # your R code
 x <- 1:5
@@ -206,11 +208,11 @@ library(dplyr)
 
 :::{ .callout-tip}
 
-You may see messages when packages load. Messages are not always errors. One common message is:
+You may see messages when packages load. Messages are not always errors. On Windows, you may also see this warning when installing a package:
 
 > WARNING: Rtools is required to build R packages but is not currently installed. Please download and install the appropriate version of Rtools before proceeding:  https://cran.rstudio.com/bin/windows/Rtools/
 
-You do not need to install Rtools for this assignment. 
+If both packages load without an error, you can continue without installing Rtools.
 
 :::
 
@@ -240,7 +242,7 @@ Start with `x`, and then apply `f()`.
 
 You may also see the base R pipe, `|>`, in newer R code. In this chapter, we will use the tidyverse pipe, `%>%`, because it is common in `dplyr` examples.
 
-🎯 See how the pipe works with a simple `head()` example using the 🚗 `mtcars` dataset.
+🎯 See how the pipe works with a simple `head()` example using the 🚗 [`mtcars`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/mtcars.html) dataset.
 
 ```{r}
 # ⚡ Type this in a Quarto code chunk
@@ -252,6 +254,10 @@ mtcars %>% head()
 🗣 This is equivalent to `head(mtcars)`, but the pipe version reads more like a sequence of actions: start with `mtcars`, and then show the first few rows.
 
 🤔 `head(mtcars)` and `mtcars %>% head()` give the same result. The question is not “Which one is always better?” The question is: “Which version makes the workflow easier to read for this task?” 
+
+🛠 **Break Things!** In your Console, type `mtcars %>% head() %>%` and press **Enter**.
+
+See the `+`? R is waiting for you to tell it what to do next. Press **Esc** to cancel the unfinished command. When you see `>`, you’re ready to start over.
 
 It is common to break lines after the pipe for readability, especially when chaining multiple operations. Each step gets its own line, which makes the flow easier to follow.
 
@@ -275,7 +281,7 @@ To understand how to use the pipe in real data work, you need to learn at least 
 
 ## Selecting Columns {#selecting-columns}
 
-In Chapter 8, you learned that you can select columns with base R brackets by name, like `data[c("col1", "col2")]`. With `dplyr::select()`, you can do the same thing with a more concise syntax.
+In [Chapter 8](../04-autonomy/ch08-indexing.html#names-data-frame), you learned that you can select columns with base R brackets by name, like `data[c("col1", "col2")]`. With `dplyr::select()`, you can do the same thing with a more concise syntax.
 
 The `dplyr` verb [`select()`]{.glossary-term data-term="select()"} returns the same type of data object, keeps all rows, and changes which columns are shown. It can select columns by name, by ranges such as `x:y`, and by helper patterns.
 
@@ -341,7 +347,7 @@ Now that you can select columns and use the pipe, let's practice storing a subse
 
 ### Subset with Select {#subset-with-select}
 
-We'll mix it up by using a different dataset, 🌐 `gapminder` from `dslabs`. This dataset contains information about countries over time.
+We'll mix it up by using a different dataset, 🌐 [`gapminder`](https://cran.r-project.org/web/packages/dslabs/dslabs.pdf#page=9) from `dslabs`. This dataset contains information about countries over time.
 
 ```{r eval=FALSE}
 ?gapminder
@@ -400,7 +406,7 @@ Now that you know how to store a subset when selecting columns and use the pipe,
 
 ## Filtering Rows {#filtering-rows}
 
-In chapter 8 and 10, you learned that you can filter rows with base R brackets by name, like `data[data$col1 > 10, ]`. With `dplyr::filter()`, you can do the same thing but with a more concise syntax.
+In Chapters [8](../04-autonomy/ch08-indexing.html#logical-data-frame) and [10](ch10-and-or-in.html#inequality), you learned that you can filter rows with base R brackets using a logical test, like `data[data$col1 > 10, ]`. With `dplyr::filter()`, you can do the same thing but with a more concise syntax.
 
 [`filter()`]{.glossary-term data-term="filter()"} keeps only rows for which the condition is `TRUE`. Rows for which the condition is `FALSE` or `NA` are dropped. If you want to keep rows with `NA`, you can include `is.na()` in your filter condition.
 
@@ -440,7 +446,7 @@ filter(mtcars, mpg >= 25)               # high‑mileage cars
 
 ### Piping with Filter {#piping-with-filter}
 
-We'll mix it up by using a different data set, 🔫️`murders` from `dslabs`. This data set contains information about gun murders in the US.
+We'll mix it up by using a different data set, 🔫️[`murders`](https://cran.r-project.org/web/packages/dslabs/dslabs.pdf#page=16) from `dslabs`. This data set contains information about gun murders in the US.
 
 ```{r , eval=FALSE}
 ?murders
@@ -457,7 +463,7 @@ nrow(murders)
 
 ```{r}
 #⚡ Test:
-unique(murders$state)  # 51 states
+unique(murders$state)  # 51 distinct names
 ```
 
 🗣 The `murders` dataset includes the District of Columbia, so the dataset has 51 rows before we remove it.
@@ -482,7 +488,7 @@ unique(No_Washington$state)
 
 ### Multiple Conditions with AND {#multiple-conditions-and}
 
-We learned in chapter 8 and 10 that we can filter with multiple conditions using `&` for AND. In `dplyr::filter()`, commas (`,`) equal AND (`&`).
+We learned in [Chapter 10](ch10-and-or-in.html#and) that we can filter with multiple conditions using `&` for AND. In `dplyr::filter()`, commas (`,`) equal AND (`&`).
 
 #### And `,` and `&` {#and-comma}
 
@@ -603,7 +609,7 @@ A safe beginner workflow habit is to `filter()` first and `select()` second. Tha
 
 🤔 This is a workflow-order choice. Both `filter()` and `select()` are useful, but the order matters when one step depends on a column that might disappear. Ask yourself: “Which columns do I still need for the next step?”
 
-We'll mix it up by using a different dataset, ☣️ `us_contagious_diseases` from `dslabs`. This dataset contains information about contagious diseases in the US.
+We'll mix it up by using a different dataset, ☣️ [`us_contagious_diseases`](https://cran.r-project.org/web/packages/dslabs/dslabs.pdf#page=30) from `dslabs`. This dataset contains information about contagious diseases in the US.
 
 ```{r, eval=FALSE}
 ?us_contagious_diseases
@@ -629,6 +635,16 @@ colnames(alaska_disease)
 ✅ Check that `alaska_disease` only shows the columns `year`, `disease`, and `count`.
 
 🗣 A new dataset called `alaska_disease` was created from `us_contagious_diseases`. First, `filter()` kept only rows where `state` is `"Alaska"` and `year` is greater than or equal to `1980`. Then, `select()` kept only the columns `year`, `disease`, and `count`. Notice that `state` was used in the filtering step, but it does not appear in the final result because `select()` removed it afterward.
+
+🛠 **Break Things!** What happens if you switch the order of `filter()` and `select()`? Try it in your Console.
+
+```r
+us_contagious_diseases %>%
+  select(year, disease, count) %>%
+  filter(state == "Alaska", year >= 1980)
+```
+
+Where did `state` go?
 
 🤔 This is why order matters. If you had selected only `year`, `disease`, and `count` first, the `state` column would not be available for filtering. Ask yourself: “Did I remove a column before I was done using it?”
 
@@ -694,7 +710,7 @@ The larger learning goal is method judgment. Base R brackets and `dplyr` verbs c
 
 ## 📝 Practice Space {#practice-space}
 
-In this Practice Space, you will use `dplyr::select()`, `dplyr::filter()`, and the pipe `%>%` to create smaller, focused datasets. You will also use Quarto to keep your code, output, and memo notes together.
+In this Practice Space, you will use [`dplyr::select()`](https://dplyr.tidyverse.org/reference/select.html), [`dplyr::filter()`](https://dplyr.tidyverse.org/reference/filter.html), and the pipe `%>%` to create smaller, focused datasets. You will also use Quarto to keep your code, output, and memo notes together.
 
 Before you begin:
 
@@ -706,24 +722,28 @@ Before you begin:
 
 4. Remove any starter content below the closing `---`, but keep the YAML header.
 
-5. Create headings for each task using `## Task 0`, `## Task 1`, and so on.
+5. Create [headings](#markdown-headings) for each task using `## Task 0`, `## Task 1`, and so on.
 
-Complete each task in order. When a task asks you to write the goal, state it in your own words. Fill in the blanks, run your code, and add short memo notes as you work.
+Complete each task in order. When a task asks you to write the goal, state it in your own words. Fill in the blanks, run your code, and add [short memo notes](#memoing) as you work.
 
 In this Practice Space, you will see two kinds of memo prompts:
 
 * 🗣 **Add Comments** asks you to explain what the code or output shows.
 * 🪞 **Reflect** asks you to explain your thinking process, what changed in your understanding, or what you would try next.
 
-**Respond to at least one memo prompt in each task.** You may answer more than one when it helps explain your work. If you use an outside resource, add a brief 👀 Cite note naming the resource and how it helped.
+**Respond to at least one memo prompt in each task.** You may answer more than one when it helps explain your work.
+
+If you use a human or digital resource, add a 👀 **Cite** memo. Name the resource and explain whether it helped and why.
 
 🤔 **Open-mindedness** means checking your first idea against the output and considering another reasonable approach when it helps. In your memos, explain what you compared and why one approach made the work easier to read, check, or explain.
 
 If you encounter an error, briefly record what happened, what you tried, and what you would check next. Sharing a question or an unfinished idea can help you decide when to ask for help.
 
-Follow the AI-use guidance that applies to your learning setting. If you use an AI tool, add a 👀 Cite memo naming the tool and explaining what it contributed. Clearly mark any words you reproduce exactly as quoted text, using quotation marks or a block quote with `>`.
+💡 **AI tip.** You could ask, “I thought getting `TRUE` from `all()` meant my filter found a match. My table is empty. What am I misunderstanding?”
 
-Before you finish, clear your Environment and run the `.qmd` from top to bottom. Then render it to HTML and inspect the report. See Task 7 for the final checks. 
+If you use AI, name the tool in your 👀 **Cite** memo. Summarize what you asked, how you checked the response and what, if anything, it contributed to your work. Clearly mark any words you reproduce exactly as quoted text, using quotation marks or a block quote with `>`.
+
+Before you finish, clear your Environment and run the `.qmd` from top to bottom. Then render it to HTML and inspect the report. See [Task 7](#task-7) for the final checks. 
 
 ### Task 0 {#task-0}
 
@@ -731,7 +751,7 @@ Before you finish, clear your Environment and run the `.qmd` from top to bottom.
 
 🎯 Write the goal of this task in your own words.
 
-```{r, eval=FALSE}
+```r
 #| message: false
 #| warning: false
 # ⚡ Type this in a Quarto code chunk, fill in the blanks
@@ -750,7 +770,7 @@ _______(dplyr)
 
 **Column Selection**
 
-📝 Create **`C_Overload`** that keeps only `year` and `carbon_emissions` from the 🌡️ `temp_carbon` data frame. Use `select()` without `%>%`.
+📝 Create **`C_Overload`** that keeps only `year` and `carbon_emissions` from the 🌡️ [`temp_carbon`](https://cran.r-project.org/web/packages/dslabs/dslabs.pdf#page=28) data frame. Use `select()` without `%>%`.
 
 🎯 Write the goal of this task in your own words.
 
@@ -772,7 +792,7 @@ head(C_Overload)
 
 **Single-Column Dataframe**
 
-Pipe the 🌟 `stars` dataset in `dslabs` through `select()` to keep only the `star` column. Name the result **`star_names`**.
+Pipe the 🌟 [`stars`](https://cran.r-project.org/web/packages/dslabs/dslabs.pdf#page=27) dataset in `dslabs` through `select()` to keep only the `star` column. Name the result **`star_names`**.
 
 🎯 Write the goal of this task in your own words.
 
@@ -844,7 +864,7 @@ head(Fast_n_Furious)
 nrow(Fast_n_Furious)
 ```
 
-🗣 Add Comments: Explain the conditions you used to filter the rows. What does each condition mean in terms of the characteristics of the cars? How many cars meet all three conditions?
+🗣 Add Comments: Explain the conditions you used to filter the rows. What does each condition mean in terms of the characteristics of the cars? How many cars meet all three conditions? Check your answer against the row count you printed.
 
 🪞 Reflect: This task uses AND logic, so a car must meet all three conditions to stay in the dataset. If your result had more or fewer rows than expected, which condition would you check first, and why?
 
@@ -887,7 +907,7 @@ all(filtered_cars$disp > 250 | filtered_cars$disp < 160) # check disp condition
 
 **Reflection**
 
-📝 Write a few sentences comparing base R brackets `[ ]`, `select()`, and `filter()` for subsetting. Use at least one example from this Practice Space. For the base R comparison, you may use an example from Chapter 10.
+📝 Write a few sentences comparing base R brackets `[ ]`, `select()`, and `filter()` for subsetting. Use at least one example from this Practice Space. For the base R comparison, you may use an example from [Chapter 10](ch10-and-or-in.html#example-2).
 
 🗣 Add Comments: Describe what rows or columns your examples selected and what output you checked to verify the result.
 
