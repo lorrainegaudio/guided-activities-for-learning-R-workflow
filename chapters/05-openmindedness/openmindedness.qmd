@@ -6,9 +6,9 @@ toc: false
 
 Learning R introduces you to different ways of approaching the same task. You may encounter an unfamiliar method, hear another explanation, or get a result that challenges what you expected. These moments invite you to examine another possibility and consider what you can learn from it.
 
-Baehr (2022) describes intellectual open-mindedness as a willingness and ability to step outside a familiar way of thinking long enough to give another perspective fair consideration. This requires trying to understand the alternative on its own terms. Considering another perspective can help you recognize an assumption, correct a misunderstanding, or develop a fuller understanding of an idea.
+[Baehr (2022)](#references) describes intellectual open-mindedness as a willingness and ability to step outside a familiar way of thinking long enough to give another perspective fair consideration. This requires trying to understand the alternative on its own terms. Considering another perspective can help you recognize an assumption, correct a misunderstanding, or develop a fuller understanding of an idea.
 
-King (2021) explains that open-mindedness is compatible with confidence in a well-supported belief. You can take another idea seriously while continuing to hold your own view. Evidence may give you a reason to revise your thinking, or it may support your original understanding. Open-mindedness and intellectual firmness work together: consider alternatives carefully and retain conclusions that remain well supported.
+[King (2021)](#references) explains that open-mindedness is compatible with confidence in a well-supported belief. You can take another idea seriously while continuing to hold your own view. Evidence may give you a reason to revise your thinking, or it may support your original understanding. Open-mindedness and intellectual firmness work together: consider alternatives carefully and retain conclusions that remain well supported.
 
 Open-mindedness is the learning skill theme for this module. While learning R, you will practice considering different interpretations, methods, and workflows. Your goal is to understand the possibilities and use evidence to decide what to keep or revise.
 
@@ -94,6 +94,6 @@ Keep an approach when you can explain why it fits the task and what evidence sup
 
 ## References
 
-Baehr, J. (2022). *Deep in thought: A practical guide to teaching for intellectual virtues*. Harvard Education Press.
+Baehr, J. (2022). [*Deep in thought: A practical guide to teaching for intellectual virtues*](https://hep.gse.harvard.edu/9781682536728/deep-in-thought/). Harvard Education Press.
 
-King, N. L. (2021). *The excellent mind: Intellectual virtues for everyday life*. Oxford University Press.
+King, N. L. (2021). [*The excellent mind: Intellectual virtues for everyday life*](https://academic.oup.com/book/39634). Oxford University Press.
