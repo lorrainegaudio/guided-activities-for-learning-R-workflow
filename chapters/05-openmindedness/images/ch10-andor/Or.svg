@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="416" viewBox="0 0 660 416" role="img" aria-labelledby="title desc">
+  <title id="title">A OR B</title>
+  <desc id="desc">A blue rectangle surrounds two overlapping blue circles labeled A and B. Both circles are shaded orange, including the intersection. The area outside both circles is white.</desc>
+  <metadata>Chapter 10. OR diagram created by ChatGPT under Lorraine Gaudio’s direction. December 29, 2026.</metadata>
+  <rect width="660" height="416" fill="#ffffff"/>
+  <rect x="5" y="5" width="650" height="406" fill="none" stroke="#0033A0" stroke-width="5"/>
+  <g fill="#D64309" opacity="0.35">
+    <circle cx="234" cy="208" r="160"/>
+    <circle cx="426" cy="208" r="160"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-width="11">
+    <circle cx="234" cy="208" r="160"/>
+    <circle cx="426" cy="208" r="160"/>
+  </g>
+  <g fill="none" stroke="#0033A0" stroke-width="6">
+    <circle cx="234" cy="208" r="160"/>
+    <circle cx="426" cy="208" r="160"/>
+  </g>
+  <g font-family="Georgia, 'Times New Roman', serif" font-size="80" font-weight="bold" font-style="italic" text-anchor="middle">
+    <g stroke="#ffffff" stroke-linejoin="round" stroke-width="7" fill="#ffffff">
+    <text x="170" y="235">A</text>
+    <text x="490" y="235">B</text>
+    </g>
+    <g fill="#0033A0">
+    <text x="170" y="235">A</text>
+    <text x="490" y="235">B</text>
+    </g>
+  </g>
+</svg>
