@@ -83,7 +83,7 @@ The date can be typed directly, such as `2026-05-20`, or it can be dynamic using
 
     - Outside chunks, use 🗣 **Comment** to explain what the code or output shows and 🪞 **Reflect** to record what you understand, what remains uncertain, and what you would try next.
 
-    - When a resource helps you, add a 👀 **Cite** memo naming the resource and explaining how it helped.
+    - If you use a resource, add a 👀 **Cite** memo. Name the resource and explain whether it helped and why.
   
 ---
 
@@ -478,13 +478,13 @@ In this Practice Space, you will use three kinds of memos:
 
 - 🗣 **Add Comments** asks you to explain what the code or output shows.
 - 🪞 **Reflect** asks you to explain your thinking process, what confused you, what changed in your understanding, or what strategy you would use next.
-- 👀 **Cite** identifies a human or digital resource you used and explains how it helped.
+- 👀 **Cite** names the resource you used and explains whether it helped and why.
 
-Keep each memo short. One to three thoughtful sentences is enough. Answer the 🗣 **Add Comments** prompt in every task where it appears. Answer a 🪞 **Reflect** prompt when your prediction, understanding, confusion, or troubleshooting changed. Whenever a resource contributes to your work, add a 👀 **Cite** memo.
+Keep each memo short. One to three thoughtful sentences is enough. Answer the 🗣 **Add Comments** prompt in every task where it appears. Answer a 🪞 **Reflect** prompt when your prediction, understanding, confusion, or troubleshooting changed. If you use a resource, add a 👀 **Cite** memo.
 
 🦁 Sharing your thinking takes courage when it includes a mistake, uncertainty, or question. If two focused attempts or about 10 minutes do not produce new information, change strategies or ask for help. Share the relevant code or output, what you tried, and what still confuses you.
 
-Follow the AI-use guidance that applies to your learning setting. If you use an AI tool, cite it as directed and explain what it contributed. Clearly mark any words you reproduce exactly as quoted text, using quotation marks or a block quote with `>`.
+If you use AI, name the tool in your 👀 **Cite** memo. Summarize what you asked, how you checked the response and what, if anything, it contributed to your work. Clearly mark any words you reproduce exactly as quoted text, using quotation marks or a block quote with `>`.
 
 🦁 **Test knit:** Before you finish, clear your Environment, run the notebook from top to bottom, and knit to HTML. If knitting fails, read the error and make one informed change at a time.
 
@@ -495,6 +495,8 @@ Follow the AI-use guidance that applies to your learning setting. If you use an 
 1. 🎯 Use `?sample` to learn about the `sample()` function. 
 
     - Focus first on the `sample()` Usage line, not the `sample.int()` line.
+
+    📖 **Review:** [The Usage Section in Chapter 5](ch05-help.html#usage-section)
 
 2. In one sentence, explain how the **Usage** line shows which arguments have default values.
 
@@ -673,6 +675,8 @@ length(scores_clean)    # should print 25
 ```
 
 🗣 Add Comments: Explain what `is.na(scores)` identifies, what `!is.na(scores)` changes, and how bracket indexing uses that result to create `scores_clean`.
+
+💡 **AI tip.** You could ask, “My code worked, but I’m not sure I understand the `!` in `!is.na(scores)`. Let me try explaining it. Then ask me one question to check my thinking.”
 
 🪞 Reflect: Why is removing missing values simple for one vector but potentially risky in a larger dataset with many columns?
 

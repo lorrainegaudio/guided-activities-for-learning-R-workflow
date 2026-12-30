@@ -17,9 +17,9 @@ output:
 # ?rnorm
 ```
 
-🗣 In the Usage line, anything with an `=` shows a default value (optional), and anything without an `=` is required.
+🗣 For `rnorm()`, I need to supply `n`. The Usage line shows me the defaults for `mean` and `sd`.
 
-Here is the Usage line (copied from the help page):
+👀 I copied this Usage line from the [help page for `rnorm()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html).
 
 `rnorm(n, mean = 0, sd = 1)`
 
@@ -161,7 +161,7 @@ lab_imputed <- lab_readings
 lab_imputed[is.na(lab_imputed)] <- median(lab_imputed, na.rm = TRUE)
 ```
 
-```{r}
+```{r, echo=true}
 # ✅ Checks
 sum(is.na(lab_imputed))
 median(lab_imputed)

@@ -146,7 +146,7 @@ The "outline pane" in RStudio uses your Markdown headings to create a clickable 
 
 ---
 
-![Figure 1. Screenshot of R Markdown formatting](images/ch05-help/Memo_Example_heading.png)
+![Figure 1. Screenshot of R Markdown formatting ([Screenshot by L. Gaudio](#chapter-5-screenshots))](images/ch05-help/Memo_Example_heading.png){fig-alt="Figure 1. Screenshot of R Markdown formatting"}
 
 ---
 
@@ -338,7 +338,7 @@ If the error continues:
 1. Save a copy of the `.Rmd` file in a short, local folder path that is not inside OneDrive, another cloud-synced folder, a network drive, or a downloaded ZIP file. On Windows, an example is `C:/Users/YourName/DATA-R155/Chapter5/`.
 2. Close RStudio, reopen the copied file from that folder, and knit again.
 3. If it still fails, create the small `setup_check.Rmd` document from the [Check Your Installation](../../front-matter/preface.qmd#check-your-installation) section in the same local folder and knit it.
-4. If the setup check also fails, stop and ask for help. Send the complete Render tab text and run the following lines in the Console so you can include the results:
+4. If the setup check also fails, stop and ask for help. Run the following lines in the Console. Before sharing the complete Render tab text and these results, check the file paths. You can replace your name with `YourName`.
 
 ```{r eval=FALSE}
 R.version.string
@@ -539,7 +539,7 @@ For now, you may skim or skip sections like **Details**, **Value**, **References
 
 The **Usage** section shows the basic recipe for writing the function call.
 
-Open the help page for `mean()`.
+Open the [help page for `mean()`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/mean.html).
 
 ```{r, eval=FALSE}
 # ⚡ Type this in your R Notebook
@@ -937,6 +937,8 @@ D. Running each code chunk is stronger because it uses the objects already saved
 
 ### Part 2: Troubleshoot a broken R Markdown file {#troubleshoot-rmd}
 
+Imagine Jane Goodall is your classmate. She sends you her notebook and asks, “I can’t get this to knit to HTML. Can you help me figure out why?”
+
 ::: {.callout-note title="Download the Chapter 5 practice files"}
 
 Download these two files and save them together in the folder you are using for this course:
@@ -955,7 +957,21 @@ Then complete the troubleshooting workflow:
 5. Use the Render/Knit error message to identify what needs to be fixed.
 6. Make one testable change at a time.
 7. If two focused attempts or about 10 minutes do not produce new information, stop repeating the same strategy and ask for help. Share the error message, the relevant code, and what you already tried.
-8. Add a short memo near each place where you corrected code.
-9. Knit again after each meaningful correction so you know whether your edit fixed the problem.
 
-🦁 **Courage:** In your memo, identify when you decided to continue, change strategies, or ask for help. Explain what evidence guided that decision and what you tried next.
+    💡 **AI tip.** You could ask, “I know knitting stopped in `[unnamed-chunk-2]`, but I don’t see that name in my notebook. How can I find that chunk in RStudio?” Describe the problem in your own words and keep your classmate’s files private.
+
+8. In the `.Rmd` file, write a short 🗣 **Comment** to Jane for each fix. Start a new paragraph just below the three backticks that close the chunk you corrected. Type your comment as regular text without `#`. Tell Jane what you changed and why it worked.
+
+    **Example:** 🗣 Jane, I added the missing `i` to `stckers` in `sum()` so the name matched your `stickers` vector.
+
+    If you use AI, [document that help](#document-help) in your comment. Name the tool and summarize what you asked. How did you check the suggestion? Did it help?
+
+9. Save the `.Rmd` file and knit again after each meaningful correction so you know whether your edit fixed the problem.
+
+✅ **Check:** Open `ch05-practice-space.html`. Can Jane see each comment just below the code you fixed and any output it produced?
+
+📤 Send your instructor the [knitted `.html` file](#sharing-html) as your reply to Jane.
+
+## References {#references}
+
+[**Screenshots.** Lorraine Gaudio captured the RStudio screenshots in Figures 1–3 and the browser view of the knitted report in Figure 4.]{#chapter-5-screenshots}
