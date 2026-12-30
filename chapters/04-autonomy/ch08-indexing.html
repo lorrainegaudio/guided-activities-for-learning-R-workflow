@@ -401,9 +401,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </ul></li>
   <li><a href="#subsetting" id="toc-subsetting" class="nav-link" data-scroll-target="#subsetting">Subsetting</a>
   <ul class="collapse">
-  <li><a href="#positional-indexing" id="toc-positional-indexing" class="nav-link" data-scroll-target="#positional-indexing">📍 Positional Indexing</a></li>
-  <li><a href="#names-indexing" id="toc-names-indexing" class="nav-link" data-scroll-target="#names-indexing">🏷 Names Indexing</a></li>
-  <li><a href="#logical-mask" id="toc-logical-mask" class="nav-link" data-scroll-target="#logical-mask">🔍 Logical Mask Indexing</a></li>
+  <li><a href="#positional-indexing" id="toc-positional-indexing" class="nav-link" data-scroll-target="#positional-indexing">Positional Indexing</a></li>
+  <li><a href="#names-indexing" id="toc-names-indexing" class="nav-link" data-scroll-target="#names-indexing">Names Indexing</a></li>
+  <li><a href="#logical-mask" id="toc-logical-mask" class="nav-link" data-scroll-target="#logical-mask">Logical Mask Indexing</a></li>
   </ul></li>
   <li><a href="#extraction" id="toc-extraction" class="nav-link" data-scroll-target="#extraction">Extraction</a>
   <ul class="collapse">
@@ -430,6 +430,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#task-8" id="toc-task-8" class="nav-link" data-scroll-target="#task-8">Task 8</a></li>
   <li><a href="#finish-and-verify" id="toc-finish-and-verify" class="nav-link" data-scroll-target="#finish-and-verify">Finish and verify your notebook</a></li>
   </ul></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
     </div>
@@ -459,24 +460,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
 <p>Bracket indexing is one of the main ways you tell R exactly which rows, columns, or values you want to use. Real data analysis rarely uses an entire dataset all at once. Analysts often need to select a few columns, filter rows, extract one column for a summary, correct data-entry problems, or create a new column for later analysis.</p>
-<p>In this chapter, you will practice those skills using the <code>field_sightings</code> dataset, a simulated bird-banding dataset where birds are recorded as Tagged or Untagged, and tagged birds can have a band color. The data frame has two columns: <code>Status</code> and <code>Band_Color</code>. In the Practice Space, you will apply the same indexing patterns to <code>Values_Transport_dplace.csv</code> using columns such as <code>id</code>, <code>name</code>, <code>sub_case</code>, and <code>year</code>.</p>
+<p>In this chapter, you will practice those skills using the <code>field_sightings</code> dataset, a simulated bird-banding dataset where birds are recorded as Tagged or Untagged, and tagged birds can have a band color. The data frame has two columns: <code>Status</code> and <code>Band_Color</code>.</p>
+<p>In the Practice Space, you’ll return to <em>Everyday Practice</em> from Chapter 7. This time you’ll use indexing to take a closer look at the artworks in <a href="#tate-data">Tate’s collection</a>.</p>
 <p>These skills matter because indexing is how you point R at the part of the data you actually mean. If you select the wrong rows, extract the wrong kind of object, or overwrite values without checking first, later analysis can become unreliable. This chapter helps you build the habit of checking what your code returned before moving on.</p>
 <p>By the end of Chapter 8, you will be able to:</p>
 <ul>
-<li>📥 Use a loaded CSV file as a data frame in R.</li>
-<li>🧩 Apply the subsetting template <code>df[rows, cols]</code> to select data by 📍 position, 🏷️ name, and 🔍 logical mask.</li>
-<li>🔎 Check whether your indexing code returned the rows, columns, object type, and values you expected.</li>
-<li>⚠️ Explain how missing values can propagate through logical masks and create confusing filtering results.</li>
+<li>Use a loaded CSV file as a data frame in R.</li>
+<li>Apply the subsetting template <code>df[rows, cols]</code> to select data by position, name, and logical mask.</li>
+<li>Check whether your indexing code returned the rows, columns, object type, and values you expected.</li>
+<li>Explain how missing values can propagate through logical masks and create confusing filtering results.</li>
 <li>Use <code>which()</code> to turn logical conditions into row positions when you want to avoid carrying <code>NA</code> values into a subset.</li>
-<li>🧪 Extract one column as “the thing itself” using <code>[[ ]]</code> or <code>$</code> so you can pass the values into functions like <code>unique()</code> or <code>table()</code>.</li>
-<li>🛠️ Use subassignment to overwrite selected values in a copied data frame and insert a new column.</li>
-<li>🎯 Use code chunk options to manage long outputs and make your R Notebook easier to read.</li>
+<li>Extract one column as “the thing itself” using <code>[[ ]]</code> or <code>$</code> so you can pass the values into functions like <code>unique()</code> or <code>table()</code>.</li>
+<li>Use subassignment to overwrite selected values in a copied data frame and insert a new column.</li>
+<li>Use code chunk options to manage long outputs and make your R Notebook easier to read.</li>
 </ul>
 <p>Watch for the 🧭 autonomy marker throughout this chapter. It identifies places where you inspect evidence, choose an indexing method, or decide what to check next. Use your memos to explain these decisions.</p>
 </section>
 <section id="activity-setup" class="level2">
 <h2 class="anchored" data-anchor-id="activity-setup">Activity Setup</h2>
-<p>📖 <strong>Review:</strong> Chapter 7 introduced you to folder organization and how to import data into R. This section will lightly review what you learned, providing you with additional practice. If you need a more detailed refresher on how to import data, start by reviewing Chapter 7 📤 Importing Data.</p>
+<p>📖 <strong>Review:</strong> Need a reminder about moving a download or importing a CSV? See <a href="ch07-importing-data.html#moving-files">Moving files</a> or <a href="ch07-importing-data.html#read-csv">Read CSV</a> in Chapter 7.</p>
 <section id="create-notebook" class="level3">
 <h3 class="anchored" data-anchor-id="create-notebook">Create/Save Chapter 8 Notebook</h3>
 <p>🎯 Create an R Notebook, edit the YAML, and save in <code>Module_4/</code></p>
@@ -492,39 +494,39 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ol start="3" type="1">
 <li><p>Change <code>[Your Name]</code> to your actual name and remove only the default sample content below the YAML header.</p></li>
-<li><p>Save your R Notebook <code>File</code> &gt; <code>Save As...</code>, choose your course folder, name the file <code>chapter8_notes</code>.</p></li>
+<li><p>Choose <code>File</code> &gt; <code>Save As...</code> and save your notebook as <code>chapter8_notes.Rmd</code> in <code>Module_4/</code>.</p></li>
 </ol>
-<p>Suggested file structure:</p>
+<p>If you completed Chapter 7, your folder might look like this.</p>
 <pre class="text"><code>Intro_to_R/
 └── Module_4/
-    ├── chapter8_notes.Rmd   # Add the guided activity file to your `Module_4/` folder
+    ├── chapter8_notes.Rmd
     ├── chapter7_practice.Rmd
-    ├── Values_Transport_dplace.csv
-    └── car_prices.xlsx</code></pre>
+    ├── everyday_practice.csv
+    └── museum_collection.xlsx</code></pre>
 </section>
 <section id="downloading-data" class="level3">
 <h3 class="anchored" data-anchor-id="downloading-data">Downloading Data</h3>
-<p>You will need two data files for this chapter:</p>
+<p>Use <code>field_sightings.csv</code> for the Guided Activity. You’ll use <code>everyday_practice.csv</code> for the Practice Space. If you already have that file from Chapter 7, keep using it.</p>
 <ul>
-<li><a href="data/Values_Transport_dplace.csv" download="">Download <code>Values_Transport_dplace.csv</code></a></li>
 <li><a href="data/field_sightings.csv" download="">Download <code>field_sightings.csv</code></a></li>
+<li><a href="data/everyday_practice.csv" download="">Download <code>everyday_practice.csv</code></a></li>
 </ul>
-<p>🎯 Click the download link. <strong>Do not open the downloaded csv.</strong></p>
-<p>🎯 Move the CSV into your <code>Module_4/</code> folder with your Rmd file.</p>
+<p>🎯 Download the CSV files you need. <strong>Don’t open them.</strong></p>
+<p>Move them into <code>Module_4/</code> with <code>chapter8_notes.Rmd</code>.</p>
 <pre class="text"><code>Intro_to_R/
 └── Module_4/
     ├── chapter8_notes.Rmd   
     ├── chapter7_practice.Rmd
-    ├── Values_Transport_dplace.csv
-    ├── car_prices.xlsx
-    └── field_sightings.csv   # Add the CSV file to your `Module_4/` folder</code></pre>
+    ├── everyday_practice.csv
+    ├── museum_collection.xlsx
+    └── field_sightings.csv</code></pre>
 <p>🧭 If your folder has a different structure, that is okay as long as you can explain where your Rmd file is saved and how to address the file path to the data files. The important habit is knowing where your work lives before you try to load data. For novices, it is easiest to place the data files in the same folder as the Rmd file.</p>
 <hr>
 <p>Now that you have your R Notebook set up and the data files in place, you are ready to load the data.</p>
 </section>
 <section id="load-data" class="level3">
 <h3 class="anchored" data-anchor-id="load-data">Load Data</h3>
-<p>The <code>field_sightings.csv</code> dataset contains <strong>simulated</strong> (randomly generated) values. The dataset theme is based on the pretend situation where field biologists observed and recorded a population of species of birds. Bird banding is a scientific method used to track and study individual birds, providing valuable data on their movements, behavior, and population dynamics. In our scenario, most birds observed were “Untagged,” but a small number have been previously captured and marked with colored leg bands, “Tagged”. The color of the bands might provide information about the bird’s history, such as where it was banded or its age.</p>
+<p>I <strong>simulated</strong> (randomly generated) the values in <code>field_sightings.csv</code> for this activity. The dataset theme is based on the pretend situation where field biologists observed and recorded a population of species of birds. Bird banding is a scientific method used to track and study individual birds, providing valuable data on their movements, behavior, and population dynamics. In our scenario, most birds observed were “Untagged,” but a small number have been previously captured and marked with colored leg bands, “Tagged”. The color of the bands might provide information about the bird’s history, such as where it was banded or its age.</p>
 <p>The simulated data frame <code>field_sightings</code> has two columns:</p>
 <ul>
 <li><p><code>Status</code> describes whether the sighted bird is “Untagged” (the common case) or “Tagged” (the rare case).</p></li>
@@ -573,14 +575,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="subsetting" class="level2">
 <h2 class="anchored" data-anchor-id="subsetting">Subsetting</h2>
 <p><span class="glossary-term" data-term="Subsetting">Subsetting</span> means selecting a smaller part of an object, typically using <em>positions</em> (integers), <em>names</em> (characters), or a <em>logical mask</em> (<code>TRUE</code>/<code>FALSE</code>). In base R, this is done using the <strong>single square bracket operator</strong> <code>[</code> (<code>[ ]</code>).</p>
-<p>The structure returned by <code>[ ]</code> depends on the object being indexed and the way the index is written. A subset of a vector is still a vector. In this chapter, <code>read_csv()</code> creates a data frame, and <code>[ ]</code> keeps a one-column selection as a one-column data frame. When you need the values inside one column as a vector, use an extraction operator such as <code>[[ ]]</code> or <code>$</code>. Data analysts use subsetting when filtering rows, selecting columns to keep, slicing a range, or pulling a rectangular block from a data frame.</p>
+<p>The structure returned by <code>[ ]</code> depends on the object being indexed and the way the index is written. A subset of a vector is still a vector. In this chapter, <code>read_csv()</code> creates a type of data frame called a <span class="glossary-term" data-term="Tibble">tibble</span>, and <code>[ ]</code> keeps a one-column selection as a one-column data frame. When you need the values inside one column as a vector, use an extraction operator such as <code>[[ ]]</code> or <code>$</code>. Data analysts use subsetting when filtering rows, selecting columns to keep, slicing a range, or pulling a rectangular block from a data frame.</p>
 <section id="positional-indexing" class="level3">
-<h3 class="anchored" data-anchor-id="positional-indexing">📍 Positional Indexing</h3>
+<h3 class="anchored" data-anchor-id="positional-indexing">Positional Indexing</h3>
 <p><span class="glossary-term" data-term="Positional Indexing">Positional indexing</span> is the most basic form of indexing in R, where you use numeric positions to select elements from a vector or data frame.</p>
 <p>💡 <strong>Tip:</strong> Positions start at <code>1</code> in R. This is different from other coding languages like Python, which starts indexing values at <code>0</code>.</p>
 <section id="positional-vector" class="level4">
 <h4 class="anchored" data-anchor-id="positional-vector">Vector</h4>
-<p>In Chapter 3, you practiced using the <span class="glossary-term" data-term="Indexing Operator">indexing operator</span> with positional indexing to extract elements from vectors. Let’s review that briefly before we move on to <a href="#positional-data-frame">data frames</a>.</p>
+<p>In <a href="../02-transparency/ch04-structures.html#positional-indexing">Chapter 4</a>, you practiced using the <span class="glossary-term" data-term="Indexing Operator">indexing operator</span> with positional indexing to extract elements from vectors. Let’s review that briefly before we move on to <a href="#positional-data-frame">data frames</a>.</p>
 <p>You learned that the basic pattern for positional indexing is <code>x[i]</code>, where <code>x</code> is the vector and <code>i</code> is the index (or indices) of the elements you want to select. An index identifies a position in an object.</p>
 <p>🎯 Practice using <code>[ ]</code> with positional indexing on vectors.</p>
 <div class="cell">
@@ -678,11 +680,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 </section>
 <section id="names-indexing" class="level3">
-<h3 class="anchored" data-anchor-id="names-indexing">🏷 Names Indexing</h3>
+<h3 class="anchored" data-anchor-id="names-indexing">Names Indexing</h3>
 <p>You can also use <span class="glossary-term" data-term="Names Indexing">names indexing</span> (also referred to as character indexing) to select columns by their names instead of their positions. This often makes more readable code and is less error-prone, especially when the order of columns might change or when you have many columns.</p>
 <section id="names-vector" class="level4">
 <h4 class="anchored" data-anchor-id="names-vector">Vector</h4>
-<p>In Chapter 3, you created the <code>nerdy_palette</code> vector and then used names indexing to return the hexadecimal color code.</p>
+<p>Remember <code>nerdy_palette</code> from <a href="../02-transparency/ch04-structures.html#character-indexing">Chapter 4</a>? Let’s look up the hexadecimal color code for Octarine again.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 📖 Review</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Create nerdy_palette</span></span>
@@ -720,7 +722,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>field_sightings[<span class="st">"Band_Color"</span>]         <span class="co"># 1-column DATA FRAME</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>✅ Check the output structure.</p>
-<p>🗣 A one-column data frame is printed showing all row values in the <code>Band_Color</code> column of the <code>field_sightings</code> data frame. It is a subset that keeps the rectangular data frame structure.</p>
+<p>🗣 I get a one-column data frame containing all row values in the <code>Band_Color</code> column of the <code>field_sightings</code> data frame. It is a subset that keeps the rectangular data frame structure.</p>
 <p><strong>Method B</strong></p>
 <p>📜 The SYNTAX: <code>x[[i]]</code></p>
 <div class="cell">
@@ -729,7 +731,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>field_sightings[[<span class="st">"Band_Color"</span>]]   <span class="co"># column VECTOR</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>✅ Check the output structure.</p>
-<p>🗣 A vector is printed showing all values from the <code>Band_Color</code> column of the <code>field_sightings</code> data frame. This is extraction: it returns the column values rather than a one-column data frame.</p>
+<p>🗣 I get a vector containing all values from the <code>Band_Color</code> column of the <code>field_sightings</code> data frame. This is extraction: it returns the column values rather than a one-column data frame.</p>
 <p><strong>Method C</strong></p>
 <p>📜 The SYNTAX: <code>x[i, j, drop = FALSE]</code></p>
 <div class="cell">
@@ -738,7 +740,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>field_sightings[, <span class="st">"Band_Color"</span>, drop <span class="ot">=</span> <span class="cn">FALSE</span>]    <span class="co"># 1-column data frame</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>✅ Check the output structure.</p>
-<p>🗣 A one-column data frame is printed showing all row values in the <code>Band_Color</code> column of the <code>field_sightings</code> data frame. The explicit <code>drop = FALSE</code> instruction says to keep the rectangular structure.</p>
+<p>🗣 I get a one-column data frame containing all row values in the <code>Band_Color</code> column of the <code>field_sightings</code> data frame. The explicit <code>drop = FALSE</code> instruction says to keep the rectangular structure.</p>
 <blockquote class="blockquote">
 <p>⚠️ Common Pain Point: Students often forget to put the column name in quotes when using names indexing. If you forget the quotes, R will look for an object named <code>Band_Color</code> in your environment and return an error if it doesn’t find one. Always remember to put column names in quotes when using names indexing with <code>[ ]</code>.</p>
 </blockquote>
@@ -749,7 +751,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 </section>
 <section id="logical-mask" class="level3">
-<h3 class="anchored" data-anchor-id="logical-mask">🔍 Logical Mask Indexing</h3>
+<h3 class="anchored" data-anchor-id="logical-mask">Logical Mask Indexing</h3>
 <p>A <span class="glossary-term" data-term="Logical Mask">logical mask</span> is the logical vector you use to index.</p>
 <section id="logical-vector" class="level4">
 <h4 class="anchored" data-anchor-id="logical-vector">Vector</h4>
@@ -806,7 +808,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>R keeps the values where the mask is <code>TRUE</code> and drops the values where the mask is <code>FALSE</code>.</p>
 <p>🧶 <strong>Test knit.</strong></p>
 <hr>
-<p>📖 <strong>Review:</strong> Chapter 3 introduced comparison operators.</p>
+<p>📖 <strong>Review:</strong> Chapter 4 introduced <a href="../02-transparency/ch04-structures.html#comparison-operators">comparison operators</a>.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -868,7 +870,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>mask_tagged <span class="ot">&lt;-</span> field_sightings[[<span class="st">"Status"</span>]] <span class="sc">==</span> <span class="st">"Tagged"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>🗣 The <code>==</code> is the <span class="glossary-term" data-term="Equal To">equal to</span> comparison operator that checks if the value in the <code>Status</code> column is equal to “Tagged”. A single <code>=</code> is used for assigning values inside some function calls (like <code>na.rm = TRUE</code>) and naming arguments. It is not used to test equality.</p>
-<p>✅ Check the first few values with <code>head(mask_tagged)</code>. You should see a logical vector containing <code>TRUE</code>, <code>FALSE</code>, and possibly <code>NA</code>.</p>
+<p>✅ Check the first few values with <code>head(mask_tagged)</code>. You should see six <code>FALSE</code> values because the first six birds were untagged.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅  Check</span></span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(mask_tagged)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -876,7 +878,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>[1] FALSE FALSE FALSE FALSE FALSE FALSE</code></pre>
 </div>
 </div>
-<p>🗣 This prints a logical vector the same length as the number of rows in <code>field_sightings</code>. Each <code>TRUE</code> means the corresponding row has <code>Status == "Tagged"</code>, each <code>FALSE</code> means it does not, and each <code>NA</code> means the status is unknown.</p>
+<p>🗣 The full logical vector <code>mask_tagged</code> is the same length as the number of rows in <code>field_sightings</code>. Each <code>TRUE</code> means the corresponding row has <code>Status == "Tagged"</code>, each <code>FALSE</code> means it does not, and each <code>NA</code> means the status is unknown.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook</span></span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 2: use the logical mask inside [ ] to subset rows</span></span>
@@ -976,7 +978,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><span class="glossary-term" data-term="Extraction">Extraction</span> means pulling out a single component. When you want the column values themselves as a vector, operators <code>[[ ]]</code> and <code>$</code> are the clearest extraction approach. Extraction pulls out <em>a single component</em> (one column or one list element) so you can use it inside a function or calculation. Data analysts use extracted objects in a specific part of more complex code that creates a plot or summary.</p>
 <section id="bracket-operator" class="level3">
 <h3 class="anchored" data-anchor-id="bracket-operator"><code>[[</code> Operator</h3>
-<p>There is an operator called the <span class="glossary-term" data-term="Double Square Bracket Operator">double square bracket operator</span> (<code>[[ ]]</code>). <code>[</code> is the general subsetting operator. <code>[[ ]]</code> extracts exactly one component. With a data frame, <code>[</code> keeps a one-column selection as a data frame, while <code>[[ ]]</code> pulls out that column’s values as a vector.</p>
+<p>There is an operator called the <span class="glossary-term" data-term="Double Square Bracket Operator">double square bracket operator</span> (<code>[[ ]]</code>). <code>[</code> is the general subsetting operator. <code>[[ ]]</code> extracts exactly one component. With a tibble, <code>[</code> keeps a one-column selection as a data frame, while <code>[[ ]]</code> pulls out that column’s values as a vector.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -991,7 +993,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td><code>[ ]</code></td>
-<td>Subsetting operator. Selects one or more elements, rows, or columns. With a data frame, a one-column selection remains a data frame.</td>
+<td>Subsetting operator. Selects one or more elements, rows, or columns. With a tibble, a one-column selection remains a data frame.</td>
 </tr>
 <tr class="even">
 <td><code>[[ ]]</code></td>
@@ -1054,7 +1056,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook</span></span>
 <span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 2</span></span>
 <span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a>col_name <span class="ot">&lt;-</span> <span class="st">"Band_Color"</span></span>
-<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a>field_sightings<span class="sc">$</span>col_name      <span class="co"># ❌ looks for a column literally named "col_name"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a>field_sightings<span class="sc">$</span>col_name      <span class="co"># looks for a column literally named "col_name"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Warning: Unknown or uninitialised column: `col_name`.</code></pre>
 </div>
@@ -1084,7 +1086,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>Use <code>x[[...]] &lt;- value</code> to replace/add one column (works when the column name is stored in a variable).</p></li>
 <li><p>Use <code>x$name &lt;- value</code> to replace/add one column (when the column name is typed literally).</p></li>
 </ol>
-<p>👉 <strong>Indexing on the left of <code>&lt;-</code> edits the object you assign into.</strong></p>
+<p><strong>Indexing on the left of <code>&lt;-</code> edits the object you assign into.</strong></p>
 <section id="overwrite" class="level3">
 <h3 class="anchored" data-anchor-id="overwrite">Overwrite with <code>x[i, j] &lt;- value</code></h3>
 <p><span class="glossary-term" data-term="Overwrite">Overwrite</span> is an informal type of replacement where you change existing values.</p>
@@ -1299,19 +1301,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Row index</strong>: The index used to select rows in a data frame or matrix (the first slot inside brackets: <code>x[i, ]</code>).</p>
 <p><strong>Subassignment</strong>: Replacing part of an object by putting an index on the left side of <code>&lt;-</code>. R changes only the indexed part of the object. Examples: <code>x[i] &lt;- value</code>, <code>df[rows, "col"] &lt;- value</code>, <code>df[[col]] &lt;- value</code>, <code>df$col &lt;- value</code>.</p>
 <p><strong>Subsetting</strong>: Selecting a smaller piece of an R object using indices (positions, names, or a logical mask). With data frames, subsetting most commonly uses <code>[</code> in the form <code>df[rows, cols]</code> and typically preserves the object’s structure (e.g., you still get a data frame when you subset rows and columns).</p>
+<p><strong>Tibble</strong>: A type of data frame. When you print a tibble, R may show only the first few rows. Use <code>dim()</code> to check how many rows and columns the tibble contains.</p>
 </section>
 <section id="practice-space" class="level2">
 <h2 class="anchored" data-anchor-id="practice-space">📝 Practice Space</h2>
-<p>This Practice Space uses a new dataset to help you generalize your learning. While the column names differ, the indexing patterns are the same. You will work with <code>Values_Transport_dplace.csv</code> focusing on the columns <code>id</code>, <code>name</code>, <code>sub_case</code>, and <code>year</code>.</p>
+<p>Why does <em>Laundry Girls</em> have two years? In <code>everyday_practice.csv</code>, <code>name</code> is the title of the artwork. The <code>year</code> column gives you the year listed for the work. The <code>year_acquired</code> column tells you when <a href="#tate-data">Tate</a> acquired it.</p>
+<p>Use the CSV from Chapter 7. If you need a copy, download it here.</p>
 <ul>
-<li><a href="data/Values_Transport_dplace.csv" download="">Download <code>Values_Transport_dplace.csv</code></a></li>
+<li><a href="data/everyday_practice.csv" download="">Download <code>everyday_practice.csv</code></a></li>
 </ul>
-<p>Open a new R Notebook and save it in your course folder as <code>chapter8_practice.Rmd</code>.</p>
+<p>Keep <code>everyday_practice.csv</code> in <code>Module_4/</code> with your practice notebook.</p>
 <p>Fill in the blanks and answer the short prompts in your R Notebook. This Practice Space helps you check whether you can subset by position and name, work with logical masks, extract a column, replace incorrect values, and verify what your code returned.</p>
 <p>Before you begin:</p>
 <ol type="1">
 <li>Create a new R Notebook in RStudio.</li>
-<li>Save it in your course folder as <code>chapter8_practice.Rmd</code>.</li>
+<li>Save it in <code>Module_4/</code> as <code>chapter8_practice.Rmd</code>.</li>
 <li>Keep the YAML header at the top of the notebook and edit it so that it includes:</li>
 </ol>
 <ul>
@@ -1330,17 +1334,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     ├── chapter8_practice.Rmd
     ├── chapter8_practice.nb.html
     ├── chapter8_practice.RData
-    └── Values_Transport_dplace.csv</code></pre>
+    └── everyday_practice.csv</code></pre>
 <p>Some workflows create <code>chapter8_practice.html</code> instead of <code>chapter8_practice.nb.html</code>.</p>
 <p>Your R environment should contain these selected objects:</p>
 <ul>
-<li><code>values_transport</code></li>
+<li><code>everyday_df</code></li>
 <li><code>first_10_basic</code></li>
 <li><code>id_name_year</code></li>
 <li><code>values_1900</code></li>
 <li><code>mask</code></li>
 <li><code>year_vector</code></li>
-<li><code>transport_year_clean</code></li>
+<li><code>everyday_year_clean</code></li>
 </ul>
 <p>Complete the work as follows:</p>
 <ul>
@@ -1354,36 +1358,37 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>🪞 <strong>Reflect</strong> asks you to explain your learning process or understanding, including what confused you, what changed, or what strategy you would use next.</li>
 </ul>
 <p>Answer at least one Comment or Reflect prompt in each task. Keep the memo short and useful. One to three thoughtful sentences is enough unless the prompt requests a different length.</p>
-<p>Whenever a human or digital resource contributes to your work, add a 👀 <strong>Cite</strong> memo. Identify the resource and explain how it helped.</p>
+<p>If you use a human or digital resource, add a 👀 <strong>Cite</strong> memo. Name the resource and explain whether it helped and why.</p>
 <p>🧭 Show autonomy by choosing an indexing or extraction method based on the output you need, checking the evidence in your results, and explaining what you would check next if something did not work.</p>
-<p>If you encounter an error, add a short memo that records what happened, what you checked or changed, and what still confuses you. If a resource helped, include a 👀 Cite memo.</p>
-<p>Follow the AI-use guidance that applies to your learning setting. If you use an AI tool, add a 👀 Cite memo naming the tool and explaining what it contributed. Clearly mark any words you reproduce exactly as quoted text, using quotation marks or a block quote with <code>&gt;</code>.</p>
+<p>If you encounter an error, add a short memo that records what happened, what you checked or changed, and what still confuses you.</p>
+<p>💡 <strong>AI tip.</strong> You could ask, “I asked for ten rows. <code>dim()</code> says I have ten, but <code>head()</code> only shows me six. What’s the difference between these functions?”</p>
+<p>If you use AI, name the tool in your 👀 <strong>Cite</strong> memo. Summarize what you asked, how you checked the response and what, if anything, it contributed to your work. Clearly mark any words you reproduce exactly as quoted text, using quotation marks or a block quote with <code>&gt;</code>.</p>
 <section id="task-1" class="level3">
 <h3 class="anchored" data-anchor-id="task-1">Task 1</h3>
 <p><strong>Load the CSV with <code>read_csv()</code></strong></p>
-<p>🎯 Load <code>Values_Transport_dplace.csv</code> into R using <code>read_csv()</code> and assign it to a variable called <code>values_transport</code>.</p>
+<p>🎯 Load <code>everyday_practice.csv</code> into <code>everyday_df</code> using <code>read_csv()</code>. Even if you see <code>everyday_df</code> in your Environment from Chapter 7, your new notebook needs its own import code.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb84"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook</span></span>
 <span id="cb84-2"><a href="#cb84-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 1) Confirm the CSV is in the same folder as your R Notebook</span></span>
 <span id="cb84-3"><a href="#cb84-3" aria-hidden="true" tabindex="-1"></a><span class="fu">list.files</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>✅ Check the output from <code>list.files()</code> and confirm that <code>Values_Transport_dplace.csv</code> appears exactly as written.</p>
+<p>✅ Check the output from <code>list.files()</code> and confirm that <code>everyday_practice.csv</code> appears exactly as written.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb85"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook. Fill in the blanks.</span></span>
 <span id="cb85-2"><a href="#cb85-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 2) Load required package, then read the CSV</span></span>
 <span id="cb85-3"><a href="#cb85-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(____)</span>
 <span id="cb85-4"><a href="#cb85-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb85-5"><a href="#cb85-5" aria-hidden="true" tabindex="-1"></a>values_transport <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(___________________________)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb85-5"><a href="#cb85-5" aria-hidden="true" tabindex="-1"></a>everyday_df <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(___________________________)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>✅ Check that <code>values_transport</code> appears in your Environment pane and that it is a data frame.</p>
+<p>✅ Check that <code>everyday_df</code> appears in your Environment pane and that it is a data frame.</p>
 <p>🗣 Add Comments: Explain what evidence showed you that the CSV file loaded successfully.</p>
-<p>🪞 Reflect: If <code>values_transport</code> failed to be added to your environment, what would you check first?</p>
+<p>🪞 Reflect: If <code>everyday_df</code> didn’t appear in your Environment, what would you check first?</p>
 <p>🧶 <strong>Test knit.</strong></p>
 </section>
 <section id="task-2" class="level3">
 <h3 class="anchored" data-anchor-id="task-2">Task 2</h3>
-<p>📍 <strong><span class="glossary-term" data-term="Positional Indexing">Positional</span> subsetting</strong> (rows/cols by index number)</p>
-<p>🎯 Create <code>first_10_basic</code> containing the first 10 rows and columns 2 through 5 of <code>values_transport</code>. Use <code>df[rows, cols]</code></p>
+<p><strong><span class="glossary-term" data-term="Positional Indexing">Positional</span> subsetting</strong> (rows/cols by index number)</p>
+<p>🎯 Create <code>first_10_basic</code> containing the first 10 rows and columns 2 through 5 of <code>everyday_df</code>. Use <code>df[rows, cols]</code></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb86"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb86-1"><a href="#cb86-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook. Fill in the blanks.</span></span>
 <span id="cb86-2"><a href="#cb86-2" aria-hidden="true" tabindex="-1"></a>first_10_basic <span class="ot">&lt;-</span> _______[___, ___]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1391,20 +1396,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb87"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb87-1"><a href="#cb87-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅  Check</span></span>
 <span id="cb87-2"><a href="#cb87-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(first_10_basic)</span>
-<span id="cb87-3"><a href="#cb87-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(first_10_basic)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb87-3"><a href="#cb87-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Which check tells you the size of the whole object?</span></span>
+<span id="cb87-4"><a href="#cb87-4" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(first_10_basic)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>✅ Check that first_10_basic has 10 rows and columns 2 through 5.</p>
+<p>✅ Check that <code>first_10_basic</code> has 10 rows. Are the four columns <code>id</code>, <code>name</code>, <code>medium</code> and <code>year</code>, in that order? <a href="#head-function">Review <code>head()</code></a>.</p>
 <p>🗣 Add Comments: Explain what the row index selected and what the column index selected in your code.</p>
 <p>🪞 Reflect: Why is checking the dimensions useful after subsetting? What could go wrong if you selected the wrong rows or columns and did not check?</p>
 <p>🧶 <strong>Test knit.</strong></p>
 </section>
 <section id="task-3" class="level3">
 <h3 class="anchored" data-anchor-id="task-3">Task 3</h3>
-<p>🏷 <strong><span class="glossary-term" data-term="Names Indexing">Names</span>/character subsetting</strong> (choose specific columns by name)</p>
+<p><strong><span class="glossary-term" data-term="Names Indexing">Names</span>/character subsetting</strong> (choose specific columns by name)</p>
 <p>🎯 Create <code>id_name_year</code> containing only the columns: <code>id</code>, <code>name</code>, and <code>year</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb88"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb88-1"><a href="#cb88-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook. Fill in the blanks.</span></span>
-<span id="cb88-2"><a href="#cb88-2" aria-hidden="true" tabindex="-1"></a>id_name_year <span class="ot">&lt;-</span> values_transport[, <span class="fu">c</span>(____, ____, ____)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb88-2"><a href="#cb88-2" aria-hidden="true" tabindex="-1"></a>id_name_year <span class="ot">&lt;-</span> everyday_df[, <span class="fu">c</span>(____, ____, ____)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb89"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅  Check</span></span>
@@ -1417,49 +1423,49 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="task-4" class="level3">
 <h3 class="anchored" data-anchor-id="task-4">Task 4</h3>
-<p>🔍 <strong><span class="glossary-term">Logical Mask</span> Subsetting</strong></p>
-<p>🎯 Subset rows where <code>year</code> is greater than or equal to 1900. Use <code>which()</code> to convert the <code>TRUE</code> positions into row indices. This dataset has no missing values in <code>year</code>, but the same pattern would omit <code>NA</code> positions if they were present.</p>
+<p><strong><span class="glossary-term">Logical Mask</span> Subsetting</strong></p>
+<p>🎯 Subset rows where <code>year</code> is greater than or equal to 1900. Use <code>which()</code> to convert the <code>TRUE</code> positions into row indices. Use the years in the CSV as you found them. You’ll correct four of them in a copy in Task 7.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb90"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb90-1"><a href="#cb90-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook. Fill in the blanks.</span></span>
-<span id="cb90-2"><a href="#cb90-2" aria-hidden="true" tabindex="-1"></a>idx_1900 <span class="ot">&lt;-</span> <span class="fu">____</span>(values_transport[[____]] __ <span class="dv">1900</span>)</span>
+<span id="cb90-2"><a href="#cb90-2" aria-hidden="true" tabindex="-1"></a>idx_1900 <span class="ot">&lt;-</span> <span class="fu">____</span>(everyday_df[[____]] __ <span class="dv">1900</span>)</span>
 <span id="cb90-3"><a href="#cb90-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb90-4"><a href="#cb90-4" aria-hidden="true" tabindex="-1"></a>values_1900 <span class="ot">&lt;-</span> values_transport[_____, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb90-4"><a href="#cb90-4" aria-hidden="true" tabindex="-1"></a>values_1900 <span class="ot">&lt;-</span> everyday_df[_____, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>✅ Check that idx_1900 contains row positions and that length(idx_1900) matches nrow(values_1900).</p>
+<p>✅ Check that <code>idx_1900</code> contains row positions and that <code>length(idx_1900)</code> matches <code>nrow(values_1900)</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb91"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb91-1"><a href="#cb91-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅  Check</span></span>
 <span id="cb91-2"><a href="#cb91-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(idx_1900)</span>
 <span id="cb91-3"><a href="#cb91-3" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(idx_1900)</span>
 <span id="cb91-4"><a href="#cb91-4" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(values_1900)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>🗣 Add Comments: Report how many entries have a year of 1900 or later. Explain which output gave you that number.</p>
-<p>🪞 Reflect: Why does this task use <code>which()</code> instead of putting the logical condition directly inside the row position? What problem is <code>which()</code> helping you avoid?</p>
+<p>🗣 Add Comments: How many entries in the CSV have a <code>year</code> of 1900 or later? Explain which output gave you that number.</p>
+<p>🪞 Reflect: The <code>year</code> column has no missing values. What problem would <code>which()</code> help you avoid if a year were missing? Think back to the <a href="#which-function">birds with an unknown status</a>.</p>
 <p>🧶 <strong>Test knit.</strong></p>
 </section>
 <section id="task-5" class="level3">
 <h3 class="anchored" data-anchor-id="task-5">Task 5</h3>
-<p>⚠️ <strong>Explain <span class="glossary-term">Missing Value Propagation</span></strong></p>
+<p><strong>Explain <span class="glossary-term">Missing Value Propagation</span></strong></p>
 <p>🎯 Create a logical mask that identifies years greater than or equal to 1900, then inspect the values in the mask.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb92"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb92-1"><a href="#cb92-1" aria-hidden="true" tabindex="-1"></a>mask <span class="ot">&lt;-</span> values_transport[[<span class="st">"year"</span>]] <span class="sc">&gt;=</span> <span class="dv">1900</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb92"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb92-1"><a href="#cb92-1" aria-hidden="true" tabindex="-1"></a>mask <span class="ot">&lt;-</span> everyday_df[[<span class="st">"year"</span>]] <span class="sc">&gt;=</span> <span class="dv">1900</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>✅ Check that <code>mask</code> is a logical vector. For this dataset, <code>unique(mask)</code> should show <code>TRUE</code> and <code>FALSE</code>. The <code>year</code> column has no missing values, so this particular mask will not contain <code>NA</code>. If a comparison involved a missing value, the corresponding mask value would be <code>NA</code>.</p>
+<p>✅ Check that <code>mask</code> is a logical vector. In this CSV, <code>unique(mask)</code> should show <code>TRUE</code> and <code>FALSE</code>. All 185 works have a value in <code>year</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb93"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb93-1"><a href="#cb93-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅  Check</span></span>
 <span id="cb93-2"><a href="#cb93-2" aria-hidden="true" tabindex="-1"></a><span class="fu">unique</span>(mask)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>🪞 Reflect: In 3–5 sentences, explain what missing value propagation means when you create a logical mask like <code>mask &lt;- values_transport[["year"]] &gt;= 1900</code>. What will R return when a comparison involves <code>NA</code>, such as <code>NA &gt;= 1900</code>? Why can <code>NA</code> values in a logical mask cause confusing subsetting results with <code>[mask, ]</code>? How does <code>which()</code> help avoid this issue?</p>
+<p>🪞 Reflect: Imagine one of the years was missing. In 3–5 sentences, explain what missing value propagation means for <code>mask &lt;- everyday_df[["year"]] &gt;= 1900</code>. What would R return for <code>NA &gt;= 1900</code>? How could that affect the rows you get with <code>[mask, ]</code>? How would <code>which()</code> help?</p>
 <p>🧶 <strong>Test knit.</strong></p>
 </section>
 <section id="task-6" class="level3">
 <h3 class="anchored" data-anchor-id="task-6">Task 6</h3>
-<p>🧪 <strong><span class="glossary-term">Extraction</span></strong></p>
+<p><strong><span class="glossary-term">Extraction</span></strong></p>
 <p>🎯 Extract the <code>year</code> column as a vector using <code>[[ ]]</code>, storing it as <code>year_vector</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb94"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb94-1"><a href="#cb94-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook. Fill in the blank.</span></span>
-<span id="cb94-2"><a href="#cb94-2" aria-hidden="true" tabindex="-1"></a>year_vector <span class="ot">&lt;-</span> values_transport[[____]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb94-2"><a href="#cb94-2" aria-hidden="true" tabindex="-1"></a>year_vector <span class="ot">&lt;-</span> everyday_df[[____]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>✅ Check that <code>year_vector</code> is a vector, not a one-column data frame.</p>
+<p>✅ Check that <code>year_vector</code> is a vector, not a one-column data frame. <a href="#names-data-frame">Compare the output in Methods A and B.</a></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb95"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb95-1"><a href="#cb95-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check</span></span>
 <span id="cb95-2"><a href="#cb95-2" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(_____)</span>
@@ -1471,15 +1477,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="task-7" class="level3">
 <h3 class="anchored" data-anchor-id="task-7">Task 7</h3>
-<p>🛠 <strong><span class="glossary-term">Overwrite</span></strong></p>
-<p><strong>Scenario</strong>: You found four data-entry errors in the year column. After reviewing field notes, you confirm these corrections:</p>
+<p><strong><span class="glossary-term">Overwrite</span></strong></p>
+<p><strong>Scenario.</strong> We changed four years in this teaching copy of <em>Everyday Practice</em>. Here are the years to restore from <a href="#tate-data">Tate’s catalog</a>.</p>
 <ul>
 <li><p>-621 should be 1821</p></li>
 <li><p>-1750 should be 1750</p></li>
 <li><p>110 should be 1910</p></li>
 <li><p>1292 should be 1892</p></li>
 </ul>
-<p>🎯 Use subassignment with <code>df[rows, "col"] &lt;- value</code> to overwrite the incorrect year values in the copy of <code>values_transport</code> data frame called <code>transport_year_clean</code>.</p>
+<p>🎯 Make a copy of <code>everyday_df</code> called <code>everyday_year_clean</code>. Use subassignment with <code>df[rows, "col"] &lt;- value</code> to correct the four years in the copy.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb96"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb96-1"><a href="#cb96-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook. Fill in the blanks.</span></span>
 <span id="cb96-2"><a href="#cb96-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 1: Make a copy of the data frame</span></span>
@@ -1487,10 +1493,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb97"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb97-1"><a href="#cb97-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 2: Identify row indices for each incorrect value</span></span>
-<span id="cb97-2"><a href="#cb97-2" aria-hidden="true" tabindex="-1"></a>idx_621 <span class="ot">&lt;-</span> <span class="fu">_____</span>(transport_year_clean[[<span class="st">"year"</span>]] <span class="sc">==</span> <span class="sc">-</span><span class="dv">621</span>)</span>
-<span id="cb97-3"><a href="#cb97-3" aria-hidden="true" tabindex="-1"></a>idx_1750 <span class="ot">&lt;-</span> <span class="fu">_____</span>(transport_year_clean[[<span class="st">"year"</span>]] <span class="sc">==</span> <span class="sc">-</span><span class="dv">1750</span>)</span>
-<span id="cb97-4"><a href="#cb97-4" aria-hidden="true" tabindex="-1"></a>idx_110 <span class="ot">&lt;-</span> <span class="fu">_____</span>(transport_year_clean[[<span class="st">"year"</span>]] <span class="sc">==</span> <span class="dv">110</span>)</span>
-<span id="cb97-5"><a href="#cb97-5" aria-hidden="true" tabindex="-1"></a>idx_1292 <span class="ot">&lt;-</span> <span class="fu">_____</span>(transport_year_clean[[<span class="st">"year"</span>]] <span class="sc">==</span> <span class="dv">1292</span>)</span>
+<span id="cb97-2"><a href="#cb97-2" aria-hidden="true" tabindex="-1"></a>idx_621 <span class="ot">&lt;-</span> <span class="fu">_____</span>(everyday_year_clean[[<span class="st">"year"</span>]] <span class="sc">==</span> <span class="sc">-</span><span class="dv">621</span>)</span>
+<span id="cb97-3"><a href="#cb97-3" aria-hidden="true" tabindex="-1"></a>idx_1750 <span class="ot">&lt;-</span> <span class="fu">_____</span>(everyday_year_clean[[<span class="st">"year"</span>]] <span class="sc">==</span> <span class="sc">-</span><span class="dv">1750</span>)</span>
+<span id="cb97-4"><a href="#cb97-4" aria-hidden="true" tabindex="-1"></a>idx_110 <span class="ot">&lt;-</span> <span class="fu">_____</span>(everyday_year_clean[[<span class="st">"year"</span>]] <span class="sc">==</span> <span class="dv">110</span>)</span>
+<span id="cb97-5"><a href="#cb97-5" aria-hidden="true" tabindex="-1"></a>idx_1292 <span class="ot">&lt;-</span> <span class="fu">_____</span>(everyday_year_clean[[<span class="st">"year"</span>]] <span class="sc">==</span> <span class="dv">1292</span>)</span>
 <span id="cb97-6"><a href="#cb97-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb97-7"><a href="#cb97-7" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check</span></span>
 <span id="cb97-8"><a href="#cb97-8" aria-hidden="true" tabindex="-1"></a>idx_621</span>
@@ -1500,45 +1506,45 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb98"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb98-1"><a href="#cb98-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 3: Overwrite the incorrect values with the correct ones</span></span>
-<span id="cb98-2"><a href="#cb98-2" aria-hidden="true" tabindex="-1"></a>transport_year_clean[______, <span class="st">"year"</span>] <span class="ot">&lt;-</span> <span class="dv">1821</span></span>
-<span id="cb98-3"><a href="#cb98-3" aria-hidden="true" tabindex="-1"></a>transport_year_clean[______, <span class="st">"year"</span>] <span class="ot">&lt;-</span> <span class="dv">1750</span></span>
-<span id="cb98-4"><a href="#cb98-4" aria-hidden="true" tabindex="-1"></a>transport_year_clean[______, <span class="st">"year"</span>] <span class="ot">&lt;-</span> <span class="dv">1910</span></span>
-<span id="cb98-5"><a href="#cb98-5" aria-hidden="true" tabindex="-1"></a>transport_year_clean[______, <span class="st">"year"</span>] <span class="ot">&lt;-</span> <span class="dv">1892</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb98-2"><a href="#cb98-2" aria-hidden="true" tabindex="-1"></a>everyday_year_clean[______, <span class="st">"year"</span>] <span class="ot">&lt;-</span> <span class="dv">1821</span></span>
+<span id="cb98-3"><a href="#cb98-3" aria-hidden="true" tabindex="-1"></a>everyday_year_clean[______, <span class="st">"year"</span>] <span class="ot">&lt;-</span> <span class="dv">1750</span></span>
+<span id="cb98-4"><a href="#cb98-4" aria-hidden="true" tabindex="-1"></a>everyday_year_clean[______, <span class="st">"year"</span>] <span class="ot">&lt;-</span> <span class="dv">1910</span></span>
+<span id="cb98-5"><a href="#cb98-5" aria-hidden="true" tabindex="-1"></a>everyday_year_clean[______, <span class="st">"year"</span>] <span class="ot">&lt;-</span> <span class="dv">1892</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>✅ Compare the unique year values in <code>transport_year_clean</code> to the original <code>values_transport</code> to confirm that the incorrect values have been replaced and that the original data frame still contains the incorrect values.</p>
+<p>✅ Compare the unique years in <code>everyday_year_clean</code> and <code>everyday_df</code>. The four incorrect years should appear only in <code>everyday_df</code>. To check a correction, look at the same row in both data frames. Does the <code>id</code> match? Where do you see the corrected <code>year</code>?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb99"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb99-1"><a href="#cb99-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅  Check</span></span>
-<span id="cb99-2"><a href="#cb99-2" aria-hidden="true" tabindex="-1"></a><span class="fu">unique</span>(transport_year_clean[[<span class="st">"year"</span>]])</span>
-<span id="cb99-3"><a href="#cb99-3" aria-hidden="true" tabindex="-1"></a><span class="fu">unique</span>(values_transport[[<span class="st">"year"</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb99-2"><a href="#cb99-2" aria-hidden="true" tabindex="-1"></a><span class="fu">unique</span>(everyday_year_clean[[<span class="st">"year"</span>]])</span>
+<span id="cb99-3"><a href="#cb99-3" aria-hidden="true" tabindex="-1"></a><span class="fu">unique</span>(everyday_df[[<span class="st">"year"</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>🗣 Add Comments: Explain why you made a copy before overwriting values and why <code>which()</code> was useful for finding the row positions.</p>
-<p>🪞 Reflect: What would you check if one of the incorrect year values still appeared after your replacement code? What would you check if the original <code>values_transport</code> changed too?</p>
+<p>🪞 Reflect: What would you check if one of the incorrect year values still appeared after your replacement code? What would you check if the original <code>everyday_df</code> changed too?</p>
 <p>🧶 <strong>Test knit.</strong></p>
 </section>
 <section id="task-8" class="level3">
 <h3 class="anchored" data-anchor-id="task-8">Task 8</h3>
-<p><strong>💾 Save selected objects in an RData file</strong></p>
+<p><strong>Save selected objects in an RData file</strong></p>
 <p>🎯 Save the seven selected objects in a file called <code>chapter8_practice.RData</code>.</p>
 <p>This file should contain:</p>
 <ul>
-<li><code>values_transport</code> (the original data frame loaded from the CSV file)</li>
+<li><code>everyday_df</code> (the original data frame loaded from the CSV file)</li>
 <li><code>first_10_basic</code> (the subset with the first 10 rows and columns 2–5)</li>
 <li><code>id_name_year</code> (the subset containing <code>id</code>, <code>name</code>, and <code>year</code>)</li>
-<li><code>values_1900</code> (the subset containing rows where <code>year &gt;= 1900</code>)</li>
-<li><code>mask</code> (the logical vector for <code>year &gt;= 1900</code>)</li>
-<li><code>year_vector</code> (the extracted <code>year</code> column)</li>
-<li><code>transport_year_clean</code> (the data frame containing the corrected year values)</li>
+<li><code>values_1900</code> (the rows where <code>year &gt;= 1900</code> in <code>everyday_df</code>)</li>
+<li><code>mask</code> (the logical vector for <code>year &gt;= 1900</code> in <code>everyday_df</code>)</li>
+<li><code>year_vector</code> (the <code>year</code> column extracted from <code>everyday_df</code>)</li>
+<li><code>everyday_year_clean</code> (the data frame containing the corrected year values)</li>
 </ul>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb100"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb100-1"><a href="#cb100-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook</span></span>
 <span id="cb100-2"><a href="#cb100-2" aria-hidden="true" tabindex="-1"></a><span class="fu">save</span>(</span>
-<span id="cb100-3"><a href="#cb100-3" aria-hidden="true" tabindex="-1"></a>  values_transport,</span>
+<span id="cb100-3"><a href="#cb100-3" aria-hidden="true" tabindex="-1"></a>  everyday_df,</span>
 <span id="cb100-4"><a href="#cb100-4" aria-hidden="true" tabindex="-1"></a>  first_10_basic,</span>
 <span id="cb100-5"><a href="#cb100-5" aria-hidden="true" tabindex="-1"></a>  id_name_year,</span>
 <span id="cb100-6"><a href="#cb100-6" aria-hidden="true" tabindex="-1"></a>  values_1900,</span>
 <span id="cb100-7"><a href="#cb100-7" aria-hidden="true" tabindex="-1"></a>  mask,</span>
 <span id="cb100-8"><a href="#cb100-8" aria-hidden="true" tabindex="-1"></a>  year_vector,</span>
-<span id="cb100-9"><a href="#cb100-9" aria-hidden="true" tabindex="-1"></a>  transport_year_clean,</span>
+<span id="cb100-9"><a href="#cb100-9" aria-hidden="true" tabindex="-1"></a>  everyday_year_clean,</span>
 <span id="cb100-10"><a href="#cb100-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">file =</span> <span class="st">"chapter8_practice.RData"</span></span>
 <span id="cb100-11"><a href="#cb100-11" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -1553,10 +1559,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>✅ Check that the notebook runs from top to bottom without errors after you clear the Environment. This confirms that your notebook contains the code needed to rebuild your work.</p>
 <p>🎯 <strong>Step 3: Save, knit, and inspect.</strong></p>
 <p>Save the <code>.Rmd</code> file and knit it to HTML. RStudio will usually create a <code>.nb.html</code> file for an R Notebook, although some workflows create a <code>.html</code> file.</p>
-<p>✅ Open the HTML output and confirm that it includes the expected headings, code, output, and memos. Check your module folder and confirm that the Rmd, HTML, RData, and CSV files are present.</p>
-
-
+<p>✅ Open the HTML output and confirm that it includes the expected headings, code, output, and memos. Check your module folder and confirm that the Rmd, HTML, RData, and CSV files are present. If you make a correction, repeat Steps 1–3 so your saved files include it.</p>
 </section>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<p><span id="tate-data">Tate. (2014). <a href="https://github.com/tategallery/collection/blob/master/artwork_data.csv"><em>Tate collection metadata</em></a> [Data set]. October 2014 snapshot. <a href="https://github.com/tategallery/collection">GitHub</a>. <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</span></p>
+<p><strong>Everyday Practice.</strong> We selected 185 works and renamed several columns. We changed four years in this teaching copy for the Chapter 8 Practice Space.</p>
+
+
 </section>
 
 </main> <!-- /main -->

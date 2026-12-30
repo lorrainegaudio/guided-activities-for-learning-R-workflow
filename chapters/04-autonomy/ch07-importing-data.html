@@ -409,7 +409,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </ul></li>
   <li><a href="#import-in-r" id="toc-import-in-r" class="nav-link" data-scroll-target="#import-in-r">Import in R</a>
   <ul class="collapse">
-  <li><a href="#packages-refresher" id="toc-packages-refresher" class="nav-link" data-scroll-target="#packages-refresher">📦 Packages refresher</a></li>
+  <li><a href="#packages-refresher" id="toc-packages-refresher" class="nav-link" data-scroll-target="#packages-refresher">Packages refresher</a></li>
   </ul></li>
   <li><a href="#tabular-data" id="toc-tabular-data" class="nav-link" data-scroll-target="#tabular-data">Tabular data</a>
   <ul class="collapse">
@@ -432,6 +432,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#finish-and-verify" id="toc-finish-and-verify" class="nav-link" data-scroll-target="#finish-and-verify">Finish and verify your notebook</a></li>
   <li><a href="#multiple-choice-self-check" id="toc-multiple-choice-self-check" class="nav-link" data-scroll-target="#multiple-choice-self-check">Multiple-choice self-check</a></li>
   </ul></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
     </div>
@@ -466,13 +467,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>This chapter is also structured differently. Many of the Practice Space tasks are built into the Guided Activity. If you complete each step as you go, you will finish the chapter with a working notebook that can knit successfully and reload your datasets from a clean start.</p>
 <p>By the end of Chapter 7, you will be able to:</p>
 <ul>
-<li><p>📊 Define tabular data and describe how rows and columns map to observations and variables in a data frame.</p></li>
-<li><p>📂 Explain how the working directory affects file imports and compare the working directory used in the Console vs.&nbsp;during Knit.</p></li>
-<li><p>🗂️ Organize downloaded data files in the correct folder and verify file visibility using <code>list.files()</code>.</p></li>
-<li><p>📦 Install required packages once and load required packages in an R Notebook so code runs from top to bottom when knitted.</p></li>
-<li><p>💾 Load datasets from Base R and from installed packages using <code>data()</code> and confirm that the dataset is available in the Environment.</p></li>
-<li><p>📥 Import CSV and Excel files using <code>read_csv()</code> and <code>read_excel()</code> and interpret the import feedback (rows/columns and column types at a basic level).</p></li>
-<li><p>🆘 Troubleshoot common import failures (missing packages, wrong file location, wrong file name) using targeted checks (<code>getwd()</code>, <code>list.files()</code>, <code>library()</code>).</p></li>
+<li><p>Define tabular data and describe how rows and columns map to observations and variables in a data frame.</p></li>
+<li><p>Explain how the working directory affects file imports and compare the working directory used in the Console vs.&nbsp;during Knit.</p></li>
+<li><p>Organize downloaded data files in the correct folder and verify file visibility using <code>list.files()</code>.</p></li>
+<li><p>Install required packages once and load required packages in an R Notebook so code runs from top to bottom when knitted.</p></li>
+<li><p>Load datasets from Base R and from installed packages using <code>data()</code> and confirm that the dataset is available in the Environment.</p></li>
+<li><p>Import CSV and Excel files using <code>read_csv()</code> and <code>read_excel()</code> and interpret the import feedback (rows/columns and column types at a basic level).</p></li>
+<li><p>Troubleshoot common import failures (missing packages, wrong file location, wrong file name) using targeted checks (<code>getwd()</code>, <code>list.files()</code>, <code>library()</code>).</p></li>
 </ul>
 </section>
 <section id="data-management" class="level2">
@@ -523,8 +524,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 └── Module_4/
     ├── chapter7_practice.Rmd
     ├── chapter7_practice.nb.html
-    ├── Values_Transport_dplace.csv
-    └── car_prices.xlsx</code></pre>
+    ├── everyday_practice.csv
+    └── museum_collection.xlsx</code></pre>
 <p>Here is how to read this diagram:</p>
 <ul>
 <li>Intro_to_R/ is the main course folder.</li>
@@ -534,7 +535,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><code>└──</code> marks the last item inside a folder.</li>
 <li><code>│</code> is a visual guide. It shows that the folder structure continues below at that same level.</li>
 <li>Indentation shows nesting. Files indented under <code>Module_4/</code> are inside the <code>Module_4/</code> folder.</li>
-<li><code>chapter7_practice.Rmd</code>, <code>Values_Transport_dplace.csv</code>, and <code>car_prices.xlsx</code> are inside <code>Module_4/</code>.</li>
+<li><code>chapter7_practice.Rmd</code>, <code>everyday_practice.csv</code>, and <code>museum_collection.xlsx</code> are inside <code>Module_4/</code>.</li>
 <li>Those three files are not directly inside <code>Intro_to_R/</code>; they are one level deeper.</li>
 </ul>
 <p>🧭 Organize your course work in a folder structure that makes sense to you. The important thing is that your <strong>Rmd file and your data files are in the same folder</strong> so that R can find them when you run code or knit your notebook.</p>
@@ -557,7 +558,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ol start="3" type="1">
 <li><p>Change <code>[Your Name]</code> to your actual name and confirm that both <code>---</code> lines remain in place.</p></li>
-<li><p>Save your R Notebook using <code>File &gt; Save As...</code>. Choose your course folder and name the file <code>chapter7_practice</code>.</p></li>
+<li><p>Choose <code>File &gt; Save As...</code>. Open <code>Module_4</code> inside your <code>Intro_to_R</code> folder and save your notebook as <code>chapter7_practice.Rmd</code>.</p></li>
 </ol>
 <pre class="text"><code>Intro_to_R/
 └── Module_4/
@@ -569,14 +570,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="downloading-data" class="level3">
 <h3 class="anchored" data-anchor-id="downloading-data">Downloading Data</h3>
-<p>You will need two data files for this chapter:</p>
+<p>You’ll import two files from <a href="#tate-data">Tate’s collection</a>. Each row describes one artwork. The two files contain different works.</p>
 <ul>
-<li><a href="data/Values_Transport_dplace.csv" download="">Download <code>Values_Transport_dplace.csv</code></a></li>
-<li><a href="data/car_prices.xlsx" download="">Download <code>car_prices.xlsx</code></a></li>
+<li><a href="data/everyday_practice.csv" download="">Download <code>everyday_practice.csv</code></a></li>
+<li><a href="data/museum_collection.xlsx" download="">Download <code>museum_collection.xlsx</code></a></li>
 </ul>
 <p>Download both files. Do <strong>not</strong> open the downloaded files.</p>
 <blockquote class="blockquote">
-<p>⚠️ Common Pain Point: After you download <code>Values_Transport_dplace.csv</code>, do <strong>not</strong> open it. This is especially important on some <strong>Mac</strong> computers. When you double-click a <code>.csv</code> file, your Mac may open it in <strong>Numbers</strong>. A <code>.numbers</code> file is a completely different file format used by Apple Numbers.</p>
+<p>⚠️ Common Pain Point: After you download <code>everyday_practice.csv</code>, do <strong>not</strong> open it. This is especially important on some <strong>Mac</strong> computers. When you double-click a <code>.csv</code> file, your Mac may open it in <strong>Numbers</strong>. A <code>.numbers</code> file is a completely different file format used by Apple Numbers.</p>
 </blockquote>
 <p>After you download the files, move them out of your <code>Downloads/</code> folder and into the same folder as your Chapter 7 Rmd file.</p>
 <p>Moving the files is part of the data workflow. R can only import a file if the file is in the place where R is looking or if you give R the correct <span class="glossary-term" data-term="File Path">file path</span>. In this chapter, we are keeping the workflow simple by putting the notebook and data files in the same folder.</p>
@@ -584,8 +585,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre class="text"><code>Intro_to_R/
 └── Module_4/
     ├── chapter7_practice.Rmd
-    ├── Values_Transport_dplace.csv
-    └── car_prices.xlsx</code></pre>
+    ├── everyday_practice.csv
+    └── museum_collection.xlsx</code></pre>
 <p>🗣 Your Rmd file and both data files should be in the same folder.</p>
 <hr>
 <section id="moving-files" class="level4">
@@ -605,8 +606,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>In the Finder sidebar, click <strong>Downloads</strong>.</li>
 <li>Look for these two files:
 <ul>
-<li><code>Values_Transport_dplace.csv</code></li>
-<li><code>car_prices.xlsx</code></li>
+<li><code>everyday_practice.csv</code></li>
+<li><code>museum_collection.xlsx</code></li>
 </ul></li>
 </ul></li>
 <li>Open a second Finder window.
@@ -627,9 +628,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul></li>
 <li>Select both data files in Downloads.
 <ul>
-<li>Click <code>Values_Transport_dplace.csv</code>.</li>
+<li>Click <code>everyday_practice.csv</code>.</li>
 <li>Hold the <strong>Command</strong> key.</li>
-<li>While holding <strong>Command</strong>, click <code>car_prices.xlsx</code>.</li>
+<li>While holding <strong>Command</strong>, click <code>museum_collection.xlsx</code>.</li>
 <li>Both files should now be selected.</li>
 </ul></li>
 <li>Drag the selected files into the <code>Module_4</code> Finder window.
@@ -645,8 +646,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>You should see:
 <ul>
 <li><code>chapter7_practice.Rmd</code></li>
-<li><code>Values_Transport_dplace.csv</code></li>
-<li><code>car_prices.xlsx</code></li>
+<li><code>everyday_practice.csv</code></li>
+<li><code>museum_collection.xlsx</code></li>
 </ul></li>
 </ul>
 <p>🗣 If you can see all three files in the <code>Module_4</code> window, the move was successful.</p>
@@ -682,8 +683,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>In the left sidebar, click <strong>Downloads</strong>.</li>
 <li>Look for these two files:
 <ul>
-<li><code>Values_Transport_dplace.csv</code></li>
-<li><code>car_prices.xlsx</code></li>
+<li><code>everyday_practice.csv</code></li>
+<li><code>museum_collection.xlsx</code></li>
 </ul></li>
 </ul></li>
 <li>Open a second File Explorer window.
@@ -703,9 +704,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul></li>
 <li>Select both data files in Downloads.
 <ul>
-<li>Click <code>Values_Transport_dplace.csv</code>.</li>
+<li>Click <code>everyday_practice.csv</code>.</li>
 <li>Hold the <strong>Ctrl</strong> key.</li>
-<li>While holding <strong>Ctrl</strong>, click <code>car_prices.xlsx</code>.</li>
+<li>While holding <strong>Ctrl</strong>, click <code>museum_collection.xlsx</code>.</li>
 <li>Both files should now be selected.</li>
 </ul></li>
 <li>Drag the selected files into the <code>Module_4</code> File Explorer window.
@@ -721,8 +722,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>You should see:
 <ul>
 <li><code>chapter7_practice.Rmd</code></li>
-<li><code>Values_Transport_dplace.csv</code></li>
-<li><code>car_prices.xlsx</code></li>
+<li><code>everyday_practice.csv</code></li>
+<li><code>museum_collection.xlsx</code></li>
 </ul></li>
 </ul>
 <p>🗣 If you can see all three files in the <code>Module_4</code> window, the move was successful.</p>
@@ -765,8 +766,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="images/ch07-importing-data/getwd_in_console.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Example Console output after running getwd() and list.files()."><img src="images/ch07-importing-data/getwd_in_console.png" class="img-fluid figure-img" style="width:75.0%" alt="Example Console output after running getwd() and list.files()."></a></p>
-<figcaption>Example Console output after running getwd() and list.files().</figcaption>
+<p><a href="images/ch07-importing-data/getwd_in_console.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Example Console output after running getwd() and list.files(). (Screenshot by L. Gaudio)"><img src="images/ch07-importing-data/getwd_in_console.png" class="img-fluid figure-img" style="width:75.0%" alt="Example Console output after running getwd() and list.files()."></a></p>
+<figcaption>Example Console output after running getwd() and list.files(). (<a href="#chapter-7-screenshots">Screenshot by L. Gaudio</a>)</figcaption>
 </figure>
 </div>
 </div>
@@ -792,21 +793,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="notebook-step-2" class="level4">
 <h4 class="anchored" data-anchor-id="notebook-step-2">Step 2</h4>
 <p>🧶 <strong>Test knit.</strong></p>
-<p>🎯 Click the Knit button at the top of the R Notebook editor pane. This will run all the code in your notebook from top to bottom in a fresh R session and create an HTML document as output.</p>
+<p>🎯 Click <strong>Knit</strong>. If you see <strong>Preview</strong>, open its drop-down menu and select <strong>Knit to HTML</strong>. <a href="../03-courage/ch05-help.html#how-to-knit">Chapter 5 shows both options.</a></p>
+<p>Knitting runs your notebook from top to bottom in a fresh R session and creates an HTML report.</p>
 </section>
 <section id="notebook-step-3" class="level4">
 <h4 class="anchored" data-anchor-id="notebook-step-3">Step 3</h4>
 <p><strong>✅ Verify</strong></p>
 <p>Review the output under the <code>getwd()</code> and <code>list.files()</code> chunk in the resulting HTML.</p>
 <p>✅ In the knitted notebook output, look directly under the <code>getwd()</code> and <code>list.files()</code> chunk. Confirm that the folder path matches where you saved <code>chapter7_practice.Rmd</code>. Then check whether the file list includes the notebook file itself.</p>
-<p>You should see the files for this chapter listed in the output:</p>
-<pre class="text"><code>[1] "car_prices.xlsx"              "chapter7_practice.Rmd"        "Values_Transport_dplace.csv"</code></pre>
+<p>Look for these three filenames in the output. You may see other files in the folder, too.</p>
+<pre class="text"><code>[1] "chapter7_practice.Rmd"  "everyday_practice.csv"  "museum_collection.xlsx"</code></pre>
 <p>🗣 When this notebook is knitted, R uses the folder where the Rmd file is saved as the working directory.</p>
 <p>🪞 <strong>Reflect:</strong> Did R look in the same folder both times, or did the Console and Knit use different folders? Either result is okay. Explain what your result tells you about where R is looking. Why does this matter when importing files? <strong>This is Task 2 of the Practice Space at the end of this chapter.</strong></p>
 <p>🧭 Before loading data, use <code>getwd()</code> and <code>list.files()</code> to confirm where R is looking and what it can see. In the Console, that location may be different from the notebook folder. When you Knit the notebook used in this chapter, keeping the data files beside the Rmd file allows R to find them by file name.</p>
-<blockquote class="blockquote">
-<p>🌳 In <code>Chapter 9: Git and GitHub</code>, you will learn how to organize data files in a subfolder.</p>
-</blockquote>
+<p>In <code>Chapter 9: Git and GitHub</code>, you will learn how to organize data files in a subfolder.</p>
 <hr>
 <p>For the remainder of this chapter, we will use the workflow where you load data files that are in the same folder as your R Notebook. This is a common and simple way to manage your files.</p>
 </section>
@@ -816,7 +816,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="import-in-r">Import in R</h2>
 <p>This section shows you how to prepare R to import datasets. You will (1) install the packages needed for this chapter one time, and (2) load those packages every time you start a new R session so your notebook can run from top to bottom when you Knit.</p>
 <section id="packages-refresher" class="level3">
-<h3 class="anchored" data-anchor-id="packages-refresher">📦 Packages refresher</h3>
+<h3 class="anchored" data-anchor-id="packages-refresher">Packages refresher</h3>
 <p>To import data, we will need to use functions from additional packages that are not part of the base installation of R. A <span class="glossary-term" data-term="Package">package</span> is a collection of functions, data, and documentation that extends the capabilities of R. You were first introduced to packages in Chapter 3 when you installed <code>rmarkdown</code> to run your R Notebook.</p>
 <section id="installing-packages" class="level4">
 <h4 class="anchored" data-anchor-id="installing-packages">Installing Packages</h4>
@@ -828,8 +828,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>In the bottom-right pane, you will see a tab called “Packages.” This is where RStudio lists the packages you have installed. You can install packages by clicking the Install button.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="images/ch07-importing-data/Packages.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Click the 📥 Install button from the Packages tab then type dslabs in the Packages box and click Install to download dslabs from the Package Repository CRAN"><img src="images/ch07-importing-data/Packages.png" class="img-fluid figure-img" alt="Click the 📥 Install button from the Packages tab then type dslabs in the Packages box and click Install to download dslabs from the Package Repository CRAN"></a></p>
-<figcaption>Click the 📥 Install button from the Packages tab then type <code>dslabs</code> in the Packages box and click Install to download dslabs from the Package Repository CRAN</figcaption>
+<p><a href="images/ch07-importing-data/Packages.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Click the Install button from the Packages tab then type dslabs in the Packages box and click Install to download dslabs from the Package Repository CRAN (Screenshot by L. Gaudio)"><img src="images/ch07-importing-data/Packages.png" class="img-fluid figure-img" alt="Click the Install button from the Packages tab then type dslabs in the Packages box and click Install to download dslabs from the Package Repository CRAN"></a></p>
+<figcaption>Click the Install button from the Packages tab then type <code>dslabs</code> in the Packages box and click Install to download dslabs from the Package Repository CRAN (<a href="#chapter-7-screenshots">Screenshot by L. Gaudio</a>)</figcaption>
 </figure>
 </div>
 <p>🗣 After you click Install, notice the lines of code and message(s) that result in the Console. The code is what you would have to type if you were installing packages without using the GUI (Method B).</p>
@@ -907,7 +907,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>🗣 This opens a list of datasets that come from R by default. You can see the name of the dataset and a brief description of it.</p>
 <p>These datasets are already available, but you can make their availability more explicit by loading a selected dataset into your Environment with <code>data()</code>. In later chapters, we will often use <code>mtcars</code> from base R.</p>
-<p>🎯 Load the <code>mtcars</code> dataset from base R. <strong>This is Task 4 of the Practice Space at the end of this chapter.</strong></p>
+<p>🎯 Load the <a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/mtcars.html"><code>mtcars</code></a> dataset from base R. <strong>This is Task 4 of the Practice Space at the end of this chapter.</strong></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook to load the mtcars dataset</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(<span class="st">"mtcars"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -926,16 +926,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your Console to see what datasets are available from dslabs</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(<span class="at">package =</span> <span class="st">"dslabs"</span>)         </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>🎯 Load the <code>movielens</code> dataset from the <code>dslabs</code> package. <strong>This is Task 5 of the Practice Space at the end of this chapter.</strong></p>
+<p>🎯 Load the <a href="https://cran.r-project.org/web/packages/dslabs/dslabs.pdf#page=15"><code>movielens</code></a> dataset from the <code>dslabs</code> package. <strong>This is Task 5 of the Practice Space at the end of this chapter.</strong></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook to load the "movielens" dataset</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(<span class="st">"movielens"</span>, <span class="at">package =</span> <span class="st">"dslabs"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>🗣 The <code>movielens</code> dataset from the <code>dslabs</code> package is loaded into the R environment.</p>
 <p>✅ You can click the object in your environment to view the data.</p>
-<blockquote class="blockquote">
-<p>🌱 Chapter 8 will teach you how to explore tabular data in more detail.</p>
-</blockquote>
+<p>In Chapter 8, you’ll use the CSV file you import next to practice indexing.</p>
 <p>🧭 If a dataset does not appear, your next step is to check the sequence of your notebook. Code that loads packages and data must come before code that uses those objects.</p>
 <p>🧶 <strong>Test knit.</strong></p>
 <hr>
@@ -951,21 +949,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>For the notebook setup used in this chapter, the CSV file is saved in the same folder as the Rmd file. When you Knit, this allows you to use only the file name in the import code.</p>
 <p>📜 The basic SYNTAX:</p>
 <p><code>df &lt;- read_csv("file.csv")</code></p>
-<p>🎯 Import the CSV file <code>Values_Transport_dplace.csv</code> into R using <code>read_csv()</code> and store it as <code>dplace_df</code>. <strong>This is Task 6 of the Practice Space at the end of this chapter.</strong></p>
+<p>🎯 Import the CSV file <code>everyday_practice.csv</code> into R using <code>read_csv()</code> and store it as <code>everyday_df</code>. <strong>This is Task 6 of the Practice Space at the end of this chapter.</strong></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook to import the CSV file</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>dplace_df <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"Values_Transport_dplace.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>everyday_df <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"everyday_practice.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>🗣 The <code>read_csv()</code> function reads the CSV file and creates <code>dplace_df</code>, a data frame that contains the data from the CSV file. You can now modify <code>dplace_df</code> in R without changing the original CSV file.</p>
-<p>✅ You can click on <code>dplace_df</code> in your Environment to view the imported data.</p>
+<p>🗣 The <code>read_csv()</code> function reads the CSV file and creates <code>everyday_df</code>, a data frame that contains the data from the CSV file. You can now modify <code>everyday_df</code> in R without changing the original CSV file.</p>
+<p>✅ Click <code>everyday_df</code> in your Environment to see the artwork titles in the <code>name</code> column.</p>
+<p>I wonder which part of your day would end up in a museum.</p>
 <blockquote class="blockquote">
-<p>🧐 <strong>Notice:</strong> When loading, R prints an import summary to confirm what it found. The <code>dplace_df</code> data frame contains 185 rows and 7 columns. <code>Delimiter: ","</code> means R detected a comma-separated file. The column specification shows how <code>readr</code> interpreted each column. In this case, <code>chr (3)</code> means 3 character columns: <code>id</code>, <code>name</code>, and <code>sub_case</code>. <code>dbl (4)</code> means 4 numeric columns: <code>domainelement_pk</code>, <code>pk</code>, <code>valueset_pk</code>, and <code>year</code>.</p>
+<p>🧐 <strong>Notice:</strong> The import summary shows 185 rows and 7 columns. <code>Delimiter: ","</code> means R detected a comma-separated file. Look at how <code>readr</code> interpreted the columns. The three character columns (<code>chr</code>) are <code>id</code>, <code>name</code>, and <code>medium</code>. The four numeric columns (<code>dbl</code>) are <code>year_acquired</code>, <code>year</code>, <code>width_mm</code>, and <code>height_mm</code>.</p>
 </blockquote>
 <p>🧶 <strong>Test knit.</strong></p>
 <hr>
 <p>🧭 If the import does not work, read the first line of the error message and check the most likely problem first.</p>
 <ul>
-<li>If the error says the file cannot be opened or does not exist, R cannot find <code>Values_Transport_dplace.csv</code>.
+<li>If the error says the file cannot be opened or does not exist, R cannot find <code>everyday_practice.csv</code>.
 <ul>
 <li>Check the spelling, capitalization, underscores, and <code>.csv</code> ending.</li>
 <li>Check that the file is in the same folder as your Rmd file.</li>
@@ -982,7 +981,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <p>🛠 <strong>Break Things!</strong> Test a common error on purpose. Close and reopen RStudio, then run this line <strong>before</strong> running <code>library(readr)</code>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>dplace_df <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"Values_Transport_dplace.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>everyday_df <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"everyday_practice.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>You should see an error saying R cannot find the <code>read_csv()</code> function. This does not mean the CSV file is broken. It means the package that contains <code>read_csv()</code> has not been loaded yet.</p>
 <p>💡 <strong>Tip:</strong> Any time you reopen RStudio, run all code chunks to load your packages and data into R again.</p>
@@ -994,44 +993,45 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Type <code>read_excel()</code> in your notebook</strong></p>
 <p>For the notebook setup used in this chapter, saving the Excel file in the same folder as the Rmd file allows you to use only the file name when you Knit.</p>
 <p><code>df &lt;- read_excel("file.xlsx")</code></p>
-<p>🎯 Import the Excel file <code>car_prices.xlsx</code> into R using <code>read_excel()</code> and store it as <code>car_prices_df</code>. <strong>This is Task 7 of the Practice Space at the end of this chapter.</strong></p>
+<p>🎯 Import the Excel file <code>museum_collection.xlsx</code> into R using <code>read_excel()</code> and store it as <code>museum_collection_df</code>. <strong>This is Task 7 of the Practice Space at the end of this chapter.</strong></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook to import the Excel file</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>car_prices_df <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"car_prices.xlsx"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>museum_collection_df <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"museum_collection.xlsx"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <blockquote class="blockquote">
 <p>🧐 <strong>Notice:</strong> <strong>Be patient when you load an Excel file.</strong> R may take a few seconds to read an Excel file, especially if the file is large, has complex formatting, or if you are importing more than one sheet. Very large Excel files can take longer to import. The limit is usually the computer’s available memory and processing power, not RStudio itself. However, opening a very large dataset in RStudio’s data viewer can slow down the RStudio window a lot.</p>
 </blockquote>
-<p>🗣 The <code>read_excel()</code> function reads the Excel file and creates a data frame called <code>car_prices_df</code> that contains the data from the Excel file. You can click on <code>car_prices_df</code> in your environment to view the imported data.</p>
+<p>The <code>read_excel()</code> function reads the first sheet in the workbook and creates a data frame called <code>museum_collection_df</code>.</p>
 <p>💡 <strong>Tip:</strong> If the Excel import fails while the workbook is open in Excel, close the workbook and try the import again.</p>
-<p>✅ Look in the Environment pane for <code>car_prices_df</code>. Click the object or run <code>head(car_prices_df)</code> to confirm that the rows and columns look like car price data.</p>
-<p>View the data frame by clicking on <code>car_prices_df</code> in your Environment pane or by running <code>View(car_prices_df)</code> in your console.</p>
-<p>🧭 If the Excel import does not look right, check three things before asking for help: whether the file is listed in <code>list.files()</code>, whether the file name is spelled exactly as <code>car_prices.xlsx</code>, and whether the workbook has more than one sheet.</p>
+<p>✅ Look for <code>museum_collection_df</code> in your Environment. Click the object or run <code>head(museum_collection_df)</code> to see the first few rows.</p>
+<p>📖 <strong>Review:</strong> Remember missing values from <a href="../03-courage/ch06-missing-values.html#detecting-missing-values">Chapter 6</a>? We don’t always know when an artwork was created. Take a look at the <code>year</code> column.</p>
+<p>You can also open the full table by running <code>View(museum_collection_df)</code> in the Console.</p>
+<p>🧭 If the Excel import does not look right, check three things before asking for help: whether the file is listed in <code>list.files()</code>, whether the file name is spelled exactly as <code>museum_collection.xlsx</code>, and whether the workbook has more than one sheet.</p>
 <p>🧶 <strong>Test knit.</strong></p>
 </section>
 <section id="multiple-sheets" class="level4">
-<h4 class="anchored" data-anchor-id="multiple-sheets">🌳 Multiple Sheets</h4>
-<p>Excel files can contain multiple sheets. By default, <code>read_excel()</code> reads the first sheet. If your Excel file has multiple sheets, you can specify which sheet to read using the <code>sheet</code> argument. You can specify the sheet by name or by number.</p>
+<h4 class="anchored" data-anchor-id="multiple-sheets">Multiple Sheets</h4>
+<p>This workbook has two sheets. The first, <code>museum_collection</code>, contains the artwork records. The <code>About</code> sheet explains the columns and tells you where the data came from.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Optional Example</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">excel_sheets</span>(<span class="st">"car_prices.xlsx"</span>)</span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>car_prices_sheet1 <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"car_prices.xlsx"</span>, <span class="at">sheet =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">excel_sheets</span>(<span class="st">"museum_collection.xlsx"</span>)</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>museum_sheet1 <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"museum_collection.xlsx"</span>, <span class="at">sheet =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>🗣 The <code>excel_sheets()</code> function lists the names of the sheets in the Excel file. The <code>read_excel()</code> function with the <code>sheet</code> argument reads the specified sheet from the Excel file.</p>
-<p>🧭 When a workbook has multiple sheets, use <code>excel_sheets()</code> to inspect the available names, then select the sheet you need by number or name. For example, <code>sheet = 1</code> selects the first sheet, while <code>sheet = "car_prices"</code> selects it by name.</p>
+<p><code>excel_sheets()</code> lists the sheet names in order. You can choose a sheet by number or by name.</p>
+<p>🧭 Which sheet has the data you need? By default, <code>read_excel()</code> reads the first sheet. In this workbook, <code>sheet = 1</code> and <code>sheet = "museum_collection"</code> both select that same sheet.</p>
 <p>🧶 <strong>Test knit.</strong></p>
 </section>
 </section>
 <section id="create-rdata-file" class="level3">
 <h3 class="anchored" data-anchor-id="create-rdata-file">Create RData file</h3>
 <p>This task creates an RData file.</p>
-<p>🎯 Save the environment objects <code>car_prices_df</code>, <code>dplace_df</code>, <code>movielens</code>, and <code>mtcars</code> into a file called <code>chapter7_practice.RData</code>.</p>
-<p>Run this code after <code>car_prices_df</code>, <code>dplace_df</code>, <code>movielens</code>, and <code>mtcars</code> exist in your Environment.</p>
+<p>🎯 Save the environment objects <code>museum_collection_df</code>, <code>everyday_df</code>, <code>movielens</code>, and <code>mtcars</code> into a file called <code>chapter7_practice.RData</code>.</p>
+<p>Run this code after <code>museum_collection_df</code>, <code>everyday_df</code>, <code>movielens</code>, and <code>mtcars</code> exist in your Environment.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook to save the selected objects in an RData file</span></span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">save</span>(</span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  car_prices_df,</span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  dplace_df,</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  museum_collection_df,</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  everyday_df,</span>
 <span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>  movielens,</span>
 <span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>  mtcars,</span>
 <span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">file =</span> <span class="st">"chapter7_practice.RData"</span></span>
@@ -1067,10 +1067,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="practice-space">📝 Practice Space</h2>
 <p>In most chapters, the Guided Activity helps you create a notes file first, and then the Practice Space asks you to create a separate practice file.</p>
 <p>Chapter 7 works differently because importing data is not only about typing the correct R function. Importing data requires understanding your folder structure and careful step-by-step verification and troubleshooting. For this reason, the Guided Activity helps you begin building the same <code>chapter7_practice.Rmd</code> file that you will use for this Practice Space.</p>
-<p>You will need two data files for this chapter:</p>
+<p>If you already downloaded both files during the Guided Activity, keep using those copies. Otherwise, download them here.</p>
 <ul>
-<li><a href="data/Values_Transport_dplace.csv" download="">Download <code>Values_Transport_dplace.csv</code></a></li>
-<li><a href="data/car_prices.xlsx" download="">Download <code>car_prices.xlsx</code></a></li>
+<li><a href="data/everyday_practice.csv" download="">Download <code>everyday_practice.csv</code></a></li>
+<li><a href="data/museum_collection.xlsx" download="">Download <code>museum_collection.xlsx</code></a></li>
 </ul>
 <p>As you complete the Guided Activity, tidy the formatting and add memos to your <code>chapter7_practice.Rmd</code> file. The Practice Space below gives you a checklist of the tasks to complete.</p>
 <ul>
@@ -1084,15 +1084,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     ├── chapter7_practice.Rmd
     ├── chapter7_practice.nb.html
     ├── chapter7_practice.RData
-    ├── Values_Transport_dplace.csv
-    └── car_prices.xlsx</code></pre>
+    ├── everyday_practice.csv
+    └── museum_collection.xlsx</code></pre>
 <p>Some workflows create <code>chapter7_practice.html</code> instead of <code>chapter7_practice.nb.html</code>.</p>
 <p>Your R environment should contain:</p>
 <ul>
 <li><code>mtcars</code></li>
 <li><code>movielens</code></li>
-<li><code>dplace_df</code></li>
-<li><code>car_prices_df</code></li>
+<li><code>everyday_df</code></li>
+<li><code>museum_collection_df</code></li>
 </ul>
 <p>In Tasks 1–7, you will see two kinds of required memo prompts:</p>
 <ul>
@@ -1100,25 +1100,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>🪞 <strong>Reflect</strong> asks you to explain your learning process or understanding, including what confused you, what changed, or what strategy you would use next.</li>
 </ul>
 <p>Answer the Comment or Reflect prompt included in each task. Keep the memo short and useful. One to three thoughtful sentences is enough.</p>
-<p>Whenever a human or digital resource contributes to your work, add a 👀 <strong>Cite</strong> memo. Identify the resource and explain how it helped.</p>
+<p>If you use a human or digital resource, add a 👀 <strong>Cite</strong> memo. Name the resource and explain whether it helped and why.</p>
 <p>🧭 Show autonomy by checking your file locations, reading your output carefully, using error messages as evidence, and explaining what you would check next if something did not work.</p>
-<p>If you encounter an error, add a short memo that records what happened, what you checked or changed, and what still confuses you. If a resource helped, include a 👀 Cite memo.</p>
-<p>Follow the AI-use guidance that applies to your learning setting. If you use an AI tool, add a 👀 Cite memo naming the tool and explaining what it contributed. Clearly mark any words you reproduce exactly as quoted text, using quotation marks or a block quote with <code>&gt;</code>.</p>
+<p>If you encounter an error, add a short memo that records what happened, what you checked or changed, and what still confuses you.</p>
+<p>💡 <strong>AI tip.</strong> You could ask, “My CSV imports in the Console. When I knit, R says the file doesn’t exist. I’m thinking about typing the whole file path. Can you give me one hint about what to check first?”</p>
+<p>If you use AI, name the tool in your 👀 <strong>Cite</strong> memo. Summarize what you asked, how you checked the response and what, if anything, it contributed to your work. Clearly mark any words you reproduce exactly as quoted text, using quotation marks or a block quote with <code>&gt;</code>.</p>
 <section id="task-1" class="level3">
 <h3 class="anchored" data-anchor-id="task-1">Task 1</h3>
-<p><strong>🗂 Organize your files</strong></p>
-<p>🎯 Download the two data files for this chapter and place them in the same folder as your R Notebook.</p>
+<p><strong>Organize your files</strong></p>
+<p>🎯 Check that both data files are in the same folder as your R Notebook.</p>
+<p>📖 <strong>Review:</strong> <a href="#moving-files">Moving the downloaded files</a></p>
 <p>Files for this chapter:</p>
 <ul>
-<li><code>Values_Transport_dplace.csv</code></li>
-<li><code>car_prices.xlsx</code></li>
+<li><code>everyday_practice.csv</code></li>
+<li><code>museum_collection.xlsx</code></li>
 </ul>
 <p>✅ Check your folder in Finder or File Explorer. You should be able to see your Rmd file and both data files together in the same folder.</p>
 <p>🗣 Add Comments: Explain why keeping the Rmd file and the data files in the same folder makes importing data simpler in this chapter.</p>
 </section>
 <section id="task-2" class="level3">
 <h3 class="anchored" data-anchor-id="task-2">Task 2</h3>
-<p><strong>📁 Check where R is looking</strong></p>
+<p><strong>Check where R is looking</strong></p>
 <p>🎯 Run <code>getwd()</code> and <code>list.files()</code> in the <strong>Console</strong>. Then include the same code in a code chunk of your R Notebook and 🧶 knit the notebook.</p>
 <section id="task-2-step-1" class="level4">
 <h4 class="anchored" data-anchor-id="task-2-step-1">Step 1</h4>
@@ -1146,7 +1148,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="task-3" class="level3">
 <h3 class="anchored" data-anchor-id="task-3">Task 3</h3>
-<p><strong>📦 Load packages</strong></p>
+<p><strong>Load packages</strong></p>
 <p>🎯 Load the packages <code>readr</code>, <code>readxl</code>, and <code>dslabs</code> into your R session.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook. Fill in the blanks.</span></span>
@@ -1165,7 +1167,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="task-4" class="level3">
 <h3 class="anchored" data-anchor-id="task-4">Task 4</h3>
-<p><strong>🚗 Load a Base R dataset</strong></p>
+<p><strong>Load a Base R dataset</strong></p>
 <p>🎯 Load the <code>mtcars</code> dataset from base R.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook. Fill in the blanks.</span></span>
@@ -1180,7 +1182,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="task-5" class="level3">
 <h3 class="anchored" data-anchor-id="task-5">Task 5</h3>
-<p><strong>🎬 Load a curated package dataset</strong></p>
+<p><strong>Load a curated package dataset</strong></p>
 <p>🎯 Load the <code>movielens</code> dataset from the <code>dslabs</code> package.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook. Fill in the blanks.</span></span>
@@ -1195,68 +1197,74 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="task-6" class="level3">
 <h3 class="anchored" data-anchor-id="task-6">Task 6</h3>
-<p><strong>📄 Import a CSV file</strong></p>
-<p>🎯 Import the CSV file <code>Values_Transport_dplace.csv</code> into R using <code>read_csv()</code> and store it as <code>dplace_df</code>.</p>
+<p><strong>Import a CSV file</strong></p>
+<p>🎯 Import the CSV file <code>everyday_practice.csv</code> into R using <code>read_csv()</code> and store it as <code>everyday_df</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook. Fill in the blanks.</span></span>
-<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>dplace_df <span class="ot">&lt;-</span> <span class="fu">_______</span>(_______)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>everyday_df <span class="ot">&lt;-</span> <span class="fu">_______</span>(_______)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>✅ Check that the data imported correctly.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check</span></span>
-<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(dplace_df)   <span class="co"># should print 185 7</span></span>
-<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(dplace_df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(everyday_df)   <span class="co"># should print 185 7</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(everyday_df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>🪞 Reflect: Explain how you knew the CSV import worked. Use evidence from the import summary or your checks, such as the number of rows and columns, the comma delimiter, or the column types. Then name one likely cause of an error if this import failed: the file was not in the same folder as the Rmd file, the file name was typed differently, or <code>library(readr)</code> had not been run.</p>
 </section>
 <section id="task-7" class="level3">
 <h3 class="anchored" data-anchor-id="task-7">Task 7</h3>
-<p><strong>📊 Import an Excel file</strong></p>
-<p>🎯 Import the Excel file <code>car_prices.xlsx</code> into R using <code>read_excel()</code> and store it as <code>car_prices_df</code>.</p>
+<p><strong>Import an Excel file</strong></p>
+<p>🎯 Import the Excel file <code>museum_collection.xlsx</code> into R using <code>read_excel()</code> and store it as <code>museum_collection_df</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook. Fill in the blanks.</span></span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>car_prices_df <span class="ot">&lt;-</span> <span class="fu">_______</span>(_______)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>museum_collection_df <span class="ot">&lt;-</span> <span class="fu">_______</span>(_______)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>✅ Check that the data imported correctly.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check</span></span>
-<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(car_prices_df)   <span class="co"># should print 10000 16</span></span>
-<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(car_prices_df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(museum_collection_df)   <span class="co"># should print 10000 16</span></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(museum_collection_df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>🪞 Reflect: Explain how importing an Excel file is similar to and different from importing a CSV file. Name the package/function used for the Excel file, explain why the file can be imported with only <code>"car_prices.xlsx"</code> instead of a longer file path, and describe one thing you would check if the import failed or the data did not look right.</p>
+<p>🪞 Reflect: Explain how importing an Excel file is similar to and different from importing a CSV file. Name the package/function used for the Excel file, explain why the file can be imported with only <code>"museum_collection.xlsx"</code> instead of a longer file path, and describe one thing you would check if the import failed or the data did not look right.</p>
 </section>
 <section id="task-8" class="level3">
 <h3 class="anchored" data-anchor-id="task-8">Task 8</h3>
-<p><strong>💾 Save selected objects in an RData file</strong></p>
+<p><strong>Save selected objects in an RData file</strong></p>
 <p>🎯 Save the four selected objects in a file called <code>chapter7_practice.RData</code>.</p>
 <p>This file should contain:</p>
 <ul>
-<li><code>car_prices_df</code> (the data frame created by importing the Excel file)</li>
-<li><code>dplace_df</code> (the data frame created by importing the CSV file)</li>
+<li><code>museum_collection_df</code> (the data frame created by importing the Excel file)</li>
+<li><code>everyday_df</code> (the data frame created by importing the CSV file)</li>
 <li><code>movielens</code> (the data frame created by loading the dataset from the <code>dslabs</code> package)</li>
 <li><code>mtcars</code> (the data frame created by loading the dataset from base R)</li>
 </ul>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook</span></span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="fu">save</span>(</span>
-<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>  car_prices_df,</span>
-<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>  dplace_df,</span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>  museum_collection_df,</span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>  everyday_df,</span>
 <span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>  movielens,</span>
 <span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>  mtcars,</span>
 <span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">file =</span> <span class="st">"chapter7_practice.RData"</span></span>
 <span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>✅ Check that the <code>.RData</code> file was created and is saved in your module folder.</p>
+<p><strong>Optional.</strong> Want to see which objects you saved? Add this line just below <code>save()</code> in the same chunk.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">load</span>(<span class="st">"chapter7_practice.RData"</span>, <span class="at">envir =</span> <span class="fu">new.env</span>(), <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>R loads the objects into a temporary environment and prints their names. Do you see all four? If a name is missing, check your <code>save()</code> call.</p>
 </section>
 <section id="finish-and-verify" class="level3">
 <h3 class="anchored" data-anchor-id="finish-and-verify">Finish and verify your notebook</h3>
 <p>🎯 <strong>Step 1: Clear your Environment.</strong></p>
 <p>Click the 🧹 broom icon in the Environment pane to remove the current objects.</p>
 <p>🎯 <strong>Step 2: Run the notebook from top to bottom.</strong></p>
-<p>Use <strong>Run → Run All</strong> to execute every code chunk in order. The code in your notebook should recreate <code>mtcars</code>, <code>movielens</code>, <code>dplace_df</code>, and <code>car_prices_df</code> before saving them in <code>chapter7_practice.RData</code>.</p>
+<p>Use <strong>Run → Run All</strong> to execute every code chunk in order. The code in your notebook should recreate <code>mtcars</code>, <code>movielens</code>, <code>everyday_df</code>, and <code>museum_collection_df</code> before saving them in <code>chapter7_practice.RData</code>.</p>
 <p>🎯 <strong>Step 3: Save, knit, and inspect.</strong></p>
 <p>Save the <code>.Rmd</code> file and knit it to HTML. RStudio will usually create a <code>.nb.html</code> file for an R Notebook, although some workflows create a <code>.html</code> file.</p>
 <p>✅ Open the HTML output and confirm that it includes the expected headings, code, output, and memos. Check your module folder and confirm that the Rmd, HTML, RData, CSV, and Excel files are present.</p>
+<p>If you make a correction, save your notebook and repeat Steps 1–3.</p>
 </section>
 <section id="multiple-choice-self-check" class="level3">
 <h3 class="anchored" data-anchor-id="multiple-choice-self-check">Multiple-choice self-check</h3>
@@ -1273,7 +1281,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="task-10" class="level4">
 <h4 class="anchored" data-anchor-id="task-10">Task 10</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">list.files</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">list.files</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>What does the output tell you?</p>
 <p>A. Which packages are installed on your computer</p>
@@ -1304,10 +1312,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>B. <code>read_excel()</code></p>
 <p>C. <code>readxl()</code></p>
 <p>D. <code>readr()</code></p>
-
-
 </section>
 </section>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<p><span id="tate-data">Tate. (2014). <a href="https://github.com/tategallery/collection/blob/master/artwork_data.csv"><em>Tate collection metadata</em></a> [Data set]. October 2014 snapshot. <a href="https://github.com/tategallery/collection">GitHub</a>. <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</span></p>
+<p><strong>Everyday Practice.</strong> We selected 185 works and renamed several columns. We changed four years in this teaching copy for the Chapter 8 Practice Space.</p>
+<p><strong>Museum Collection.</strong> We selected 10,000 other works and kept the missing values in the catalog. The <code>About</code> sheet describes the columns, including the three we added.</p>
+<p><span id="chapter-7-screenshots"><strong>Screenshots.</strong> Lorraine Gaudio captured both RStudio screenshots in this chapter.</span></p>
+
+
 </section>
 
 </main> <!-- /main -->

@@ -502,7 +502,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li><p>Inside chunks, use <code>#</code> for code comments. Otherwise, R tries to run the text as code.</p></li>
 <li><p>Outside chunks, use 🗣 <strong>Comment</strong> to explain what the code or output shows and 🪞 <strong>Reflect</strong> to record what you understand, what remains uncertain, and what you would try next.</p></li>
-<li><p>When a resource helps you, add a 👀 <strong>Cite</strong> memo naming the resource and explaining how it helped.</p></li>
+<li><p>If you use a resource, add a 👀 <strong>Cite</strong> memo. Name the resource and explain whether it helped and why.</p></li>
 </ul></li>
 </ol>
 <hr>
@@ -882,11 +882,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li>🗣 <strong>Add Comments</strong> asks you to explain what the code or output shows.</li>
 <li>🪞 <strong>Reflect</strong> asks you to explain your thinking process, what confused you, what changed in your understanding, or what strategy you would use next.</li>
-<li>👀 <strong>Cite</strong> identifies a human or digital resource you used and explains how it helped.</li>
+<li>👀 <strong>Cite</strong> names the resource you used and explains whether it helped and why.</li>
 </ul>
-<p>Keep each memo short. One to three thoughtful sentences is enough. Answer the 🗣 <strong>Add Comments</strong> prompt in every task where it appears. Answer a 🪞 <strong>Reflect</strong> prompt when your prediction, understanding, confusion, or troubleshooting changed. Whenever a resource contributes to your work, add a 👀 <strong>Cite</strong> memo.</p>
+<p>Keep each memo short. One to three thoughtful sentences is enough. Answer the 🗣 <strong>Add Comments</strong> prompt in every task where it appears. Answer a 🪞 <strong>Reflect</strong> prompt when your prediction, understanding, confusion, or troubleshooting changed. If you use a resource, add a 👀 <strong>Cite</strong> memo.</p>
 <p>🦁 Sharing your thinking takes courage when it includes a mistake, uncertainty, or question. If two focused attempts or about 10 minutes do not produce new information, change strategies or ask for help. Share the relevant code or output, what you tried, and what still confuses you.</p>
-<p>Follow the AI-use guidance that applies to your learning setting. If you use an AI tool, cite it as directed and explain what it contributed. Clearly mark any words you reproduce exactly as quoted text, using quotation marks or a block quote with <code>&gt;</code>.</p>
+<p>If you use AI, name the tool in your 👀 <strong>Cite</strong> memo. Summarize what you asked, how you checked the response and what, if anything, it contributed to your work. Clearly mark any words you reproduce exactly as quoted text, using quotation marks or a block quote with <code>&gt;</code>.</p>
 <p>🦁 <strong>Test knit:</strong> Before you finish, clear your Environment, run the notebook from top to bottom, and knit to HTML. If knitting fails, read the error and make one informed change at a time.</p>
 <section id="task-1" class="level3">
 <h3 class="anchored" data-anchor-id="task-1">Task 1</h3>
@@ -895,7 +895,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>🎯 Use <code>?sample</code> to learn about the <code>sample()</code> function.</p>
 <ul>
 <li>Focus first on the <code>sample()</code> Usage line, not the <code>sample.int()</code> line.</li>
-</ul></li>
+</ul>
+<p>📖 <strong>Review:</strong> <a href="ch05-help.html#usage-section">The Usage Section in Chapter 5</a></p></li>
 <li><p>In one sentence, explain how the <strong>Usage</strong> line shows which arguments have default values.</p></li>
 <li><p>Write the <code>sample()</code> Usage line exactly as it appears (copy/paste is fine), then label:</p>
 <ul>
@@ -1036,6 +1037,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(scores_clean)    <span class="co"># should print 25</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>🗣 Add Comments: Explain what <code>is.na(scores)</code> identifies, what <code>!is.na(scores)</code> changes, and how bracket indexing uses that result to create <code>scores_clean</code>.</p>
+<p>💡 <strong>AI tip.</strong> You could ask, “My code worked, but I’m not sure I understand the <code>!</code> in <code>!is.na(scores)</code>. Let me try explaining it. Then ask me one question to check my thinking.”</p>
 <p>🪞 Reflect: Why is removing missing values simple for one vector but potentially risky in a larger dataset with many columns?</p>
 <p><strong>Part B:</strong> Impute: replace NA with the mean of present values</p>
 <ol type="1">

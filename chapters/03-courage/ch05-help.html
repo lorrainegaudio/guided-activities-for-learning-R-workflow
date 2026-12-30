@@ -436,6 +436,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#check-understanding" id="toc-check-understanding" class="nav-link" data-scroll-target="#check-understanding">Part 1: Check your understanding</a></li>
   <li><a href="#troubleshoot-rmd" id="toc-troubleshoot-rmd" class="nav-link" data-scroll-target="#troubleshoot-rmd">Part 2: Troubleshoot a broken R Markdown file</a></li>
   </ul></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
     </div>
@@ -561,8 +562,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <hr>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="images/ch05-help/Memo_Example_heading.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure 1. Screenshot of R Markdown formatting"><img src="images/ch05-help/Memo_Example_heading.png" class="img-fluid figure-img" alt="Figure 1. Screenshot of R Markdown formatting"></a></p>
-<figcaption>Figure 1. Screenshot of R Markdown formatting</figcaption>
+<p><a href="images/ch05-help/Memo_Example_heading.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure 1. Screenshot of R Markdown formatting (Screenshot by L. Gaudio)"><img src="images/ch05-help/Memo_Example_heading.png" class="img-fluid figure-img" alt="Figure 1. Screenshot of R Markdown formatting"></a></p>
+<figcaption>Figure 1. Screenshot of R Markdown formatting (<a href="#chapter-5-screenshots">Screenshot by L. Gaudio</a>)</figcaption>
 </figure>
 </div>
 <hr>
@@ -596,7 +597,7 @@ Compare what you typed with the image of the knitted result.
 
 🎯 Make a comment inside a code chunk
 
-```mdp
+```mrz
 # ⚡ This is a comment inside a code chunk.
 cursed_seq &lt;- c(4, 8, 15, 16, 23, 42)
 ```
@@ -723,7 +724,7 @@ cursed_seq &lt;- c(4, 8, 15, 16, 23, 42)
 <li>Save a copy of the <code>.Rmd</code> file in a short, local folder path that is not inside OneDrive, another cloud-synced folder, a network drive, or a downloaded ZIP file. On Windows, an example is <code>C:/Users/YourName/DATA-R155/Chapter5/</code>.</li>
 <li>Close RStudio, reopen the copied file from that folder, and knit again.</li>
 <li>If it still fails, create the small <code>setup_check.Rmd</code> document from the <a href="../../front-matter/preface.html#check-your-installation">Check Your Installation</a> section in the same local folder and knit it.</li>
-<li>If the setup check also fails, stop and ask for help. Send the complete Render tab text and run the following lines in the Console so you can include the results:</li>
+<li>If the setup check also fails, stop and ask for help. Run the following lines in the Console. Before sharing the complete Render tab text and these results, check the file paths. You can replace your name with <code>YourName</code>.</li>
 </ol>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>R.version.string</span>
@@ -755,7 +756,7 @@ cursed_seq &lt;- c(4, 8, 15, 16, 23, 42)
 <div class="cell-output cell-output-stdout">
 <pre><code>function (x, ...) 
 UseMethod("mean")
-&lt;bytecode: 0x74a64edcb0&gt;
+&lt;bytecode: 0x78923cdcb0&gt;
 &lt;environment: namespace:base&gt;</code></pre>
 </div>
 </div>
@@ -797,7 +798,7 @@ UseMethod("mean")
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">Sys.Date</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] "2026-12-28"</code></pre>
+<pre><code>[1] "2026-12-29"</code></pre>
 </div>
 </div>
 <p>🗣 The <code>Sys.Date()</code> function retrieves the current date from the system clock and returns it as a Date object.</p>
@@ -887,7 +888,7 @@ UseMethod("mean")
 <section id="usage-section" class="level3">
 <h3 class="anchored" data-anchor-id="usage-section">The Usage Section</h3>
 <p>The <strong>Usage</strong> section shows the basic recipe for writing the function call.</p>
-<p>Open the help page for <code>mean()</code>.</p>
+<p>Open the <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/mean.html">help page for <code>mean()</code></a>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in your R Notebook</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>?mean</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1213,6 +1214,7 @@ In this case, `na.rm` had a default value, but I needed to change it for my data
 </section>
 <section id="troubleshoot-rmd" class="level3">
 <h3 class="anchored" data-anchor-id="troubleshoot-rmd">Part 2: Troubleshoot a broken R Markdown file</h3>
+<p>Imagine Jane Goodall is your classmate. She sends you her notebook and asks, “I can’t get this to knit to HTML. Can you help me figure out why?”</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Download the Chapter 5 practice files">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1232,20 +1234,28 @@ In this case, `na.rm` had a default value, but I needed to change it for my data
 </div>
 <p>Then complete the troubleshooting workflow:</p>
 <ol type="1">
-<li>Open <code>ch05-practice-space.Rmd</code> in RStudio.</li>
-<li>Load <code>ch05-practice-space.RData</code> into RStudio.</li>
-<li>Run the code chunks from top to bottom and notice what happens.</li>
-<li>Knit the R Markdown file to HTML.</li>
-<li>Use the Render/Knit error message to identify what needs to be fixed.</li>
-<li>Make one testable change at a time.</li>
-<li>If two focused attempts or about 10 minutes do not produce new information, stop repeating the same strategy and ask for help. Share the error message, the relevant code, and what you already tried.</li>
-<li>Add a short memo near each place where you corrected code.</li>
-<li>Knit again after each meaningful correction so you know whether your edit fixed the problem.</li>
+<li><p>Open <code>ch05-practice-space.Rmd</code> in RStudio.</p></li>
+<li><p>Load <code>ch05-practice-space.RData</code> into RStudio.</p></li>
+<li><p>Run the code chunks from top to bottom and notice what happens.</p></li>
+<li><p>Knit the R Markdown file to HTML.</p></li>
+<li><p>Use the Render/Knit error message to identify what needs to be fixed.</p></li>
+<li><p>Make one testable change at a time.</p></li>
+<li><p>If two focused attempts or about 10 minutes do not produce new information, stop repeating the same strategy and ask for help. Share the error message, the relevant code, and what you already tried.</p>
+<p>💡 <strong>AI tip.</strong> You could ask, “I know knitting stopped in <code>[unnamed-chunk-2]</code>, but I don’t see that name in my notebook. How can I find that chunk in RStudio?” Describe the problem in your own words and keep your classmate’s files private.</p></li>
+<li><p>In the <code>.Rmd</code> file, write a short 🗣 <strong>Comment</strong> to Jane for each fix. Start a new paragraph just below the three backticks that close the chunk you corrected. Type your comment as regular text without <code>#</code>. Tell Jane what you changed and why it worked.</p>
+<p><strong>Example:</strong> 🗣 Jane, I added the missing <code>i</code> to <code>stckers</code> in <code>sum()</code> so the name matched your <code>stickers</code> vector.</p>
+<p>If you use AI, <a href="#document-help">document that help</a> in your comment. Name the tool and summarize what you asked. How did you check the suggestion? Did it help?</p></li>
+<li><p>Save the <code>.Rmd</code> file and knit again after each meaningful correction so you know whether your edit fixed the problem.</p></li>
 </ol>
-<p>🦁 <strong>Courage:</strong> In your memo, identify when you decided to continue, change strategies, or ask for help. Explain what evidence guided that decision and what you tried next.</p>
-
-
+<p>✅ <strong>Check:</strong> Open <code>ch05-practice-space.html</code>. Can Jane see each comment just below the code you fixed and any output it produced?</p>
+<p>📤 Send your instructor the <a href="#sharing-html">knitted <code>.html</code> file</a> as your reply to Jane.</p>
 </section>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<p><span id="chapter-5-screenshots"><strong>Screenshots.</strong> Lorraine Gaudio captured the RStudio screenshots in Figures 1–3 and the browser view of the knitted report in Figure 4.</span></p>
+
+
 </section>
 
 </main> <!-- /main -->
