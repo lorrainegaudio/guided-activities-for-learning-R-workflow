@@ -6,9 +6,9 @@ toc: false
 
 Learning R involves decisions. You decide how to organize your files, which information in an error message matters, what kind of object a function needs, which method fits your goal, and whether you should continue investigating or consult another resource. These decisions require more than following a sequence of instructions. They require you to understand what you are doing and take responsibility for what you do next.
 
-Baehr (2022) describes intellectual autonomy as thinking for yourself and developing command of your own intellectual abilities. An autonomous learner can do more than repeat information or reproduce an example. The learner can explain an idea in their own words, apply it in a new situation, and use evidence to form a judgment.
+[Baehr (2022)](#references) describes intellectual autonomy as thinking for yourself and developing command of your own intellectual abilities. An autonomous learner can do more than repeat information or reproduce an example. The learner can explain an idea in their own words, apply it in a new situation, and use evidence to form a judgment.
 
-King (2021) explains that autonomy requires appropriate reliance on others. Taking responsibility for your thinking does not require you to learn alone. A learner can rely too heavily on another person or source and allow that source to become a substitute for personal understanding. A learner can also reject useful instruction, evidence, or expertise in an attempt to remain independent. Autonomous learners use support without surrendering responsibility for their own conclusions.
+[King (2021)](#references) explains that autonomy requires appropriate reliance on others. Taking responsibility for your thinking does not require you to learn alone. A learner can rely too heavily on another person or source and allow that source to become a substitute for personal understanding. A learner can also reject useful instruction, evidence, or expertise in an attempt to remain independent. Autonomous learners use support without surrendering responsibility for their own conclusions.
 
 Autonomy is the learning skill theme for this module. It means taking ownership of your understanding, choices, code, and learning. You can use instructions, examples, documentation, peers, instructors, and AI tools as resources. You remain responsible for deciding how that information applies, checking whether it is accurate, and understanding the work you produce.
 
@@ -94,6 +94,6 @@ Autonomy is responsible ownership of your learning. Use the support available to
 
 ## References
 
-Baehr, J. (2022). *Deep in thought: A practical guide to teaching for intellectual virtues*. Harvard Education Press.
+Baehr, J. (2022). [*Deep in thought: A practical guide to teaching for intellectual virtues*](https://hep.gse.harvard.edu/9781682536728/deep-in-thought/). Harvard Education Press.
 
-King, N. L. (2021). *The excellent mind: Intellectual virtues for everyday life*. Oxford University Press.
+King, N. L. (2021). [*The excellent mind: Intellectual virtues for everyday life*](https://academic.oup.com/book/39634). Oxford University Press.

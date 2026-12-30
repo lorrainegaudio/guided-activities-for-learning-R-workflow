@@ -16,19 +16,19 @@ This chapter is also structured differently. Many of the Practice Space tasks ar
 
 By the end of Chapter 7, you will be able to:
 
-- 📊 Define tabular data and describe how rows and columns map to observations and variables in a data frame. 
+- Define tabular data and describe how rows and columns map to observations and variables in a data frame. 
 
-- 📂 Explain how the working directory affects file imports and compare the working directory used in the Console vs. during Knit. 
+- Explain how the working directory affects file imports and compare the working directory used in the Console vs. during Knit. 
 
-- 🗂️ Organize downloaded data files in the correct folder and verify file visibility using `list.files()`. 
+- Organize downloaded data files in the correct folder and verify file visibility using `list.files()`. 
 
-- 📦 Install required packages once and load required packages in an R Notebook so code runs from top to bottom when knitted. 
+- Install required packages once and load required packages in an R Notebook so code runs from top to bottom when knitted. 
 
-- 💾 Load datasets from Base R and from installed packages using `data()` and confirm that the dataset is available in the Environment. 
+- Load datasets from Base R and from installed packages using `data()` and confirm that the dataset is available in the Environment. 
 
-- 📥 Import CSV and Excel files using `read_csv()` and `read_excel()` and interpret the import feedback (rows/columns and column types at a basic level).
+- Import CSV and Excel files using `read_csv()` and `read_excel()` and interpret the import feedback (rows/columns and column types at a basic level).
 
-- 🆘 Troubleshoot common import failures (missing packages, wrong file location, wrong file name) using targeted checks (`getwd()`, `list.files()`, `library()`). 
+- Troubleshoot common import failures (missing packages, wrong file location, wrong file name) using targeted checks (`getwd()`, `list.files()`, `library()`). 
 
 
 ## Data Management {#data-management}
@@ -93,8 +93,8 @@ Intro_to_R/
 └── Module_4/
     ├── chapter7_practice.Rmd
     ├── chapter7_practice.nb.html
-    ├── Values_Transport_dplace.csv
-    └── car_prices.xlsx
+    ├── everyday_practice.csv
+    └── museum_collection.xlsx
 ```
 
 Here is how to read this diagram:
@@ -106,7 +106,7 @@ Here is how to read this diagram:
 - `└──` marks the last item inside a folder.
 - `│` is a visual guide. It shows that the folder structure continues below at that same level.
 - Indentation shows nesting. Files indented under `Module_4/` are inside the `Module_4/` folder.
-- `chapter7_practice.Rmd`, `Values_Transport_dplace.csv`, and `car_prices.xlsx` are inside `Module_4/`.
+- `chapter7_practice.Rmd`, `everyday_practice.csv`, and `museum_collection.xlsx` are inside `Module_4/`.
 - Those three files are not directly inside `Intro_to_R/`; they are one level deeper.
 
 🧭 Organize your course work in a folder structure that makes sense to you. The important thing is that your **Rmd file and your data files are in the same folder** so that R can find them when you run code or knit your notebook. 
@@ -137,7 +137,7 @@ output: html_notebook
 
 3. Change `[Your Name]` to your actual name and confirm that both `---` lines remain in place.
 
-4. Save your R Notebook using `File > Save As...`. Choose your course folder and name the file `chapter7_practice`.
+4. Choose `File > Save As...`. Open `Module_4` inside your `Intro_to_R` folder and save your notebook as `chapter7_practice.Rmd`.
 
 ```text
 Intro_to_R/
@@ -151,14 +151,14 @@ After you knit the notebook, RStudio will usually create `chapter7_practice.nb.h
 
 ### Downloading Data {#downloading-data}
 
-You will need two data files for this chapter:
+You’ll import two files from [Tate’s collection](#tate-data). Each row describes one artwork. The two files contain different works.
 
-* <a href="data/Values_Transport_dplace.csv" download>Download `Values_Transport_dplace.csv`</a>
-* <a href="data/car_prices.xlsx" download>Download `car_prices.xlsx`</a>
+* <a href="data/everyday_practice.csv" download>Download `everyday_practice.csv`</a>
+* <a href="data/museum_collection.xlsx" download>Download `museum_collection.xlsx`</a>
 
 Download both files. Do **not** open the downloaded files.
 
-> ⚠️ Common Pain Point: After you download `Values_Transport_dplace.csv`, do **not** open it. This is especially important on some **Mac** computers. When you double-click a `.csv` file, your Mac may open it in **Numbers**. A `.numbers` file is a completely different file format used by Apple Numbers.
+> ⚠️ Common Pain Point: After you download `everyday_practice.csv`, do **not** open it. This is especially important on some **Mac** computers. When you double-click a `.csv` file, your Mac may open it in **Numbers**. A `.numbers` file is a completely different file format used by Apple Numbers.
 
 After you download the files, move them out of your `Downloads/` folder and into the same folder as your Chapter 7 Rmd file.
 
@@ -170,8 +170,8 @@ By the time you are done, your folder structure should look like this:
 Intro_to_R/
 └── Module_4/
     ├── chapter7_practice.Rmd
-    ├── Values_Transport_dplace.csv
-    └── car_prices.xlsx
+    ├── everyday_practice.csv
+    └── museum_collection.xlsx
 ```
 
 🗣 Your Rmd file and both data files should be in the same folder.
@@ -196,8 +196,8 @@ If you are not sure how to move downloaded files, follow the steps for your comp
 2. Open your **Downloads** folder.
    - In the Finder sidebar, click **Downloads**.
    - Look for these two files:
-     - `Values_Transport_dplace.csv`
-     - `car_prices.xlsx`
+     - `everyday_practice.csv`
+     - `museum_collection.xlsx`
 
 3. Open a second Finder window.
    - At the top of your screen, click **File → New Finder Window**.
@@ -213,9 +213,9 @@ If you are not sure how to move downloaded files, follow the steps for your comp
    - One window should show `Intro_to_R/Module_4/`.
 
 6. Select both data files in Downloads.
-   - Click `Values_Transport_dplace.csv`.
+   - Click `everyday_practice.csv`.
    - Hold the **Command** key.
-   - While holding **Command**, click `car_prices.xlsx`.
+   - While holding **Command**, click `museum_collection.xlsx`.
    - Both files should now be selected.
 
 7. Drag the selected files into the `Module_4` Finder window.
@@ -228,8 +228,8 @@ If you are not sure how to move downloaded files, follow the steps for your comp
 - Click inside the `Module_4` Finder window.
 - You should see:
   - `chapter7_practice.Rmd`
-  - `Values_Transport_dplace.csv`
-  - `car_prices.xlsx`
+  - `everyday_practice.csv`
+  - `museum_collection.xlsx`
 
 🗣 If you can see all three files in the `Module_4` window, the move was successful.
 
@@ -263,8 +263,8 @@ If your files are in the correct folder, move to [Working Directory](#working-di
 2. Open your **Downloads** folder.
    - In the left sidebar, click **Downloads**.
    - Look for these two files:
-     - `Values_Transport_dplace.csv`
-     - `car_prices.xlsx`
+     - `everyday_practice.csv`
+     - `museum_collection.xlsx`
 
 3. Open a second File Explorer window.
    - Right-click the File Explorer icon on the taskbar.
@@ -279,9 +279,9 @@ If your files are in the correct folder, move to [Working Directory](#working-di
    - One window should show `Intro_to_R\Module_4\`.
 
 6. Select both data files in Downloads.
-   - Click `Values_Transport_dplace.csv`.
+   - Click `everyday_practice.csv`.
    - Hold the **Ctrl** key.
-   - While holding **Ctrl**, click `car_prices.xlsx`.
+   - While holding **Ctrl**, click `museum_collection.xlsx`.
    - Both files should now be selected.
 
 7. Drag the selected files into the `Module_4` File Explorer window.
@@ -294,8 +294,8 @@ If your files are in the correct folder, move to [Working Directory](#working-di
 - Click inside the `Module_4` File Explorer window.
 - You should see:
   - `chapter7_practice.Rmd`
-  - `Values_Transport_dplace.csv`
-  - `car_prices.xlsx`
+  - `everyday_practice.csv`
+  - `museum_collection.xlsx`
 
 🗣 If you can see all three files in the `Module_4` window, the move was successful.
 
@@ -338,7 +338,7 @@ getwd()
 list.files()  
 ```
 
-```{r, echo=FALSE, fig.cap="Example Console output after running getwd() and list.files().", out.width="75%"}
+```{r, echo=FALSE, fig.cap="Example Console output after running getwd() and list.files(). ([Screenshot by L. Gaudio](#chapter-7-screenshots))", fig.alt="Example Console output after running getwd() and list.files().", out.width="75%"}
 knitr::include_graphics("images/ch07-importing-data/getwd_in_console.png")
 ```
 
@@ -370,7 +370,9 @@ list.files()
 
 🧶 **Test knit.**
 
-🎯  Click the Knit button at the top of the R Notebook editor pane. This will run all the code in your notebook from top to bottom in a fresh R session and create an HTML document as output.
+🎯 Click **Knit**. If you see **Preview**, open its drop-down menu and select **Knit to HTML**. [Chapter 5 shows both options.](../03-courage/ch05-help.html#how-to-knit)
+
+Knitting runs your notebook from top to bottom in a fresh R session and creates an HTML report.
 
 #### Step 3 {#notebook-step-3}
 
@@ -380,10 +382,10 @@ Review the output under the `getwd()` and `list.files()` chunk in the resulting 
 
 ✅ In the knitted notebook output, look directly under the `getwd()` and `list.files()` chunk. Confirm that the folder path matches where you saved `chapter7_practice.Rmd`. Then check whether the file list includes the notebook file itself.
 
-You should see the files for this chapter listed in the output:
+Look for these three filenames in the output. You may see other files in the folder, too.
 
 ```text
-[1] "car_prices.xlsx"              "chapter7_practice.Rmd"        "Values_Transport_dplace.csv"
+[1] "chapter7_practice.Rmd"  "everyday_practice.csv"  "museum_collection.xlsx"
 ```
 
 🗣 When this notebook is knitted, R uses the folder where the Rmd file is saved as the working directory.
@@ -392,7 +394,7 @@ You should see the files for this chapter listed in the output:
 
 🧭 Before loading data, use `getwd()` and `list.files()` to confirm where R is looking and what it can see. In the Console, that location may be different from the notebook folder. When you Knit the notebook used in this chapter, keeping the data files beside the Rmd file allows R to find them by file name.
 
-> 🌳 In `Chapter 9: Git and GitHub`, you will learn how to organize data files in a subfolder.
+In `Chapter 9: Git and GitHub`, you will learn how to organize data files in a subfolder.
 
 ---
 
@@ -402,7 +404,7 @@ For the remainder of this chapter, we will use the workflow where you load data 
 
 This section shows you how to prepare R to import datasets. You will (1) install the packages needed for this chapter one time, and (2) load those packages every time you start a new R session so your notebook can run from top to bottom when you Knit.
 
-### 📦 Packages refresher {#packages-refresher}
+### Packages refresher {#packages-refresher}
 
 To import data, we will need to use functions from additional packages that are not part of the base installation of R. A [package]{.glossary-term data-term="Package"} is a collection of functions, data, and documentation that extends the capabilities of R. You were first introduced to packages in Chapter 3 when you installed `rmarkdown` to run your R Notebook.
 
@@ -420,7 +422,7 @@ You need to download the package before you can use it. **You only need to insta
 
 In the bottom-right pane, you will see a tab called "Packages." This is where RStudio lists the packages you have installed. You can install packages by clicking the Install button.
 
-![Click the 📥 Install button from the Packages tab then type `dslabs` in the Packages box and click Install to download dslabs from the Package Repository CRAN](images/ch07-importing-data/Packages.png)
+![Click the Install button from the Packages tab then type `dslabs` in the Packages box and click Install to download dslabs from the Package Repository CRAN ([Screenshot by L. Gaudio](#chapter-7-screenshots))](images/ch07-importing-data/Packages.png){fig-alt="Click the Install button from the Packages tab then type dslabs in the Packages box and click Install to download dslabs from the Package Repository CRAN"}
 
 🗣 After you click Install, notice the lines of code and message(s) that result in the Console. The code is what you would have to type if you were installing packages without using the GUI (Method B).
 
@@ -497,7 +499,7 @@ We will practice both in this chapter because future chapters will ask you to us
 
 To load package datasets, use the `data()` function with the name of the dataset and the package it comes from. 
 
-📜 The basic SYNTAX: `data("dataset_name", package = "package_name")`
+The basic SYNTAX: `data("dataset_name", package = "package_name")`
 
 #### Base R Datasets {#base-r-datasets}
 
@@ -514,7 +516,7 @@ data(package = "datasets")
 
 These datasets are already available, but you can make their availability more explicit by loading a selected dataset into your Environment with `data()`. In later chapters, we will often use `mtcars` from base R.
 
-🎯 Load the `mtcars` dataset from base R. **This is Task 4 of the Practice Space at the end of this chapter.**
+🎯 Load the [`mtcars`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/mtcars.html) dataset from base R. **This is Task 4 of the Practice Space at the end of this chapter.**
 
 ```{r}
 # ⚡ Type this in your R Notebook to load the mtcars dataset
@@ -539,7 +541,7 @@ In addition to the base R datasets, there are packages that you can install that
 data(package = "dslabs")         
 ```
 
-🎯 Load the `movielens` dataset from the `dslabs` package. **This is Task 5 of the Practice Space at the end of this chapter.**
+🎯 Load the [`movielens`](https://cran.r-project.org/web/packages/dslabs/dslabs.pdf#page=15) dataset from the `dslabs` package. **This is Task 5 of the Practice Space at the end of this chapter.**
 
 ```{r}
 # ⚡ Type this in your R Notebook to load the "movielens" dataset
@@ -550,7 +552,7 @@ data("movielens", package = "dslabs")
 
 ✅ You can click the object in your environment to view the data.
 
-> 🌱 Chapter 8 will teach you how to explore tabular data in more detail.
+In Chapter 8, you’ll use the CSV file you import next to practice indexing.
 
 🧭 If a dataset does not appear, your next step is to check the sequence of your notebook. Code that loads packages and data must come before code that uses those objects.
 
@@ -570,22 +572,24 @@ Importing a CSV file with `read_csv()` requires the `readr` package, which you l
 
 For the notebook setup used in this chapter, the CSV file is saved in the same folder as the Rmd file. When you Knit, this allows you to use only the file name in the import code.
 
-📜 The basic SYNTAX:
+The basic SYNTAX:
 
 `df <- read_csv("file.csv")`
 
-🎯 Import the CSV file `Values_Transport_dplace.csv` into R using `read_csv()` and store it as `dplace_df`. **This is Task 6 of the Practice Space at the end of this chapter.**
+🎯 Import the CSV file `everyday_practice.csv` into R using `read_csv()` and store it as `everyday_df`. **This is Task 6 of the Practice Space at the end of this chapter.**
 
 ```{r eval=FALSE}
 # ⚡ Type this in your R Notebook to import the CSV file
-dplace_df <- read_csv("Values_Transport_dplace.csv")
+everyday_df <- read_csv("everyday_practice.csv")
 ```
 
-🗣 The `read_csv()` function reads the CSV file and creates `dplace_df`, a data frame that contains the data from the CSV file. You can now modify `dplace_df` in R without changing the original CSV file.
+🗣 The `read_csv()` function reads the CSV file and creates `everyday_df`, a data frame that contains the data from the CSV file. You can now modify `everyday_df` in R without changing the original CSV file.
 
-✅ You can click on `dplace_df` in your Environment to view the imported data.
+✅ Click `everyday_df` in your Environment to see the artwork titles in the `name` column.
 
-> 🧐 **Notice:** When loading, R prints an import summary to confirm what it found. The `dplace_df` data frame contains 185 rows and 7 columns. `Delimiter: ","` means R detected a comma-separated file. The column specification shows how `readr` interpreted each column. In this case, `chr (3)` means 3 character columns: `id`, `name`, and `sub_case`. `dbl (4)` means 4 numeric columns: `domainelement_pk`, `pk`, `valueset_pk`, and `year`.
+I wonder which part of your day would end up in a museum.
+
+> 🧐 **Notice:** The import summary shows 185 rows and 7 columns. `Delimiter: ","` means R detected a comma-separated file. Look at how `readr` interpreted the columns. The three character columns (`chr`) are `id`, `name`, and `medium`. The four numeric columns (`dbl`) are `year_acquired`, `year`, `width_mm`, and `height_mm`.
 
 🧶 **Test knit.**
 
@@ -593,7 +597,7 @@ dplace_df <- read_csv("Values_Transport_dplace.csv")
 
 🧭 If the import does not work, read the first line of the error message and check the most likely problem first.
 
-- If the error says the file cannot be opened or does not exist, R cannot find `Values_Transport_dplace.csv`.
+- If the error says the file cannot be opened or does not exist, R cannot find `everyday_practice.csv`.
   - Check the spelling, capitalization, underscores, and `.csv` ending.
   - Check that the file is in the same folder as your Rmd file.
 
@@ -607,7 +611,7 @@ dplace_df <- read_csv("Values_Transport_dplace.csv")
 🛠 **Break Things!** Test a common error on purpose. Close and reopen RStudio, then run this line **before** running `library(readr)`:
 
 ```{r eval=FALSE}
-dplace_df <- read_csv("Values_Transport_dplace.csv")
+everyday_df <- read_csv("everyday_practice.csv")
 ```
 
 You should see an error saying R cannot find the `read_csv()` function. This does not mean the CSV file is broken. It means the package that contains `read_csv()` has not been loaded yet.
@@ -626,44 +630,46 @@ For the notebook setup used in this chapter, saving the Excel file in the same f
 
 `df <- read_excel("file.xlsx")`
 
-🎯 Import the Excel file `car_prices.xlsx` into R using `read_excel()` and store it as `car_prices_df`. **This is Task 7 of the Practice Space at the end of this chapter.**
+🎯 Import the Excel file `museum_collection.xlsx` into R using `read_excel()` and store it as `museum_collection_df`. **This is Task 7 of the Practice Space at the end of this chapter.**
 
 ```{r eval=FALSE}
 # ⚡ Type this in your R Notebook to import the Excel file
-car_prices_df <- read_excel("car_prices.xlsx")
+museum_collection_df <- read_excel("museum_collection.xlsx")
 ```
 
 ```{r, include=FALSE}
-car_prices_df <- read_excel("data/car_prices.xlsx")
+museum_collection_df <- read_excel("data/museum_collection.xlsx")
 ```
 
 > 🧐 **Notice:** **Be patient when you load an Excel file.** R may take a few seconds to read an Excel file, especially if the file is large, has complex formatting, or if you are importing more than one sheet. Very large Excel files can take longer to import. The limit is usually the computer’s available memory and processing power, not RStudio itself. However, opening a very large dataset in RStudio’s data viewer can slow down the RStudio window a lot. 
 
-🗣 The `read_excel()` function reads the Excel file and creates a data frame called `car_prices_df` that contains the data from the Excel file. You can click on `car_prices_df` in your environment to view the imported data.
+The `read_excel()` function reads the first sheet in the workbook and creates a data frame called `museum_collection_df`.
 
 💡 **Tip:** If the Excel import fails while the workbook is open in Excel, close the workbook and try the import again.
 
-✅ Look in the Environment pane for `car_prices_df`. Click the object or run `head(car_prices_df)` to confirm that the rows and columns look like car price data.
+✅ Look for `museum_collection_df` in your Environment. Click the object or run `head(museum_collection_df)` to see the first few rows.
 
-View the data frame by clicking on `car_prices_df` in your Environment pane or by running `View(car_prices_df)` in your console.
+📖 **Review:** Remember missing values from [Chapter 6](../03-courage/ch06-missing-values.html#detecting-missing-values)? We don’t always know when an artwork was created. Take a look at the `year` column.
 
-🧭 If the Excel import does not look right, check three things before asking for help: whether the file is listed in `list.files()`, whether the file name is spelled exactly as `car_prices.xlsx`, and whether the workbook has more than one sheet.
+You can also open the full table by running `View(museum_collection_df)` in the Console.
+
+🧭 If the Excel import does not look right, check three things before asking for help: whether the file is listed in `list.files()`, whether the file name is spelled exactly as `museum_collection.xlsx`, and whether the workbook has more than one sheet.
 
 🧶 **Test knit.**
 
-#### 🌳 Multiple Sheets {#multiple-sheets}
+#### Multiple Sheets {#multiple-sheets}
 
-Excel files can contain multiple sheets. By default, `read_excel()` reads the first sheet. If your Excel file has multiple sheets, you can specify which sheet to read using the `sheet` argument. You can specify the sheet by name or by number.
+This workbook has two sheets. The first, `museum_collection`, contains the artwork records. The `About` sheet explains the columns and tells you where the data came from.
 
 ```{r eval=FALSE}
 # Optional Example
-excel_sheets("car_prices.xlsx")
-car_prices_sheet1 <- read_excel("car_prices.xlsx", sheet = 1)
+excel_sheets("museum_collection.xlsx")
+museum_sheet1 <- read_excel("museum_collection.xlsx", sheet = 1)
 ```
 
-🗣 The `excel_sheets()` function lists the names of the sheets in the Excel file. The `read_excel()` function with the `sheet` argument reads the specified sheet from the Excel file. 
+`excel_sheets()` lists the sheet names in order. You can choose a sheet by number or by name.
 
-🧭 When a workbook has multiple sheets, use `excel_sheets()` to inspect the available names, then select the sheet you need by number or name. For example, `sheet = 1` selects the first sheet, while `sheet = "car_prices"` selects it by name.
+🧭 Which sheet has the data you need? By default, `read_excel()` reads the first sheet. In this workbook, `sheet = 1` and `sheet = "museum_collection"` both select that same sheet.
 
 🧶 **Test knit.**
 
@@ -671,15 +677,15 @@ car_prices_sheet1 <- read_excel("car_prices.xlsx", sheet = 1)
 
 This task creates an RData file. 
 
-🎯 Save the environment objects `car_prices_df`, `dplace_df`, `movielens`, and `mtcars` into a file called `chapter7_practice.RData`. 
+🎯 Save the environment objects `museum_collection_df`, `everyday_df`, `movielens`, and `mtcars` into a file called `chapter7_practice.RData`. 
 
-Run this code after `car_prices_df`, `dplace_df`, `movielens`, and `mtcars` exist in your Environment.
+Run this code after `museum_collection_df`, `everyday_df`, `movielens`, and `mtcars` exist in your Environment.
 
 ```{r eval=FALSE}
 # ⚡ Type this in your R Notebook to save the selected objects in an RData file
 save(
-  car_prices_df,
-  dplace_df,
+  museum_collection_df,
+  everyday_df,
   movielens,
   mtcars,
   file = "chapter7_practice.RData"
@@ -726,16 +732,16 @@ You now have a repeatable import workflow: place the file, check where R is look
 
 **Working Directory**: The folder on your computer that R treats as the default “home base” for the current session. When you read files (e.g., `read.csv("data.csv")`) or save outputs (e.g., `write.csv(df, "results.csv")`) using relative paths, R looks in (and writes to) the working directory unless you specify a full path. You can view or change it using Session → Set Working Directory, and you can check it with `getwd()` or change it with `setwd("path/to/folder")`.
 
-## 📝 Practice Space {#practice-space}
+## Practice Space {#practice-space}
 
 In most chapters, the Guided Activity helps you create a notes file first, and then the Practice Space asks you to create a separate practice file.
 
 Chapter 7 works differently because importing data is not only about typing the correct R function. Importing data requires understanding your folder structure and careful step-by-step verification and troubleshooting. For this reason, the Guided Activity helps you begin building the same `chapter7_practice.Rmd` file that you will use for this Practice Space.
 
-You will need two data files for this chapter:
+If you already downloaded both files during the Guided Activity, keep using those copies. Otherwise, download them here.
 
-* <a href="data/Values_Transport_dplace.csv" download>Download `Values_Transport_dplace.csv`</a>
-* <a href="data/car_prices.xlsx" download>Download `car_prices.xlsx`</a>
+* <a href="data/everyday_practice.csv" download>Download `everyday_practice.csv`</a>
+* <a href="data/museum_collection.xlsx" download>Download `museum_collection.xlsx`</a>
 
 As you complete the Guided Activity, tidy the formatting and add memos to your `chapter7_practice.Rmd` file. The Practice Space below gives you a checklist of the tasks to complete.
 
@@ -751,8 +757,8 @@ Intro_to_R/
     ├── chapter7_practice.Rmd
     ├── chapter7_practice.nb.html
     ├── chapter7_practice.RData
-    ├── Values_Transport_dplace.csv
-    └── car_prices.xlsx
+    ├── everyday_practice.csv
+    └── museum_collection.xlsx
 ```
 
 Some workflows create `chapter7_practice.html` instead of `chapter7_practice.nb.html`.
@@ -761,8 +767,8 @@ Your R environment should contain:
 
 - `mtcars`
 - `movielens`
-- `dplace_df`
-- `car_prices_df`
+- `everyday_df`
+- `museum_collection_df`
 
 In Tasks 1–7, you will see two kinds of required memo prompts:
 
@@ -771,24 +777,28 @@ In Tasks 1–7, you will see two kinds of required memo prompts:
 
 Answer the Comment or Reflect prompt included in each task. Keep the memo short and useful. One to three thoughtful sentences is enough.
 
-Whenever a human or digital resource contributes to your work, add a 👀 **Cite** memo. Identify the resource and explain how it helped.
+If you use a human or digital resource, add a 👀 **Cite** memo. Name the resource and explain whether it helped and why.
 
 🧭 Show autonomy by checking your file locations, reading your output carefully, using error messages as evidence, and explaining what you would check next if something did not work.
 
-If you encounter an error, add a short memo that records what happened, what you checked or changed, and what still confuses you. If a resource helped, include a 👀 Cite memo.
+If you encounter an error, add a short memo that records what happened, what you checked or changed, and what still confuses you.
 
-Follow the AI-use guidance that applies to your learning setting. If you use an AI tool, add a 👀 Cite memo naming the tool and explaining what it contributed. Clearly mark any words you reproduce exactly as quoted text, using quotation marks or a block quote with `>`.
+💡 **AI tip.** You could ask, “My CSV imports in the Console. When I knit, R says the file doesn’t exist. I’m thinking about typing the whole file path. Can you give me one hint about what to check first?”
+
+If you use AI, name the tool in your 👀 **Cite** memo. Summarize what you asked, how you checked the response and what, if anything, it contributed to your work. Clearly mark any words you reproduce exactly as quoted text, using quotation marks or a block quote with `>`.
 
 ### Task 1 {#task-1}
 
-**🗂 Organize your files**
+**Organize your files**
 
-🎯 Download the two data files for this chapter and place them in the same folder as your R Notebook.
+🎯 Check that both data files are in the same folder as your R Notebook.
+
+📖 **Review:** [Moving the downloaded files](#moving-files)
 
 Files for this chapter: 
 
-- `Values_Transport_dplace.csv`
-- `car_prices.xlsx`
+- `everyday_practice.csv`
+- `museum_collection.xlsx`
 
 
 ✅ Check your folder in Finder or File Explorer. You should be able to see your Rmd file and both data files together in the same folder.
@@ -797,7 +807,7 @@ Files for this chapter:
 
 ### Task 2 {#task-2}
 
-**📁 Check where R is looking**
+**Check where R is looking**
 
 🎯 Run `getwd()` and `list.files()` in the **Console**. Then include the same code in a code chunk of your R Notebook and 🧶 knit the notebook.
 
@@ -829,7 +839,7 @@ list.files()
 
 ### Task 3 {#task-3}
 
-**📦 Load packages**
+**Load packages**
 
 🎯 Load the packages `readr`, `readxl`, and `dslabs` into your R session.
 
@@ -853,7 +863,7 @@ _______(_______)
 
 ### Task 4 {#task-4}
 
-**🚗 Load a Base R dataset**
+**Load a Base R dataset**
 
 🎯 Load the `mtcars` dataset from base R.
 
@@ -873,7 +883,7 @@ head(mtcars)
 
 ### Task 5 {#task-5}
 
-**🎬 Load a curated package dataset**
+**Load a curated package dataset**
 
 🎯 Load the `movielens` dataset from the `dslabs` package.
 
@@ -893,87 +903,97 @@ head(movielens)
 
 ### Task 6 {#task-6}
 
-**📄 Import a CSV file**
+**Import a CSV file**
 
-🎯 Import the CSV file `Values_Transport_dplace.csv` into R using `read_csv()` and store it as `dplace_df`.
+🎯 Import the CSV file `everyday_practice.csv` into R using `read_csv()` and store it as `everyday_df`.
 
 ```{r, eval=FALSE}
 # ⚡ Type this in your R Notebook. Fill in the blanks.
-dplace_df <- _______(_______)
+everyday_df <- _______(_______)
 ```
 
 ✅ Check that the data imported correctly.
 
 ```{r, eval=FALSE}
 # ✅ Check
-dim(dplace_df)   # should print 185 7
-head(dplace_df)
+dim(everyday_df)   # should print 185 7
+head(everyday_df)
 ```
 
 🪞 Reflect: Explain how you knew the CSV import worked. Use evidence from the import summary or your checks, such as the number of rows and columns, the comma delimiter, or the column types. Then name one likely cause of an error if this import failed: the file was not in the same folder as the Rmd file, the file name was typed differently, or `library(readr)` had not been run.
 
 ### Task 7 {#task-7}
 
-**📊 Import an Excel file**
+**Import an Excel file**
 
-🎯 Import the Excel file `car_prices.xlsx` into R using `read_excel()` and store it as `car_prices_df`.
+🎯 Import the Excel file `museum_collection.xlsx` into R using `read_excel()` and store it as `museum_collection_df`.
 
 ```{r, eval=FALSE}
 # ⚡ Type this in your R Notebook. Fill in the blanks.
-car_prices_df <- _______(_______)
+museum_collection_df <- _______(_______)
 ```
 
 ✅ Check that the data imported correctly.
 
 ```{r, eval=FALSE}
 # ✅ Check
-dim(car_prices_df)   # should print 10000 16
-head(car_prices_df)
+dim(museum_collection_df)   # should print 10000 16
+head(museum_collection_df)
 ```
 
-🪞 Reflect: Explain how importing an Excel file is similar to and different from importing a CSV file. Name the package/function used for the Excel file, explain why the file can be imported with only `"car_prices.xlsx"` instead of a longer file path, and describe one thing you would check if the import failed or the data did not look right.
+🪞 Reflect: Explain how importing an Excel file is similar to and different from importing a CSV file. Name the package/function used for the Excel file, explain why the file can be imported with only `"museum_collection.xlsx"` instead of a longer file path, and describe one thing you would check if the import failed or the data did not look right.
 
 ### Task 8 {#task-8}
 
-**💾 Save selected objects in an RData file**
+**Save selected objects in an RData file**
 
 🎯 Save the four selected objects in a file called `chapter7_practice.RData`.
 
 This file should contain: 
 
-- `car_prices_df` (the data frame created by importing the Excel file)
-- `dplace_df` (the data frame created by importing the CSV file)
+- `museum_collection_df` (the data frame created by importing the Excel file)
+- `everyday_df` (the data frame created by importing the CSV file)
 - `movielens` (the data frame created by loading the dataset from the `dslabs` package)
 - `mtcars` (the data frame created by loading the dataset from base R)
 
 ```{r, eval=FALSE}
 # ⚡ Type this in your R Notebook
 save(
-  car_prices_df,
-  dplace_df,
+  museum_collection_df,
+  everyday_df,
   movielens,
   mtcars,
   file = "chapter7_practice.RData"
 )
 ```
 
-✅ Check that the `.RData` file was created and is saved in your module folder. 
+✅ Check that the `.RData` file was created and is saved in your module folder.
+
+**Optional.** Want to see which objects you saved? Add this line just below `save()` in the same chunk.
+
+```{r eval=FALSE}
+load("chapter7_practice.RData", envir = new.env(), verbose = TRUE)
+```
+
+R loads the objects into a temporary environment and prints their names. Do you see all four? If a name is missing, check your `save()` call.
 
 ### Finish and verify your notebook {#finish-and-verify}
 
 🎯 **Step 1: Clear your Environment.**
 
-Click the 🧹 broom icon in the Environment pane to remove the current objects.
+Click the broom icon in the Environment pane to remove the current objects.
 
 🎯 **Step 2: Run the notebook from top to bottom.**
 
-Use **Run → Run All** to execute every code chunk in order. The code in your notebook should recreate `mtcars`, `movielens`, `dplace_df`, and `car_prices_df` before saving them in `chapter7_practice.RData`.
+Use **Run → Run All** to execute every code chunk in order. The code in your notebook should recreate `mtcars`, `movielens`, `everyday_df`, and `museum_collection_df` before saving them in `chapter7_practice.RData`.
 
 🎯 **Step 3: Save, knit, and inspect.**
 
 Save the `.Rmd` file and knit it to HTML. RStudio will usually create a `.nb.html` file for an R Notebook, although some workflows create a `.html` file.
 
 ✅ Open the HTML output and confirm that it includes the expected headings, code, output, and memos. Check your module folder and confirm that the Rmd, HTML, RData, CSV, and Excel files are present.
+
+If you make a correction, save your notebook and repeat Steps 1–3.
 
 ### Multiple-choice self-check {#multiple-choice-self-check}
 
@@ -1066,3 +1086,13 @@ D. `readr()`
 ```{r, include=FALSE}
 # Correct answer: A
 ```
+
+## References {#references}
+
+[Tate. (2014). [*Tate collection metadata*](https://github.com/tategallery/collection/blob/master/artwork_data.csv) [Data set]. October 2014 snapshot. [GitHub](https://github.com/tategallery/collection). [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).]{#tate-data}
+
+**Everyday Practice.** We selected 185 works and renamed several columns. We changed four years in this teaching copy for the Chapter 8 Practice Space.
+
+**Museum Collection.** We selected 10,000 other works and kept the missing values in the catalog. The `About` sheet describes the columns, including the three we added.
+
+[**Screenshots.** Lorraine Gaudio captured both RStudio screenshots in this chapter.]{#chapter-7-screenshots}
