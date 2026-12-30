@@ -4,7 +4,7 @@ subtitle: "Text Searches and Data Filtering"
 toc: true
 ---
 
-## Overview {#overview}
+## 👣 Guided Activity {#overview}
 
 Many datasets include text, such as movie titles, country names, and survey answers. In this chapter, you will use [`str_detect()`]{.glossary-term data-term="str_detect()"} to find text that matches a [pattern]{.glossary-term data-term="Pattern"} and combine those results with `dplyr::filter()` to select rows. You will also search passages from a research-integrity article, count matching passages, and retrieve them to read in context.
 
@@ -105,7 +105,7 @@ For each nonmissing text value, `str_detect()` returns `TRUE` if the pattern mat
 
 ## Row‑name search {#row-name-search}
 
-🎯 **Goal:** Find states whose names begin with `New`.
+🎯 **Goal:** Find states in [`USArrests`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/USArrests.html) whose names begin with `New`.
 
 ```{r , eval=FALSE}
 View(USArrests)  # View USArrests dataset in RStudio viewer
@@ -131,18 +131,28 @@ row.names(New_states)
 
 ## Column search {#column-search}
 
-The `movielens` data frame contains one row per rating, so a movie title can appear in many rows.
+In this made-up example, the `film_ratings` data frame contains one row per rating, so a movie title can appear in more than one row.
 
 🎯 **Goal:** Keep rating rows whose movie title contains the whole word `Love`.
 
+```{r}
+# ⚡ Code
+film_ratings <- data.frame(
+  title = c("Love on Mars", "Love on Mars",
+            "Glove Story", "Lovely Day",
+            "A Little Love"),
+  rating = c(4, 5, 3, 4, 2)
+)
+```
+
 ```{r , eval=FALSE}
-View(movielens)
-nrow(movielens) 
+View(film_ratings)
+nrow(film_ratings)
 ```
 
 ```{r}
 # ⚡ Code
-Love_films <- movielens %>%
+Love_films <- film_ratings %>%
   filter(str_detect(title, "\\bLove\\b"))
 ```
 
@@ -157,7 +167,7 @@ nrow(Love_films)
 
 Inside a quoted R pattern, write `\\b` to specify a [word boundary]{.glossary-term data-term="Word boundary"}.
 
-The `region` column in `murders` contains names such as `"Northeast"`, `"North Central"`, and `"South"`.
+The `region` column in [`dslabs::murders`](https://cran.r-project.org/web/packages/dslabs/dslabs.pdf#page=16) contains names such as `"Northeast"`, `"North Central"`, and `"South"`.
 
 ```{r , eval=FALSE}
 ?stringr::regex
@@ -403,7 +413,7 @@ In this Practice Space, you will search row names and country names, then count 
 
 The numbered tasks create six result objects: `Mazda_cars`, `United`, `Saint`, `Republics`, `Union_2000`, and `Keyword_Counts`. Keep these exact names.
 
-Replace each ____ placeholder (and any TODO comments) with working code or a short written answer. Use the exact object names given in each task. Run your code and inspect the results using the supplied checks and any other checks appropriate to the result. An empty result can be valid; check it against the search conditions rather than assuming that it is an error.
+Replace each ____ placeholder with working code or a short written answer. Use the exact object names given in each task. Run your code and inspect the results using the supplied checks and any other checks appropriate to the result. An empty result can be valid; check it against the search conditions rather than assuming that it is an error.
 
 Save your source document and the `chapter17_practice.RData` workspace using the [saving instructions below](#save-and-upload). If this Practice Space is assigned for submission, follow your instructor's directions for which files to submit.
 
@@ -423,7 +433,7 @@ Use the same memo labels as in earlier chapters:
 
 - 🗣 **Add Comments** asks you to explain what the code or output shows.
 - 🪞 **Reflect** asks you to explain your learning process or understanding.
-- 👀 **Cite** asks you to name a person or outside resource that helped and explain how it contributed.
+- 👀 **Cite** any help you use. Name the person, resource or AI tool. Explain what you asked, how the response helped or didn’t and how you checked it.
 
 In Quarto or R Markdown, write your memos outside R code chunks. In an R script, use `#` comments.
 
@@ -464,7 +474,7 @@ length(Science_Values)
 
 **Row-name search**
 
-🎯 Replace each _____ with functions to find all rows in `mtcars` with `"Mazda"`.
+🎯 Replace each _____ with functions to find all rows in [`mtcars`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/mtcars.html) with `"Mazda"`.
 
 ```{r, eval=FALSE}
 # ⚡ Type this in your document and fill in the blanks.
@@ -490,7 +500,7 @@ row.names(Mazda_cars)
 
 **“United” countries**
 
-🎯 Use `gapminder` ➜ rows whose `country` contains `"United"`. Store as **`United`**.
+🎯 Use [`dslabs::gapminder`](https://cran.r-project.org/web/packages/dslabs/dslabs.pdf#page=9) ➜ rows whose `country` contains `"United"`. Store as **`United`**.
 
 ```{r, eval=FALSE}
 # ⚡ Type this in your document and fill in the blanks.
@@ -569,6 +579,8 @@ unique(Union_2000$year)
 
 **Build a keyword hit count**
 
+💡 **AI tip.** You could ask, “I’m learning to use `str_detect()` in R to search a vector of passages and `which()` to find the positions of the matches. I think I understand the difference between counting how many times a word appears and counting how many passages contain it. Can I explain it to you first? Then tell me what I got right and ask me a question about anything I may have misunderstood.”
+
 🎯 Using `Science_Values` (a character vector of passages) and the vector `keys` of `"honesty"`, `"carefulness"`, `"privacy"`, produce **`Keyword_Counts`**: a named integer vector of matching-passage counts for each word. Use case-insensitive, whole-word searches. A word with no matches should have a count of zero.
 
 ```{r, eval=FALSE}
@@ -631,7 +643,7 @@ save.image("chapter17_practice.RData")
 
 Or use the "Save Workspace" button in the Environment pane.
 
-💾 **Always save your source document before closing.**
+**Always save your source document before closing.**
 
 If this Practice Space is assigned for submission, follow your instructor's directions for which files to submit, including your source document, rendered HTML, or workspace file as requested. If HTML is requested, submit the file you just inspected.
 

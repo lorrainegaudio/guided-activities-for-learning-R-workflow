@@ -4,7 +4,7 @@ subtitle: "Chaining dplyr Verbs"
 toc: true
 ---
 
-## Overview {#overview}
+## 👣 Guided Activity {#overview}
 
 In Chapters 11, 12, and 13, we explored several functions from `dplyr` (`select()`, `filter()`, `mutate()`, `case_when()`, `group_by()` and `summarize()`). You now know the key dplyr verbs one at a time. In this chapter, we'll be putting `dplyr` verbs together in more complex [pipelines]{.glossary-term data-term="Pipeline"}. The real power comes from *chaining* them so data flows logically from raw to insight in a single readable statement.
 
@@ -67,13 +67,12 @@ In Quarto or R Markdown, use level-two headings (`##` followed by a space) for t
 
 ## 📦 Packages {#packages}
 
-If either package is missing, run its installation command once in the RStudio Console: `install.packages("dplyr")` or `install.packages("dslabs")`. Keep installation commands out of code that runs each time you render.
+If `dplyr` is missing, run `install.packages("dplyr")` once in the RStudio Console. Keep installation commands out of code that runs each time you render.
 
-🎯 **Goal:** Load both packages with `library()` in your document so they are available when it renders.
+🎯 **Goal:** Load `dplyr` with `library()` in your document so it is available when it renders.
 
 ```{r message=FALSE, warning=FALSE}
 # ⚡ Code
-library(dslabs)  # Data science labs package
 library(dplyr)   # Data manipulation package
 ```
 
@@ -85,7 +84,7 @@ library(dplyr)   # Data manipulation package
 
 ### Start with the data {#start-data}
 
-We'll use the built‑in `mtcars` dataset.
+We'll use the built‑in [`mtcars`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/mtcars.html) dataset.
 
 The [pipe]{.glossary-term data-term="Pipe"} `%>%` passes the result on its left into the next function. Here, `mtcars %>% head(2)` passes `mtcars` to `head()` as its first argument, giving the same result as `head(mtcars, 2)`.
 
@@ -296,7 +295,7 @@ You also predicted how a step would change the data and investigated why a [grou
 
 <span id="terms"></span>
 
-**arrange()**: A `dplyr` function that sorts rows using one or more columns. Use `desc()` to sort a column in descending order.
+**[`arrange()`](https://dplyr.tidyverse.org/reference/arrange.html)**: A `dplyr` function that sorts rows using one or more columns. Use `desc()` to sort a column in descending order.
 
 **Grouped summary**: In this chapter, a table with one row for each combination of grouping values present in the data, containing statistics such as a mean or count for that group.
 
@@ -308,23 +307,23 @@ You also predicted how a step would change the data and investigated why a [grou
 
 **Preview**: A small portion of a dataset used for inspection. For example, `head()` returns the first six rows by default; previewing an object does not change the stored object.
 
-**rename()**: A `dplyr` function that changes column names without changing the values in those columns.
+**[`rename()`](https://dplyr.tidyverse.org/reference/rename.html)**: A `dplyr` function that changes column names without changing the values in those columns.
 
-**slice()**: A `dplyr` function that selects rows by position. In the guided pipeline, `slice(1)` keeps the first row after sorting.
+**[`slice()`](https://dplyr.tidyverse.org/reference/slice.html)**: A `dplyr` function that selects rows by position. In the guided pipeline, `slice(1)` keeps the first row after sorting.
 
 ## 📝 Practice Space {#practice-space}
 
-In this Practice Space, you will combine `dplyr` verbs in one pipeline to create a summary of movie ratings. Task 0 prepares your packages. Tasks 1–3 ask you to explain familiar verbs, build the pipeline, and reflect on your work.
+In this Practice Space, you will combine `dplyr` verbs in one pipeline to create a summary of movie ratings. In Task 0, you’ll load `dplyr` and create the `movie_ratings` data frame. Tasks 1–3 ask you to explain familiar verbs, build the pipeline, and reflect on your work.
 
-Dataset: `dslabs::movielens`
+The movie ratings were simulated for this activity.
 
 Before you begin:
 
-1. Create a new document in the folder where you keep your work for this book. If you are using Quarto, save it as `chapter14_practice.qmd`. If you choose another familiar file type, use the matching extension.
+1. Create a new document in the folder where you keep your work for this book. If you are using Quarto, save it as `chapter14_practice.qmd`. If you choose another familiar file type, use the matching extension. You’ll also save your workspace as `chapter14_workspace.RData`.
 2. For Quarto, edit the existing YAML header to match the example below, replacing `YOUR NAME` with your name. Keep one header, including its opening and closing `---` lines.
 3. In Quarto or R Markdown, remove any starter content below the closing `---`, but keep the YAML header.
 4. In Quarto or R Markdown, create level-two headings for Tasks 0–3 using `## Task 0`, `## Task 1`, and so on. Include the optional drafting headings from Task 2 only if you use them, and use `###` for those subsections.
-5. Load `dplyr` and `dslabs` near the top of your document, as requested in Task 0.
+5. Load `dplyr` and create `movie_ratings` near the top of your document, as requested in Task 0.
 
 For Quarto, use this complete YAML example:
 
@@ -344,13 +343,13 @@ format:
 
 After rendering, you should see a table of contents with clickable task links and automatically numbered task headings. `embed-resources: true` keeps supporting resources, including styling, inside the HTML file so you can share the file on its own.
 
-Replace each ____ placeholder (and any TODO comments) with working code or a short written answer. Some code and check chunks are intentionally empty: write your own code in those spaces. Run your code and check the output.
+Replace each ____ placeholder with working code or a short written answer. Some code and check chunks are intentionally empty: write your own code in those spaces. Run your code and check the output.
 
 Use the same memo labels as in earlier chapters:
 
 * 🗣 **Add Comments** asks you to explain what the code or output shows.
 * 🪞 **Reflect** asks you to explain your learning process or understanding.
-* 👀 **Cite** asks you to name a person or outside resource that helped and explain how it contributed.
+* 👀 **Cite** any help you use. Name the person, resource or AI tool. Explain what you asked, how the response helped or didn’t and how you checked it.
 
 In Quarto or R Markdown, write memos as ordinary paragraphs outside code chunks, without `#` or `##`. This example shows the formatting only; use the code and prompt choices from each task below:
 
@@ -372,7 +371,7 @@ The `#` inside the chunk is an R comment, not a report heading. Leave a blank li
 
 For this Practice Space:
 
-* **Task 0:** Load the packages; no separate memo is needed.
+* **Task 0:** Load `dplyr` and create `movie_ratings`. No separate memo is needed.
 * **Task 1:** Write the three requested explanations.
 * **Task 2:** Write the goal once in your own words and use the 🐱 Prediction prompt to predict what one pipeline step will change before running Task 2 code. Include a final 🗣 Comment comparing your checks with that prediction and explaining which column and direction you chose for sorting. The drafting steps and their additional memo notes are optional.
 * **Task 3:** Answer one of the two reflection questions.
@@ -385,7 +384,21 @@ When you finish, `Movie_Facts` should be created by one end-to-end pipeline. Sav
 
 📦 Library it up!
 
-Include code in your document to load `dplyr` and `dslabs` so their functions and datasets are available.
+Include code in your document to load `dplyr`. Then copy the code below into Task 0 and run it to create `movie_ratings`. Each row represents one rating.
+
+```{r, eval=FALSE}
+# Simulated movie ratings for Chapter 14
+movie_ratings <- data.frame(
+  title = rep(c("The Last VHS", "Glove Story", "Love on Mars",
+                "Lovely Day", "A Little Love", "The Lost Sock",
+                "Return of the Sock", "The Sockumentary", "Lost in Time"),
+              times = c(1, 2, 3, 4, 5, 3, 3, 2, 1)),
+  year = rep(c(1989, 1990, 1994, 2000, 2009, 2010, 2019, 2019, NA),
+             times = c(1, 2, 3, 4, 5, 3, 3, 2, 1)),
+  rating = c(5, 3, 2, 4, 5, 3.5, 4, 1, 2.5, NA, 2, 3,
+             3.5, 4, 4.5, 1, 2.5, 4, 3, 3.5, 4, 4.5, 3, 3)
+)
+```
 
 ### Task 1 {#task1}
 
@@ -453,11 +466,13 @@ C. Ordering:
 
 🚀 Explore and Play: add style when you rename the columns in the final output to be more readable (e.g., `Mean Rating`, `Count`). Or add any other enhancements like more levels to `rating_label` such as "Excellent". Be sure to point it out in a memo. 
 
+💡 **AI tip.** You could ask, “I’m learning to chain `dplyr` functions in R. I understand how `group_by()` and `summarize()` work separately, but sometimes I get confused about what `n()` is counting. Can you make up a small dataset and write a short pipeline with a counting mistake in it? Tell me what the pipeline was supposed to count. Let me find the mistake before you give me any hints.”
+
 #### Task 2.0 {#task2.0}
 
 **Optional drafting begins here.** Use as many of Tasks 2.0–2.6 as you find helpful. They are places to test parts of your pipeline before writing the complete version in the final area.
 
-Load packages and confirm `movielens` has `rating` and `year`.
+Confirm that `movie_ratings` has the columns `rating` and `year`.
 
 ```{r}
 # ⚡ Code
@@ -561,7 +576,7 @@ Continue the same pipeline to create `mean_rating`, rounded to two decimal place
 
 #### Task 2.5 {#task2.5}
 
-Extend the existing `summarize()` call from Task 2.4, rather than adding a second summary step.
+Extend the existing `summarize()` call from Task 2.4, rather than adding a second summary step. See [Multiple Statistics in Chapter 13](ch13-grouped-summaries.html#multiple-stats).
 
 (a) Add a row count named `n` for each `decade` and `rating_label` group. Count rating records, not distinct movies.
 
@@ -652,7 +667,7 @@ If you used the optional column renaming or other enhancements, check the corres
 
 Before you finish, confirm that your document includes:
 
-* the Task 0 package-loading code,
+* the Task 0 code that loads `dplyr` and creates `movie_ratings`,
 * the three Task 1 explanations,
 * the final Task 2 goal, prediction, and one end-to-end pipeline that creates `Movie_Facts`,
 * checks of your result and a final Comment comparing them with your prediction and explaining your sort choice,
@@ -697,7 +712,7 @@ save.image("chapter14_workspace.RData")
 
 Or use the "Save Workspace" button in the Environment pane.
 
-💾 **Always save your source document before closing.**
+**Always save your source document before closing.**
 
 If this Practice Space is assigned for submission, follow your instructor's directions for which files to submit, including your source document, rendered HTML, or workspace file as requested.
 
