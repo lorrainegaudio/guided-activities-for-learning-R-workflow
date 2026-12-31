@@ -65,7 +65,7 @@ What changes is the file extension, the YAML header, and the way chunk options a
 
 2. Open a new Quarto document in that folder and save it as `chapter11_notes.qmd` (`File > New File > Quarto Document`).
 
-If you use Git and GitHub, follow the workflow in [Chapter 9](ch09-github.html): pull before you begin, then save, stage, commit, and push after you finish.
+If you use Git and GitHub, follow the workflow in [Chapter 9](../04-autonomy/ch09-github.html): pull before you begin, then save, stage, commit, and push after you finish.
 
 Just like an R Notebook template, a new Quarto file will open with sample text. Start fresh:
 

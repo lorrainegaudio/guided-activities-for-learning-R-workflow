@@ -38,7 +38,7 @@ Continue using Quarto to keep your code, plots, checks, and memos in one documen
 
 Keep the YAML header at the top. If any starter content appears below the closing `---`, remove that content and use the space for your notes, code, and memos.
 
-If you use Git and GitHub, follow the workflow you learned in [Chapter 9](../05-openmindedness/ch09-github.html): pull before you begin, then save, stage, commit while you work, and push after you finish.
+If you use Git and GitHub, follow the workflow you learned in [Chapter 9](../04-autonomy/ch09-github.html): pull before you begin, then save, stage, commit while you work, and push after you finish.
 
 ### YAML Header {#yaml_header}
 

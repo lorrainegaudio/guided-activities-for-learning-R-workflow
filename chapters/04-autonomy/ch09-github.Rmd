@@ -1,7 +1,9 @@
 ---
 title: "Chapter 9: Git and GitHub"
-subtitle: "Version control for R projects"
+subtitle: "From RStudio to your first push"
 toc: true
+aliases:
+  - /chapters/05-openmindedness/ch09-github.html
 ---
 
 

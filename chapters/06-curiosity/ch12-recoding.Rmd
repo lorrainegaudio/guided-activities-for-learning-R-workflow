@@ -37,7 +37,7 @@ Keep these goals in mind as you move through each section.
 ## Quarto Set Up {#quarto-setup}
 
 ::: {.callout-note}
-If you use Git and GitHub, follow the workflow you learned in [Chapter 9](../05-openmindedness/ch09-github.html): pull before you begin, then save, stage, commit while you work, and push after you finish.
+If you use Git and GitHub, follow the workflow you learned in [Chapter 9](../04-autonomy/ch09-github.html): pull before you begin, then save, stage, commit while you work, and push after you finish.
 :::
 
 🎯 Create a Quarto File

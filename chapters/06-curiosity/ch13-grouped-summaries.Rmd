@@ -45,7 +45,7 @@ Keep these goals in mind as you move through each section.
 [Chapter 11](../05-openmindedness/ch11-dplyr-subsetting.html#quarto) introduces creating a Quarto file, keeping the YAML header, using Markdown headings, writing memos outside code chunks, and controlling chunks with `#|` options. [Chapter 12](ch12-recoding.html#toc-true) adds a table of contents, section numbering, and inline R code inside sentences. In Chapter 13, you will keep practicing those Quarto habits while learning how to count categories and summarize data by groups.
 
 ::: {.callout-note}
-If you use Git and GitHub, follow the workflow you learned in [Chapter 9](../05-openmindedness/ch09-github.html): pull before you begin, then save, stage, commit while you work, and push after you finish.
+If you use Git and GitHub, follow the workflow you learned in [Chapter 9](../04-autonomy/ch09-github.html): pull before you begin, then save, stage, commit while you work, and push after you finish.
 :::
 
 ### Create a Quarto File {#create-quarto}
