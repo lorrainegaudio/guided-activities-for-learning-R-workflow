@@ -15,6 +15,8 @@ Which values in your vectors will turn up in the story? You’ll write ten assig
 
 You’ll practice using `<-` and `c()` to create numeric, integer, logical, and character vectors. You’ll check their classes and lengths, convert a character vector to a factor, and explain how the order of its levels affects what you see.
 
+[Vector MadLib guide](https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/activities/vector-madlib/index.html)
+
 ## Start Here
 
 1. Replace `YOUR NAME` in the author line with your name. Keep the quotation marks.
@@ -223,7 +225,7 @@ table(project_stage_raw)
 
 🎯 Assign a new object named `project_stage`. Use `factor()` to convert `project_stage_raw`, and set its levels in the order `planning`, `collecting`, `reporting`.
 
-If you need a reminder, review factor vectors in Chapter 3.
+If you need a reminder, review [factor vectors in Chapter 3](https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/chapters/02-transparency/ch03-vectors.html#levels-and-ordering).
 
 ```{r project-stage-factor}
 # ⚡ Write the complete factor assignment statement below.
