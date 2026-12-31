@@ -1,5 +1,5 @@
 # Validate the bank while rendering. No examples or student input are evaluated.
-quest_bank <- function(path = "questions.yml") {
+quest_bank <- function(path = "_practice-terms.yml") {
   bank <- yaml::read_yaml(path, eval.expr = FALSE)
   if (!length(bank)) stop("Review Quest needs at least one question.")
   text <- function(x) is.character(x) && length(x) == 1L && !is.na(x) && nzchar(trimws(x))

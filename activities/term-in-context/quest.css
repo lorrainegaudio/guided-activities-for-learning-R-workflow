@@ -43,8 +43,8 @@
 #rq-meter::-webkit-progress-value {background:var(--green);border-radius:1rem}
 #rq-meter::-moz-progress-bar {background:var(--green)}
 #rq .rq-scenario {padding:1.25rem 0 1rem}
-#rq-story {font-size:1.12rem}
-#rq #rq-prompt {margin:.65rem 0 0; line-height:1.4}
+#rq #rq-story {font:700 .89rem/1.4 var(--ui);color:#8c310b;margin:0 0 .44rem}
+#rq #rq-prompt {font-size:clamp(1.09rem,2.4vw,1.22rem);font-weight:570;line-height:1.5;margin:0;overflow-wrap:anywhere}
 #rq code {color:#173a6e; padding:.09em .22em; background:#eef3f9; border-radius:.25em; white-space:pre-wrap; overflow-wrap:anywhere; font-size:.85em}
 #rq pre {margin:.85rem 0; padding:.7rem 1rem; background:#eef3f9; border-left:.22rem solid #4571b2; border-radius:.3rem}
 #rq pre code {padding:0; font-size:.9rem}

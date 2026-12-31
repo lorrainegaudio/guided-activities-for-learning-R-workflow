@@ -4,17 +4,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const get = name => document.getElementById("rq-" + name);
   const questions = JSON.parse(get("bank").textContent);
   const total = questions.length;
-  const topics = questions.map(q => q.choices[q.correct].term);
+  const topics = questions.map(q => q.topic || q.choices[q.correct].term);
   const sections = ["describe", "examine", "articulate"].map(get);
   const threshold = Math.ceil(total * 0.8);
   const answers = new Map();
   const earned = new Set();
   let current = 0;
 
-  // Only inline backticks mark code. Scenario text is never interpreted as HTML.
+  // Paired tildes mark inline code so literal backticks can appear in examples. Scenario text is never interpreted as HTML.
   function showText(el, text) {
     el.replaceChildren();
-    text.split(/(`[^`]+`)/g).forEach((s, i) => {
+    text.split(/(~[^~]+~)/g).forEach((s, i) => {
       if (i % 2) {
         const code = document.createElement("code");
         code.textContent = s.slice(1, -1);

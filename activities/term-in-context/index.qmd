@@ -16,8 +16,8 @@ quest_assets()
   <noscript>Turn on JavaScript in your browser to play Review Quest.</noscript>
   <div class="rq-banner">
     <div id="rq-intro">
-      <p class="rq-kicker">Chapters 1–8 <span aria-hidden="true">·</span> <span id="rq-size"></span></p>
-      <p>Read each scenario and choose the R term that best describes it. Use the feedback to check your understanding and decide what to review before the Review Quiz.</p>
+      <p class="rq-kicker">Preface and Chapters 1–8 <span aria-hidden="true">·</span> <span id="rq-size"></span></p>
+      <p>Read each question and choose the answer that fits best. Use the feedback to check your understanding and decide what to review before the Review Quiz.</p>
       <button id="rq-start" class="rq-primary" type="button" disabled>Start Review Quest <span aria-hidden="true">→</span></button>
     </div>
     <div id="rq-progress" hidden>

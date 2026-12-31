@@ -73,7 +73,7 @@ Connect Git, GitHub, and RStudio to track changes in an R project. Practice maki
 ::: {.section-card .section-nav-card}
 ### [📖 Review Quest](../../activities/term-in-context/index.html){.section-nav-link .no-external} {.no-anchor}
 
-Match R terms from Chapters 1–8 to scenarios. Use the feedback and your topic map to decide what to review before the Review Quiz.
+Review R terms from the Preface and Chapters 1–8. Use the feedback and your topic map to decide what to review before the Review Quiz.
 :::
 
 ::::

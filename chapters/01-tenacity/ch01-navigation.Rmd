@@ -107,7 +107,7 @@ sum(4, 5, 6)  # Adds 4, 5, and 6
 mean(c(10, 20, 30)) # Calculates the average of 10, 20, and 30
 
 # Standard deviation of numbers
-sd(c(5, 10, 15))    # Calculates the standard deviation of square root of a number
+sd(c(5, 10, 15))    # Calculates the standard deviation of 5, 10, and 15
 
 # Square root of a number
 sqrt(49)            # Calculates the square root of 49

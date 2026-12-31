@@ -21,7 +21,7 @@ Write your vector code in the downloadable R Markdown file (`.Rmd`). Check how R
 ::: {.section-card .section-nav-card}
 ### [📖 Review Quest](term-in-context/index.html){.section-nav-link .no-external} {.no-anchor}
 
-Match R terms from Chapters 1–8 to scenarios. Use the feedback and your topic map to decide what to review before the Review Quiz.
+Review R terms from the Preface and Chapters 1–8. Use the feedback and your topic map to decide what to review before the Review Quiz.
 :::
 
 ::: {.section-card .section-nav-card}
