@@ -60,7 +60,7 @@ library(palmerpenguins)
 3. Select **HTML** and **Knitr**. Uncheck **Use visual markdown editor**.
 4. Select **Create Empty Document**. Work in the **Source** editor so you can see the heading marks, backticks and code fences.
 
-![The New Quarto Document dialog with HTML and Knitr selected, the visual editor unchecked and Create Empty Document at the bottom.](images/source_empty_file.png){width=540 fig-alt="RStudio setup with HTML, Knitr and Create Empty Document selected for a new Quarto file."}
+![The New Quarto Document dialog with HTML and Knitr selected, the visual editor unchecked and Create Empty Document at the bottom. (Screenshot by L. Gaudio)](images/source_empty_file.png){width=540 fig-alt="HTML and Knitr are selected. Arrows point to the unchecked Use visual markdown editor box and the Create Empty Document button."}
 
 #### Step 2
 
@@ -188,7 +188,7 @@ The package names use backticks because they are R package names.
 Copy and paste this sentence under the goal statement:
 
 ```markdown
-Package reference: <https://education.rstudio.com/blog/2020/07/palmerpenguins-cran/>
+Package reference: [`palmerpenguins` (Horst, Hill, & Gorman, 2020)](https://allisonhorst.github.io/palmerpenguins/authors.html#citation)
 ```
 
 This gives you a citation link you can return to later.
@@ -419,7 +419,7 @@ Template D: integer year / numerical / discrete / ordered
 
 `length()` counts every position in a vector, including any `NA` entries. If you want the number of recorded measurements in a column, count the nonmissing values with `sum(!is.na(x))`, where `x` is the column.
 
-🎯 **Goal:** Count the number of values in the `mpg` column of the `mtcars` dataset.
+🎯 **Goal:** Count the number of values in the `mpg` column of the [`mtcars`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/mtcars.html) dataset.
 
 ```{r}
 # ⚡
@@ -541,7 +541,7 @@ Then add one sentence explaining your choice.
 
 🎯 Create one frequency table using `count()`.
 
-Replace `_____` with one appropriate column name.
+Replace `_____` with the name of one of the two columns you chose for `count()` in Step 1.
 
 ````markdown
 ```{{r}}

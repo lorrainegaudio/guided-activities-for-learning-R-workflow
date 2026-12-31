@@ -120,7 +120,7 @@ $$
 
 The R code below follows the same structure as the formula. It subtracts the mean from each value, squares those differences, adds them together, and divides by `n - 1`.
 
-🎯 **Goal:** Calculate the variance of the `mpg` column in the `mtcars` dataset.
+🎯 **Goal:** Calculate the variance of the `mpg` column in the [`mtcars`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/mtcars.html) dataset.
 
 ```{r}
 # ⚡
@@ -780,7 +780,7 @@ A section link helps readers connect related ideas in your report. Since you lab
 Copy and paste this sentence below your IQR reflection:
 
 ```markdown
-🗣 **Comment:** Compared with the full spread described in @sec-range, the IQR focuses on the middle 50% of the data and is less affected by extreme values.
+🗣 **Comment:** The range (see @sec-range) uses the smallest and largest values, while the IQR describes the spread of the middle 50% and is less affected by extreme values.
 ```
 
 ✅ **Checks:** Render to HTML.
@@ -926,7 +926,7 @@ After rendering, check that:
 
 #### Step 1 {#step-1-13}
 
-🎯 Choose the measure of spread that seemed most useful for your variable.
+🎯 Choose the measure of spread that seemed most useful for your variable. If you used different variables, focus your takeaway on the variable you described with the measure you chose.
 
 You may choose:
 
@@ -964,6 +964,21 @@ Open `data_understanding_notebook.html` beside the `.qmd` you used to create it.
 - Compare a sentence with its calculation. Does the sentence display the result you expected? Do the formula, callouts and list read the way you intended?
 
 🤔 Where might another reader pause? Use that question to guide your revision. If you change the source, save it and render again so the two files agree.
+
+💡 **AI tip (optional).** You don’t need to use AI or try any of these ideas to complete your notebook.
+
+Want to try something else with Quarto? Pick a topic from the list below and replace `[topic]` in this prompt.
+
+“I’m learning to format a Quarto report in RStudio. I’ve used YAML to set up my title, subtitle, author, date, numbered sections, and table of contents.
+
+In the Source editor, I’ve used Markdown for headings, bold text, inline code, links, bulleted lists, and callout notes. I’ve added R code chunks, set chunk options, and used inline R to put numbers in my sentences. I’ve written math formulas and linked sections using labels. I’ve rendered my report to HTML with embedded resources and MathML.
+
+Can you teach me about `[topic]`? Give me a short example I can try in a new Quarto file. Show me what to change so I can render it both ways and see which I prefer.”
+
+1. Changing the look of my report with a built-in theme
+2. Adding a colored banner behind my title
+3. Moving my table of contents to the left side of the page
+4. Letting readers switch between two sections using tabs
 
 **Data credit.** Dr. Kristen Gorman and Palmer Station LTER collected the data. Allison Horst, Alison Hill and Kristen Gorman made them available through [palmerpenguins](https://allisonhorst.github.io/palmerpenguins/reference/penguins.html).
 
