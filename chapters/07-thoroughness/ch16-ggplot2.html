@@ -248,7 +248,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../chapters/05-openmindedness/ch09-github.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 9: Git and GitHub</span></a>
+  <a href="../../chapters/04-autonomy/ch09-github.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 9: Git and GitHub</span></a>
   </div>
 </li>
       </ul>
@@ -484,7 +484,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>Save the document in your folder as <code>chapter16_notes.qmd</code>.</p></li>
 </ol>
 <p>Keep the YAML header at the top. If any starter content appears below the closing <code>---</code>, remove that content and use the space for your notes, code, and memos.</p>
-<p>If you use Git and GitHub, follow the workflow you learned in <a href="../05-openmindedness/ch09-github.html">Chapter 9</a>: pull before you begin, then save, stage, commit while you work, and push after you finish.</p>
+<p>If you use Git and GitHub, follow the workflow you learned in <a href="../04-autonomy/ch09-github.html">Chapter 9</a>: pull before you begin, then save, stage, commit while you work, and push after you finish.</p>
 </section>
 <section id="yaml_header" class="level3">
 <h3 class="anchored" data-anchor-id="yaml_header">YAML Header</h3>
@@ -555,12 +555,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="blank-canvas" class="level2">
 <h2 class="anchored" data-anchor-id="blank-canvas">The Blank Canvas</h2>
-<p>We’ll start building a plot step-by-step. First, we create a blank canvas with <code>ggplot()</code>. The data set we’ll use is <code>divorce_margarine</code> from the <code>dslabs</code> package.</p>
+<p>We’ll start building a plot step-by-step. First, we create a blank canvas with <code>ggplot()</code>. The data set we’ll use is <a href="https://cran.r-project.org/web/packages/dslabs/dslabs.pdf#page=5"><code>divorce_margarine</code></a> from the <code>dslabs</code> package. The data come from Tyler Vigen’s <em>Spurious Correlations</em>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(<span class="st">"divorce_margarine"</span>)  <span class="co"># Load the divorce_margarine data</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">View</span>(divorce_margarine)    <span class="co"># View the data frame</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>🎯 Goal. Start every plot by piping a data frame into <code>ggplot()</code>.</p>
+<p>🎯 Goal. Start the plot by piping a data frame into <code>ggplot()</code>.</p>
 <p><code>df %&gt;% ggplot()</code></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡Code Example: Blank canvas</span></span>
@@ -569,13 +569,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="ch16-ggplot2_files/figure-html/unnamed-chunk-5-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="ch16-ggplot2_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="ch16-ggplot2_files/figure-html/unnamed-chunk-5-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="ch16-ggplot2_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" alt="Empty plotting area with no axes or points. The data have been supplied to ggplot()." width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Without piping:</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The same blank plot without the pipe</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> divorce_margarine)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>🗣 Comment: The result is an empty canvas.</p>
@@ -598,7 +598,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="ch16-ggplot2_files/figure-html/unnamed-chunk-8-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="ch16-ggplot2_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="ch16-ggplot2_files/figure-html/unnamed-chunk-8-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="ch16-ggplot2_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" alt="Axes for the Maine divorce rate and per capita margarine consumption appear, with no points yet." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -631,7 +631,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="ch16-ggplot2_files/figure-html/unnamed-chunk-10-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="ch16-ggplot2_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="ch16-ggplot2_files/figure-html/unnamed-chunk-10-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="ch16-ggplot2_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" alt="Points rise from lower left to upper right. Higher Maine divorce rates coincide with higher per capita margarine consumption." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -648,12 +648,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="ch16-ggplot2_files/figure-html/unnamed-chunk-11-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="ch16-ggplot2_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="ch16-ggplot2_files/figure-html/unnamed-chunk-11-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="ch16-ggplot2_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" alt="The same upward pattern, with point color mapped to year. A color key beside the plot identifies the years." width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
 <p>🤔 “Wait,” you might be thinking, “<code>aes()</code> is already defined in <code>ggplot()</code>, why are we using it again in <code>geom_point()</code>?” The mappings defined by <code>aes()</code> inside <code>ggplot()</code> are global mappings for the plot and are inherited by its layers by default. When we use <code>aes()</code> inside a specific geom like <code>geom_point()</code>, we’re defining mappings that are specific to that layer. This allows for more granular control over how different layers of the plot behave.</p>
+<p>🛠 Break Things! Add <code>show.legend = FALSE</code> to <code>geom_point()</code>. Your points are still different colors. Can you tell which year each color represents? Remove <code>show.legend = FALSE</code> to bring back the legend.</p>
 <p><code>geom_point()</code> understands these aesthetics:</p>
 <ul>
 <li><p>x, y: Position (required)</p></li>
@@ -692,7 +693,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="ch16-ggplot2_files/figure-html/unnamed-chunk-13-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="ch16-ggplot2_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="ch16-ggplot2_files/figure-html/unnamed-chunk-13-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="ch16-ggplot2_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" alt="A straight line slopes upward through the scatterplot. Point color still represents year." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -741,7 +742,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="ch16-ggplot2_files/figure-html/unnamed-chunk-17-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img src="ch16-ggplot2_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="ch16-ggplot2_files/figure-html/unnamed-chunk-17-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img src="ch16-ggplot2_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" alt="Histogram of 2,000 simulated heights. Most heights cluster in the mid to high 60s, with fewer at either end." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -776,14 +777,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="ch16-ggplot2_files/figure-html/unnamed-chunk-18-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="ch16-ggplot2_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="ch16-ggplot2_files/figure-html/unnamed-chunk-18-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="ch16-ggplot2_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" alt="Blue bars group the same heights into half-inch intervals. The distribution has one main peak in the high 60s." width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
 <p>🗣 Comment: The histogram shows a unimodal distribution roughly centered in the high 60s.</p>
 <p>🚀 Explore and Play: Change <code>binwidth = 0.25</code> inside <code>geom_histogram()</code>. Are the overall center and spread the same, even though the “smoothness” changes? Reflect on how binwidth trades off smooth vs.&nbsp;noisy appearance and what you’d choose for a report.</p>
-<p>🛠 Break Things! Try adding aesthetics that <code>geom_histogram()</code> understands.</p>
 </section>
 <section id="density-plot" class="level3">
 <h3 class="anchored" data-anchor-id="density-plot">Density Plot</h3>
@@ -806,7 +806,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="ch16-ggplot2_files/figure-html/unnamed-chunk-20-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8"><img src="ch16-ggplot2_files/figure-html/unnamed-chunk-20-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="ch16-ggplot2_files/figure-html/unnamed-chunk-20-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8"><img src="ch16-ggplot2_files/figure-html/unnamed-chunk-20-1.png" class="img-fluid figure-img" alt="A filled density curve for the simulated heights peaks in the high 60s and tapers toward shorter and taller heights." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -830,12 +830,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="ch16-ggplot2_files/figure-html/unnamed-chunk-21-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9"><img src="ch16-ggplot2_files/figure-html/unnamed-chunk-21-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="ch16-ggplot2_files/figure-html/unnamed-chunk-21-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9"><img src="ch16-ggplot2_files/figure-html/unnamed-chunk-21-1.png" class="img-fluid figure-img" alt="The half-inch bins show density on the vertical axis. Together the bars have an area of one." width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
-<p>🗣 Comment: <code>density</code> is computed by the histogram, not a column in <code>Tallness</code>. The bars are scaled so their total area is 1; a bar’s height is not itself a proportion. This puts the histogram on the same scale as <code>geom_density()</code>.</p>
+<p>🗣 Comment: <code>density</code> is computed by the histogram, not a column in <code>Tallness</code>. The bars are scaled so their total area is 1; a bar’s height is not itself a proportion. This puts the histogram on the same scale as <code>geom_density()</code>. If I wanted to show the proportion of simulated heights between 65 and 67 inches, I would look at the area of the bars between those values.</p>
 </section>
 <section id="overlaid-histograms" class="level3">
 <h3 class="anchored" data-anchor-id="overlaid-histograms">Overlaid Histograms</h3>
@@ -852,7 +852,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="ch16-ggplot2_files/figure-html/unnamed-chunk-22-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img src="ch16-ggplot2_files/figure-html/unnamed-chunk-22-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="ch16-ggplot2_files/figure-html/unnamed-chunk-22-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img src="ch16-ggplot2_files/figure-html/unnamed-chunk-22-1.png" class="img-fluid figure-img" alt="The simulated height distributions overlap. The CAN group has a narrower, taller peak and the USA group spreads farther in both directions." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -879,7 +879,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="ch16-ggplot2_files/figure-html/unnamed-chunk-24-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11"><img src="ch16-ggplot2_files/figure-html/unnamed-chunk-24-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="ch16-ggplot2_files/figure-html/unnamed-chunk-24-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11"><img src="ch16-ggplot2_files/figure-html/unnamed-chunk-24-1.png" class="img-fluid figure-img" alt="Side-by-side boxplots show a slightly higher median and a taller box for the simulated USA group than for CAN. Points beyond the whiskers are shown separately." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -907,7 +907,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="ch16-ggplot2_files/figure-html/unnamed-chunk-25-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12"><img src="ch16-ggplot2_files/figure-html/unnamed-chunk-25-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="ch16-ggplot2_files/figure-html/unnamed-chunk-25-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12"><img src="ch16-ggplot2_files/figure-html/unnamed-chunk-25-1.png" class="img-fluid figure-img" alt="The same boxplots now have a light grid and axes labeled North American Country and Height (inches). The simulated USA group has a higher median and a larger interquartile range." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -935,36 +935,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="practice-space" class="level2">
 <h2 class="anchored" data-anchor-id="practice-space">📝 Practice Space</h2>
 <p>In this Practice Space, you will create scatterplots, boxplots, and density plots, then combine a histogram with a density curve. Task 0 loads the packages, Task 1 reviews the three core <code>ggplot2</code> steps, Tasks 2–5 ask you to write and inspect plots, and Task 6 asks you to reflect on plot choice.</p>
-<p>Replace each ____ placeholder (and any TODO comments) with working code or a short written answer. Store requested plots with the exact object names given in each task. Run your code and inspect the plots using the supplied checks and any other checks appropriate to the result.</p>
-<p>Save your source document and the <code>chapter16_practice.RData</code> workspace using the <a href="#save-upload">saving instructions below</a>. If this Practice Space is assigned for submission, follow your instructor’s directions for which files to submit.</p>
+<p><strong>Type all code yourself.</strong> Fill in the blanks, use the plot object names given and run the checks.</p>
+<p>Save your source document and the <code>chapter16_practice.RData</code> workspace using the <a href="#save-upload">saving instructions below</a>.</p>
 <section id="practice-setup" class="level3">
 <h3 class="anchored" data-anchor-id="practice-setup">Setup</h3>
 <ol type="1">
-<li>Create a new document in the folder where you keep your work for this book. If you are using Quarto, save it as <code>chapter16_practice.qmd</code>. If you choose another familiar file type, use the matching extension.</li>
+<li><p>Create a new document in the folder where you keep your work for this book. If you are using Quarto, save it as <code>chapter16_practice.qmd</code>. If you choose another familiar file type, use the matching extension.</p></li>
+<li><p>For Quarto, use the title “Chapter 16 Practice”, your name, the date and the <a href="#yaml_header">HTML settings</a> from your notes. In Quarto or R Markdown, keep the YAML header, remove any starter content below it and use level-two headings for Tasks 0–6.</p></li>
+<li><p>🧶 <strong>Test render.</strong> Save and render your Quarto document. If you use R Markdown, knit it. Check that your code, plots and memos appear in the HTML as you work.</p></li>
 </ol>
-<p>🧶 <strong>Test render.</strong> For Quarto, save your document and click <strong>Render</strong>. Inspect the HTML as you work to check formatting, code, plots, and memos. If you use R Markdown, knit and inspect the HTML instead.</p>
-<ol start="2" type="1">
-<li>For Quarto, set up your existing YAML header with the title <code>"Chapter 16 Practice"</code>, your name, the date, and the <a href="#yaml_header">HTML settings</a> used in your notes.</li>
-</ol>
-<p>In Quarto or R Markdown, keep your YAML header and remove any starter content below it. Use level-two headings for Tasks 0–6 and keep them in order.</p>
-<ol start="3" type="1">
-<li>📦 Load the packages used in this chapter</li>
-</ol>
-<p>This Practice Space uses <code>ggplot2</code>, <code>dplyr</code>, and <code>dslabs</code>, so your document should load those packages near the top and run cleanly from start to finish.</p>
-<ol start="4" type="1">
-<li>Make your plotting work reproducible.</li>
-</ol>
-<ul>
-<li>Run your document from top to bottom to confirm that your plots, objects, and explanations all match.</li>
-<li>Print each plot object after you create it so you can verify what it looks like in your rendered document.</li>
-<li>Make sure the requested plot objects appear in your Environment with the exact names listed in the tasks.</li>
-</ul>
-<p>Use the same memo labels as in earlier chapters:</p>
-<ul>
-<li>🗣 <strong>Add Comments</strong> asks you to explain what the code or output shows.</li>
-<li>🪞 <strong>Reflect</strong> asks you to explain your learning process or understanding.</li>
-<li>👀 <strong>Cite</strong> asks you to name a person or outside resource that helped and explain how it contributed.</li>
-</ul>
 <p>In Quarto or R Markdown, write your memos outside R code chunks. In an R script, use <code>#</code> comments.</p>
 <p>For this Practice Space:</p>
 <ul>
@@ -973,8 +952,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Tasks 2–5:</strong> Complete the code and checks, print each plot, and answer the Comment prompts that follow. In Task 2, also answer the reflection about column names and quoted text.</li>
 <li><strong>Task 6:</strong> Write one short paragraph answering the reflection prompt. No code or checks are required for this task.</li>
 </ul>
-<p>Use the supplied 🎯 goals to organize your work. Answer the prompts where they appear; you do not need an additional generic memo after every expression.</p>
-<p>If you encounter an error, briefly record what happened, what you tried, and what you would check next or ask for help with. Add an 👀 Cite memo when a person or outside resource helps you. <strong>Type all code yourself.</strong></p>
+<p>Answer the prompts where they appear. You don’t need an additional memo after every expression. If you encounter an error, briefly record what happened, what you tried and what you would check next or ask for help with.</p>
+<p>👀 <strong>Cite</strong> any help you use. Name the person, resource or AI tool. Explain what you asked, how the response helped or didn’t and how you checked it.</p>
 <hr>
 </section>
 <section id="task-0" class="level3">
@@ -999,7 +978,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="task-2" class="level3">
 <h3 class="anchored" data-anchor-id="task-2">Task 2</h3>
 <p><strong>Scatterplot</strong></p>
-<p>🎯 Create a scatterplot from the built-in <code>iris</code> dataset, and save it in an object called <code>Pretty_Flowers</code>. Put sepal length on the horizontal axis and petal length on the vertical axis. Color the points by species so that each species has a different color. Make the points moderately large so they are easy to see. Finally, label the x-axis as “Sepal Length (cm)” and the y-axis as “Petal Length (cm)”.</p>
+<p>🎯 Create a scatterplot from the built-in <a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/iris.html"><code>iris</code></a> dataset, and save it in an object called <code>Pretty_Flowers</code>. Put sepal length on the horizontal axis and petal length on the vertical axis. Color the points by species so that each species has a different color. Make the points moderately large so they are easy to see. Finally, label the x-axis as “Sepal Length (cm)” and the y-axis as “Petal Length (cm)”.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡Code </span></span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>Pretty_Flowers <span class="ot">&lt;-</span> iris <span class="sc">%&gt;%</span> </span>
@@ -1019,7 +998,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="task-3" class="level3">
 <h3 class="anchored" data-anchor-id="task-3">Task 3</h3>
 <p><strong>Boxplot: Group Comparison</strong></p>
-<p>🎯 Create a boxplot from the built-in iris dataset and store it in an object called <code>Petal_Spread</code>. Put species on the horizontal axis and petal width on the vertical axis. For each species, draw a separate boxplot showing the spread and typical values of petal width. Fill each box with a different color according to species, but remove the legend so only the colored boxplots and axis labels indicate which species is which.</p>
+<p>🎯 Create a <a href="#boxplot">boxplot</a> from the built-in iris dataset and store it in an object called <code>Petal_Spread</code>. Put species on the horizontal axis and petal width on the vertical axis. For each species, draw a separate boxplot showing the spread and typical values of petal width. Fill each box with a different color according to species, but remove the legend so only the colored boxplots and axis labels indicate which species is which.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡Code </span></span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>Petal_Spread <span class="ot">&lt;-</span> iris <span class="sc">%&gt;%</span> </span>
@@ -1031,19 +1010,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(Petal_Spread)</span>
 <span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>Petal_Spread</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>🗣 <strong>Add Comments:</strong> Which species appears to have the widest petal-width distribution? What does the boxplot help you see that a table of values would not show as quickly?</p>
+<p>🗣 <strong>Add Comments:</strong> Which species appears to have the greatest spread in petal width? Explain which part of the boxplot you used to make that decision. What does the boxplot help you see that a table of values would not show as quickly?</p>
 </section>
 <section id="task-4" class="level3">
 <h3 class="anchored" data-anchor-id="task-4">Task 4</h3>
 <p><strong>Density plot: split + transparency</strong></p>
-<p>🎯 Create a density plot using the built-in <code>CO2</code> dataset and store the plot in an object called <code>CO2_Graph</code>. The <code>Type</code> column identifies plant origin: Quebec or Mississippi. Put CO2 uptake on the horizontal axis. Use plant type to define separate smooth curves, so each plant type has its own density curve filled with a different color. Make the filled areas partially transparent so the curves can overlap and still be visible where they intersect. Finally, add the title “CO2 Uptake by Plant Type” (use <code>ggtitle()</code>) at the top of the plot.</p>
+<p>🎯 Create a density plot using the built-in <a href="https://stat.ethz.ch/R-manual/R-patched/library/datasets/html/zCO2.html"><code>CO2</code></a> dataset and store the plot in an object called <code>CO2_Graph</code>. The <code>Type</code> column identifies plant origin: Quebec or Mississippi. Put CO2 uptake on the horizontal axis. Use plant type to define separate smooth curves, so each plant type has its own density curve filled with a different color. Make the filled areas partially transparent so the curves can overlap and still be visible where they intersect. Finally, add the title “CO2 Uptake by Plant Type” (use <code>ggtitle()</code>) at the top of the plot.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡Code </span></span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>CO2_Graph <span class="ot">&lt;-</span> CO2 <span class="sc">%&gt;%</span> </span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">_____</span>(<span class="fu">_____</span>(<span class="at">x =</span> uptake, <span class="at">fill =</span> Type)) <span class="sc">+</span> </span>
 <span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">_____</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span> </span>
-<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">_____</span>(__________)</span>
-<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>CO2_Graph</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">_____</span>(__________)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Checks</span></span>
@@ -1051,14 +1029,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>CO2_Graph</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>🗣 <strong>Add Comments:</strong> What does the overlap between the density curves suggest about the two plant types?</p>
+<p>💡 <strong>AI tip.</strong> You could ask, “I understand that the y-axis shows density, but I’m confused about what the height of the curve tells me. Does a taller peak mean there are more observations? Can you show me an example using two made-up groups with the same number of observations? Ask me one question at a time and wait for me to answer before explaining.”</p>
 </section>
 <section id="task-5" class="level3">
 <h3 class="anchored" data-anchor-id="task-5">Task 5</h3>
 <p>⚖️ <strong>Histogram vs.&nbsp;Density</strong></p>
-<p>🎯 Create a graph from the <code>heights</code> dataset and save it in an object called <code>Tall_Density</code>. Put height (in inches) on the horizontal axis. Draw a histogram of heights using bars that are 1 inch wide, filled in blue with white borders. Scale the histogram so that the vertical axis shows density, not raw counts. On top of this, add a smooth density curve that shows the overall shape of the height distribution, using a dark orange line. Fill the area under that density curve with the same dark orange color, but make it partially transparent so you can still see the blue histogram bars underneath. Label the x-axis “Height (inches)” and the y-axis “Density” (<strong>Hint</strong>: See Layering geoms and use <code>geom_histogram()</code> first, then <code>geom_density()</code>.)</p>
+<p>🎯 Create a graph from the <a href="https://cran.r-project.org/web/packages/dslabs/dslabs.pdf#page=11"><code>heights</code></a> dataset in <code>dslabs</code> and save it in an object called <code>Tall_Density</code>. Put height (in inches) on the horizontal axis. Draw a histogram of heights using bars that are 1 inch wide, filled in blue with white borders. Scale the histogram so that the vertical axis shows density, not raw counts. On top of this, add a smooth density curve that shows the overall shape of the height distribution, using a dark orange line. Fill the area under that density curve with the same dark orange color, but make it partially transparent so you can still see the blue histogram bars underneath. Label the x-axis “Height (inches)” and the y-axis “Density” (<strong>Hint</strong>: See <a href="#layering-geoms">Layering geoms</a> and <a href="#density-plot">Density Plot</a>. Use <code>geom_histogram()</code> first, then <code>geom_density()</code>.)</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡Code </span></span>
-<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>Tall_Density <span class="ot">&lt;-</span> heights <span class="sc">%&gt;%</span> </span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>Tall_Density <span class="ot">&lt;-</span> dslabs<span class="sc">::</span>heights <span class="sc">%&gt;%</span> </span>
 <span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">_____</span>(<span class="fu">_____</span>(<span class="at">___ =</span> height)) <span class="sc">+</span></span>
 <span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">__________</span>(<span class="fu">___</span>(<span class="at">___ =</span> <span class="fu">after_stat</span>(density)),</span>
 <span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>                 <span class="at">_____ =</span> <span class="dv">1</span>,</span>
@@ -1077,8 +1056,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>Tall_Density</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(heights)</span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(heights)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(dslabs<span class="sc">::</span>heights)</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(dslabs<span class="sc">::</span>heights)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>🗣 <strong>Add Comments:</strong> What does the density curve add to the histogram? Does the combined graph make the overall shape easier to describe?</p>
 </section>
@@ -1099,22 +1078,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>one Task 6 reflection, and</li>
 <li>citations for any outside help you used.</li>
 </ul>
-<p>Save your source document and the <code>chapter16_practice.RData</code> workspace. If this Practice Space is assigned for submission, follow your instructor’s directions for the required files.</p>
 <p>📖 <strong>Review:</strong> A workspace file (<code>.RData</code>) saves the objects currently in your Environment. It does not replace your source document, which contains the code and memos.</p>
-<p>🎯 Recreate your work from the saved code before saving the final files.</p>
-<p><strong>Step 1: Sweep your Environment (start clean).</strong></p>
+<p><strong>Step 1. Save your source document and start clean.</strong></p>
 <p>Click the 🧹 <strong>broom icon</strong> in the Environment pane to clear objects.</p>
-<p><strong>Step 2: Run everything top-to-bottom.</strong></p>
-<p>Use <strong>Run → Run All</strong> to execute every chunk in order, beginning with your package-loading code. Confirm that the requested plot objects are recreated without relying on previously saved objects.</p>
-<p><strong>Step 3: Save, render, and inspect.</strong></p>
-<p>Save your source document. For Quarto, render it and open the newly rendered <code>chapter16_practice.html</code> from your folder. Check that the table-of-contents links work, section numbers and styling appear, and your code, plots, checks, and memos are visible. If you use R Markdown, knit and inspect the HTML instead.</p>
-<p><strong>Step 4: Save your workspace.</strong></p>
-<p>Run this command in the RStudio Console after running your Practice Space code:</p>
+<p><strong>Step 2. Run everything from top to bottom.</strong></p>
+<p>Use <strong>Run → Run All</strong> for your Quarto or R Markdown document. If you use a script, run it from the beginning. Start with the package-loading code and check that your code recreates your plots.</p>
+<p><strong>Step 3. Render or knit and inspect your report.</strong></p>
+<p>For Quarto, render and open the new <code>chapter16_practice.html</code>. Check the table of contents, section numbers and formatting. If you use R Markdown, knit and open the HTML. Check that your code, plots, checks and memos appear in order. If you make a correction, save, rerun your code and inspect the updated report.</p>
+<p><strong>Step 4. Save your workspace.</strong></p>
+<p>Check that you see all four plot objects in your Environment. Look for <code>Pretty_Flowers</code>, <code>Petal_Spread</code>, <code>CO2_Graph</code> and <code>Tall_Density</code>.</p>
+<p>Run this command in the RStudio Console.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">save.image</span>(<span class="st">"chapter16_practice.RData"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Or use the “Save Workspace” button in the Environment pane.</p>
-<p>💾 <strong>Always save your source document before closing.</strong></p>
+<p><strong>Always save your source document before closing.</strong></p>
 <p>If this Practice Space is assigned for submission, follow your instructor’s directions for which files to submit, including your source document, rendered HTML, or workspace file as requested. If HTML is requested, submit the file you just inspected.</p>
 
 

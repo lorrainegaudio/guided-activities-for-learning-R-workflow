@@ -14,9 +14,9 @@ In Part A, you will work with a sample of Idaho Wildfire Hazard Potential (WHP) 
 
 ## Explore and Wrangle
 
-Keep the Part A guide open as you work. Replace `YOUR NAME` in the YAML header with your name. Save `whp_raw_sample.csv` in the same folder as this Quarto document.
+Keep the [Part A guide](https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/activities/wildfire/part-a.html) open as you work. Replace `YOUR NAME` in the YAML header with your name. Save `whp_raw_sample.csv` in the same folder as this Quarto document.
 
-Use the supplied 🎯 goals and ✅ checks as you work. Write one or two sentences outside the R code chunks where you see 🗣 **Add Comments**. If a person or resource helped, note what they contributed.
+Use the supplied 🎯 goals and ✅ checks as you work. Write one or two sentences outside the R code chunks where you see 🗣 **Add Comments**. If a person, an AI tool, or another resource helped, note what they contributed. Save and render after you’ve filled in the blanks and written your comments.
 
 Run this setup chunk once at the start of each session. It makes the pipe (`%>%`) and the `dplyr` functions available for the tasks below.
 

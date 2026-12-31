@@ -14,11 +14,11 @@ Use a supplied lognormal model to explore the 8-hour straight-line spread distan
 
 ## Probability Calculations
 
-Keep the Part B guide open as you work. Replace `YOUR NAME` in the YAML header with your name. No dataset or additional R packages are needed.
+Keep the [Part B guide](https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/activities/wildfire/part-b.html) open as you work. Replace `YOUR NAME` in the YAML header with your name. No dataset or additional R packages are needed.
 
 For all tasks, use the **High** row of Table 1: **Mean log = 1.907** and **SD log = 0.280**. Use these values for `meanlog` and `sdlog` in R.
 
-Use the supplied 🎯 goals and ✅ checks. Write one or two sentences outside the code chunks where you see 🗣 **Add Comments**. Save and render after you complete the code blanks.
+Use the supplied 🎯 goals and ✅ checks. Write one or two sentences outside the code chunks where you see 🗣 **Add Comments**. If a person, an AI tool, or another resource helped, note what they contributed. Save and render after you’ve filled in the blanks and written your comments.
 
 Each group of underscores in an R chunk marks one blank. If two blanks appear side by side, fill them separately. Run the supplied chunks too, even when they have no blanks.
 

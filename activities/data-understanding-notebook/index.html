@@ -278,7 +278,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../chapters/05-openmindedness/ch09-github.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 9: Git and GitHub</span></a>
+  <a href="../../chapters/04-autonomy/ch09-github.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 9: Git and GitHub</span></a>
   </div>
 </li>
       </ul>
@@ -570,8 +570,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ol>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="images/source_empty_file.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="The New Quarto Document dialog with HTML and Knitr selected, the visual editor unchecked and Create Empty Document at the bottom."><img src="images/source_empty_file.png" class="img-fluid figure-img" alt="RStudio setup with HTML, Knitr and Create Empty Document selected for a new Quarto file." width="540"></a></p>
-<figcaption>The New Quarto Document dialog with HTML and Knitr selected, the visual editor unchecked and Create Empty Document at the bottom.</figcaption>
+<p><a href="images/source_empty_file.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="The New Quarto Document dialog with HTML and Knitr selected, the visual editor unchecked and Create Empty Document at the bottom. (Screenshot by L. Gaudio)"><img src="images/source_empty_file.png" class="img-fluid figure-img" alt="HTML and Knitr are selected. Arrows point to the unchecked Use visual markdown editor box and the Create Empty Document button." width="540"></a></p>
+<figcaption>The New Quarto Document dialog with HTML and Knitr selected, the visual editor unchecked and Create Empty Document at the bottom. (Screenshot by L. Gaudio)</figcaption>
 </figure>
 </div>
 </section>
@@ -670,7 +670,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h4 class="anchored" data-anchor-id="step-2-2">Step 2</h4>
 <p>🎯 Next, add a note with the package reference link.</p>
 <p>Copy and paste this sentence under the goal statement:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="an">Package reference:</span><span class="co"> &lt;https://education.rstudio.com/blog/2020/07/palmerpenguins-cran/&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="an">Package reference:</span><span class="co"> [`palmerpenguins` (Horst, Hill, &amp; Gorman, 2020)](https://allisonhorst.github.io/palmerpenguins/authors.html#citation)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This gives you a citation link you can return to later.</p>
 </section>
 <section id="step-3-1" class="level4">
@@ -878,7 +878,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="callout-body-container callout-body">
 <p><strong>Length</strong></p>
 <p><code>length()</code> counts every position in a vector, including any <code>NA</code> entries. If you want the number of recorded measurements in a column, count the nonmissing values with <code>sum(!is.na(x))</code>, where <code>x</code> is the column.</p>
-<p>🎯 <strong>Goal:</strong> Count the number of values in the <code>mpg</code> column of the <code>mtcars</code> dataset.</p>
+<p>🎯 <strong>Goal:</strong> Count the number of values in the <code>mpg</code> column of the <a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/mtcars.html"><code>mtcars</code></a> dataset.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">length</span>(mtcars<span class="sc">$</span>mpg)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -960,7 +960,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="step-3-2" class="level4">
 <h4 class="anchored" data-anchor-id="step-3-2">Step 3</h4>
 <p>🎯 Create one frequency table using <code>count()</code>.</p>
-<p>Replace <code>_____</code> with one appropriate column name.</p>
+<p>Replace <code>_____</code> with the name of one of the two columns you chose for <code>count()</code> in Step 1.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡</span></span>
 <span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>penguin_counts <span class="ot">&lt;-</span> penguins <span class="sc">%&gt;%</span></span>

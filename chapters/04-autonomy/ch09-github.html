@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Chapter 9: Git and GitHub – Introduction to R Programming: Goal, Code, Verify, Reflect</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../chapters/05-openmindedness/openmindedness.html" rel="next">
+<link href="../../chapters/04-autonomy/ch08-indexing.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-30a6f3117ec04dc5da00a6077361ea08.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-c8971607295254a5d87c0ee3b04cb448.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/04-autonomy/autonomy.html">Autonomy</a></li><li class="breadcrumb-item"><a href="../../chapters/04-autonomy/ch09-github.html"><span class="chapter-title">Chapter 9: Git and GitHub</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Introduction to R Programming: Goal, Code, Verify, Reflect</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/lorrainegaudio/guided-activities-for-learning-R-workflow" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction to R Programming</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../front-matter/preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/01-tenacity/tenacity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tenacity</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-tenacity/ch01-navigation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 1: Navigation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/01-tenacity/ch02-scripts.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 2: Scripts</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/02-transparency/transparency.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Transparency</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-transparency/ch03-vectors.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 3: Vectors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/02-transparency/ch04-structures.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 4: Structures</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/03-courage/courage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Courage</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-courage/ch05-help.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 5 Help!</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/03-courage/ch06-missing-values.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 6: Missing Values</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/04-autonomy/autonomy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Autonomy</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-autonomy/ch07-importing-data.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 7: Importing Data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-autonomy/ch08-indexing.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 8: Indexing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/04-autonomy/ch09-github.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Chapter 9: Git and GitHub</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/05-openmindedness/openmindedness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Open-mindedness</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-openmindedness/ch10-and-or-in.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 10: And, Or, and Membership</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/05-openmindedness/ch11-dplyr-subsetting.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 11: dplyr Subsetting</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/06-curiosity/curiosity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Curiosity</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-curiosity/ch12-recoding.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 12: Recoding</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-curiosity/ch13-grouped-summaries.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 13: Grouped Summaries</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/06-curiosity/ch14-chaining.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 14: Chaining</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/07-thoroughness/thoroughness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Thoroughness</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-thoroughness/ch15-probability-functions.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 15: Probability functions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-thoroughness/ch16-ggplot2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 16: ggplot2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/07-thoroughness/ch17-string-detect.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 17: String Detect</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../activities/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Activities</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../activities/ai-adventure/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">🧘 Human-Centered AI Adventure</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../activities/vector-madlib/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">🤪 Vector MadLib</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../activities/term-in-context/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">📖 Review Quest</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../activities/data-understanding-notebook/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">📝 Data Understanding Notebook Part 1 · Describing and Comparing Data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../activities/data-understanding-notebook/part-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">📝 Data Understanding Notebook Part 2 · Understanding Variability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../activities/wildfire/part-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">🔥 Wildfire Part A · Explore and Wrangle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../activities/wildfire/part-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">🔥 Wildfire Part B · Probability Calculations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../activities/wildfire/part-c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">🔥 Wildfire Part C · Monte Carlo Simulation</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">👣 Guided Activity</a>
+  <ul class="collapse">
+  <li><a href="#setup-order" id="toc-setup-order" class="nav-link" data-scroll-target="#setup-order">Setup Order</a></li>
+  </ul></li>
+  <li><a href="#github-git-and-rstudio" id="toc-github-git-and-rstudio" class="nav-link" data-scroll-target="#github-git-and-rstudio">GitHub, Git, RStudio, and RStudio Projects</a></li>
+  <li><a href="#update-r-and-rstudio" id="toc-update-r-and-rstudio" class="nav-link" data-scroll-target="#update-r-and-rstudio">Update R and RStudio</a></li>
+  <li><a href="#git" id="toc-git" class="nav-link" data-scroll-target="#git">01 · Can RStudio find Git?</a>
+  <ul class="collapse">
+  <li><a href="#rstudio-terminal-check" id="toc-rstudio-terminal-check" class="nav-link" data-scroll-target="#rstudio-terminal-check">Check your Git version</a></li>
+  </ul></li>
+  <li><a href="#github" id="toc-github" class="nav-link" data-scroll-target="#github">02 · Which name and email will others see?</a>
+  <ul class="collapse">
+  <li><a href="#configure-git-identity" id="toc-configure-git-identity" class="nav-link" data-scroll-target="#configure-git-identity">Check your Git identity</a></li>
+  </ul></li>
+  <li><a href="#https" id="toc-https" class="nav-link" data-scroll-target="#https">03 · Get ready to use HTTPS</a></li>
+  <li><a href="#make-github-repo" id="toc-make-github-repo" class="nav-link" data-scroll-target="#make-github-repo">04 · Make your practice repository</a>
+  <ul class="collapse">
+  <li><a href="#copy-https-repo-link" id="toc-copy-https-repo-link" class="nav-link" data-scroll-target="#copy-https-repo-link">Copy the HTTPS repository link</a></li>
+  </ul></li>
+  <li><a href="#clone-github-via-rstudio" id="toc-clone-github-via-rstudio" class="nav-link" data-scroll-target="#clone-github-via-rstudio">05 · Clone the repository into RStudio</a></li>
+  <li><a href="#local-changes" id="toc-local-changes" class="nav-link" data-scroll-target="#local-changes">06 · Make a local change</a></li>
+  <li><a href="#step-6-local-changes" id="toc-step-6-local-changes" class="nav-link" data-scroll-target="#step-6-local-changes">07 · Push and check GitHub</a>
+  <ul class="collapse">
+  <li><a href="#step-7-local-changes" id="toc-step-7-local-changes" class="nav-link" data-scroll-target="#step-7-local-changes">Check the online copy</a></li>
+  </ul></li>
+  <li><a href="#workflow" id="toc-workflow" class="nav-link" data-scroll-target="#workflow">Workflow</a>
+  <ul class="collapse">
+  <li><a href="#step-1-workflow" id="toc-step-1-workflow" class="nav-link" data-scroll-target="#step-1-workflow">Step 1. Find your project folder</a></li>
+  <li><a href="#step-2-workflow" id="toc-step-2-workflow" class="nav-link" data-scroll-target="#step-2-workflow">Step 2. Open the project</a></li>
+  <li><a href="#step-3-workflow" id="toc-step-3-workflow" class="nav-link" data-scroll-target="#step-3-workflow">Step 3. Pull before working</a></li>
+  <li><a href="#step-4-workflow" id="toc-step-4-workflow" class="nav-link" data-scroll-target="#step-4-workflow">Step 4. Create your practice file</a></li>
+  <li><a href="#step-5-workflow" id="toc-step-5-workflow" class="nav-link" data-scroll-target="#step-5-workflow">Step 5. Save the file</a></li>
+  <li><a href="#step-6-workflow" id="toc-step-6-workflow" class="nav-link" data-scroll-target="#step-6-workflow">Step 6. Stage the file</a></li>
+  <li><a href="#step-7-workflow" id="toc-step-7-workflow" class="nav-link" data-scroll-target="#step-7-workflow">Step 7. Commit the file</a></li>
+  <li><a href="#step-8-workflow" id="toc-step-8-workflow" class="nav-link" data-scroll-target="#step-8-workflow">Step 8. Push the commit to GitHub</a></li>
+  <li><a href="#step-9-workflow" id="toc-step-9-workflow" class="nav-link" data-scroll-target="#step-9-workflow">Step 9. Confirm the file on GitHub</a></li>
+  </ul></li>
+  <li><a href="#data-privacy-and-organization" id="toc-data-privacy-and-organization" class="nav-link" data-scroll-target="#data-privacy-and-organization">Data Privacy &amp; Organization</a>
+  <ul class="collapse">
+  <li><a href="#step-1-data-privacy-and-organization" id="toc-step-1-data-privacy-and-organization" class="nav-link" data-scroll-target="#step-1-data-privacy-and-organization">Step 1. Pull first</a></li>
+  <li><a href="#step-2-data-privacy-and-organization" id="toc-step-2-data-privacy-and-organization" class="nav-link" data-scroll-target="#step-2-data-privacy-and-organization">Step 2. Create a data folder</a></li>
+  <li><a href="#step-3-data-privacy-and-organization" id="toc-step-3-data-privacy-and-organization" class="nav-link" data-scroll-target="#step-3-data-privacy-and-organization">Step 3. Check for or create a <code>.gitignore</code> file</a></li>
+  <li><a href="#step-4-data-privacy-and-organization" id="toc-step-4-data-privacy-and-organization" class="nav-link" data-scroll-target="#step-4-data-privacy-and-organization">Step 4. Check the project files with R</a></li>
+  <li><a href="#step-5-data-privacy-and-organization" id="toc-step-5-data-privacy-and-organization" class="nav-link" data-scroll-target="#step-5-data-privacy-and-organization">Step 5. Stage only the files that should go to GitHub</a></li>
+  <li><a href="#step-6-data-privacy-and-organization" id="toc-step-6-data-privacy-and-organization" class="nav-link" data-scroll-target="#step-6-data-privacy-and-organization">Step 6. Commit the data privacy rule</a></li>
+  <li><a href="#step-7-data-privacy-and-organization" id="toc-step-7-data-privacy-and-organization" class="nav-link" data-scroll-target="#step-7-data-privacy-and-organization">Step 7. Push the data privacy rule to GitHub</a></li>
+  <li><a href="#step-8-data-privacy-and-organization" id="toc-step-8-data-privacy-and-organization" class="nav-link" data-scroll-target="#step-8-data-privacy-and-organization">Step 8. Confirm the repository on GitHub</a></li>
+  <li><a href="#final-repository-structure" id="toc-final-repository-structure" class="nav-link" data-scroll-target="#final-repository-structure">Checkpoint: Final Repository Structure</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
+  <li><a href="#chapter-terms" id="toc-chapter-terms" class="nav-link" data-scroll-target="#chapter-terms">Chapter Terms</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/04-autonomy/autonomy.html">Autonomy</a></li><li class="breadcrumb-item"><a href="../../chapters/04-autonomy/ch09-github.html"><span class="chapter-title">Chapter 9: Git and GitHub</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Chapter 9: Git and GitHub</span></h1>
+<p class="subtitle lead">From RStudio to your first push</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">👣 Guided Activity</h2>
+<p>In this guided activity, you will connect GitHub, Git, and RStudio so they can work together. You will create a small GitHub repository, clone it into RStudio as a project, make changes locally, commit those changes, push them to GitHub, and practice pulling before you work.</p>
+<p>In this chapter, you are not expected to learn how to write Git commands from memory. Git can be confusing at first, so the chapter keeps things simple with low-tech workarounds when useful. RStudio provides a beginner-friendly way to use Git, but its built-in Git tools are limited, so learning Git commands is necessary to take full advantage of Git.</p>
+<p>Watch for the 🧭 autonomy marker as you decide whether you need to install Git and which files to share on GitHub.</p>
+<p>By the end of this activity, you will</p>
+<ul>
+<li><p>🐙 have a working GitHub repository that proves your setup works.</p></li>
+<li><p>🐙 understand the relationship between GitHub, Git, and RStudio.</p></li>
+<li><p>🐙 know the workflow: Open Project → Pull → Edit → Save → Stage → Commit → Push.</p></li>
+<li><p>🐙 know where to look for help when your Git or GitHub setup does not match the instructions.</p></li>
+</ul>
+<section id="setup-order" class="level3">
+<h3 class="anchored" data-anchor-id="setup-order">Setup Order</h3>
+<p>Git and GitHub setup can feel challenging because several tools must connect correctly. This activity includes verification steps so you can confirm that each part works before moving forward. Complete the sections in order, pause when a verification step does not match what you see, and use support when you need it.</p>
+<p>🎯 In this guided activity, you will:</p>
+<ol type="1">
+<li>Learn how <a href="#github-git-and-rstudio">GitHub, Git, RStudio, and an RStudio Project</a> work together.</li>
+<li>Check whether your current versions of <a href="#update-r-and-rstudio">R and RStudio</a> meet the course requirements and update them only if needed.</li>
+<li>Check whether RStudio can find <a href="#git">Git</a>. <a href="#install-git">Install Git</a> only if you need it.</li>
+<li><a href="#rstudio-terminal-check">Check your Git version</a> in the RStudio Terminal.</li>
+<li>Create or access your <a href="#github">GitHub account</a> and review what will be public.</li>
+<li>Choose and <a href="#configure-git-identity">configure your Git commit identity</a>, including GitHub’s <code>noreply</code> email option if you prefer.</li>
+<li><a href="#https">Get ready to use HTTPS</a> to connect Git to GitHub.</li>
+<li><a href="#make-github-repo">Create the public practice repository</a>, <a href="#clone-github-via-rstudio">clone it into RStudio</a> and <a href="#step-7-local-changes">check your first push</a>.</li>
+<li>Practice the complete <a href="#workflow">Open Project → Pull → Edit → Save → Stage → Commit → Push workflow</a>.</li>
+<li>Create and test a <code>.gitignore</code> file for <a href="#data-privacy-and-organization">data privacy and organization</a>.</li>
+<li><a href="#final-repository-structure">Verify the final public repository</a>, review its commit history, and copy its regular browser URL to share with others.</li>
+</ol>
+<p>💡 <strong>Tip</strong>: If something does not work and you are stuck, use the support options available in your course or institution. You can do hard things!</p>
+<hr>
+</section>
+</section>
+<section id="github-git-and-rstudio" class="level2">
+<h2 class="anchored" data-anchor-id="github-git-and-rstudio">GitHub, Git, RStudio, and RStudio Projects</h2>
+<p>Git, GitHub, RStudio, and an RStudio Project have different roles in a version-control workflow.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>What it is</th>
+<th>What it does in the workflow</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="glossary-term" data-term="Git">Git</span></td>
+<td>A version-control tool installed on your computer</td>
+<td>Tracks changes and records checkpoints called commits</td>
+</tr>
+<tr class="even">
+<td><span class="glossary-term" data-term="GitHub">GitHub</span></td>
+<td>A website that hosts remote Git repositories</td>
+<td>Stores the tracked files and commit history that you push from your computer</td>
+</tr>
+<tr class="odd">
+<td>RStudio</td>
+<td>An application for working with R and project files</td>
+<td>Lets you edit files and use Git through its built-in <span class="glossary-term" data-term="Git Pane">Git pane</span></td>
+</tr>
+<tr class="even">
+<td>RStudio Project</td>
+<td>A project-specific RStudio workspace connected to a folder on your computer</td>
+<td>Helps RStudio open in the correct folder and recognize the Git repository stored there</td>
+</tr>
+</tbody>
+</table>
+<p>A Git <span class="glossary-term" data-term="Repository">repository</span> can exist in more than one location. The <strong>local repository</strong> is the project folder and Git history on your computer. The <strong>remote repository</strong> is the corresponding repository hosted on GitHub.</p>
+<p>When you <strong>push</strong>, you send local commits to the remote repository. When you <strong>pull</strong>, you bring remote commits into your local repository.</p>
+<p><span class="glossary-term" data-term="Version Control">Version control</span> tracks changes to files over time. A <span class="glossary-term" data-term="Commit">commit</span> is a meaningful checkpoint that records a selected set of changes. You can compare commits or return to an earlier committed version when necessary.</p>
+<p>When you edit a file in RStudio, you’re changing your local copy. If you’ve already pushed an earlier version to GitHub, that’s the version you’ll see there until you commit and push your changes.</p>
+<blockquote class="blockquote">
+<p>Git tracks the history. GitHub stores that history remotely. RStudio provides the working interface. An RStudio Project keeps the work connected to the correct folder.</p>
+</blockquote>
+<p>GitHub provides a useful remote copy and version history for tracked files, but it is not a complete backup of your project or computer.</p>
+<p>🤔 Compare two pictures of GitHub: a complete copy of your local project folder, or a separate repository whose contents depend on which changes have been committed and shared. As you work, check which picture better explains the differences you see.</p>
+<hr>
+</section>
+<section id="update-r-and-rstudio" class="level2">
+<h2 class="anchored" data-anchor-id="update-r-and-rstudio">Update R and RStudio</h2>
+<p>R and RStudio are separate programs that are updated on different schedules. You do not need to update either one simply because a newer version is available. If your current installation works and RStudio can find Git, continue with the activity.</p>
+<p>Update R or RStudio when your course requires a particular version, when you need a feature that your installed version does not provide, or when a version-related problem has been identified. If you use a managed computer, follow your institution’s software-update process.</p>
+<p>💡 <strong>Tip:</strong> Updating R is different from updating RStudio. Updating one does not automatically update the other.</p>
+<p><a href="https://posit.co/download/rstudio-desktop/" target="_blank" rel="noopener noreferrer">Download R and RStudio at https://posit.co/download/rstudio-desktop/</a></p>
+</section>
+<section id="git" class="level2">
+<h2 class="anchored" data-anchor-id="git">01 · Can RStudio find Git?</h2>
+<p>🧭 Before downloading anything, check whether RStudio can already find Git. If RStudio can find Git, you do not need to install it again.</p>
+<p>On a shared or managed computer, ask for help before installing software, changing settings or saving a sign-in.</p>
+<p><span id="step-1-git-check"></span><span id="step-2-git-check"></span> 🎯 In RStudio, go to <strong><span class="glossary-term">Tools</span> → <span class="glossary-term">Global Options</span> → Git/SVN</strong>. Check <strong>Enable version control interface for RStudio projects</strong>. Look at <strong>Git executable</strong>. Leave <strong>SVN executable</strong> alone. SVN is a different tool. You can leave the key settings alone, too.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/ch09-github/Tools_Global Options.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure 1. Tools menu with Global Options near the bottom of the list. (Screenshot by L. Gaudio)"><img src="images/ch09-github/Tools_Global Options.png" class="img-fluid figure-img" alt="Global Options near the bottom of the RStudio Tools menu."></a></p>
+<figcaption>Figure 1. Tools menu with Global Options near the bottom of the list. (<a href="#chapter-9-screenshots">Screenshot by L. Gaudio</a>)</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/ch09-github/Tools_Global Options_VersionControl.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure 2. Git/SVN settings in Global Options. (Screenshot by L. Gaudio)"><img src="images/ch09-github/Tools_Global Options_VersionControl.png" class="img-fluid figure-img" alt="The Git/SVN tab with the version control checkbox and Git executable field."></a></p>
+<figcaption>Figure 2. Git/SVN settings in Global Options. (<a href="#chapter-9-screenshots">Screenshot by L. Gaudio</a>)</figcaption>
+</figure>
+</div>
+<p><span id="step-3-git-check"></span> Click <strong>Apply</strong> if you changed anything, then <strong>OK</strong>. If you saw a path, you can skip the installation directions. <a href="#rstudio-terminal-check">Check your Git version</a>.</p>
+<p><span id="checkpoint-git"></span><span id="install-git"></span><span id="step-1-install-git-macos"></span><span id="step-2-install-git-macos"></span><span id="step-3-install-git-macos"></span><span id="step-1-install-git-linux"></span><span id="step-2-install-git-linux"></span><span id="step-3-install-git-linux"></span><span id="step-4-install-git-linux"></span><span id="step-5-install-git-linux"></span><span id="step-1-install-git-windows"></span><span id="step-2-install-git-windows"></span><span id="step-3-install-git-windows"></span><span id="step-4-install-git-windows"></span> <strong>If the box was empty</strong>, Git might already be on your computer. If you just installed it, save your work, quit RStudio and reopen it. Look at <strong>Git executable</strong> again. If it’s still empty, open the directions for your computer.</p>
+<details id="install-git-windows">
+<summary>
+Windows · Find Git or install it
+</summary>
+<p><strong>Already installed Git?</strong> In File Explorer, look for <code>C:\Program Files\Git\bin\git.exe</code>. Your installation folder may be different. If you find it, use <strong>Browse</strong> beside <strong>Git executable</strong> in RStudio to select <code>git.exe</code>. Leave <code>git-bash.exe</code> alone. Click <strong>Apply</strong>, then <strong>OK</strong>.</p>
+<p>If you already installed Git and can’t locate <code>git.exe</code>, pause here. Ask for help finding the installed program before downloading it again.</p>
+<p><strong>Need Git?</strong> Choose the regular <a href="https://git-scm.com/install/windows">Git for Windows Setup</a> for your computer. Keep the recommended options, including <strong>Git Credential Manager</strong>. You’ll use RStudio to write your commit message, so you can leave the editor setting alone.</p>
+<p><a href="https://boisestate.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=21199429-d002-49ac-be8b-b3fa0017c302" target="_blank" rel="noopener noreferrer">Lorraine’s Demonstration Video. Watch an RStudio Update and Git install on a Windows computer.</a></p>
+<p>Save your work, quit RStudio, reopen it and <a href="#git">check the Git executable</a>. Once it’s there, <a href="#rstudio-terminal-check">check your Git version</a>.</p>
+</details>
+<details id="install-git-macos">
+<summary>
+Mac · Find Git or install it
+</summary>
+<p>Open the <strong>Terminal</strong> app on your Mac. Type <code>git --version</code> and press Return. If you see a version number, Git is installed. Type <code>which git</code> to see its location. You can use <strong>Browse</strong> beside <strong>Git executable</strong> in RStudio to select it. In the file window, <strong>Command + Shift + G</strong> lets you enter the folder path.</p>
+<p>If your Mac offers to install the <a href="https://git-scm.com/install/mac">Command Line Tools</a>, follow the prompts. If you need to start the installation yourself, type <code>xcode-select --install</code> in the Mac Terminal and press Return. You don’t need the full Xcode app.</p>
+<p>After installation, quit and reopen RStudio. <a href="#git">Check the Git executable</a>, then <a href="#rstudio-terminal-check">check your Git version</a>.</p>
+</details>
+<details id="install-git-linux">
+<summary>
+Linux · Find Git or install it
+</summary>
+<p>Open your Linux Terminal and run <code>git --version</code>. If Git returns a version, use <code>which git</code> to find the executable. In RStudio, use <strong>Browse</strong> beside <strong>Git executable</strong> to select it.</p>
+<p>If you need Git, use the <a href="https://git-scm.com/install/linux">installation directions for your distribution</a>. After installation, quit and reopen RStudio. <a href="#git">Check the Git executable</a>, then <a href="#rstudio-terminal-check">check your Git version</a>.</p>
+</details>
+<section id="rstudio-terminal-check" class="level3">
+<h3 class="anchored" data-anchor-id="rstudio-terminal-check">Check your Git version</h3>
+<p><span id="step-1-terminal-check"></span><span id="step-2-terminal-check"></span><span id="step-3-terminal-check"></span><span id="rstudio-terminal-check-2"></span> 🎯 In RStudio, click <strong><span class="glossary-term">Terminal</span></strong> beside <strong>Console</strong>. If you don’t see it, go to <strong>Tools → Terminal → New Terminal</strong>. Type the following command and press Enter.</p>
+<pre class="text"><code>git --version</code></pre>
+<p>✅ You should see a Git version number. You can use this same Terminal for the rest of the Git commands.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/ch09-github/check_for_git.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure 3. The RStudio Terminal and Git/SVN settings. (Screenshot by L. Gaudio)"><img src="images/ch09-github/check_for_git.png" class="img-fluid figure-img" alt="The Terminal shows Git responding to a command. Global Options shows the Git executable path."></a></p>
+<figcaption>Figure 3. The RStudio Terminal and Git/SVN settings. (<a href="#chapter-9-screenshots">Screenshot by L. Gaudio</a>)</figcaption>
+</figure>
+</div>
+<p>🗣 In Figure 3, the Terminal shows where Git Bash found Git. Your path may look different. If you’re looking for Git in File Explorer, use the Windows directions above.</p>
+<p>If Git works in another window but this command fails here, pause and ask for help. Tell the person helping you which window showed the version number.</p>
+<details>
+<summary>
+What might the Terminal show me?
+</summary>
+<p>If Git responds, you’ll see a version number like this one.</p>
+<pre class="text"><code>git version 2.43.0</code></pre>
+<p>If you see <code>git: command not found</code>, this Terminal couldn’t find Git. <a href="#git">Check your Git settings</a> before installing anything.</p>
+</details>
+</section>
+</section>
+<section id="github" class="level2">
+<h2 class="anchored" data-anchor-id="github">02 · Which name and email will others see?</h2>
+<p><span id="step-1-github"></span><span id="step-2-github"></span><span id="step-3-github"></span><span id="step-4-github"></span><span id="step-5-github"></span> 🎯 <a href="https://github.com/login">Sign in to GitHub</a> or <a href="https://github.com/signup">create an account</a>. Choose a username you’re comfortable sharing. If GitHub has already verified your email, you can move on. Otherwise, <a href="https://docs.github.com/en/account-and-profile/how-tos/email-preferences/verifying-your-email-address">verify your email</a>. If GitHub asks you to wait before signing in again, pause here. Reinstalling Git won’t change your account access.</p>
+<p>✅ Check the username in your profile menu. You’ll use this account to create your practice repository.</p>
+<p><span id="step-6-github"></span><span id="step-7-github"></span><span id="step-8-github"></span> Your repository will be public. Use only invented practice material. Keep personal files and sign-in information out of the repository. Other people can see your files and commit messages. They can also see the name and email Git attaches to each commit.</p>
+<p>🎯 Go to your profile picture → <strong>Settings → Emails</strong>. To keep your personal email private, select <strong>Keep my email addresses private</strong> and copy the exact <code>noreply</code> address GitHub gives you. You can also choose a verified address you’re comfortable making public.</p>
+<section id="configure-git-identity" class="level3">
+<h3 class="anchored" data-anchor-id="configure-git-identity">Check your Git identity</h3>
+<p><span id="step-1-configure-git-identity"></span><span id="step-2-configure-git-identity"></span><span id="git-identity-check"></span> In the RStudio <strong>Terminal</strong>, run these commands one at a time.</p>
+<pre class="text"><code>git config --global user.name
+git config --global user.email</code></pre>
+<p>If either command gives you no answer, open the directions below to set that value. If both match the name and email you chose, <a href="#https">continue to HTTPS</a>. If you don’t recognize an existing name or address, pause before changing it.</p>
+<details id="identity-help">
+<summary>
+I need to set my name or email
+</summary>
+<p>On your own computer, replace the words inside the quotation marks before running either command. Run only the line you need. These settings become the defaults for your user account on this computer.</p>
+<pre class="text"><code>git config --global user.name "YOUR COMMIT AUTHOR NAME"
+git config --global user.email "PASTE YOUR CHOSEN COMMIT EMAIL"</code></pre>
+<p>✅ Run the two <a href="#configure-git-identity">identity checks</a> again. Check the spelling, especially the email address. A change you make here won’t update earlier commits.</p>
+</details>
+<p>🗣 Your <span class="glossary-term" data-term="Git Identity">Git identity</span> labels each commit you make. Git may ask you to sign in when you send the commit to GitHub.</p>
+</section>
+</section>
+<section id="https" class="level2">
+<h2 class="anchored" data-anchor-id="https">03 · Get ready to use HTTPS</h2>
+<p><span id="configure-ssh-keys"></span><span id="step-1-configure-ssh-keys"></span><span id="step-2-configure-ssh-keys"></span><span id="checkpoint-choose-ssh-route"></span><span id="step-3-configure-ssh-keys"></span><span id="step-4-configure-ssh-keys"></span><span id="step-5-configure-ssh-keys"></span><span id="checkpoint-new-ssh-key-created"></span><span id="step-6-configure-ssh-keys"></span><span id="start-the-ssh-agent"></span><span id="add-the-private-key-to-the-ssh-agent"></span><span id="copy-the-matching-public-key"></span><span id="checkpoint-ssh-key-ready"></span><span id="step-7-configure-ssh-keys"></span><span id="checkpoint-existing-github-key"></span><span id="step-8-configure-ssh-keys"></span><span id="checkpoint-public-key-connected"></span><span id="verify-githubs-host-fingerprint-if-prompted"></span> Already pushed to this GitHub account over HTTPS from RStudio on this computer? <a href="#make-github-repo">Go to your practice repository</a>. You can leave your other projects as they are.</p>
+<p>For your first connection, we’ll use <strong><span class="glossary-term">Git Credential Manager</span></strong>. It lets you sign in to GitHub through your browser when Git needs permission. You usually set it up once on your computer. You may be asked to sign in again.</p>
+<p>🎯 In the RStudio <strong>Terminal</strong>, run the following command.</p>
+<pre class="text"><code>git credential-manager --version</code></pre>
+<p>✅ A version number tells you Git can find the program. If you got a version number on Windows or a Mac, <a href="#make-github-repo">continue to your practice repository</a>. For your first Linux setup, check storage below.</p>
+<p><strong>No version number?</strong> Open the directions for your computer.</p>
+<details id="windows-helper">
+<summary>
+Windows · Git says “credential-manager” is not a Git command
+</summary>
+<p>Git for Windows normally includes Git Credential Manager. If you just installed Git, restart RStudio and check again. If the command still isn’t recognized, ask for help checking whether <a href="https://github.com/git-ecosystem/git-credential-manager/blob/main/docs/install.md#windows">Git Credential Manager was included</a> when you installed Git. Leave the separate installer alone for now. It can replace the version that came with Git.</p>
+</details>
+<details id="mac-helper">
+<summary>
+Mac · Git says “credential-manager” is not a Git command
+</summary>
+<p>You can have Git installed and still need Git Credential Manager. Open the <a href="https://github.com/git-ecosystem/git-credential-manager/blob/main/docs/install.md#macos-package">macOS package instructions</a>. Follow the installation package link and check which macOS versions it supports. Look under <strong>Assets</strong> for the Mac <code>.pkg</code> for your computer. <strong>Apple menu → About This Mac</strong> tells you which chip or processor you have. Apple silicon uses <code>arm64</code> and Intel uses <code>x64</code>. If your system isn’t listed, ask for help before installing.</p>
+<p>Open the package and follow the prompts. Quit and reopen RStudio, then repeat the <a href="#https">version check for Git Credential Manager</a>.</p>
+</details>
+<details id="linux-helper">
+<summary>
+Linux · Install Git Credential Manager and check credential storage
+</summary>
+<p>Follow the <a href="https://github.com/git-ecosystem/git-credential-manager/blob/main/docs/install.md#linux">Linux installation and configuration directions</a> for your system. Linux also needs a <a href="https://github.com/git-ecosystem/git-credential-manager/blob/main/docs/credstores.md">credential store</a>. If your desktop already uses a keyring, ask which secure storage option works with it. If you’re unsure, get help before continuing. Once storage is set up, return to RStudio and repeat the version check. If you see a version number, <a href="#make-github-repo">continue to your practice repository</a>.</p>
+</details>
+</section>
+<section id="make-github-repo" class="level2">
+<h2 class="anchored" data-anchor-id="make-github-repo">04 · Make your practice repository</h2>
+<p>Already cloned this project? <a href="#reopen">Reopen it</a>. If you created <code>github-practice</code> on GitHub but haven’t cloned it, <a href="#copy-https-repo-link">copy the HTTPS link</a>.</p>
+<p><span id="step-1-make-github-repo"></span><span id="step-2-make-github-repo"></span><span id="step-3-make-github-repo"></span><span id="step-4-make-github-repo"></span><span id="step-5-make-github-repo"></span><span id="step-6-make-github-repo"></span><span id="step-7-make-github-repo"></span><span id="step-8-make-github-repo"></span> 🎯 In GitHub, use the <strong>+</strong> menu and choose <strong>New repository</strong>. Check that the owner is your account. Name the repository <code>github-practice</code>. For the description, type <em>Practice repository for learning Git, GitHub, and RStudio</em>.</p>
+<p>Choose <strong>Public</strong> and turn on <strong>Add a README</strong>. Leave the template, <code>.gitignore</code> and license options at <strong>None</strong>. Click <strong>Create repository</strong>.</p>
+<p>✅ Look for <code>README.md</code> and the green <strong>Code</strong> button.</p>
+<section id="copy-https-repo-link" class="level3">
+<h3 class="anchored" data-anchor-id="copy-https-repo-link">Copy the HTTPS repository link</h3>
+<p><span id="copy-ssh-repo-link"></span><span id="step-1-copy-ssh-repo-link"></span><span id="step-2-copy-ssh-repo-link"></span> 🎯 Click <strong>Code → Local → HTTPS</strong>. Look for your own GitHub username in the address and click the copy button beside it. Here’s what the link looks like.</p>
+<pre class="text"><code>https://github.com/YOUR-USERNAME/github-practice.git</code></pre>
+</section>
+</section>
+<section id="clone-github-via-rstudio" class="level2">
+<h2 class="anchored" data-anchor-id="clone-github-via-rstudio">05 · Clone the repository into RStudio</h2>
+<p><span class="glossary-term" data-term="Clone">Clone</span> means copy a GitHub repository onto your computer. RStudio will create a new project folder from the GitHub repository.</p>
+<p><span id="step-1-clone-github-via-rstudio"></span><span id="step-2-clone-github-via-rstudio"></span> 🎯 In RStudio, choose <strong>File → New Project → Version Control → Git</strong>. Paste the link you copied into <strong>Repository URL</strong>. The project directory name should be <code>github-practice</code>.</p>
+<p><span id="step-3-clone-github-via-rstudio"></span><span id="step-4-clone-github-via-rstudio"></span> For <strong>Create project as subdirectory of</strong>, choose the folder where you keep your R projects. If you choose <code>Intro_to_R</code>, RStudio will create <code>Intro_to_R/github-practice</code> for you. Don’t create a second <code>github-practice</code> folder. Click <strong>Create Project</strong>.</p>
+<p><strong><span id="reopen">Already cloned this repository?</span></strong> Open <code>github-practice.Rproj</code> in the folder you created the first time. If you committed but haven’t pushed yet, <a href="#step-6-local-changes">continue with Push</a>. If you already pushed, <a href="#step-7-local-changes">check GitHub</a>.</p>
+<p><span id="step-5-clone-github-via-rstudio"></span><span id="step-6-clone-github-via-rstudio"></span><span id="checkpoint-repository-cloned"></span> ✅ Look for <code>github-practice</code> in the upper right corner of RStudio. Check that you have a Git pane and that the Files pane shows <code>README.md</code> and <code>github-practice.Rproj</code>.</p>
+<p>🗣 The <span class="glossary-term">README.md</span> file came from GitHub. RStudio created the project file on your computer. You can copy a public repository without signing in. We’ll find out whether you can send changes back when you push.</p>
+</section>
+<section id="local-changes" class="level2">
+<h2 class="anchored" data-anchor-id="local-changes">06 · Make a local change</h2>
+<p>A <span class="glossary-term" data-term="Local Change">local change</span> is a change you make on your own computer. In this section, you will edit the <code>README</code> file in RStudio, commit the change, push it to GitHub, and confirm that GitHub received it.</p>
+<p><span id="step-1-local-changes"></span><span id="step-2-local-changes"></span> 🎯 Open <code>README.md</code> in RStudio. Add the following line and save the file.</p>
+<pre class="text"><code>A line I wrote in RStudio.</code></pre>
+<p><span id="step-3-local-changes"></span><span id="step-4-local-changes"></span><span id="step-5-local-changes"></span> In the <strong>Git</strong> pane, check <strong><span class="glossary-term">Staged</span></strong> beside <code>README.md</code> and <code>github-practice.Rproj</code>. Leave any other files unchecked. Click <strong>Commit</strong>. For the commit message, type <code>First Commit from RStudio</code>. Click <strong>Commit</strong> in the window.</p>
+<p>✅ Check that the commit succeeded. If it didn’t, check which files you staged and <a href="#configure-git-identity">the name and email you set in Git</a>.</p>
+<p>🧭 You just committed your changes. If I opened your repository on GitHub right now, would I see the sentence you added to the README?</p>
+</section>
+<section id="step-6-local-changes" class="level2">
+<h2 class="anchored" data-anchor-id="step-6-local-changes">07 · Push and check GitHub</h2>
+<p>🎯 Click <strong>Push</strong>. If Git Credential Manager asks you to sign in, choose the browser option. Check that you’re on GitHub and using the account that owns <code>github-practice</code>. Complete the sign-in steps and return to RStudio. If the push succeeds without asking you to sign in, you can go ahead and check GitHub.</p>
+<p>If RStudio or the Terminal asks for your GitHub password, cancel that prompt. Use the GitHub sign-in page that Git Credential Manager opens in your browser. <a href="#https">Check Git Credential Manager</a> or ask for help.</p>
+<details id="push-help">
+<summary>
+My commit worked, but I couldn’t push it.
+</summary>
+<p>Your commit is still on your computer. An empty list of changes can mean you already committed everything. Look in the Git pane’s commit history for <code>First Commit from RStudio</code>.</p>
+<p>If the message mentions authentication or permission, check which account owns the repository and which account you used to sign in. If you need help, describe the last step that worked. Keep passwords, tokens and sign-in codes private.</p>
+<p>Once the sign-in or permission problem is resolved, click <strong>Push</strong> again. You don’t need to make the same change or commit it a second time.</p>
+<p>If the message mentions a private email address, leave email privacy enabled and ask for help with the existing commit. If the message says <code>fetch first</code> or <code>non-fast-forward</code>, click <strong>Pull</strong> once. If Pull succeeds without a conflict, try <strong>Push</strong> again. If Pull stops or reports a conflict, pause and ask for help.</p>
+</details>
+<section id="step-7-local-changes" class="level3">
+<h3 class="anchored" data-anchor-id="step-7-local-changes">Check the online copy</h3>
+<p><span id="step-9-configure-ssh-keys"></span><span id="verify-the-authentication-result"></span><span id="checkpoint-ssh-setup-complete"></span> 🎯 Return to your repository in your browser and refresh the page.</p>
+<p>✅ Can you see <code>A line I wrote in RStudio.</code> in the README? Is <code>github-practice.Rproj</code> in the file list?</p>
+<p>🗣 When you clicked Commit, Git saved a checkpoint on your computer. Now you can see what Push did. Someone looking at your repository on GitHub can read the sentence you added.</p>
+<p>Congratulations! You’ve pushed your changes from RStudio and checked that they made it to GitHub.</p>
+<p>💡 <strong>AI tip.</strong> You could ask, “I’m using Git in RStudio. When I clicked Commit, my file disappeared from the list of changes. I can still open the file. Can you ask me one question at a time to help me figure out what happened?” Keep your account information and project files private.</p>
+<p>Now let’s talk about how to make this workflow a regular part of your work process. To learn the full workflow, start by closing RStudio. Opening RStudio is part of the steps in the workflow and you’ll want to practice it from the beginning.</p>
+</section>
+</section>
+<section id="workflow" class="level2">
+<h2 class="anchored" data-anchor-id="workflow">Workflow</h2>
+<p>A <span class="glossary-term" data-term="Git Workflow">Git workflow</span> is the repeatable order you follow when you sit down to work on a project connected to GitHub.</p>
+<p>A useful Git workflow is:</p>
+<pre class="text"><code>Open Project → Pull → Edit → Save → Stage → Commit → Push</code></pre>
+<p>This order matters. Pulling first checks whether GitHub has changes that your local computer does not have yet. That helps prevent push errors later. Git and GitHub are much easier to use when this workflow becomes automatic.</p>
+<section id="step-1-workflow" class="level3">
+<h3 class="anchored" data-anchor-id="step-1-workflow">Step 1. Find your project folder</h3>
+<p>With RStudio closed, open your file system (Finder on Mac, File Explorer on Windows) and navigate to the folder where you saved your RStudio project. Look for <code>github-practice.Rproj</code>. If you can’t see the file extension, <a href="../01-tenacity/ch01-navigation.html#show-file-extensions">Chapter 1 shows you how to display it</a>.</p>
+</section>
+<section id="step-2-workflow" class="level3">
+<h3 class="anchored" data-anchor-id="step-2-workflow">Step 2. Open the project</h3>
+<p>🎯 Open the project by double-clicking the <code>.Rproj</code> file in Finder or File Explorer. This helps ensure that RStudio opens in the correct project folder. You can also open RStudio and select <code>File &gt; Open Project...</code>.</p>
+<p>🗣 RStudio opens with the project name in the top-right corner.</p>
+<p>✅ Verify that the project name is correct and that you can see the project files in the Files pane.</p>
+</section>
+<section id="step-3-workflow" class="level3">
+<h3 class="anchored" data-anchor-id="step-3-workflow">Step 3. Pull before working</h3>
+<p>After you open your project, the first thing you should do is <strong>Pull</strong>.</p>
+<p><span class="glossary-term" data-term="Pull">Pull</span> means to grab changes from GitHub and bring them into your local project. Pulling is like saying, “What’s new on GitHub since I last worked?” If you are the only person using the repository, you will likely see “Already up to date.” when you pull. That is normal. It means there are no new changes on GitHub that you don’t have locally.</p>
+<p>🎯 In RStudio, find the Git pane.</p>
+<p>🎯 Click Pull.</p>
+<p>✅ Verify that the pull finishes without a red error message.</p>
+<p>🗣 Pulling first helps make sure your local project matches the version on GitHub before you make new edits.</p>
+<p>💡 <strong>Tip</strong>: If you see a message that says “Already up to date,” that is good. It means GitHub does not have newer changes for your project right now.</p>
+</section>
+<section id="step-4-workflow" class="level3">
+<h3 class="anchored" data-anchor-id="step-4-workflow">Step 4. Create your practice file</h3>
+<blockquote class="blockquote">
+<p>🧐 <strong>Notice:</strong> These directions use an R Markdown file named <code>github_practice.Rmd</code>. If you prefer Quarto and already know how to use it, you may create <code>github_practice.qmd</code> instead. If you choose Quarto, treat every mention of <code>.Rmd</code> in the directions as <code>.qmd</code>.</p>
+</blockquote>
+<p>🎯 In RStudio, go to:</p>
+<pre class="text"><code>File &gt; New File &gt; R Markdown</code></pre>
+<p>🎯 Give the document this title:</p>
+<pre class="text"><code>GitHub Practice</code></pre>
+<p>🎯 Choose HTML as the output format.</p>
+<p>🎯 Click OK or Create.</p>
+<p>✅ Verify that a new R Markdown file opens in RStudio.</p>
+<p>🗣 This file is currently open in RStudio, but it is not saved in your project folder yet.</p>
+</section>
+<section id="step-5-workflow" class="level3">
+<h3 class="anchored" data-anchor-id="step-5-workflow">Step 5. Save the file</h3>
+<p>🎯 Go to:</p>
+<pre class="text"><code>File &gt; Save As ...</code></pre>
+<p>🎯 Save the file in your project folder with this name:</p>
+<pre class="text"><code>github_practice.Rmd</code></pre>
+<p>✅ Verify that <code>github_practice.Rmd</code> appears in the Files pane next to <code>README.md</code>.</p>
+<p>🗣 The file should be saved in the main project folder.</p>
+</section>
+<section id="step-6-workflow" class="level3">
+<h3 class="anchored" data-anchor-id="step-6-workflow">Step 6. Stage the file</h3>
+<p>Recall that <span class="glossary-term" data-term="Staged">stage</span> means selecting the file or files that should be included in the next commit.</p>
+<p>If the file lists an author, check that you’re comfortable sharing that name on GitHub. If you change it, save the file again.</p>
+<p>🎯 Go to the Git pane.</p>
+<p>🎯 Check the Staged box next to:</p>
+<pre class="text"><code>github_practice.Rmd</code></pre>
+<p>🧭 Stage only the files you want to record in version control. Before committing, verify that you have not staged private, protected, restricted, or proprietary information.</p>
+</section>
+<section id="step-7-workflow" class="level3">
+<h3 class="anchored" data-anchor-id="step-7-workflow">Step 7. Commit the file</h3>
+<p><span class="glossary-term" data-term="Commit">Commit</span> means creating a labeled checkpoint in Git.</p>
+<p>🎯 Click Commit.</p>
+<p>🎯 In the commit message box, type:</p>
+<pre class="text"><code>Add GitHub practice file</code></pre>
+<p>🎯 Click Commit.</p>
+<p>✅ Verify that the Commit window does not show a red error message and instead reports that the commit completed successfully.</p>
+<p>🗣 The commit saved a checkpoint in your local Git history.</p>
+<p>💡 <strong>Tip:</strong> If Commit shows a red error message, do not keep clicking Commit. Read the first error line. A commit is created on your computer. You’ll check your connection to GitHub when you push. Check that at least one file is staged and that Git has a commit name and email configured before trying again.</p>
+</section>
+<section id="step-8-workflow" class="level3">
+<h3 class="anchored" data-anchor-id="step-8-workflow">Step 8. Push the commit to GitHub</h3>
+<p><span class="glossary-term" data-term="Push">Push</span> means sending your local commit to GitHub.</p>
+<p>🎯 Click Push.</p>
+<p>✅ Verify that the push finishes without a red error message.</p>
+<p>🗣 Push sends your committed work from your computer to GitHub.</p>
+<p>💡 <strong>Tip:</strong> If Push reports <code>fetch first</code>, <code>non-fast-forward</code>, or that your repository is “behind,” stop and do not keep clicking Push. Pull once. If Pull completes without a conflict, try Push again. If RStudio reports a merge conflict, do not Push again until the conflict is resolved and the resolution is committed.</p>
+</section>
+<section id="step-9-workflow" class="level3">
+<h3 class="anchored" data-anchor-id="step-9-workflow">Step 9. Confirm the file on GitHub</h3>
+<p>🎯 Return to your GitHub repository page in your browser.</p>
+<p>🎯 Refresh the page.</p>
+<p>✅ In your GitHub repository, verify that you can see:</p>
+<pre class="text"><code>github_practice.Rmd</code></pre>
+<p>🗣 If the file appears on GitHub, your <strong>Pull → Edit → Save → Stage → Commit → Push</strong> workflow worked.</p>
+</section>
+</section>
+<section id="data-privacy-and-organization" class="level2">
+<h2 class="anchored" data-anchor-id="data-privacy-and-organization">Data Privacy &amp; Organization</h2>
+<p>A <span class="glossary-term" data-term="data/">data folder</span> (<code>data/</code>) is a folder where project data files are stored. A <span class="glossary-term" data-term=".gitignore"><code>.gitignore</code></span> file tells Git which untracked files or folders to ignore.</p>
+<p>In earlier R work, you may have stored a data file in the same folder as your R Notebook. That is a minimum workable structure, but it can get messy as projects grow. A better practice is to create a <code>data/</code> folder and keep data files there.</p>
+<p>In this section, you will learn how to keep the <code>data/</code> folder on your local computer. You will use <code>.gitignore</code> to keep new, untracked files in <code>data/</code> out of your commits and off GitHub.</p>
+<p><strong>GitHub Sharing Guidelines</strong>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 51%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Usually OK to upload to GitHub</th>
+<th>Do not upload to GitHub</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Code you wrote</td>
+<td>Human-subjects data</td>
+</tr>
+<tr class="even">
+<td>R Markdown or Quarto files</td>
+<td>Private, protected, or restricted data</td>
+</tr>
+<tr class="odd">
+<td>README files</td>
+<td>Passwords, tokens, or keys</td>
+</tr>
+<tr class="even">
+<td>Public/open data you are allowed to share</td>
+<td>Anything you promised to keep private</td>
+</tr>
+</tbody>
+</table>
+<p>🗣 GitHub is useful for code and documentation. It is not automatically safe for every dataset.</p>
+<section id="step-1-data-privacy-and-organization" class="level3">
+<h3 class="anchored" data-anchor-id="step-1-data-privacy-and-organization">Step 1. Pull first</h3>
+<p>🎯 In RStudio, click <strong>Pull</strong> before making edits.</p>
+<p>✅ Verify that the pull finishes without a red error message.</p>
+</section>
+<section id="step-2-data-privacy-and-organization" class="level3">
+<h3 class="anchored" data-anchor-id="step-2-data-privacy-and-organization">Step 2. Create a data folder</h3>
+<p>🎯 In the RStudio Files pane, click New Folder.</p>
+<p>🎯 Name the folder: “data”</p>
+<p>✅ Verify that the <code>data/</code> folder appears in your Files pane.</p>
+<blockquote class="blockquote">
+<p>🧐 <strong>Notice:</strong> Use only harmless practice text for this test. Do not use personal, private, restricted, or research data.</p>
+</blockquote>
+<p>🎯 Open the <code>data/</code> folder.</p>
+<p>🎯 Create a new text file and enter this practice sentence:</p>
+<pre class="text"><code>This harmless practice file tests the data folder ignore rule.</code></pre>
+<p>🎯 Save the file inside the <code>data/</code> folder with this name:</p>
+<pre class="text"><code>ignore-check.txt</code></pre>
+<p>✅ Verify that <code>ignore-check.txt</code> appears inside your local <code>data/</code> folder.</p>
+</section>
+<section id="step-3-data-privacy-and-organization" class="level3">
+<h3 class="anchored" data-anchor-id="step-3-data-privacy-and-organization">Step 3. Check for or create a <code>.gitignore</code> file</h3>
+<p>🎯 In the Files pane, go back up one level from <code>data/</code> to <code>github-practice</code>. You should see <code>README.md</code>. Look for a file named:</p>
+<pre class="text"><code>.gitignore</code></pre>
+<blockquote class="blockquote">
+<p>🧐 <strong>Notice:</strong> The file name starts with a period: <code>.gitignore</code>.<br>
+That may look strange if you are new to coding. Files that start with a period are often setup or configuration files. The period matters because Git is looking for this exact file name.</p>
+</blockquote>
+<p>If you don’t see it, choose <strong>More → Show Hidden Files</strong> in the Files pane.</p>
+<p>🎯 If <code>.gitignore</code> is already there, click it to open it. Keep the lines that are already in the file.</p>
+<p>If you do <strong>not</strong> see <code>.gitignore</code>, create one:</p>
+<pre class="text"><code>File &gt; New File &gt; Text File</code></pre>
+<p>🎯 Add any missing lines to <code>.gitignore</code>.</p>
+<pre class="text"><code>.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+.positai
+data/</code></pre>
+<p>🎯 Save the file in the main project folder with this exact name:</p>
+<pre class="text"><code>.gitignore</code></pre>
+<p>✅ Verify that <code>.gitignore</code> appears in the same folder as <code>README.md</code> and <code>github_practice.Rmd</code>.</p>
+<p>💡 <strong>Tip:</strong> The file must be named <code>.gitignore</code>, not <code>gitignore</code>, <code>gitignore.txt</code>, or <code>.gitignore.txt</code>.</p>
+<p>🗣 The line <code>data/</code> tells Git to ignore the local data folder. That means your <code>data/</code> folder can stay on your computer without being pushed to GitHub.</p>
+</section>
+<section id="step-4-data-privacy-and-organization" class="level3">
+<h3 class="anchored" data-anchor-id="step-4-data-privacy-and-organization">Step 4. Check the project files with R</h3>
+<p>You can use R to check what files and folders are visible from the project.</p>
+<p>🎯 At the end of <code>github_practice.Rmd</code>, add and run this code chunk:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">list.files</span>()</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">list.files</span>(<span class="st">"data"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>✅ Verify that the first command lists the <code>data</code> folder and the second command lists <code>ignore-check.txt</code>.</p>
+<p>🗣 This confirms that the harmless test file exists on your computer. The next step checks whether Git is correctly ignoring it.</p>
+<p>🎯 Add a short memo below the code chunk:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>🗣 The first command shows files and folders in my project folder. The second command checks what is inside the data folder.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>🎯 Save <code>github_practice.Rmd</code>.</p>
+<p>✅ Verify that <code>github_practice.Rmd</code> is saved.</p>
+<blockquote class="blockquote">
+<p>🧐 <strong>Notice:</strong> When you’re working from the project folder, include <code>data/</code> in the path to files in that folder. <a href="ch07-importing-data.html#working-directory">Chapter 7 shows you how to check where R is looking</a>.</p>
+</blockquote>
+</section>
+<section id="step-5-data-privacy-and-organization" class="level3">
+<h3 class="anchored" data-anchor-id="step-5-data-privacy-and-organization">Step 5. Stage only the files that should go to GitHub</h3>
+<p>🎯 Go to the Git pane.</p>
+<p>🎯 Stage these files:</p>
+<pre class="text"><code>github_practice.Rmd
+.gitignore</code></pre>
+<p>✅ Verify that <code>.gitignore</code> and your <code>github_practice.Rmd</code> or <code>github_practice.qmd</code> file are staged.</p>
+<p>✅ Verify that neither <code>data/</code> nor <code>data/ignore-check.txt</code> appears as available to stage.</p>
+<p>🗣 You found the test file with R. Git leaves it off the list of changes to stage because of the <code>data/</code> rule in <code>.gitignore</code>.</p>
+<p>🧭 Compare this workflow with keeping a data file beside your notebook. What did your checks show about which files stayed local and which files you chose to share? Which arrangement better fits the goal of this project?</p>
+<p>💡 <strong>Tip:</strong> If <code>data/ignore-check.txt</code> appears in the Git pane, do not stage it. Check that:</p>
+<ul>
+<li><code>.gitignore</code> is saved in the main project folder;</li>
+<li>the filename is exactly <code>.gitignore</code>; and</li>
+<li>the file includes this line exactly:</li>
+</ul>
+<pre class="text"><code>data/</code></pre>
+<blockquote class="blockquote">
+<p>🧐 <strong>Notice:</strong> <code>.gitignore</code> helps prevent untracked files from being added to Git. It does not erase a file that was already committed. If sensitive information was committed, stop before making additional commits or pushes. Deleting the visible file may not remove it from the repository’s history. An exposed password or token must also be revoked or changed.</p>
+</blockquote>
+</section>
+<section id="step-6-data-privacy-and-organization" class="level3">
+<h3 class="anchored" data-anchor-id="step-6-data-privacy-and-organization">Step 6. Commit the data privacy rule</h3>
+<p>🎯 Click Commit.</p>
+<p>🎯 Use this commit message:</p>
+<pre class="text"><code>Add data folder ignore rule</code></pre>
+<p>🎯 Click Commit.</p>
+<p>✅ Verify that the commit completes successfully.</p>
+<p>🗣 This commit records the data privacy and organization rule in your local Git history. The next step pushes that commit to GitHub.</p>
+</section>
+<section id="step-7-data-privacy-and-organization" class="level3">
+<h3 class="anchored" data-anchor-id="step-7-data-privacy-and-organization">Step 7. Push the data privacy rule to GitHub</h3>
+<p>🎯 Click Push.</p>
+<p>✅ Verify that the push finishes without a red error message.</p>
+<p>🗣 This sends <code>.gitignore</code> and your updated practice file to GitHub.</p>
+</section>
+<section id="step-8-data-privacy-and-organization" class="level3">
+<h3 class="anchored" data-anchor-id="step-8-data-privacy-and-organization">Step 8. Confirm the repository on GitHub</h3>
+<p>🎯 Return to your GitHub repository page.</p>
+<p>🎯 Refresh the page.</p>
+<p>✅ Verify that GitHub shows:</p>
+<pre class="text"><code>README.md
+github-practice.Rproj
+.gitignore
+github_practice.Rmd</code></pre>
+<p>If you chose Quarto, verify that GitHub shows <code>github_practice.qmd</code> instead of <code>github_practice.Rmd</code>.</p>
+<p>✅ Verify that GitHub does not show <code>data/</code> or <code>ignore-check.txt</code>.</p>
+<p>🎯 Open your practice file on GitHub.</p>
+<p>✅ Look for both <code>list.files</code> commands and your memo. The filename was already there after your last push. This is how you can tell the file changed.</p>
+<p>🎯 Open the repository’s commit history.</p>
+<p>✅ Verify that the commit history includes the commits you created during this activity.</p>
+<p>🎯 Return to the repository’s main page and copy the URL from your browser’s address bar.</p>
+<p>✅ Verify that the URL begins with <code>https://github.com/</code> and includes <code>github-practice</code>. The link you copied from the <strong>Code</strong> menu ended in <code>.git</code>. This time, copy the address from your browser. It should look like <code>https://github.com/YOUR-USERNAME/github-practice</code>.</p>
+<p>🗣 The regular browser URL opens the public repository for another reader. Use this URL whenever you are asked to share or submit the repository.</p>
+<hr>
+</section>
+<section id="final-repository-structure" class="level3">
+<h3 class="anchored" data-anchor-id="final-repository-structure">Checkpoint: Final Repository Structure</h3>
+<p>✅ If your local project folder and GitHub repository follow the pattern in the diagram below, you have completed the activity. If you chose Quarto, your notebook file ends in <code>.qmd</code> instead of <code>.Rmd</code>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/ch09-github/Folder_Structure.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure 4. Local project files compared with committed files on GitHub. (Diagram created by ChatGPT under L. Gaudio’s direction.)"><img src="images/ch09-github/Folder_Structure.png" class="img-fluid figure-img" alt="The project file, README, ignore file and practice notebook appear in both places. The data folder stays on the computer."></a></p>
+<figcaption>Figure 4. Local project files compared with committed files on GitHub. (Diagram created by ChatGPT under L. Gaudio’s direction.)</figcaption>
+</figure>
+</div>
+<p><strong>Text description of Figure 4:</strong> On your computer, <code>Intro_to_R/github-practice/</code> contains <code>github-practice.Rproj</code>, <code>README.md</code>, <code>.gitignore</code>, <code>github_practice.Rmd</code> (or <code>github_practice.qmd</code>), and <code>data/</code>. The project file, README, ignore file, and notebook were committed and pushed, so they also appear in the GitHub repository. The <code>data/</code> folder and its new, untracked test file remain only on your computer because the <code>.gitignore</code> rule excludes files inside it. Push sends commits, not every local file.</p>
+<hr>
+</section>
+</section>
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">Summary</h2>
+<p>You have now completed the full GitHub, Git, and RStudio setup workflow. You created a GitHub repository, connected it to an RStudio Project, made local changes, committed those changes as checkpoints, pushed your work to GitHub, and practiced the habit of pulling before editing. You also used <code>.gitignore</code> to keep the <code>data/</code> folder local, which helps protect files that should not be uploaded online. This workflow is not something you need to memorize perfectly today, but it is something you should practice systematically: <strong>Open Project → Pull → Edit → Save → Stage → Commit → Push</strong>. RStudio gives you buttons for Pull, Commit, and Push, but you still need to make careful decisions about what files belong in each commit and what files should stay private.</p>
+</section>
+<section id="chapter-terms" class="level2">
+<h2 class="anchored" data-anchor-id="chapter-terms">Chapter Terms</h2>
+<p><strong>Clone</strong>: To copy a Git repository from GitHub or another remote location onto your computer. Cloning creates a new local project folder that contains the repository files and Git history, so you can work on the project in RStudio and later commit, pull, and push changes.</p>
+<p><strong>Commit</strong>: A saved checkpoint in Git that records a specific set of file changes with a message describing what changed. A commit is the version-control equivalent of saying, “save this meaningful stage of my work.”</p>
+<p><strong>data/</strong>: A project folder used to store dataset files separately from scripts, notebooks, and output files. Keeping data in a dedicated folder makes file paths clearer, keeps the project organized, and helps others find the raw or prepared data needed to reproduce the analysis. The data/ directory is also a common convention in R project structures.</p>
+<p><strong>Git</strong>: A version-control tool that tracks changes to files over time so you can save snapshots, review what changed, and return to earlier versions if needed. Git records the history of your R project files on your computer.</p>
+<p><strong>Git Credential Manager</strong>: A program that helps Git sign in to GitHub over HTTPS. You can sign in through your browser when Git asks for permission.</p>
+<p><strong>Git Identity</strong>: The name and email address that Git attaches to each commit to show who authored the work. Your Git identity is set with <code>user.name</code> and <code>user.email</code>; it labels your commits so the project history shows who made each checkpoint.</p>
+<p><strong>Git Pane</strong>: The RStudio tab that shows tracked and untracked file changes for the current project and provides point-and-click controls for common Git actions, such as viewing differences, staging files, committing, pulling, pushing, and viewing history. The Git pane appears only when Git version control is enabled for the project, and it is usually located near the Environment and History panes.</p>
+<p><strong>GitHub</strong>: An online platform for storing and sharing Git repositories. GitHub is the web-based location where your repository lives, while Git tracks changes locally and RStudio provides the Git pane you use to commit and push your work.</p>
+<p><strong>Git Bash</strong>: A command-line program for Windows that comes with Git for Windows and provides a Bash-style terminal for running Git commands. It gives Windows users a consistent place to type commands such as <code>git status</code>, <code>git pull</code>, <code>git commit</code>, and <code>git push</code>, especially when instructions are written for a Unix-style terminal.</p>
+<p><strong>.gitignore</strong>: A plain-text file that tells Git which untracked files or folders to ignore, such as temporary files, system files, rendered outputs, or large/private data files. It does not stop tracking files already committed. A .gitignore file is usually placed in the root of a repository so the ignore rules apply consistently across the project.</p>
+<p><strong>Git Workflow</strong>: The regular sequence of steps used to move work through Git: update your local project, edit files, stage selected changes, commit a checkpoint, and push the commit to GitHub. A basic workflow is <strong>pull → edit → stage → commit → push</strong>. This pattern helps keep the local project and online repository in sync while creating a clear history of meaningful checkpoints. Commit snapshots when the project reaches a state worth recording.</p>
+<p><strong>Global Options</strong>: A settings window that controls how RStudio behaves across projects and sessions. This is where you can set defaults like appearance, saving behavior, code formatting, and how RStudio runs R.</p>
+<p><strong>Local Change</strong>: A file edit, addition, or deletion made in the project folder on your own computer before it is pushed to GitHub. Git can detect local changes in the working tree, but they are not part of the project history until you commit them, and they are not visible in the online repository until you push them.</p>
+<p><strong>Pull</strong>: Updating your local project with changes from the remote repository on GitHub. Pull before you start working so your RStudio project has the newest files before you edit, commit, and push. Technically, <code>git pull</code> fetches remote changes and integrates them into your current local branch.</p>
+<p><strong>Push</strong>: Sending your local commits from your computer to the remote repository on GitHub. Pushing is how the work you committed in RStudio becomes visible in your online GitHub repository.</p>
+<p><strong>README.md</strong>: A Markdown file that explains what a repository contains and how to use it. On GitHub, the <code>README.md</code> is usually the first file people see when they open a repository, so it should provide key orientation such as the project purpose, file structure, setup steps, and important notes.</p>
+<p><strong>Repository</strong>: A project folder tracked by Git that stores the project files and each file’s revision history. A repository can live locally on your computer or remotely on a platform like GitHub, where it can be backed up, shared, and updated with commits, pulls, and pushes.</p>
+<p><strong>Staged</strong>: Marked for inclusion in the next Git commit. In RStudio’s Git pane, checking the Staged box tells Git, “include this file’s current changes in the checkpoint I am about to create.” Staging does not send the file to GitHub yet; it only prepares the selected change for the next commit.</p>
+<p><strong>Subdirectory</strong>: A folder located inside another folder, also called a <strong>subfolder</strong>. When you create a project as a subdirectory of a larger folder, the new project folder is nested inside that folder (for example, <code>Intro_to_R/github-practice/</code>). This keeps related files organized in a clear folder structure.</p>
+<p><strong>Terminal</strong>: A command-line tab in RStudio that lets you type commands directly to your computer’s system shell from inside the RStudio interface. The Terminal is different from the R Console: the Console runs R commands, while the Terminal is used for system-level commands such as Git commands, file navigation, and other command-line tools. In RStudio, the Terminal tab is usually next to the Console tab; if it is not visible, open it from Tools &gt; Terminal &gt; New Terminal or the Terminal menu.</p>
+<p><strong>Tools</strong>: The top-menu item in RStudio that groups settings and helper features, such as Global Options, addins, and project tools.</p>
+<p><strong>Version Control</strong>: A system for tracking changes to files over time so you can review earlier versions, understand what changed, and return to a previous checkpoint if needed. In Git, these checkpoints are called commits. They let you keep a clear version history without making many separate file copies.</p>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<p><span id="chapter-9-screenshots"><strong>Screenshots.</strong> Lorraine Gaudio captured the RStudio screenshots in Figures 1–3.</span></p>
+<p>Bryan, J., the STAT 545 TAs, &amp; Hester, J. (n.d.). <em>Happy Git and GitHub for the useR</em>. <a href="https://happygitwithr.com/" target="_blank" rel="noopener noreferrer">Happy Git and GitHub for the useR</a></p>
+<p>Douglas, A., Roos, D., Mancini, F., Couto, A., &amp; Lusseau, D. (2026, January 15). <em>An Introduction to R</em>. <a href="https://intro2r.com/github_r.html" target="_blank" rel="noopener noreferrer">Version control with Git and GitHub</a></p>
+<p>GitHub Docs. (n.d.). <em>About Git</em>. <a href="https://docs.github.com/en/get-started/using-git/about-git" target="_blank" rel="noopener noreferrer">Git, GitHub and how repositories work</a></p>
+<p>GitHub Docs. (n.d.). <a href="https://docs.github.com/en/get-started/git-basics/caching-your-github-credentials-in-git">Caching your GitHub credentials in Git</a>.</p>
+<p>GitHub Docs. (n.d.). <a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository">Cloning a repository</a>.</p>
+<p>Git Credential Manager. (n.d.). <a href="https://github.com/git-ecosystem/git-credential-manager/blob/main/docs/install.md">Install instructions</a>.</p>
+<p>GitHub Docs. (n.d.). <em>Ignoring files</em>. <a href="https://docs.github.com/en/get-started/git-basics/ignoring-files" target="_blank" rel="noopener noreferrer">Use .gitignore to keep files out of GitHub</a></p>
+<p>Posit. (n.d.). <a href="https://docs.posit.co/ide/user/ide/guide/ui/files.html">Managing files in RStudio</a>.</p>
+<p>Posit. (n.d.). <em>RStudio User Guide: Version Control</em>. <a href="https://docs.posit.co/ide/user/ide/guide/tools/version-control.html" target="_blank" rel="noopener noreferrer">Use Git and GitHub with RStudio</a></p>
+<p>Software Carpentry. (n.d.). <em>Version Control with Git</em>. <a href="https://swcarpentry.github.io/git-novice/index.html" target="_blank" rel="noopener noreferrer">Follow Software Carpentry: Version Control with Git</a></p>
+<p>Chacon, S., &amp; Straub, B. (2014). <em>Pro Git</em> (2nd ed.). Apress. <a href="https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository" target="_blank" rel="noopener noreferrer">Git basics: Getting a Git repository</a></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/lorrainegaudio\.github\.io\/guided-activities-for-learning-R-workflow\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../chapters/04-autonomy/ch08-indexing.html" class="pagination-link" aria-label="Chapter 8: Indexing">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Chapter 8: Indexing</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../chapters/05-openmindedness/openmindedness.html" class="pagination-link" aria-label="Open-mindedness">
+        <span class="nav-page-text">Open-mindedness</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Goal, Code, Verify, Reflect</p>
+</div>   
+    <div class="nav-footer-center">
+<p>Boise State University</p>
+</div>
+    <div class="nav-footer-right">
+<p><a href="mailto:lorrainegaudio@boisestate.edu">lorrainegaudio@boisestate.edu</a></p>
+</div>
+  </div>
+</footer>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (typeof bootstrap === "undefined") return;
+
+  function normalizeTerm(text) {
+    return String(text || "")
+      .toLowerCase()
+      .replace(/[’']/g, "")
+      .replace(/[^a-z0-9]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function getDefinitionNodes(chapterTermsContainer) {
+    const nodes = [];
+
+    if (!chapterTermsContainer) return nodes;
+
+    /*
+      Quarto often places the id on a <section>, not directly on the heading.
+      In that case, the term paragraphs are children inside the section.
+    */
+    if (chapterTermsContainer.tagName === "SECTION") {
+      Array.from(chapterTermsContainer.children).forEach(function (child) {
+        if (child.matches("p, li")) {
+          nodes.push(child);
+        }
+      });
+
+      return nodes;
+    }
+
+    /*
+      Fallback: if the id is on the heading itself, collect paragraphs
+      after the heading until the next major section.
+    */
+    let node = chapterTermsContainer.nextElementSibling;
+
+    while (node && !["H1", "H2"].includes(node.tagName)) {
+      if (node.matches && node.matches("p, li")) {
+        nodes.push(node);
+      }
+
+      node = node.nextElementSibling;
+    }
+
+    return nodes;
+  }
+
+  function getChapterTerms() {
+    const terms = new Map();
+    const chapterTermsContainer = document.getElementById("chapter-terms");
+    const definitionNodes = getDefinitionNodes(chapterTermsContainer);
+
+    definitionNodes.forEach(function (node) {
+      const strong = node.querySelector("strong");
+      if (!strong) return;
+
+      const fullText = node.textContent.replace(/\s+/g, " ").trim();
+      const strongTerm = strong.textContent.replace(/\s+/g, " ").trim();
+      const colonIndex = fullText.indexOf(":");
+
+      if (colonIndex === -1) return;
+
+      const fullTerm = fullText.slice(0, colonIndex).trim();
+      const definition = fullText.slice(colonIndex + 1).trim();
+
+      if (!strongTerm || !definition) return;
+
+      const entry = {
+        title: fullTerm,
+        definition: definition
+      };
+
+      terms.set(normalizeTerm(strongTerm), entry);
+      terms.set(normalizeTerm(fullTerm), entry);
+    });
+
+    return terms;
+  }
+
+  const chapterTerms = getChapterTerms();
+
+  document.querySelectorAll(".glossary-term").forEach(function (termElement) {
+    const dataTerm = termElement.getAttribute("data-term");
+    const requestedTerm = dataTerm && dataTerm.trim()
+      ? dataTerm.trim()
+      : termElement.textContent.trim();
+
+    const glossaryEntry = chapterTerms.get(normalizeTerm(requestedTerm));
+
+    if (!glossaryEntry) {
+      termElement.classList.add("glossary-term-missing");
+      termElement.setAttribute("title", "Definition not found in Chapter Terms.");
+      console.warn("Glossary definition not found for:", requestedTerm);
+      return;
+    }
+
+    termElement.setAttribute("tabindex", "0");
+    termElement.setAttribute("role", "button");
+    termElement.setAttribute("data-bs-toggle", "popover");
+    termElement.setAttribute("data-bs-trigger", "hover focus");
+    termElement.setAttribute("data-bs-placement", "auto");
+    termElement.setAttribute("data-bs-title", glossaryEntry.title);
+    termElement.setAttribute("data-bs-content", glossaryEntry.definition);
+
+    const existingPopover = bootstrap.Popover.getInstance(termElement);
+    if (existingPopover) {
+      existingPopover.dispose();
+    }
+
+    new bootstrap.Popover(termElement, {
+      container: "body",
+      html: false,
+      customClass: "glossary-popover"
+    });
+  });
+});
+</script>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

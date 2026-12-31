@@ -245,7 +245,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../chapters/05-openmindedness/ch09-github.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 9: Git and GitHub</span></a>
+  <a href="../../chapters/04-autonomy/ch09-github.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 9: Git and GitHub</span></a>
   </div>
 </li>
       </ul>
@@ -564,7 +564,7 @@ s^2 = \frac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{n - 1}
 <p>🧐 <strong>Notice:</strong> In <code>s^2</code>, the <code>^2</code> creates a superscript. In <code>\frac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{n - 1}</code>, the first set of braces becomes the numerator, or top of the fraction. The second set of braces becomes the denominator, or bottom of the fraction.</p>
 </blockquote>
 <p>The R code below follows the same structure as the formula. It subtracts the mean from each value, squares those differences, adds them together, and divides by <code>n - 1</code>.</p>
-<p>🎯 <strong>Goal:</strong> Calculate the variance of the <code>mpg</code> column in the <code>mtcars</code> dataset.</p>
+<p>🎯 <strong>Goal:</strong> Calculate the variance of the <code>mpg</code> column in the <a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/mtcars.html"><code>mtcars</code></a> dataset.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>x_bar <span class="ot">&lt;-</span> <span class="fu">mean</span>(mtcars<span class="sc">$</span>mpg)</span>
@@ -1089,7 +1089,7 @@ IQR = Q_3 - Q_1
 <p>🎯 Add one comparison sentence that links back to the Range section.</p>
 <p>A section link helps readers connect related ideas in your report. Since you labeled the Range section as <code>{#sec-range}</code>, you can link to it by writing <code>@sec-range</code>.</p>
 <p>Copy and paste this sentence below your IQR reflection:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>🗣 **Comment:** Compared with the full spread described in @sec-range, the IQR focuses on the middle 50% of the data and is less affected by extreme values.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>🗣 **Comment:** The range (see @sec-range) uses the smallest and largest values, while the IQR describes the spread of the middle 50% and is less affected by extreme values.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>✅ <strong>Checks:</strong> Render to HTML.</p>
 <p>After rendering, check that:</p>
 <ul>
@@ -1238,7 +1238,7 @@ IQR = Q_3 - Q_1
 <p>🎯 <strong>Goal:</strong> Finish the Measures of Spread section with one short takeaway about which measure of spread was most useful for your chosen variable.</p>
 <section id="step-1-13" class="level4">
 <h4 class="anchored" data-anchor-id="step-1-13">Step 1</h4>
-<p>🎯 Choose the measure of spread that seemed most useful for your variable.</p>
+<p>🎯 Choose the measure of spread that seemed most useful for your variable. If you used different variables, focus your takeaway on the variable you described with the measure you chose.</p>
 <p>You may choose:</p>
 <ul>
 <li>standard deviation</li>
@@ -1274,6 +1274,17 @@ IQR = Q_3 - Q_1
 <li>Compare a sentence with its calculation. Does the sentence display the result you expected? Do the formula, callouts and list read the way you intended?</li>
 </ul>
 <p>🤔 Where might another reader pause? Use that question to guide your revision. If you change the source, save it and render again so the two files agree.</p>
+<p>💡 <strong>AI tip (optional).</strong> You don’t need to use AI or try any of these ideas to complete your notebook.</p>
+<p>Want to try something else with Quarto? Pick a topic from the list below and replace <code>[topic]</code> in this prompt.</p>
+<p>“I’m learning to format a Quarto report in RStudio. I’ve used YAML to set up my title, subtitle, author, date, numbered sections, and table of contents.</p>
+<p>In the Source editor, I’ve used Markdown for headings, bold text, inline code, links, bulleted lists, and callout notes. I’ve added R code chunks, set chunk options, and used inline R to put numbers in my sentences. I’ve written math formulas and linked sections using labels. I’ve rendered my report to HTML with embedded resources and MathML.</p>
+<p>Can you teach me about <code>[topic]</code>? Give me a short example I can try in a new Quarto file. Show me what to change so I can render it both ways and see which I prefer.”</p>
+<ol type="1">
+<li>Changing the look of my report with a built-in theme</li>
+<li>Adding a colored banner behind my title</li>
+<li>Moving my table of contents to the left side of the page</li>
+<li>Letting readers switch between two sections using tabs</li>
+</ol>
 <p><strong>Data credit.</strong> Dr.&nbsp;Kristen Gorman and Palmer Station LTER collected the data. Allison Horst, Alison Hill and Kristen Gorman made them available through <a href="https://allisonhorst.github.io/palmerpenguins/reference/penguins.html">palmerpenguins</a>.</p>
 </section>
 <section id="chapter-terms" class="level2">

@@ -10,11 +10,11 @@ format:
 
 ## Setting Up Your Notes
 
-Keep the Part C guide open beside this student copy. Replace `YOUR NAME` in the YAML header with your name, and keep the rest of the header and the headings below. Use **Table 1 in the guide** for all seven categories, their area shares, and the supplied lognormal parameters. You can use functions included with R for every task.
+Keep the [Part C guide](https://lorrainegaudio.github.io/guided-activities-for-learning-R-workflow/activities/wildfire/part-c.html) open beside this student copy. Replace `YOUR NAME` in the YAML header with your name, and keep the rest of the header and the headings below. Use **Table 1 in the guide** for all seven categories, their area shares, and the supplied lognormal parameters. You can use functions included with R for every task.
 
-Each group of underscores in an R chunk marks one blank. If two blanks appear side by side, fill them separately. Run the supplied chunks too, even when they have no blanks. Work in order and inspect the output as you go. Write your responses to the 🗣 **Add Comments** prompts outside the code chunks.
+Each group of underscores in an R chunk marks one blank. If two blanks appear side by side, fill them separately. Run the supplied chunks too, even when they have no blanks. Work in order and inspect the output as you go. Write your responses to the 🗣 **Add Comments** prompts outside the code chunks. If a person, an AI tool, or another resource helped, note what they contributed.
 
-🧶 **Render your notes.** Once you have completed the code blanks, save this document and click **Render** in RStudio. Check that the HTML shows your code, output, histogram, and comments.
+🧶 **Render your notes.** Once you’ve filled in the blanks and written your comments, save this document and click **Render** in RStudio. Check that the HTML shows your code, output, histogram, and comments.
 
 ## Monte Carlo simulation
 

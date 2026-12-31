@@ -245,7 +245,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../chapters/05-openmindedness/ch09-github.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 9: Git and GitHub</span></a>
+  <a href="../../chapters/04-autonomy/ch09-github.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 9: Git and GitHub</span></a>
   </div>
 </li>
       </ul>
@@ -455,7 +455,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
 <p>In this chapter, you will learn how to use <span class="glossary-term" data-term="Vectorized conditional">vectorized conditional functions</span> to return a result for every element in a vector. You will compare <code>ifelse()</code> and <code>case_when()</code>, learn when each is most useful, and see how conditional rules can be used inside <code>mutate()</code> to create or overwrite columns in a data frame. You will also use Quarto to organize your goals, code, checks, and written interpretation in one reproducible document. You move from simply selecting data to actively transforming it into more useful variables. <code>ifelse()</code> returns values based on a logical test, <code>case_when()</code> applies rules in order using the first match, and <code>mutate()</code> creates new columns from existing variables or modifies existing ones.</p>
-<p>This chapter matters because data analysts rarely work only with raw variables. In real analysis, you often need to recode categories, group values into meaningful labels, convert units, and create cleaner columns from existing data before you can summarize, visualize, or model it. Learning to do this with readable R code will help you build data sets that are easier to interpret, easier to check, and easier for other people to follow. <code>dplyr</code> describes these kinds of recoding and column-building tasks as common data manipulation work, especially when creating entirely new columns from existing ones.</p>
+<p>This chapter matters because data analysts rarely work only with raw variables. In real analysis, you often need to recode categories, group values into meaningful labels, convert units, and create cleaner columns from existing data before you can summarize, visualize, or model it. Learning to do this with readable R code will help you build data sets that are easier to interpret, easier to check, and easier for other people to follow. <a href="https://dplyr.tidyverse.org/"><code>dplyr</code></a> describes these kinds of recoding and column-building tasks as common data manipulation work, especially when creating entirely new columns from existing ones.</p>
 <p>🐱 The <span class="glossary-term" data-term="Curiosity">curiosity</span> notes mark places to predict what code will return, investigate a result with a small check, or record a question for later. Write your predictions before running the corresponding code, then compare them with the output.</p>
 <p>By the end of Chapter 12 you will be able to:</p>
 <ul>
@@ -473,18 +473,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="quarto-setup" class="level2">
 <h2 class="anchored" data-anchor-id="quarto-setup">Quarto Set Up</h2>
-<p>🎯 Create a Quarto File</p>
-<ol type="1">
-<li><p>Open RStudio. Open the project or navigate to the folder where you keep your work for this book.</p></li>
-<li><p>Open a new Quarto document in that folder and save it as <code>chapter12_notes.qmd</code> (<code>File &gt; New File &gt; Quarto Document</code>).</p></li>
-<li><p>In the box that opens:</p></li>
-</ol>
-<ul>
-<li>Keep “HTML” selected as the default output format.</li>
-<li>Uncheck “Use visual markdown editor” next to “Editor”</li>
-<li>Click “Create Empty Document”.</li>
-</ul>
-<p>No starter content should be below the closing <code>---</code>. This is where you will keep your notes, code, and memos.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -495,10 +483,22 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>If Quarto is new to you, begin with the <a href="../05-openmindedness/ch11-dplyr-subsetting.html#quarto">Quarto introduction in Chapter 11</a>, then follow the file setup steps below. Chapter 11 explains the YAML header, Markdown headings, memos outside code chunks, and <code>#|</code> chunk options.</p>
-<p>If you use Git and GitHub, follow the workflow you learned in <a href="../05-openmindedness/ch09-github.html">Chapter 9</a>: pull before you begin, then save, stage, commit while you work, and push after you finish.</p>
+<p>If you use Git and GitHub, follow the workflow you learned in <a href="../04-autonomy/ch09-github.html">Chapter 9</a>: pull before you begin, then save, stage, commit while you work, and push after you finish.</p>
 </div>
 </div>
+<p>🎯 Create a Quarto File</p>
+<ol type="1">
+<li><p>Open RStudio. Open the project or navigate to the folder where you keep your work for this book.</p></li>
+<li><p>Choose <code>File &gt; New File &gt; Quarto Document</code>.</p></li>
+<li><p>In the box that opens:</p>
+<ul>
+<li>Keep “HTML” selected as the default output format.</li>
+<li>Uncheck “Use visual markdown editor” next to “Editor”</li>
+<li>Click “Create Empty Document”.</li>
+</ul></li>
+<li><p>Save the document in that folder as <code>chapter12_notes.qmd</code>.</p></li>
+</ol>
+<p>No starter content should be below the closing <code>---</code>. This is where you will keep your notes, code, and memos.</p>
 <p>This chapter builds two more Quarto skills that make your notes more readable and more reproducible:</p>
 <ol type="1">
 <li><p>add a table of contents and section numbering</p></li>
@@ -575,7 +575,7 @@ Note
 <p>The code is written inside a sentence. When the report renders, Quarto runs the code and shows the result.</p>
 <section id="inline-example" class="level4">
 <h4 class="anchored" data-anchor-id="inline-example">Inline Example</h4>
-<p>🎯 Imagine you want to write a sentence that says how many rows are in the filtered <code>mtcars</code> dataset. Instead of hardcoding the number, you can use inline code to compute it.</p>
+<p>🎯 Imagine you want to write a sentence that says how many rows are in the filtered <a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/mtcars.html"><code>mtcars</code></a> dataset. Instead of hardcoding the number, you can use inline code to compute it.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Type this in a Quarto code chunk</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
@@ -633,7 +633,7 @@ Note
 </div>
 </div>
 <p>🗣 <code>x[x &gt; 3]</code> subsets <code>x</code> to keep only values greater than <code>3</code>. The expression <code>x &gt; 3</code> creates a <span class="glossary-term" data-term="Logical Vector">logical vector</span> of <code>TRUE</code> and <code>FALSE</code> values.</p>
-<p>🧐 <strong>Notice:</strong> You used the same idea with data frames in Chapter 11. The <code>filter()</code> function also applies a logical condition, but at the row level, keeping rows that satisfy the condition and dropping the rest.</p>
+<p>🧐 <strong>Notice:</strong> You used the same idea with data frames in <a href="../05-openmindedness/ch11-dplyr-subsetting.html#filtering-rows">Chapter 11</a>. The <code>filter()</code> function also applies a logical condition, but at the row level, keeping rows that satisfy the condition and dropping the rest.</p>
 </section>
 <section id="review-subassignment" class="level3">
 <h3 class="anchored" data-anchor-id="review-subassignment">Review Subassignment</h3>
@@ -660,7 +660,7 @@ Note
 </section>
 <section id="simple-ifelse" class="level3">
 <h3 class="anchored" data-anchor-id="simple-ifelse">Simple <code>ifelse()</code></h3>
-<p><code>ifelse()</code> is a base R function described as returning a value with the same shape as the test, filled from <code>yes</code> or <code>no</code>.</p>
+<p><a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/ifelse.html"><code>ifelse()</code></a> is a base R function described as returning a value with the same shape as the test, filled from <code>yes</code> or <code>no</code>.</p>
 <p>📜 The SYNTAX: <code>ifelse(test, yes, no)</code></p>
 <ul>
 <li><p><strong>test</strong> – logical vector (<code>TRUE</code>/<code>FALSE</code>/<code>NA</code>)</p></li>
@@ -728,7 +728,7 @@ Note
 </section>
 <section id="simple-case-when" class="level3">
 <h3 class="anchored" data-anchor-id="simple-case-when">Simple <code>case_when()</code></h3>
-<p><code>dplyr</code> describes <span class="glossary-term" data-term="case_when()"><code>case_when()</code></span> as a general vectorized if-else that evaluates rules in order and uses the first match for each element. This makes it especially useful when you have several categories to assign.</p>
+<p><a href="https://dplyr.tidyverse.org/reference/case-and-replace-when.html"><code>dplyr</code></a> describes <span class="glossary-term" data-term="case_when()"><code>case_when()</code></span> as a general vectorized if-else that evaluates rules in order and uses the first match for each element. This makes it especially useful when you have several categories to assign.</p>
 <p>In this example, <code>dplyr::case_when()</code> can perform the same recoding task as <code>ifelse()</code>.</p>
 <p>📜 The SYNTAX: <code>case_when(condition1 ~ value1, condition2 ~ value2, .default = default_value)</code></p>
 <p>The <code>~</code> symbol means “maps to” or “yields”.</p>
@@ -820,7 +820,7 @@ Note
 <section id="mutate" class="level2">
 <h2 class="anchored" data-anchor-id="mutate"><code>mutate()</code></h2>
 <p>So far, <code>case_when()</code> has returned a new vector of labels. In real data analysis, you usually want to store that result in a data frame as a new column. That is what <span class="glossary-term" data-term="mutate()"><code>mutate()</code></span> does.</p>
-<p><code>mutate()</code> creates new columns that are functions of existing columns. It can also modify an existing column if you reuse the same column name.</p>
+<p>You can use <a href="https://dplyr.tidyverse.org/reference/mutate.html"><code>mutate()</code></a> to create a new column from values in existing columns. It can also modify an existing column if you reuse the same column name.</p>
 <p>📜 The SYNTAX:</p>
 <p><code>mutate(data, new_col = expression)</code></p>
 <p>Or with piping</p>
@@ -906,7 +906,7 @@ Note
 3        70     177.8</code></pre>
 </div>
 </div>
-<p>🗣 <code>mutate(height_cm = height_in * 2.54)</code> creates a new column called <code>height_cm</code>. Each value in <code>height_cm</code> is calculated from the matching value in <code>height_in</code>. Keeping both columns lets you check each conversion against the original measurement.</p>
+<p>🗣 <code>mutate(height_cm = height_in * 2.54)</code> creates a new column called <code>height_cm</code>. Each value in <code>height_cm</code> is calculated from the matching value in <code>height_in</code>. Keeping both columns lets you check each conversion against the original measurement. We didn’t save the result, so <code>measurements</code> still has just one column.</p>
 </section>
 <section id="case-when-inside-mutate" class="level4">
 <h4 class="anchored" data-anchor-id="case-when-inside-mutate"><code>case_when()</code> inside <code>mutate()</code></h4>
@@ -982,8 +982,8 @@ Note
 <p>When rendered, the changed sentence reads:</p>
 <p>🗣 <code>student_scores</code> has the columns scoresandscore_level.</p>
 <p>Compare this sentence with your prediction.</p>
-<p>🗣 The spaces in <code>" and "</code> are part of the text R inserts between the names. Removing those spaces joins the names directly to <code>and</code>.</p>
-<p>🐱 You might also wonder how <code>paste()</code> could combine values from two different columns. That would be a separate example. We’ll choose to curb our curiosity and return to creating and overwriting columns with <code>mutate()</code>.</p>
+<p>🗣 The spaces in <code>" and "</code> are part of the text R inserts between the names. Removing those spaces joins the names directly to <code>and</code>. Did you try it? If you did, put those spaces back in your memo.</p>
+<p>🐱 Now I’m wondering how <code>paste()</code> could combine values from two different columns. I’d better curb my curiosity before those two little spaces get their own chapter. Let’s get back to <code>mutate()</code>.</p>
 </div>
 </div>
 <p>The <code>mutate()</code> + <code>case_when()</code> duo is a powerful way to create new variables based on complex rules. You can have as many conditions as you need, and you can use existing columns in your data frame to build those rules.</p>
@@ -1073,7 +1073,7 @@ Note
 <li>Create a new Quarto document in RStudio.</li>
 <li>Save it in your module folder as <code>chapter12_practice.qmd</code>.</li>
 <li>Edit the existing YAML header to match the example below, replacing <code>YOUR NAME</code> with your name. Keep one header, including its opening and closing <code>---</code> lines.</li>
-<li>Keep <code>toc: true</code>, <code>number-sections: true</code>, and <code>embed-resources: true</code> in the HTML settings shown below.</li>
+<li>Keep <code>toc: true</code>, <code>number-sections: true</code>, and <code>embed-resources: true</code> in the <a href="#toc-true">HTML settings</a> shown below.</li>
 <li>Remove any starter content below the closing <code>---</code>, but keep the YAML header.</li>
 <li>Create headings for each task using <code>## Task 0</code>, <code>## Task 1</code>, and so on.</li>
 <li>Render your document often so you can catch formatting problems and code errors early.</li>
@@ -1106,10 +1106,11 @@ Note
 <li>🗣 <strong>Add Comments</strong> asks you to explain what the code or output shows.</li>
 <li>🪞 <strong>Reflect</strong> asks you to explain your learning process, what confirmed or changed your understanding, or what you would try next.</li>
 </ul>
-<p><strong>Respond to at least one 🗣 Comment or 🪞 Reflect prompt in each of Tasks 2–5.</strong> You may answer more than one when it helps explain your work. If you use an outside resource, add a brief 👀 Cite memo naming the resource and explaining how it helped.</p>
+<p><strong>Respond to at least one 🗣 Comment or 🪞 Reflect prompt in each of Tasks 2–5.</strong> You may answer more than one when it helps explain your work.</p>
+<p>If you use a human or digital resource, add a 👀 <strong>Cite</strong> memo. Name the resource and explain whether it helped and why.</p>
 <p>Compare your predictions with the results of your checks. If something differs from what you expected, name a question and choose a small check that could help answer it. Record what you checked and what it showed. You can note a side question for later if investigating it would take you away from the current task.</p>
 <p>If you encounter an error, briefly record what happened, what you tried, and what you would check next or ask for help with.</p>
-<p>Follow the AI-use guidance that applies to your learning setting. If you use an AI tool, add a 👀 Cite memo naming the tool and explaining what it contributed. Clearly mark any words you reproduce exactly as quoted text, using quotation marks or a block quote with <code>&gt;</code>. Then hand-type your own explanation of why you are including the quote.</p>
+<p>If you use AI, name the tool in your 👀 <strong>Cite</strong> memo. Summarize what you asked, how you checked the response and what, if anything, it contributed to your work. Clearly mark any words you reproduce exactly as quoted text, using quotation marks or a block quote with <code>&gt;</code>. Then hand-type your own explanation of why you are including the quote.</p>
 <p>Before you finish, clear your Environment and render the <code>.qmd</code> from top to bottom. Your file should render without errors and show your code, output, checks, and memo notes.</p>
 <section id="task-0" class="level3">
 <h3 class="anchored" data-anchor-id="task-0">Task 0</h3>
@@ -1122,6 +1123,7 @@ Note
 <span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a><span class="fu">_______</span>(dslabs)</span>
 <span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a><span class="fu">_______</span>(dplyr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>🧶 Test render.</strong></p>
+<p>💡 <strong>AI tip.</strong> You could ask, “I typed <code>## Task 0</code> in my Quarto file. When I rendered it, the heading in my HTML report said <code>1 Task 0</code>. I didn’t type that <code>1</code>. Can you give me a short lesson to help me figure out where it came from? Give me one thing to check at a time and wait for me to tell you what I see.”</p>
 </section>
 <section id="task-1" class="level3">
 <h3 class="anchored" data-anchor-id="task-1">Task 1</h3>
@@ -1137,7 +1139,7 @@ Note
 <section id="task-2" class="level3">
 <h3 class="anchored" data-anchor-id="task-2">Task 2</h3>
 <p>🔀 <strong>Simple <code>ifelse()</code></strong></p>
-<p>Use <code>ifelse()</code> to label each <code>height</code> in the dataset <code>heights</code> as <code>"Tall"</code> if <code>height</code> is greater than <code>68</code> and <code>"Not Tall"</code> otherwise. Store the result as <code>height_label</code>.</p>
+<p>Use <code>ifelse()</code> to label each <code>height</code> in the dataset <a href="https://cran.r-project.org/web/packages/dslabs/dslabs.pdf#page=11"><code>heights</code></a> as <code>"Tall"</code> if <code>height</code> is greater than <code>68</code> and <code>"Not Tall"</code> otherwise. Store the result as <code>height_label</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Pre-check</span></span>
 <span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>?dslabs<span class="sc">::</span>heights</span>
@@ -1198,7 +1200,7 @@ Note
 <section id="task-4" class="level3">
 <h3 class="anchored" data-anchor-id="task-4">Task 4</h3>
 <p>↔︎️ <strong>Recode: Name Focus</strong></p>
-<p>With the dataset 🌟 <code>stars</code> from the <code>dslabs</code> package, classify each star by temperature range in a new column called <code>temp_group</code>. Store the result as <code>stars_recode</code>.</p>
+<p>With the dataset 🌟 <a href="https://cran.r-project.org/web/packages/dslabs/dslabs.pdf#page=27"><code>stars</code></a> from the <code>dslabs</code> package, classify each star by temperature range in a new column called <code>temp_group</code>. Store the result as <code>stars_recode</code>.</p>
 <p>Use these rules:</p>
 <ul>
 <li>temperatures less than <code>4000</code> are <code>"Cool"</code></li>
@@ -1233,14 +1235,14 @@ Note
 <span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(stars_recode)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>🗣 Add Comments: Do you see the expected labels? How many <code>"Cool"</code>, <code>"Warm"</code>, and <code>"Hot"</code> stars are there?</p>
-<p>🗣 Add Comments: Why does the order of the temperature rules matter here? What could go wrong if the broader rule came before the more specific rule?</p>
+<p>🗣 Add Comments: Why does the <a href="#multiple-rule-case-when">order of the temperature rules</a> matter here? What could go wrong if the broader rule came before the more specific rule?</p>
 <p>🪞 Reflect: Which temperature value would you test first if you were unsure whether your code handled the cutoffs correctly? Explain why you chose that value.</p>
 <p><strong>🧶 Test render.</strong></p>
 </section>
 <section id="task-5" class="level3">
 <h3 class="anchored" data-anchor-id="task-5">Task 5</h3>
 <p>⚖️ <strong>Unit conversion with <code>mutate()</code></strong></p>
-<p>Create a new data frame named <code>international_friendly_heights</code> from <code>heights</code>. In the new data frame, <strong>replace the existing <code>height</code> values</strong> with centimeters and keep the column name <code>height</code>; do not add a separate converted-height column. The original <code>heights</code> data frame stays in inches.</p>
+<p>Create a new data frame named <code>international_friendly_heights</code> from <code>heights</code>. In the new data frame, <strong><a href="#overwrite-column-values">replace the existing <code>height</code> values</a></strong> with centimeters and keep the column name <code>height</code>; do not add a separate converted-height column. The original <code>heights</code> data frame stays in inches.</p>
 <p>💡 <strong>Tip:</strong> inches × 2.54</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Pre-check</span></span>
@@ -1285,7 +1287,7 @@ Note
 <li><p><code>international_friendly_heights</code> exists and has the <code>height</code> column converted from inches to centimeters.</p></li>
 <li><p>Task 5 checks <code>international_friendly_heights$height</code>, the converted column in the new data frame, rather than the original inch column.</p></li>
 <li><p>Your report includes the requested goals, predictions for Tasks 2 and 5, and at least one Comment or Reflect response for each of Tasks 2–5.</p></li>
-<li><p>Your memos identify any outside resources you used and explain how they helped.</p></li>
+<li><p>Your memos identify any outside resources you used and explain whether they helped and why.</p></li>
 <li><p>All code in your Quarto document runs top-to-bottom without errors.</p></li>
 </ul>
 <p>🎯 Check your <code>.qmd</code> and rendered HTML for completeness.</p>

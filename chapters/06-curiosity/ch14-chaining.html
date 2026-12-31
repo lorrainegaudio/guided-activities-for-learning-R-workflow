@@ -274,7 +274,7 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../chapters/05-openmindedness/ch09-github.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 9: Git and GitHub</span></a>
+  <a href="../../chapters/04-autonomy/ch09-github.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 9: Git and GitHub</span></a>
   </div>
 </li>
       </ul>
@@ -421,7 +421,7 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">👣 Guided Activity</a></li>
   <li><a href="#setup-notes" id="toc-setup-notes" class="nav-link" data-scroll-target="#setup-notes">Setting Up Your Notes</a>
   <ul class="collapse">
   <li><a href="#yaml-header" id="toc-yaml-header" class="nav-link" data-scroll-target="#yaml-header">YAML Header</a></li>
@@ -474,7 +474,7 @@ window.Quarto = {
 
 
 <section id="overview" class="level2">
-<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<h2 class="anchored" data-anchor-id="overview">👣 Guided Activity</h2>
 <p>In Chapters 11, 12, and 13, we explored several functions from <code>dplyr</code> (<code>select()</code>, <code>filter()</code>, <code>mutate()</code>, <code>case_when()</code>, <code>group_by()</code> and <code>summarize()</code>). You now know the key dplyr verbs one at a time. In this chapter, we’ll be putting <code>dplyr</code> verbs together in more complex <span class="glossary-term" data-term="Pipeline">pipelines</span>. The real power comes from <em>chaining</em> them so data flows logically from raw to insight in a single readable statement.</p>
 <p>🐱 The curiosity notes mark places to predict how a pipeline step will change the data, investigate a result with a small check, or record a side question for later.</p>
 <p>By the end of Chapter 14 you will be able to:</p>
@@ -510,7 +510,7 @@ Note
 <li><p>Save the document in your folder as <code>chapter14_notes.qmd</code>.</p></li>
 </ol>
 <p>Keep the YAML header at the top. If any starter content appears below the closing <code>---</code>, remove that content and use the space for your notes, code, and memos.</p>
-<p>If you use Git and GitHub, follow the workflow you learned in <a href="../05-openmindedness/ch09-github.html">Chapter 9</a>: pull before you begin, then save, stage, commit while you work, and push after you finish.</p>
+<p>If you use Git and GitHub, follow the workflow you learned in <a href="../04-autonomy/ch09-github.html">Chapter 9</a>: pull before you begin, then save, stage, commit while you work, and push after you finish.</p>
 <section id="yaml-header" class="level3">
 <h3 class="anchored" data-anchor-id="yaml-header">YAML Header</h3>
 <p>Edit the existing YAML header to match this example, replacing <code>YOUR NAME</code> with your name. Keep only one header, including its opening and closing <code>---</code> lines.</p>
@@ -531,12 +531,11 @@ Note
 </section>
 <section id="packages" class="level2">
 <h2 class="anchored" data-anchor-id="packages">📦 Packages</h2>
-<p>If either package is missing, run its installation command once in the RStudio Console: <code>install.packages("dplyr")</code> or <code>install.packages("dslabs")</code>. Keep installation commands out of code that runs each time you render.</p>
-<p>🎯 <strong>Goal:</strong> Load both packages with <code>library()</code> in your document so they are available when it renders.</p>
+<p>If <code>dplyr</code> is missing, run <code>install.packages("dplyr")</code> once in the RStudio Console. Keep installation commands out of code that runs each time you render.</p>
+<p>🎯 <strong>Goal:</strong> Load <code>dplyr</code> with <code>library()</code> in your document so it is available when it renders.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Code</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dslabs)  <span class="co"># Data science labs package</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)   <span class="co"># Data manipulation package</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)   <span class="co"># Data manipulation package</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>🧶 <strong>Test render.</strong> Save your Quarto document and click <strong>Render</strong>. Check that it opens as HTML with your title and headings.</p>
 </section>
@@ -545,7 +544,7 @@ Note
 <p>🎯 <strong>Goal:</strong> Find the average fuel consumption (liters/100 km) for cars in <code>mtcars</code> that use at least 8 L/100 km, broken down by transmission and cylinders.</p>
 <section id="start-data" class="level3">
 <h3 class="anchored" data-anchor-id="start-data">Start with the data</h3>
-<p>We’ll use the built‑in <code>mtcars</code> dataset.</p>
+<p>We’ll use the built‑in <a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/mtcars.html"><code>mtcars</code></a> dataset.</p>
 <p>The <span class="glossary-term" data-term="Pipe">pipe</span> <code>%&gt;%</code> passes the result on its left into the next function. Here, <code>mtcars %&gt;% head(2)</code> passes <code>mtcars</code> to <code>head()</code> as its first argument, giving the same result as <code>head(mtcars, 2)</code>.</p>
 <p>🎯 <strong>Goal:</strong> Load <code>mtcars</code> and inspect a <span class="glossary-term" data-term="Preview">preview</span> of its first two rows.</p>
 <div class="cell">
@@ -765,26 +764,26 @@ Valiant             6  0    13.0</code></pre>
 <section id="chapter-terms" class="level2">
 <h2 class="anchored" data-anchor-id="chapter-terms">Chapter Terms</h2>
 <p><span id="terms"></span></p>
-<p><strong>arrange()</strong>: A <code>dplyr</code> function that sorts rows using one or more columns. Use <code>desc()</code> to sort a column in descending order.</p>
+<p><strong><a href="https://dplyr.tidyverse.org/reference/arrange.html"><code>arrange()</code></a></strong>: A <code>dplyr</code> function that sorts rows using one or more columns. Use <code>desc()</code> to sort a column in descending order.</p>
 <p><strong>Grouped summary</strong>: In this chapter, a table with one row for each combination of grouping values present in the data, containing statistics such as a mean or count for that group.</p>
 <p><strong>Intermediate result</strong>: The data or output produced partway through a sequence of operations. Inspecting it helps you understand what a particular step changed.</p>
 <p><strong>Pipe</strong>: The <code>%&gt;%</code> operator used here to pass a result into the next function, usually as its first argument.</p>
 <p><strong>Pipeline</strong>: A sequence of connected operations in which the result of one step becomes the input to the next.</p>
 <p><strong>Preview</strong>: A small portion of a dataset used for inspection. For example, <code>head()</code> returns the first six rows by default; previewing an object does not change the stored object.</p>
-<p><strong>rename()</strong>: A <code>dplyr</code> function that changes column names without changing the values in those columns.</p>
-<p><strong>slice()</strong>: A <code>dplyr</code> function that selects rows by position. In the guided pipeline, <code>slice(1)</code> keeps the first row after sorting.</p>
+<p><strong><a href="https://dplyr.tidyverse.org/reference/rename.html"><code>rename()</code></a></strong>: A <code>dplyr</code> function that changes column names without changing the values in those columns.</p>
+<p><strong><a href="https://dplyr.tidyverse.org/reference/slice.html"><code>slice()</code></a></strong>: A <code>dplyr</code> function that selects rows by position. In the guided pipeline, <code>slice(1)</code> keeps the first row after sorting.</p>
 </section>
 <section id="practice-space" class="level2">
 <h2 class="anchored" data-anchor-id="practice-space">📝 Practice Space</h2>
-<p>In this Practice Space, you will combine <code>dplyr</code> verbs in one pipeline to create a summary of movie ratings. Task 0 prepares your packages. Tasks 1–3 ask you to explain familiar verbs, build the pipeline, and reflect on your work.</p>
-<p>Dataset: <code>dslabs::movielens</code></p>
+<p>In this Practice Space, you will combine <code>dplyr</code> verbs in one pipeline to create a summary of movie ratings. In Task 0, you’ll load <code>dplyr</code> and create the <code>movie_ratings</code> data frame. Tasks 1–3 ask you to explain familiar verbs, build the pipeline, and reflect on your work.</p>
+<p>The movie ratings were simulated for this activity.</p>
 <p>Before you begin:</p>
 <ol type="1">
-<li>Create a new document in the folder where you keep your work for this book. If you are using Quarto, save it as <code>chapter14_practice.qmd</code>. If you choose another familiar file type, use the matching extension.</li>
+<li>Create a new document in the folder where you keep your work for this book. If you are using Quarto, save it as <code>chapter14_practice.qmd</code>. If you choose another familiar file type, use the matching extension. You’ll also save your workspace as <code>chapter14_workspace.RData</code>.</li>
 <li>For Quarto, edit the existing YAML header to match the example below, replacing <code>YOUR NAME</code> with your name. Keep one header, including its opening and closing <code>---</code> lines.</li>
 <li>In Quarto or R Markdown, remove any starter content below the closing <code>---</code>, but keep the YAML header.</li>
 <li>In Quarto or R Markdown, create level-two headings for Tasks 0–3 using <code>## Task 0</code>, <code>## Task 1</code>, and so on. Include the optional drafting headings from Task 2 only if you use them, and use <code>###</code> for those subsections.</li>
-<li>Load <code>dplyr</code> and <code>dslabs</code> near the top of your document, as requested in Task 0.</li>
+<li>Load <code>dplyr</code> and create <code>movie_ratings</code> near the top of your document, as requested in Task 0.</li>
 </ol>
 <p>For Quarto, use this complete YAML example:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
@@ -799,12 +798,12 @@ Valiant             6  0    13.0</code></pre>
 <span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">embed-resources</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
 <span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>After rendering, you should see a table of contents with clickable task links and automatically numbered task headings. <code>embed-resources: true</code> keeps supporting resources, including styling, inside the HTML file so you can share the file on its own.</p>
-<p>Replace each ____ placeholder (and any TODO comments) with working code or a short written answer. Some code and check chunks are intentionally empty: write your own code in those spaces. Run your code and check the output.</p>
+<p>Replace each ____ placeholder with working code or a short written answer. Some code and check chunks are intentionally empty: write your own code in those spaces. Run your code and check the output.</p>
 <p>Use the same memo labels as in earlier chapters:</p>
 <ul>
 <li>🗣 <strong>Add Comments</strong> asks you to explain what the code or output shows.</li>
 <li>🪞 <strong>Reflect</strong> asks you to explain your learning process or understanding.</li>
-<li>👀 <strong>Cite</strong> asks you to name a person or outside resource that helped and explain how it contributed.</li>
+<li>👀 <strong>Cite</strong> any help you use. Name the person, resource or AI tool. Explain what you asked, how the response helped or didn’t and how you checked it.</li>
 </ul>
 <p>In Quarto or R Markdown, write memos as ordinary paragraphs outside code chunks, without <code>#</code> or <code>##</code>. This example shows the formatting only; use the code and prompt choices from each task below:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## Task 2</span></span>
@@ -817,7 +816,7 @@ Valiant             6  0    13.0</code></pre>
 <p>The <code>#</code> inside the chunk is an R comment, not a report heading. Leave a blank line between the heading, code chunk, and memo paragraph. Use the same paragraph format for Reflect and Cite memos. In an R script, continue using <code>#</code> comments for memos.</p>
 <p>For this Practice Space:</p>
 <ul>
-<li><strong>Task 0:</strong> Load the packages; no separate memo is needed.</li>
+<li><strong>Task 0:</strong> Load <code>dplyr</code> and create <code>movie_ratings</code>. No separate memo is needed.</li>
 <li><strong>Task 1:</strong> Write the three requested explanations.</li>
 <li><strong>Task 2:</strong> Write the goal once in your own words and use the 🐱 Prediction prompt to predict what one pipeline step will change before running Task 2 code. Include a final 🗣 Comment comparing your checks with that prediction and explaining which column and direction you chose for sorting. The drafting steps and their additional memo notes are optional.</li>
 <li><strong>Task 3:</strong> Answer one of the two reflection questions.</li>
@@ -827,7 +826,20 @@ Valiant             6  0    13.0</code></pre>
 <section id="task0" class="level3">
 <h3 class="anchored" data-anchor-id="task0">Task 0</h3>
 <p>📦 Library it up!</p>
-<p>Include code in your document to load <code>dplyr</code> and <code>dslabs</code> so their functions and datasets are available.</p>
+<p>Include code in your document to load <code>dplyr</code>. Then copy the code below into Task 0 and run it to create <code>movie_ratings</code>. Each row represents one rating.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulated movie ratings for Chapter 14</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>movie_ratings <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">title =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"The Last VHS"</span>, <span class="st">"Glove Story"</span>, <span class="st">"Love on Mars"</span>,</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>                <span class="st">"Lovely Day"</span>, <span class="st">"A Little Love"</span>, <span class="st">"The Lost Sock"</span>,</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>                <span class="st">"Return of the Sock"</span>, <span class="st">"The Sockumentary"</span>, <span class="st">"Lost in Time"</span>),</span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>              <span class="at">times =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">1</span>)),</span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">year =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">1989</span>, <span class="dv">1990</span>, <span class="dv">1994</span>, <span class="dv">2000</span>, <span class="dv">2009</span>, <span class="dv">2010</span>, <span class="dv">2019</span>, <span class="dv">2019</span>, <span class="cn">NA</span>),</span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>             <span class="at">times =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">1</span>)),</span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">rating =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="fl">3.5</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="fl">2.5</span>, <span class="cn">NA</span>, <span class="dv">2</span>, <span class="dv">3</span>,</span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>             <span class="fl">3.5</span>, <span class="dv">4</span>, <span class="fl">4.5</span>, <span class="dv">1</span>, <span class="fl">2.5</span>, <span class="dv">4</span>, <span class="dv">3</span>, <span class="fl">3.5</span>, <span class="dv">4</span>, <span class="fl">4.5</span>, <span class="dv">3</span>, <span class="dv">3</span>)</span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </section>
 <section id="task1" class="level3">
 <h3 class="anchored" data-anchor-id="task1">Task 1</h3>
@@ -887,15 +899,16 @@ Valiant             6  0    13.0</code></pre>
 <li>Store as <code>Movie_Facts</code>.</li>
 </ul>
 <p>🚀 Explore and Play: add style when you rename the columns in the final output to be more readable (e.g., <code>Mean Rating</code>, <code>Count</code>). Or add any other enhancements like more levels to <code>rating_label</code> such as “Excellent”. Be sure to point it out in a memo.</p>
+<p>💡 <strong>AI tip.</strong> You could ask, “I’m learning to chain <code>dplyr</code> functions in R. I understand how <code>group_by()</code> and <code>summarize()</code> work separately, but sometimes I get confused about what <code>n()</code> is counting. Can you make up a small dataset and write a short pipeline with a counting mistake in it? Tell me what the pipeline was supposed to count. Let me find the mistake before you give me any hints.”</p>
 <section id="task2.0" class="level4">
 <h4 class="anchored" data-anchor-id="task2.0">Task 2.0</h4>
 <p><strong>Optional drafting begins here.</strong> Use as many of Tasks 2.0–2.6 as you find helpful. They are places to test parts of your pipeline before writing the complete version in the final area.</p>
-<p>Load packages and confirm <code>movielens</code> has <code>rating</code> and <code>year</code>.</p>
+<p>Confirm that <code>movie_ratings</code> has the columns <code>rating</code> and <code>year</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Code</span></span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Verify:</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Code</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Verify:</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="task2.1" class="level4">
@@ -903,10 +916,10 @@ Valiant             6  0    13.0</code></pre>
 <p>Use <code>filter()</code> to keep rows where <code>rating</code> and <code>year</code> are both non-missing and <code>year &gt;= 1990</code> (Hint: use <code>!is.na()</code>). Then use <code>select()</code> to keep only the <code>rating</code> and <code>year</code> columns.</p>
 <p>🎯</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Code.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Code.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Verify: years are 1990 or greater</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Verify: years are 1990 or greater</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>🗣 <strong>Add Comments (optional):</strong> What did you check to confirm that the retained rows meet the filtering requirements?</p>
 </section>
@@ -920,10 +933,10 @@ Valiant             6  0    13.0</code></pre>
 </ol>
 <p>🎯</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Code.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Code.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Verify:</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Verify:</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>🗣 <strong>Add Comments (optional):</strong> Use one year from the data to explain how your calculation assigned its decade.</p>
 </section>
@@ -936,10 +949,10 @@ Valiant             6  0    13.0</code></pre>
 </ol>
 <p>🎯</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Code.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Code.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Verify:</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Verify:</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>🗣 <strong>Add Comments (optional):</strong> What did your checks show about the labels and their factor-level order?</p>
 </section>
@@ -952,26 +965,26 @@ Valiant             6  0    13.0</code></pre>
 </ol>
 <p>🎯</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Code.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Code.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Verify:</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Verify:</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>🗣 <strong>Add Comments (optional):</strong> What does one row of your grouped summary represent?</p>
 </section>
 <section id="task2.5" class="level4">
 <h4 class="anchored" data-anchor-id="task2.5">Task 2.5</h4>
-<p>Extend the existing <code>summarize()</code> call from Task 2.4, rather than adding a second summary step.</p>
+<p>Extend the existing <code>summarize()</code> call from Task 2.4, rather than adding a second summary step. See <a href="ch13-grouped-summaries.html#multiple-stats">Multiple Statistics in Chapter 13</a>.</p>
 <ol type="a">
 <li><p>Add a row count named <code>n</code> for each <code>decade</code> and <code>rating_label</code> group. Count rating records, not distinct movies.</p></li>
 <li><p>Remove grouping from the summary result with <code>.groups = "drop"</code>.</p></li>
 </ol>
 <p>🎯</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Code.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Code.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Verify:</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Verify:</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>🗣 <strong>Add Comments (optional):</strong> What did your checks show about the counts and grouping in the result?</p>
 </section>
@@ -984,10 +997,10 @@ Valiant             6  0    13.0</code></pre>
 </ol>
 <p>🎯</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Code.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Code.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Verify:</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Verify:</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>🗣 <strong>Add Comments (optional):</strong> How did you check that the rows follow your chosen sort order?</p>
 </section>
@@ -997,7 +1010,7 @@ Valiant             6  0    13.0</code></pre>
 <p>🎯 <strong>Write the goal:</strong> Restate what your final pipeline should produce in your own words.</p>
 <p>🐱 <strong>Prediction:</strong> Choose one step in your planned pipeline. What do you expect it to change: the rows, columns, groups, or summary values? Explain why before running any Task 2 code. If you are unsure, describe what you think might happen and what you are uncertain about.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Code: Write one complete pipeline and store its result as Movie_Facts.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ⚡ Code: Write one complete pipeline and store its result as Movie_Facts.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>For checks on filtering or recoding, inspect an <span class="glossary-term" data-term="Intermediate result">intermediate result</span> before the summary step. Those intermediate results do not need to be saved as additional final objects.</p>
 <p>Write checks that help you confirm:</p>
@@ -1010,7 +1023,7 @@ Valiant             6  0    13.0</code></pre>
 </ul>
 <p>If you used the optional column renaming or other enhancements, check the corresponding columns and explain those changes in your memo.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check: Write your checks and display Movie_Facts.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ✅ Check: Write your checks and display Movie_Facts.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>🗣 <strong>Add Comments:</strong> Explain what your checks showed and how the selected step’s result compared with your prediction. If it differed, name a question and choose a small check to investigate it. If it matched, explain what your checks confirmed. State your sort choice and explain any optional changes you made.</p>
 <p><strong>🧶 Test render</strong> if you are using Quarto. Confirm that the HTML displays your final table, checks, and memo.</p>
@@ -1028,7 +1041,7 @@ Valiant             6  0    13.0</code></pre>
 <h3 class="anchored" data-anchor-id="save-upload">Save Your Work</h3>
 <p>Before you finish, confirm that your document includes:</p>
 <ul>
-<li>the Task 0 package-loading code,</li>
+<li>the Task 0 code that loads <code>dplyr</code> and creates <code>movie_ratings</code>,</li>
 <li>the three Task 1 explanations,</li>
 <li>the final Task 2 goal, prediction, and one end-to-end pipeline that creates <code>Movie_Facts</code>,</li>
 <li>checks of your result and a final Comment comparing them with your prediction and explaining your sort choice,</li>
@@ -1056,10 +1069,10 @@ Valiant             6  0    13.0</code></pre>
 <p><strong>Step 4: Save your workspace.</strong></p>
 <p>Run this command in the RStudio Console after running your Practice Space code:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu">save.image</span>(<span class="st">"chapter14_workspace.RData"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">save.image</span>(<span class="st">"chapter14_workspace.RData"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Or use the “Save Workspace” button in the Environment pane.</p>
-<p>💾 <strong>Always save your source document before closing.</strong></p>
+<p><strong>Always save your source document before closing.</strong></p>
 <p>If this Practice Space is assigned for submission, follow your instructor’s directions for which files to submit, including your source document, rendered HTML, or workspace file as requested.</p>
 <p>If you are submitting an HTML report, open the newly rendered <code>.html</code> file from your folder and review it using the checklist above before uploading. Inspect the actual file you intend to upload, not just RStudio’s preview or an older HTML copy.</p>
 
