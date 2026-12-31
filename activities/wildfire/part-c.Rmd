@@ -45,9 +45,9 @@ Each group of underscores in an R chunk marks one blank. If two blanks appear si
 
 📦 **Files and packages.** The inputs are in Table 1 below. You can complete Part C with the guide, the student copy, and functions included with R. Task 10 also offers a `ggplot2` option.
 
-🗣 **Add Comments.** Where prompted, explain what you did or found in your own words. Write these comments outside the R code chunks. If a person or resource helped, note what they contributed.
+🗣 **Add Comments.** Where prompted, explain what you did or found in your own words. Write these comments outside the R code chunks. If a person, an AI tool, or another resource helped, note what they contributed.
 
-🧶 **Render your notes.** Once you have completed the code blanks, save the Quarto document and click **Render** in RStudio. Open the HTML and check that your code, output, histogram, and comments appear together.
+🧶 **Render your notes.** Once you’ve filled in the blanks and written your comments, save the Quarto document and click **Render** in RStudio. Open the HTML and check that your code, output, histogram, and comments appear together.
 
 ## Monte Carlo simulation
 

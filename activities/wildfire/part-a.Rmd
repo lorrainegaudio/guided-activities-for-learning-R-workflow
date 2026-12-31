@@ -47,9 +47,9 @@ Each group of underscores in an R chunk marks one blank. If two blanks appear si
 
 🗣 **Add Comments:** Where prompted, explain what you did or what you found in one or two sentences. Write these comments outside the R code chunks.
 
-👀 **Cite:** If a person or resource helped, note what they contributed. If you get stuck, a brief note on what you tried can help you pick up where you left off.
+👀 **Cite:** If a person, an AI tool, or another resource helped, note what they contributed. If you get stuck, a brief note on what you tried can help you pick up where you left off.
 
-🧶 **Render your notes.** Once you have completed the code blanks, save the Quarto document and click **Render** in RStudio. Open the HTML and check that your code, output, and comments appear together.
+🧶 **Render your notes.** Once you’ve filled in the blanks and written your comments, save the Quarto document and click **Render** in RStudio. Open the HTML and check that your code, output, and comments appear together.
 
 ### Dataset
 
@@ -65,7 +65,7 @@ For more context, read [Boise State's overview of research on Idaho mountain wil
 
 Dillon, Gregory K.; Gilbertson-Day, Julie W. 2020. Wildfire Hazard Potential for the United States (270-m), version 2020. 3rd Edition. Forest Service Research Data Archive. [https://doi.org/10.2737/RDS-2015-0047-3](https://doi.org/10.2737/RDS-2015-0047-3).
 
-Idaho subset (whp_id.tif) prepared and provided by Matt Williamson, SPASES Lab, Boise State University.
+Matt Williamson (SPASES Lab, Boise State University) prepared the Idaho subset (`whp_id.tif`) and shared the code I adapted to make this map.
 
 ```{r idaho-whp-map, echo=FALSE, out.width='672px', fig.alt='Map of Idaho outlined in red. Dark purple marks lower Wildfire Hazard Potential and yellow marks higher values.', fig.cap='Idaho Wildfire Hazard Potential (WHP), continuous index (unitless) from the USFS WHP v2020 raster, clipped to the Idaho boundary. Colors use a viridis gradient (dark purple = lower WHP; yellow = higher WHP); values span approximately 0–64,186. Raster resolution is 240 m in an Albers Equal Area projection; NoData cells are transparent. Red outline shows the TIGER/Line state boundary reprojected to the raster CRS. Idaho subset prepared by Matt Williamson (SPASES Lab, Boise State University); original dataset: Dillon & Gilbertson-Day (2020), USFS Research Data Archive (DOI: 10.2737/RDS-2015-0047-3).'}
 knitr::include_graphics("images/idaho-wildfire-hazard-potential.png")
@@ -101,7 +101,7 @@ show_student("wf-a-1-check")
 
 **whp** – The Wildfire Hazard Potential value for a single sampled raster cell. This is a unitless, continuous index (higher = greater relative hazard). Values come directly from the WHP GeoTIFF.
 
-**county** – The county name (e.g., “Idaho”, “Twin Falls”) matched to the sampled cell using TIGER/Line county boundaries. Unmatched cells have missing county labels.
+**county** – The county name (e.g., “Idaho”, “Twin Falls”) matched to the sampled cell using [TIGER/Line county boundaries](https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html). Unmatched cells have missing county labels.
 
 **county_fips** – The county’s 3-digit FIPS code from TIGER/Line, stored as text to preserve leading zeros. This code is also missing for unmatched cells. *If you need to join to external datasets that use a 5-digit FIPS code, prepend Idaho's state code 16 (e.g., 049 → 16049).*
 
