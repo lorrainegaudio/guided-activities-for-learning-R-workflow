@@ -699,7 +699,7 @@ If you chose Quarto, verify that GitHub shows `github_practice.qmd` instead of `
 
 ✅ If your local project folder and GitHub repository follow the pattern in the diagram below, you have completed the activity. If you chose Quarto, your notebook file ends in `.qmd` instead of `.Rmd`.
 
-![Figure 4. Local project files compared with committed files on GitHub](images/ch09-github/Folder_Structure.png){fig-alt="The project file, README, ignore file and practice notebook appear in both places. The data folder stays on the computer."}
+![Figure 4. Local project files compared with committed files on GitHub. (Diagram created by ChatGPT under L. Gaudio’s direction.)](images/ch09-github/Folder_Structure.png){fig-alt="The project file, README, ignore file and practice notebook appear in both places. The data folder stays on the computer."}
 
 **Text description of Figure 4:** On your computer, `Intro_to_R/github-practice/` contains `github-practice.Rproj`, `README.md`, `.gitignore`, `github_practice.Rmd` (or `github_practice.qmd`), and `data/`. The project file, README, ignore file, and notebook were committed and pushed, so they also appear in the GitHub repository. The `data/` folder and its new, untracked test file remain only on your computer because the `.gitignore` rule excludes files inside it. Push sends commits, not every local file.
 
