@@ -91,7 +91,7 @@
 
 ```{=html}
 <p>You’re looking forward to getting outside, but first you try the extraction with single brackets, too. You include both results in an email to your instructor.</p>
-<p>“Task 6 uses <code>values_transport[["year"]]</code>. I tried <code>values_transport["year"]</code> too. They show the same years, but the output looks different. How can I check what the difference is?”</p>
+<p>“Task 6 uses <code>everyday_df[["year"]]</code>. I tried <code>everyday_df["year"]</code> too. They show the same years, but the output looks different. How can I check what the difference is?”</p>
 <p>You close your laptop and join your family for the ride. While you’re out, your instructor replies, “Take a look at Methods A and B in Names Indexing. Try <code>class()</code> on both results and compare them.”</p>
 ```
 
@@ -306,10 +306,10 @@
 ```{=html}
 <p>You want to be able to recognize which brackets to use next time. You open Names Indexing in the textbook and scroll to Methods A and B under Data Frame. Both examples select <code>Band_Color</code> from <code>field_sightings</code>, but one output is a table and the other prints the values on their own.</p>
 <p>You adapt both examples to the <code>year</code> column in your Practice Space and run them in your R Notebook.</p>
-<p><code>values_transport["year"]<br>values_transport[["year"]]</code></p>
+<p><code>everyday_df["year"]<br>everyday_df[["year"]]</code></p>
 <p>Both show the same years. You use <code>class()</code> to check each result. Single brackets keep the one-column data frame; double brackets extract the values as a vector. “Oh, that’s why the task uses double brackets!”</p>
 <p>You create <code>year_vector</code> and run <code>table(year_vector)</code> and <code>unique(year_vector)</code>. In your notebook, you type comments about the results and note which textbook example helped you. You finish in time for the bike ride.</p>
-<p>As you’re getting ready to leave, your phone buzzes. “I saved <code>"year"</code> in an object called <code>column_name</code>. Why doesn’t <code>values_transport&#36;column_name</code> give me the years?”</p>
+<p>As you’re getting ready to leave, your phone buzzes. “I saved <code>"year"</code> in an object called <code>column_name</code>. Why doesn’t <code>everyday_df&#36;column_name</code> give me the years?”</p>
 ```
 
 :::
@@ -379,7 +379,7 @@
 ::: {.roll-narrative}
 
 ```{=html}
-<p>“I think the dollar sign is looking for a column literally called <code>column_name</code>. Want to check?” You call your classmate and look at the <code>&#36;</code> Operator example under Extraction together. Your classmate tries <code>values_transport[[column_name]]</code>, gets the years, then stores a different column name and tries again. “Oh! I can change which column I get without changing that line.” By the time you put your helmet on, there’s only time for a shorter ride.</p>
+<p>“I think the dollar sign is looking for a column literally called <code>column_name</code>. Want to check?” You call your classmate and look at the <code>&#36;</code> Operator example under Extraction together. Your classmate tries <code>everyday_df[[column_name]]</code>, gets the years, then stores a different column name and tries again. “Oh! I can change which column I get without changing that line.” By the time you put your helmet on, there’s only time for a shorter ride.</p>
 ```
 
 :::

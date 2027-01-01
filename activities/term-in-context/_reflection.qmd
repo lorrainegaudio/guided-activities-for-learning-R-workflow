@@ -28,5 +28,6 @@
       <button type="button" id="rq-cancel">Keep this round</button>
     </div>
   </div>
+  <p><em>This reflection is based on the DEAL model of critical reflection (<a href="https://hdl.handle.net/1805/4579">Ash &amp; Clayton, 2009</a>).</em></p>
 </section>
 ```
