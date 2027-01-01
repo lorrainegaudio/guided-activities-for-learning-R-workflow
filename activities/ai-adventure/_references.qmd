@@ -100,4 +100,12 @@ Spearing, E. R., Fiori, R., Newman, E. J., Prike, T., & Ecker, U. K. H. (2026). 
 
 `r if (length(narration$epilogues)) '**Epilogues and fireside closing.** Michael narrates each ending using Kokoro-82M by hexgrad via sherpa-onnx. The closing uses [Fire Crackle](https://commons.wikimedia.org/wiki/File:Fire_Crackle.wav){target="_blank" rel="noopener noreferrer"} by Dma62 and *Closing the hardcover*, an original sound effect created for this adventure.' else ""`
 
+`r if (length(narration) || length(media$cues)) '**Reusing the narration.** My original writing and any copyright I hold in the production of these recordings are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/){target="_blank" rel="noopener noreferrer" aria-label="CC BY 4.0 (opens in a new tab)"}. The third-party sound effects retain their original terms.' else ""`
+
+:::
+
+::: {.adventure-reference}
+
+[Third-party software notices](THIRD-PARTY-NOTICES.txt){target="_blank" rel="noopener noreferrer" aria-label="Third-party software notices (opens a text file in a new tab)"}
+
 :::

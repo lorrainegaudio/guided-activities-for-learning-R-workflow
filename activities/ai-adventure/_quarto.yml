@@ -23,6 +23,7 @@ project:
     - audio/characters/*.mp3
     - audio/characters/sources.json
     - audio/*-LICENSE.txt
+    - THIRD-PARTY-NOTICES.txt
 
 website:
   title: "Human-Centered AI Adventure"
